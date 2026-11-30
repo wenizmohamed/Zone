@@ -36,15 +36,15 @@ html:not([data-theme="light"]) body #dc-root #zone-main {
   --wakr-surface-1:       #12151f;
   --wakr-surface-2:       #181c29;
   --wakr-surface-3:       #212638;
-  --wakr-glass-1:         rgba(15, 17, 25, 0.72);
-  --wakr-glass-2:         rgba(22, 25, 36, 0.68);
-  --wakr-glass-3:         rgba(32, 36, 52, 0.78);
-  --wakr-chrome:          rgba(10, 12, 18, 0.78);
+  --wakr-glass-1:         rgba(13, 15, 24, 0.58);
+  --wakr-glass-2:         rgba(20, 24, 38, 0.56);
+  --wakr-glass-3:         rgba(30, 35, 54, 0.68);
+  --wakr-chrome:          rgba(10, 12, 20, 0.68);
 
   /* Directional Specular Borders & Studio Rim-Light */
-  --wakr-border-1:        rgba(255, 255, 255, 0.09);
-  --wakr-border-2:        rgba(255, 255, 255, 0.15);
-  --wakr-border-top:      rgba(255, 244, 214, 0.16);
+  --wakr-border-1:        rgba(255, 255, 255, 0.11);
+  --wakr-border-2:        rgba(255, 255, 255, 0.18);
+  --wakr-border-top:      rgba(255, 238, 198, 0.24);
   --wakr-border-gold:     rgba(226, 181, 98, 0.44);
   --wakr-border-red:      rgba(224, 62, 72, 0.48);
   --wakr-divider:         rgba(255, 255, 255, 0.07);
@@ -504,12 +504,12 @@ html:not([data-theme="light"]) body #dc-root #zone-main :is(
   background-color: var(--wakr-glass-1) !important;
   background-image: linear-gradient(
     165deg,
-    rgba(28, 33, 49, 0.76) 0%,
-    rgba(14, 16, 24, 0.81) 56%,
-    rgba(9, 11, 17, 0.87) 100%
+    rgba(28, 34, 54, 0.58) 0%,
+    rgba(13, 16, 26, 0.66) 56%,
+    rgba(8, 10, 17, 0.74) 100%
   ) !important;
-  backdrop-filter: blur(18px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
   border-width: 1px !important;
   border-style: solid !important;
   border-color: var(--wakr-border-1) !important;
@@ -570,13 +570,13 @@ html:not([data-theme="light"]) body #dc-root :is(
   background-color: var(--wakr-glass-2) !important;
   background-image: linear-gradient(
     155deg,
-    rgba(30, 35, 52, 0.74) 0%,
-    rgba(16, 19, 29, 0.84) 100%
+    rgba(32, 38, 58, 0.58) 0%,
+    rgba(14, 17, 28, 0.70) 100%
   ) !important;
   border-width: 1px !important;
   border-style: solid !important;
-  border-color: rgba(255, 255, 255, 0.085) !important;
-  border-top-color: rgba(255, 244, 214, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  border-top-color: rgba(255, 238, 198, 0.22) !important;
   border-radius: var(--wakr-radius-md) !important;
   box-shadow: var(--wakr-shadow-sub) !important;
   transition:
@@ -716,7 +716,7 @@ html:not([data-theme="light"]) body #dc-root #zone-main :is(
   position: relative;
   border: 1px solid transparent !important;
   background:
-    linear-gradient(165deg, rgba(24, 28, 43, 0.84) 0%, rgba(11, 13, 21, 0.90) 100%) padding-box,
+    linear-gradient(165deg, rgba(24, 29, 48, 0.66) 0%, rgba(10, 12, 22, 0.78) 100%) padding-box,
     linear-gradient(135deg, rgba(224, 179, 94, 0.56), rgba(212, 56, 67, 0.44), rgba(255, 255, 255, 0.10)) border-box !important;
 }
 
@@ -728,7 +728,7 @@ html:not([data-theme="light"]) body #dc-root #zone-main :is(
     .zone-hof-podium
   ) {
     background:
-      linear-gradient(165deg, rgba(24, 28, 43, 0.84) 0%, rgba(11, 13, 21, 0.90) 100%) padding-box,
+      linear-gradient(165deg, rgba(24, 29, 48, 0.66) 0%, rgba(10, 12, 22, 0.78) 100%) padding-box,
       conic-gradient(
         from var(--ms-angle),
         rgba(255, 255, 255, 0.08) 0deg,
