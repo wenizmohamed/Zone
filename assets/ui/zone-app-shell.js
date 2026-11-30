@@ -19,9 +19,10 @@
   window.__zoneAppShellLoaded = true;
 
   var VERSION = '146.0';
-  var THEME_LIGHT_COLOR = '#f2ebdc';
-  var THEME_DARK_COLOR = '#141210';
+  var THEME_LIGHT_COLOR = '#f3f4f7';
+  var THEME_DARK_COLOR = '#0d0e12';
   var THEME_STORAGE_KEY = 'zone.sketch.theme';
+  var THEME_V187_MIGRATED_KEY = 'zone.theme.v187.migrated';
   var DISMISS_STORAGE_KEY = 'zone.app.installDismissedAt';
   var DISMISS_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -43,7 +44,7 @@
       offlineText: 'Offline Mode - Cached Sketchbook active',
       onlineText: 'Back Online - Reconnected to Zone City',
       iosTitle: 'Install ZONE App',
-      iosLead: 'Add ZONE to your Home Screen for full-screen 60fps play, instant launch, and offline access.',
+      iosLead: 'Add ZONE to your Home Screen for full-screen play, instant launch, and offline access.',
       iosStep1: 'Tap the Share icon in Safari\'s toolbar',
       iosStep2: 'Scroll down and tap "Add to Home Screen"',
       iosStep3: 'Tap "Add" in the top corner to launch ZONE like a native app',
@@ -57,7 +58,7 @@
       offlineText: 'وضع عدم الاتصال - النسخة المحفوظة نشطة',
       onlineText: 'عاد الاتصال - تم الربط مع مدينة زون',
       iosTitle: 'تثبيت تطبيق زون',
-      iosLead: 'أضف زون إلى شاشتك الرئيسية لتشغيل بملء الشاشة بسرعة 60 إطاراً واللعب السريع.',
+      iosLead: 'أضف زون إلى شاشتك الرئيسية لتشغيل بملء الشاشة والانطلاق الفوري.',
       iosStep1: 'اضغط على أيقونة المشاركة في شريط متصفح سفاري',
       iosStep2: 'مرّر للأسفل واضغط «إضافة إلى الشاشة الرئيسية»',
       iosStep3: 'اضغط «إضافة» في الأعلى لتشغيل زون كتطبيق أصلي',
@@ -176,7 +177,29 @@
     } catch (_) {}
   }
 
+  function migrateV187DarkDefault() {
+    try {
+      if (window.localStorage.getItem(THEME_V187_MIGRATED_KEY) === '1') return;
+      window.localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+      var rawSave = window.localStorage.getItem('zone.v2.save');
+      if (rawSave) {
+        var parsed = JSON.parse(rawSave);
+        if (parsed && typeof parsed === 'object' && parsed.theme === 'light') {
+          parsed.theme = 'dark';
+          window.localStorage.setItem('zone.v2.save', JSON.stringify(parsed));
+        }
+      }
+      if (document.documentElement) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      window.localStorage.setItem(THEME_V187_MIGRATED_KEY, '1');
+    } catch (_) {}
+  }
+
+  migrateV187DarkDefault();
+
   function readStoredTheme() {
+    migrateV187DarkDefault();
     try {
       var explicit = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (explicit === 'light' || explicit === 'dark') return explicit;

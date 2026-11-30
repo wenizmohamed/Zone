@@ -1,22 +1,17 @@
 /* ==========================================================================
- * ZONE v156 - GEMINI BATCH API LIVEOPS, ITEM PROVENANCE & RUMOR WIRE BRIDGE
- * Exclusive Ownership: @batch-api-engine (assets/ui/zone-batch-liveops.js)
+ * ZONE - STREET WIRE & BLACK MARKET NOTES
+ * Exclusive Ownership: assets/ui/zone-batch-liveops.js
  * Global Public Handle: window.ZoneBatchLiveOps
  *
- * Zero-Clutter Bilingual (EN + AR RTL) Enhancement powered by
- * `assets/data/zone-batch-skill-pack.json` (40+ game-dev SKILL.md handbooks
- * synthesized via Gemini Batch API 50% discount):
- *   1. 3D Item Provenance & Black-Market Lore (item-provenance + loot-audit):
- *      Enriches `.z3d-inspector-modal` & `screen === 'items'` `.zone-item-inspector`.
- *   2. Underworld Rumor Wire & Factional Intel (rumor-weaver + newspaper + lore-link-audit):
- *      Enriches `screen === 'newspaper'` & `screen === 'city'` across all 6 districts.
- *   3. Quest Hub & Syndicate Flash Contracts (quest-hub-stitcher + dialogue-crafting + voice-bible):
- *      Enriches `screen === 'missions'` + Luna / Mayor Tariq tactical comms.
+ * Grounded bilingual (EN + AR RTL) underworld street notes:
+ *   1. Black Market Note on 3D Inspector Modal & Items Inspector (1 sentence).
+ *   2. Street Wire on Newspaper (1-line tip) & City (collapsed disclosure).
+ *   3. Fixer Wire on Missions (collapsed disclosure).
  *
  * Layout & Safety Invariants:
- *   - 0px impact on Home `#zig-home-arcade` #1 placement (never mounts on Home).
- *   - 0px horizontal overflow at 390px mobile in both LTR and RTL (dir="rtl").
- *   - 100% <x-dc> Fiber-safe: append-only mounts, never mutates or removes <x-dc> nodes.
+ *   - 0px impact on Home #zig-home-arcade (never mounts on Home).
+ *   - 0px horizontal overflow at 390px mobile in both LTR and RTL.
+ *   - 100% <x-dc> Fiber-safe: append-only mounts, HTML memoized.
  * ========================================================================== */
 (function () {
   'use strict';
@@ -24,68 +19,208 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.ZoneBatchLiveOps && window.ZoneBatchLiveOps.__booted) return;
 
-  var PACK_URL = './assets/data/zone-batch-skill-pack.json?v=156';
+  var PACK_URL = './assets/data/zone-batch-skill-pack.json?v=180';
   var DISTRICTS = [
-    { id: 'all', en: 'All Districts', ar: 'كل الأحياء' },
-    { id: 'north', en: 'North Harbor', ar: 'المرفأ الشمالي' },
-    { id: 'fin', en: 'Financial Citadel', ar: 'القلعة المالية' },
-    { id: 'res', en: 'East Safehouse', ar: 'حي المخابئ' },
-    { id: 'red', en: 'Crimson Foundry', ar: 'المسبك القرمزي' },
-    { id: 'west', en: 'West Neon Strip', ar: 'شارع النيون' },
-    { id: 'center', en: 'Syndicate Plaza', ar: 'ساحة النقابة' }
+    { id: 'all', en: 'All', ar: 'الكل' },
+    { id: 'north', en: 'Harbor', ar: 'المرفأ' },
+    { id: 'fin', en: 'Financial', ar: 'المالية' },
+    { id: 'res', en: 'Safehouse', ar: 'المخابئ' },
+    { id: 'red', en: 'Foundry', ar: 'المسبك' },
+    { id: 'west', en: 'Neon Strip', ar: 'النيون' },
+    { id: 'center', en: 'Plaza', ar: 'الساحة' }
   ];
 
   var COPY = {
     en: {
-      provBadge: 'SYNDICATE PROVENANCE',
-      makerLabel: 'Maker',
-      tierLabel: 'Craft Tier',
-      synergyLabel: 'Tactical Synergy',
-      rumorLabel: 'Street Whisper',
-      wireTitle: 'Zone Observer · Underworld Rumor Wire',
-      wireSub: 'Factional intel, heat advisories & smuggling windows across all 6 districts',
-      heatLabel: 'Heat Advisory',
-      smuggleLabel: 'Smuggling Window',
-      nextRumorBtn: 'Next Wire',
+      provBadge: 'Black Market Note',
+      wireTitle: 'Street Wire',
+      nextRumorBtn: 'Next Tip',
       goBtn: 'Move Out',
-      questTitle: 'Syndicate Flash Contracts & Tactical Comms',
-      questSub: 'Multi-branch operational briefings from Luna & Mayor Tariq',
-      speakerLuna: 'LUNA · TACTICAL OPS',
-      speakerTariq: 'MAYOR TARIQ · THE OWL',
-      branchHintLabel: 'Tactical Edge',
-      nextCommBtn: 'Cycle Comms',
-      batchTag: 'BATCH INTEL'
+      questTitle: 'Syndicate Flash Contracts',
+      speakerLuna: 'LUNA',
+      speakerTariq: 'MAYOR TARIQ',
+      nextCommBtn: 'Next'
     },
     ar: {
-      provBadge: 'أصل النقابة والسوق السوداء',
-      makerLabel: 'المُصنّع',
-      tierLabel: 'فئة الحرفة',
-      synergyLabel: 'التآزر التكتيكي',
-      rumorLabel: 'همس الشارع',
-      wireTitle: 'مرصد زون · شبكة إشاعات العالم السفلي',
-      wireSub: 'استخبارات الفصائل وتحذيرات الحرارة ونوافذ التهريب عبر الأحياء الستة',
-      heatLabel: 'تحذير الحرارة',
-      smuggleLabel: 'نافذة التهريب',
-      nextRumorBtn: 'الخبر التالي',
-      goBtn: 'تحرك الآن',
-      questTitle: 'عقود النقابة الخاطفة والاتصالات التكتيكية',
-      questSub: 'إيجازات عمليات متعددة المسارات من لونا والعمدة طارق',
-      speakerLuna: 'لونا · العمليات التكتيكية',
-      speakerTariq: 'العمدة طارق · البومة',
-      branchHintLabel: 'الميزة التكتيكية',
-      nextCommBtn: 'بدّل الإشارة',
-      batchTag: 'استخبارات الدفعة'
+      provBadge: 'ملاحظة السوق السوداء',
+      wireTitle: 'برقية الشارع',
+      nextRumorBtn: 'التالي',
+      goBtn: 'تحرك',
+      questTitle: 'برقية الوسطاء',
+      speakerLuna: 'لونا',
+      speakerTariq: 'العمدة طارق',
+      nextCommBtn: 'التالي'
     }
   };
 
+  var STREET_NOTES = {
+    roulette_wheel: {
+      noteEn: 'Balanced 37-pocket European wheel from the back-room VIP pit; single zero keeps house vigorish tight.',
+      noteAr: 'عجلة روليت أوروبية موزونة من صالة كبار الشخصيات بصفر مفرد يبقي نسبة الطاولة منضبطة.'
+    },
+    slot_machine: {
+      noteEn: 'Three-reel mechanical cabinet wired into the floor jackpot pot on the West Strip.',
+      noteAr: 'ماكينة ثلاثية البكرات مربوطة مباشرة بصندوق الجائزة التراكمية في شارع النيون.'
+    },
+    armored_van: {
+      noteEn: 'Reinforced Pier 4 bullion carrier built to push heavy cash crates past harbor checkpoints.',
+      noteAr: 'عربة نقل مصفحة من الرصيف الرابع مجهزة لتمرير صناديق النقد عبر نقاط التفتيش.'
+    },
+    interceptor_sedan: {
+      noteEn: 'Tuned all-wheel night sedan favored by getaway drivers for fast district crossings.',
+      noteAr: 'سيارة مطاردة ليلية بدفع رباعي يعتمدها سائقو الهروب للعبور السريع بين الأحياء.'
+    },
+    edu_bio: {
+      noteEn: 'Lab-grade optics used by underground medics to type blood bags and cut revive energy costs.',
+      noteAr: 'معدات مختبر دقيقة يستخدمها مسعفو الخفاء لفحص أكياس الدم وخفض كلفة الإنعاش.'
+    },
+    edu_cs: {
+      noteEn: 'Portable terminal rig built to clone magnetic strips and bypass vault keypad lockouts.',
+      noteAr: 'وحدة طرفية محمولة لنسخ البطاقات وتجاوز أقفال الخزائن الرقمية.'
+    },
+    edu_law: {
+      noteEn: 'Courtroom reference kit that shaves jail sentences and spots weak prosecution warrants.',
+      noteAr: 'دليل مرافعات جنائية يقلص مدد التوقيف ويكشف ثغرات مذكرات القبض.'
+    },
+    edu_command: {
+      noteEn: 'Crew planning board piece marking veteran organizers who split four-man heist cuts cleanly.',
+      noteAr: 'قطعة تخطيط ميدانية ترمز لقادة الطواقم المحترفين في إدارة عمليات السطو الرباعية.'
+    },
+    ak: {
+      noteEn: 'Crate-greased 7.62mm harbor rifle with filed serials; hits hard through light cover.',
+      noteAr: 'بندقية هجومية عيار 7.62 ممسوحة الأرقام من شحنات المرفأ تخترق السواتر الخفيفة.'
+    },
+    sniper: {
+      noteEn: 'Long-barrel rooftop rifle zeroed for quiet cross-block ambushes.',
+      noteAr: 'بندقية قنص بعيدة المدى مضبوطة لكمائن الأسطح الصامتة.'
+    },
+    shotgun: {
+      noteEn: 'Close-corridor scattergun favored by warehouse guards and stairwell breachers.',
+      noteAr: 'خرطوش للمسافات القريبة يفضله حراس المستودعات ومقتحمو السلالم.'
+    },
+    smg: {
+      noteEn: 'Compact room-clearing submachine gun light enough to hide under a trench coat.',
+      noteAr: 'رشاش قصير خفيف الوزن يسهل إخفاؤه تحت المعطف في الأزقة الضيقة.'
+    },
+    pistol: {
+      noteEn: 'Clean 9mm sidearm carried by harbor runners when speed matters more than firepower.',
+      noteAr: 'مسدس 9 ملم خفيف يحمله مناديب المرفأ حين تكون السرعة أهم من الكثافة النارية.'
+    },
+    revolver: {
+      noteEn: 'Heavy six-shot wheelgun that leaves zero spent brass on the pavement.',
+      noteAr: 'مسدس دوار ثقيل بست طلقات لا يترك أي فوارغ نحاسية في موقع العملية.'
+    },
+    knife: {
+      noteEn: 'Silent alley blade tempered for zero-noise close work.',
+      noteAr: 'نصل أزقة صامت مصقول للاشتباك القريب دون ضجيج.'
+    },
+    katana: {
+      noteEn: 'Folded steel blade prized by syndicate enforcers for fast arterial strikes.',
+      noteAr: 'سيف فولاذي حاد يفضله منفذو العائلات للضربات الخاطفة.'
+    },
+    bat: {
+      noteEn: 'Weighted ash club used by loan collectors to settle overdue harbor tabs.',
+      noteAr: 'مضرب خشبي مثقل يستخدمه محصلو الديون لتصفية الحسابات المتأخرة.'
+    },
+    kevlar: {
+      noteEn: 'Concealable ballistic vest stitched to stop street-caliber rounds without slowing your stride.',
+      noteAr: 'سترة واقية مخفية توقف طلقات الشارع دون إبطاء حركتك.'
+    },
+    helmet: {
+      noteEn: 'Surplus riot shell that turns lethal headshots into ringing ears.',
+      noteAr: 'خوذة تدريع ثقيلة تحميك من الإصابات المباشرة في الرأس.'
+    },
+    xanax: {
+      noteEn: 'Blister-packed Johannesburg import that floods your energy bar at the cost of drug cooldown.',
+      noteAr: 'شحنة مستوردة ترفع سقف الطاقة بقوة مقابل فترة تهدئة دوائية.'
+    },
+    medkit: {
+      noteEn: 'Sterile trauma kit stocked with sutures and clotting gauze to cut hospital recovery.',
+      noteAr: 'حقيبة إسعاف معقمة تقلص وقت البقاء في المستشفى بعد الاشتباكات.'
+    },
+    small_medkit: {
+      noteEn: 'Pocket bandage roll for quick alley patching between fights.',
+      noteAr: 'ضماد جيب سريع لتضميد الجروح بين المواجهات المتقاربة.'
+    },
+    bloodbag: {
+      noteEn: 'Chilled transfusion pack kept on ice for rapid post-war recovery.',
+      noteAr: 'كيس دم مبرد مخصص للاستشفاء السريع بعد معارك الشوارع.'
+    },
+    morphine: {
+      noteEn: 'Back-door clinic ampoule that gets wounded crew back on their feet fast.',
+      noteAr: 'أمبولة طبية قوية تعيد المصابين إلى الخدمة الميدانية بسرعة.'
+    },
+    edrink: {
+      noteEn: 'Black-label caffeine tallboy used by gym grinders before heavy sets.',
+      noteAr: 'مشروب طاقة مركز يفضله رواد النادي قبل جلسات التدريب الثقيلة.'
+    },
+    edvd: {
+      noteEn: 'Unmarked courier disc that spikes safehouse morale before a gym push.',
+      noteAr: 'قرص مهرب يرفع المعنويات قبل جلسات التدريب المكثفة.'
+    },
+    lockpick: {
+      noteEn: 'Spring-steel tension set that opens padlock tumblers without snapping.',
+      noteAr: 'طقم أقفال فولاذي مرن يفتح الأقفال الميكانيكية بصمت.'
+    },
+    crowbar: {
+      noteEn: 'Forged pry bar built to pop rusted shipping containers in one pull.',
+      noteAr: 'عتلة فولاذية صلبة لكسر أقفال الحاويات الصدئة بحركة واحدة.'
+    },
+    weapon_cache: {
+      noteEn: 'Unmarked street gear traded cash-only through trusted district fences.',
+      noteAr: 'عتاد ميداني غير مسجل يُتداول نقداً عبر وسطاء الأحياء الموثوقين.'
+    }
+  };
+
+  var DEFAULT_RUMORS = [
+    { id: 'rw_north', district: 'north', linkedScreen: 'crimes', headlineEn: 'Pier 4 Night Watch Short-Handed', headlineAr: 'نقص في حراسة الرصيف الرابع الليلة', bodyEn: 'Customs pulled two harbor patrols to cover the bridge; dockside containers are quiet for the next hour.', bodyAr: 'سحبت الجمارك دوريتين لتغطية الجسر؛ حاويات المرفأ شبه خالية خلال الساعة القادمة.' },
+    { id: 'rw_fin', district: 'fin', linkedScreen: 'bank', headlineEn: 'Citadel Couriers Moving Unmarked Bonds', headlineAr: 'نقل سندات غير مختومة في القلعة المالية', bodyEn: 'Private armored sedans are rotating vault deposits before the morning rate lock.', bodyAr: 'تتحرك سيارات مصفحة خاصة لنقل ودائع الخزائن قبل تثبيت الفائدة الصباحي.' },
+    { id: 'rw_res', district: 'res', linkedScreen: 'properties', headlineEn: 'East Safehouse Leases Tightening', headlineAr: 'ارتفاع الطلب على مخابئ الحي الشرقي', bodyEn: 'Crews laying low after last night\'s raid bought up half the quiet back-street flats.', bodyAr: 'استأجرت الطواقم المتوارية بعد مداهمة الأمس نصف الشقق الهادئة في الأزقة الخلفية.' },
+    { id: 'rw_red', district: 'red', linkedScreen: 'items', headlineEn: 'Fresh Surplus Crates in Crimson Foundry', headlineAr: 'وصول صناديق عتاد جديدة للمسبك القرمزي', bodyEn: 'Smelters unloaded unserialized vests and rifles behind Furnace Row at wholesale.', bodyAr: 'أفرغ الوسطاء سترات وبنادق بلا أرقام خلف صف الأفران بأسعار الجملة.' },
+    { id: 'rw_west', district: 'west', linkedScreen: 'casino', headlineEn: 'Heavy Cash Action on the Neon Strip', headlineAr: 'سيولة عالية على طاولات شارع النيون', bodyEn: 'Out-of-town whales just bought into the back-room roulette and blackjack pits.', bodyAr: 'دخل مقامرون كبار بسيولة ضخمة إلى طاولات الروليت والبلاك جاك الليلة.' },
+    { id: 'rw_center', district: 'center', linkedScreen: 'faction', headlineEn: 'Four Families Post Guards Around Plaza', headlineAr: 'العائلات الأربع تعزز حراسة الساحة', bodyEn: 'Spotters on the corner say a turf push is brewing along Sector ZC-046.', bodyAr: 'يؤكد المراقبون على الزوايا اقتراب مواجهة نفوذ على جدار القطاع المركزي.' }
+  ];
+
+  var DEFAULT_CONTRACTS = [
+    {
+      id: 'fc_harbor_manifest',
+      speaker: 'luna',
+      district: 'north',
+      titleEn: 'Intercept Pier 4 Manifest',
+      titleAr: 'اعتراض بيان شحن الرصيف 4',
+      briefingEn: 'Grab the harbor clerk\'s ledger before the midnight patrol swap.',
+      briefingAr: 'انتزع دفتر كاتب المرفأ قبل تبديل دورية منتصف الليل.',
+      branches: [
+        { id: 'quiet', labelEn: 'Slip Lock', labelAr: 'تسلل صامت', hintEn: 'Low heat through side alley.', hintAr: 'حرارة منخفضة عبر الزقاق الجانبي.', targetScreen: 'crimes' },
+        { id: 'heavy', labelEn: 'Ram Gate', labelAr: 'اقتحام البوابة', hintEn: 'Faster grab, louder exit.', hintAr: 'غنائم أسرع مع ضجيج أعلى.', targetScreen: 'attack' }
+      ]
+    },
+    {
+      id: 'fc_plaza_collection',
+      speaker: 'mayor_tariq',
+      district: 'center',
+      titleEn: 'Collect Overdue Tribute',
+      titleAr: 'تحصيل الإتاوة المتأخرة',
+      briefingEn: 'Remind two storefronts near Syndicate Plaza who keeps their shutters safe.',
+      briefingAr: 'ذكّر متجرين قرب ساحة النقابة بمن يحمي أبوابهم ليلاً.',
+      branches: [
+        { id: 'lean', labelEn: 'Firm Warning', labelAr: 'تحذير حازم', hintEn: 'Steady cash without sirens.', hintAr: 'نقد مضمون دون صافرات شرطة.', targetScreen: 'crimes' },
+        { id: 'seize', labelEn: 'Seize Stock', labelAr: 'مصادرة البضاعة', hintEn: 'Move crates straight to bazaar.', hintAr: 'نقل الصناديق مباشرة إلى البازار.', targetScreen: 'market' }
+      ]
+    }
+  ];
+
   var state = {
     pack: null,
+    packPromise: null,
     loading: false,
-    loaded: false,
+    loaded: true,
     activeDistrict: 'all',
     rumorIndex: 0,
     commIndex: 0,
     selectedBranches: {},
+    wireOpenOnCity: false,
+    questOpen: false,
     lastModalItemId: '',
     lastInspectorKey: '',
     mounts: {
@@ -107,6 +242,19 @@
 
   function t() {
     return isArabic() ? COPY.ar : COPY.en;
+  }
+
+  function cleanStreetLine(raw) {
+    var str = String(raw == null ? '' : raw)
+      .replace(/[\u2014\u2013]/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (str.length > 140) {
+      var cut = str.indexOf('. ');
+      if (cut > 25 && cut < 135) str = str.slice(0, cut + 1);
+      else str = str.slice(0, 137).trim() + '...';
+    }
+    return str;
   }
 
   function esc(val) {
@@ -141,100 +289,9 @@
     return false;
   }
 
-  var BESPOKE_PROVENANCE_V163 = {
-    roulette_wheel: {
-      originEn: 'Hand-turned mahogany & champagne-brass 37-pocket European cylinder commissioned by Luna for the House of Obsidian VIP Salon.',
-      originAr: 'أسطوانة روليت أوروبية ذات ٣٧ خانة من الماهوغاني والنحاس الذهبي صممتها لونا لصالون الأوبسيديان.',
-      makerEn: 'Atelier Monte-Carlo · Pier 4',
-      makerAr: 'مشغل مونت كارلو · الرصيف ٤',
-      craftTier: 'Sovereign-Salon',
-      craftTierAr: 'صالون سيادي',
-      auditTag: '2.70%-uniform-edge',
-      synergyEn: 'Supports Voisins du Zero, Tiers du Cylindre, Orphelins, Jeu Zero & 35:1 Straight-Up.',
-      synergyAr: 'يدعم جيران الصفر وثلث الأسطوانة والأيتام والرقم المباشر ٣٥:١.'
-    },
-    slot_machine: {
-      originEn: 'Art-Deco mechanical 3-drum jackpot cabinet with ruby clearcoat pull-arm lever and progressive pool sync.',
-      originAr: 'ماكينة الجائزة الكبرى الميكانيكية ثلاثية البكرات بذراع ياقوتي متصلة بالوعاء التراكمي.',
-      makerEn: 'Obsidian Mint Works',
-      makerAr: 'دار سك الأوبسيديان',
-      craftTier: 'Sovereign-Salon',
-      craftTierAr: 'صالون سيادي',
-      auditTag: 'progressive-pool',
-      synergyEn: 'Feeds 12% of every spin into the city-wide progressive jackpot.',
-      synergyAr: 'تغذي الجائزة الكبرى التراكمية للمدينة مع كل دورة.'
-    },
-    armored_van: {
-      originEn: 'Up-armored Pier 4 bullion carrier with ballistic cab plates, twin roof beacons, and reinforced ram bar.',
-      originAr: 'ناقلة سبائك مدرعة من الرصيف ٤ بدروع باليستية ومنارات سقفية ومصد اقتحام ذهبي.',
-      makerEn: 'Pier 4 Heavy Forge',
-      makerAr: 'مسبك الرصيف ٤ الثقيل',
-      craftTier: 'Armored-Fleet',
-      craftTierAr: 'أسطول مصفح',
-      auditTag: '94-armor-rating',
-      synergyEn: 'Maximizes bullion cargo survival through high-heat police corridors.',
-      synergyAr: 'أعلى تدريع لنقل الغنائم عبر الممرات عالية المراقبة.'
-    },
-    interceptor_sedan: {
-      originEn: 'Twin-turbo AWD midnight pursuit sedan tuned for stealth corridor runs and high-speed intercept.',
-      originAr: 'سيدان مطاردة دفع كلي مزدوجة التيربو مضبوطة للاختراق الليلي السريع.',
-      makerEn: 'Apex Skunkworks',
-      makerAr: 'مختبرات أبيكس',
-      craftTier: 'Pursuit-Spec',
-      craftTierAr: 'فئة مطاردة',
-      auditTag: '760hp-awd',
-      synergyEn: 'Cuts district transit times while holding 0.9G lateral grip.',
-      synergyAr: 'تقلص زمن العبور بين الأحياء مع ثبات جانبي فائق.'
-    },
-    edu_bio: {
-      originEn: 'Sovereign brass & sapphire compound microscope paired with an illuminated 8-rung DNA double-helix calibrator.',
-      originAr: 'مجهر مركب من النحاس والياقوت الأزرق مقترن بمعاير شريط الحمض النووي المزدوج.',
-      makerEn: 'Zone University · Bio-Lab',
-      makerAr: 'جامعة زون · مختبر الأحياء',
-      craftTier: 'Faculty-Masterpiece',
-      craftTierAr: 'تحفة أكاديمية',
-      auditTag: '+50-max-life-revive',
-      synergyEn: 'Unlocks hospital blood-bag synthesis and cuts player revive cost to 25E.',
-      synergyAr: 'يفتح تصنيع أكياس الدم ويخفض تكلفة إنعاش العملاء إلى ٢٥ طاقة.'
-    },
-    edu_cs: {
-      originEn: 'Obsidian 4-blade quantum cyber-deck mainframe projecting an encrypted floating holographic keyspace.',
-      originAr: 'منصة اختراق كمومية من الأوبسيديان بأربع شفرات تعرض مصفوفة تشفير ثلاثية الأبعاد.',
-      makerEn: 'Citadel Cyber-Forensics',
-      makerAr: 'مختبر الأدلة السيبرانية',
-      craftTier: 'Quantum-Spec',
-      craftTierAr: 'فئة كمومية',
-      auditTag: '+10%-skimming-cracking',
-      synergyEn: 'Boosts Card Skimming & Vault Cracking precision across Crimes 2.0.',
-      synergyAr: 'يرفع نسبة نجاح نسخ البطاقات وكسر الشفرات في الجرائم المتقدمة.'
-    },
-    edu_law: {
-      originEn: 'Hand-balanced 24K brass Scales of Justice paired with a clearcoat mahogany courtroom gavel.',
-      originAr: 'ميزان عدالة من النحاس الذهبي عيار ٢٤ مع مطرقة محكمة من الماهوغاني المصقول.',
-      makerEn: 'High Court Chambers',
-      makerAr: 'دائرة القضاء الجنائي',
-      craftTier: 'Juris-Sovereign',
-      craftTierAr: 'سيادة قانونية',
-      auditTag: '-15%-jail-duration',
-      synergyEn: 'Slashes sentence duration and boosts high-tier Crimes 2.0 unique loot.',
-      synergyAr: 'يقلص مدة الاحتجاز ويرفع فرص الغنائم النادرة في العمليات.'
-    },
-    edu_command: {
-      originEn: 'Obsidian & 24K gold Sovereign Chess King sculpted for Faction Warlords and Organized Crime masterminds.',
-      originAr: 'قطعة الملك السيادية من الأوبسيديان والذهب الخالص لقادة العائلات والعقول المدبرة.',
-      makerEn: 'Syndicate War College',
-      makerAr: 'كلية حرب النقابة',
-      craftTier: 'Apex-Command',
-      craftTierAr: 'قيادة عليا',
-      auditTag: '+oc-payout-respect',
-      synergyEn: 'Amplifies Organized Crime 2.0 payouts and Faction Respect yield.',
-      synergyAr: 'يضاعف عوائد الجرائم المنظمة ونقاط احترام العائلة.'
-    }
-  };
-
   function inferItemId(rawName, rawMeta) {
     var direct = String(rawName || '').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_|_$/g, '');
-    if (BESPOKE_PROVENANCE_V163[direct]) return direct;
+    if (STREET_NOTES[direct]) return direct;
     if (state.pack && state.pack.itemProvenance && state.pack.itemProvenance[direct]) {
       return direct;
     }
@@ -243,82 +300,75 @@
     if (/slot|jackpot|ماكينة/.test(hay)) return 'slot_machine';
     if (/armored van|bullion.*van|فان الميناء/.test(hay)) return 'armored_van';
     if (/interceptor|أبيكس/.test(hay)) return 'interceptor_sedan';
-    if (/شفرة|razor/.test(hay)) return 'cut_throat_razor';
     if (/عتلة|crowbar|pry/.test(hay)) return 'crowbar';
     if (/أقفال|lockpick/.test(hay)) return 'lockpick';
-    if (/مثقاب|drill/.test(hay)) return 'drill';
-    if (/اختراق|cyberdeck|hacking|laptop/.test(hay)) return 'hacking_rig';
-    if (/مفتاح|بطاقة دخول|keycard|rfid/.test(hay)) return 'keycard';
-    if (/ناسخ بطاقات|skimmer/.test(hay)) return 'skimmer';
     if (/كلاشنكوف|\bak\b/.test(hay)) return 'ak';
-    if (/بولباب|bullpup/.test(hay)) return 'bullpup_2';
     if (/قنّاص|قناص|dragunov|sniper/.test(hay)) return 'sniper';
-    if (/مقصوصة|sawed/.test(hay)) return 'sawedoff';
-    if (/خرطوش|shotgun/.test(hay)) return 'shotgun';
+    if (/خرطوش|shotgun|sawed/.test(hay)) return 'shotgun';
     if (/رشاش|smg|submachine/.test(hay)) return 'smg';
     if (/دوّار|دوار|revolver|magnum/.test(hay)) return 'revolver';
     if (/مسدس|glock|pistol/.test(hay)) return 'pistol';
-    if (/بندقية|m4|rifle/.test(hay)) return 'assaultrifle_1';
+    if (/بندقية|m4|rifle|bullpup/.test(hay)) return 'ak';
     if (/كاتانا|سيف|katana|sword/.test(hay)) return 'katana';
-    if (/سكين|knife|blade|dagger/.test(hay)) return 'knife';
+    if (/سكين|شفرة|knife|blade|dagger|razor/.test(hay)) return 'knife';
     if (/مضرب|هراوة|bat|club/.test(hay)) return 'bat';
     if (/خوذة|helmet/.test(hay)) return 'helmet';
     if (/درع|سترة|kevlar|vest|armor/.test(hay)) return 'kevlar';
-    if (/زاناكس|xanax/.test(hay)) return 'xanax';
-    if (/إكستاسي|ecstasy/.test(hay)) return 'ecstasy';
-    if (/فيكودين|vicodin/.test(hay)) return 'vicodin';
-    if (/قنب|cannabis/.test(hay)) return 'cannabis';
-    if (/lsd|إل إس دي/.test(hay)) return 'lsd';
+    if (/زاناكس|xanax|ecstasy|vicodin|cannabis|lsd/.test(hay)) return 'xanax';
     if (/دم|blood/.test(hay)) return 'bloodbag';
     if (/مورفين|morphine|syringe/.test(hay)) return 'morphine';
     if (/صغيرة|small.*med|first aid/.test(hay)) return 'small_medkit';
     if (/إسعاف|طب|medkit|medical|heal/.test(hay)) return 'medkit';
-    if (/فيذري|feathery|fhc|hotel/.test(hay)) return 'fhc';
     if (/قرص|dvd|edvd/.test(hay)) return 'edvd';
-    if (/حلوى|candy|choc/.test(hay)) return 'candy';
-    if (/طاقة|معزز|energy|drink|can|booster/.test(hay)) return 'edrink';
-    if (/ذهب|سبيكة|gold|bullion/.test(hay)) return 'gold_bullion';
-    if (/زهرة|أوركيد|flower|orchid/.test(hay)) return 'orchid';
-    if (/دمية|تميمة|plush/.test(hay)) return 'plushie';
+    if (/طاقة|معزز|energy|drink|can|booster|candy|fhc/.test(hay)) return 'edrink';
     return 'weapon_cache';
   }
 
   function getItemProvenance(itemIdOrName, metaText) {
     var key = inferItemId(itemIdOrName, metaText);
-    if (BESPOKE_PROVENANCE_V163[key]) {
-      return { id: key, data: BESPOKE_PROVENANCE_V163[key] };
+    var curated = STREET_NOTES[key] || STREET_NOTES.weapon_cache;
+    if (state.pack && state.pack.itemProvenance && state.pack.itemProvenance[key]) {
+      var ext = state.pack.itemProvenance[key];
+      return {
+        id: key,
+        data: {
+          noteEn: curated.noteEn || cleanStreetLine(ext.originEn),
+          noteAr: curated.noteAr || cleanStreetLine(ext.originAr),
+          craftTier: ext.craftTier || 'Street-Grade'
+        }
+      };
     }
-    if (!state.pack || !state.pack.itemProvenance) return null;
-    var map = state.pack.itemProvenance;
-    var entry = map[key] || map.weapon_cache || null;
-    if (!entry) {
-      var keys = Object.keys(map);
-      if (keys.length) {
-        key = keys[0];
-        entry = map[key];
-      }
-    }
-    return entry ? { id: key, data: entry } : null;
+    return { id: key, data: curated };
   }
 
   function getDistrictRumors(districtId) {
-    var list = (state.pack && Array.isArray(state.pack.rumorWire)) ? state.pack.rumorWire : [];
-    if (!districtId || districtId === 'all') return list;
-    return list.filter(function (r) { return r && r.district === districtId; });
+    var source = DEFAULT_RUMORS;
+    if (state.pack && Array.isArray(state.pack.rumorWire) && state.pack.rumorWire.length) {
+      source = state.pack.rumorWire.filter(function (r) {
+        var txt = String((r && r.bodyEn) || '');
+        return txt.length > 0 && txt.length <= 160 && !/handbook|skill\.md/i.test(txt);
+      });
+      if (!source.length) source = DEFAULT_RUMORS;
+    }
+    if (!districtId || districtId === 'all') return source;
+    return source.filter(function (r) { return r && r.district === districtId; });
   }
 
   function getFlashContracts() {
-    if (!state.pack || !state.pack.questHub || !Array.isArray(state.pack.questHub.flashContracts)) {
-      return [];
+    if (state.pack && state.pack.questHub && Array.isArray(state.pack.questHub.flashContracts) && state.pack.questHub.flashContracts.length) {
+      return state.pack.questHub.flashContracts;
     }
-    return state.pack.questHub.flashContracts;
+    return DEFAULT_CONTRACTS;
   }
 
   function getTacticalComms() {
-    if (!state.pack || !state.pack.questHub || !Array.isArray(state.pack.questHub.tacticalComms)) {
-      return [];
+    if (state.pack && state.pack.questHub && Array.isArray(state.pack.questHub.tacticalComms)) {
+      return state.pack.questHub.tacticalComms.filter(function (cm) {
+        var idStr = String((cm && cm.id) || '') + ' ' + String((cm && cm.lineEn) || '');
+        return !/batch|handbook|skill\.md|synthesized/i.test(idStr);
+      });
     }
-    return state.pack.questHub.tacticalComms;
+    return [];
   }
 
   function injectStyles() {
@@ -327,31 +377,27 @@
     style.id = 'zbl-liveops-styles';
     style.textContent = [
       '.zbl-card,.zbl-prov{box-sizing:border-box;max-width:100%;overflow-x:clip;word-break:break-word;font-family:inherit;}',
-      '.zbl-prov{margin-top:8px;padding:9px 11px;border-radius:8px;border:1px solid rgba(214,167,86,.38);background:linear-gradient(180deg,rgba(24,20,16,.94),rgba(14,12,10,.98));color:#f3ecdc;display:flex;flex-direction:column;gap:5px;font-size:11.5px;line-height:1.45;}',
-      '.zbl-prov-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}',
-      '.zbl-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.04em;border:1px solid rgba(214,167,86,.45);background:rgba(214,167,86,.14);color:#f4cf78;}',
-      '.zbl-pill--audit{border-color:rgba(57,231,163,.42);background:rgba(57,231,163,.12);color:#7cf2c4;}',
-      '.zbl-pill--warn{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.13);color:#fca5a5;}',
-      '.zbl-prov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px;}',
-      '.zbl-kv{padding:5px 7px;border-radius:5px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);}',
-      '.zbl-kv small{display:block;font-size:9.5px;opacity:.75;text-transform:uppercase;letter-spacing:.04em;}',
-      '.zbl-kv strong{display:block;font-size:11px;color:#faf4e6;font-weight:600;margin-top:1px;}',
-      '.zbl-card{margin-top:10px;padding:12px 13px;border-radius:7px;border:1px solid var(--border3,#3a332b);border-top:2px solid var(--gold,#d6a756);background:linear-gradient(180deg,var(--panel,#181512),var(--deep,#100e0c));color:var(--t1,#f3ecdc);display:flex;flex-direction:column;gap:9px;}',
-      '.zbl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line,rgba(255,255,255,.08));padding-bottom:7px;}',
-      '.zbl-title{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--gold,#f4cf78);}',
-      '.zbl-sub{font-size:11px;color:var(--mu,#b8ae9c);margin-top:2px;}',
-      '.zbl-filters{display:flex;gap:5px;flex-wrap:wrap;}',
-      '.zbl-chip-btn{background:var(--btn,#24201b);color:var(--t2,#e5decb);border:1px solid var(--border3,#3c342b);border-radius:999px;padding:3px 9px;font:inherit;font-size:10.5px;font-weight:600;cursor:pointer;white-space:nowrap;}',
+      '.zbl-prov{margin-top:6px;padding:7px 10px;border-radius:6px;border:1px solid rgba(214,167,86,.32);background:rgba(20,17,14,.92);color:#f3ecdc;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:11.5px;line-height:1.4;}',
+      'html[data-theme="light"] .zbl-prov{background:#f5ede0;color:#1e1b18;border-color:rgba(34,30,25,.3);}',
+      '.zbl-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid rgba(214,167,86,.45);background:rgba(214,167,86,.14);color:var(--gold,#d6a756);white-space:nowrap;}',
+      '.zbl-card{order:46;margin-top:8px;padding:9px 11px;border-radius:7px;border:1px solid var(--border3,#3a332b);background:var(--panel,#181512);color:var(--t1,#f3ecdc);display:flex;flex-direction:column;gap:7px;}',
+      '.zbl-disclosure{width:100%;}',
+      '.zbl-disclosure>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--gold,#f4cf78);}',
+      '.zbl-disclosure>summary::-webkit-details-marker{display:none;}',
+      '.zbl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}',
+      '.zbl-title{font-size:12.5px;font-weight:700;color:var(--gold,#f4cf78);}',
+      '.zbl-filters{display:flex;gap:4px;flex-wrap:wrap;}',
+      '.zbl-chip-btn{background:var(--btn,#24201b);color:var(--t2,#e5decb);border:1px solid var(--border3,#3c342b);border-radius:999px;padding:2px 8px;font:inherit;font-size:10.5px;font-weight:600;cursor:pointer;white-space:nowrap;}',
       '.zbl-chip-btn[aria-pressed="true"]{background:var(--activebg,rgba(214,167,86,.2));color:var(--gold,#f4cf78);border-color:var(--gold,#d6a756);}',
-      '.zbl-body-box{padding:9px 10px;border-radius:6px;background:rgba(0,0,0,.22);border:1px solid var(--border,rgba(255,255,255,.08));display:flex;flex-direction:column;gap:6px;}',
-      '.zbl-headline{font-size:13px;font-weight:700;color:var(--t1,#faf4e6);}',
-      '.zbl-copy{margin:0;font-size:11.5px;line-height:1.5;color:var(--t2,#ddd5c3);}',
-      '.zbl-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:2px;}',
-      '.zbl-btn{background:var(--btn,#28231d);color:var(--t1,#f3ecdc);border:1px solid var(--border3,#473d33);border-radius:4px;padding:4px 10px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;}',
+      '.zbl-body-box{padding:7px 9px;border-radius:6px;background:rgba(0,0,0,.16);border:1px solid var(--border,rgba(255,255,255,.08));display:flex;flex-direction:column;gap:5px;}',
+      'html[data-theme="light"] .zbl-body-box{background:rgba(34,30,25,.04);border-color:rgba(34,30,25,.16);}',
+      '.zbl-headline{font-size:12.5px;font-weight:700;color:var(--t1,#faf4e6);}',
+      '.zbl-copy{margin:0;font-size:11.5px;line-height:1.4;color:var(--t2,#ddd5c3);}',
+      '.zbl-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}',
+      '.zbl-btn{background:var(--btn,#28231d);color:var(--t1,#f3ecdc);border:1px solid var(--border3,#473d33);border-radius:4px;padding:4px 9px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;}',
       '.zbl-btn--primary{background:var(--activebg,rgba(214,167,86,.22));color:var(--activefg,#f4cf78);border-color:var(--gold,#d6a756);}',
-      '.zbl-contracts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px;}',
-      '.zbl-contract{padding:9px 10px;border-radius:6px;background:rgba(0,0,0,.24);border:1px solid var(--border,rgba(255,255,255,.09));display:flex;flex-direction:column;gap:6px;min-width:0;}',
-      '.zbl-comm-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:6px;background:rgba(57,231,163,.06);border:1px solid rgba(57,231,163,.24);}'
+      '.zbl-contracts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:7px;margin-top:7px;}',
+      '.zbl-contract{padding:8px 9px;border-radius:6px;background:rgba(0,0,0,.16);border:1px solid var(--border,rgba(255,255,255,.09));display:flex;flex-direction:column;gap:5px;min-width:0;}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -359,26 +405,13 @@
   function renderProvenanceHtml(itemId, prov) {
     var ar = isArabic();
     var c = t();
-    var d = prov.data;
-    var origin = ar ? (d.originAr || d.originEn) : (d.originEn || d.originAr);
-    var maker = ar ? (d.makerAr || d.makerEn) : (d.makerEn || d.makerAr);
-    var tier = ar ? (d.craftTierAr || d.craftTier) : (d.craftTier || d.craftTierAr);
-    var synergy = ar ? (d.synergyAr || d.synergyEn) : (d.synergyEn || d.synergyAr);
-    var rumor = ar ? (d.rumorHookAr || d.rumorHookEn) : (d.rumorHookEn || d.rumorHookAr);
-    var auditTag = String(d.auditTag || 'balanced-core');
-
-    return [
-      '<div class="zbl-prov-head">',
-      '  <span class="zbl-pill">' + esc(c.provBadge) + '</span>',
-      '  <span class="zbl-pill zbl-pill--audit">' + esc(tier) + ' · ' + esc(auditTag) + '</span>',
-      '</div>',
-      '<div class="zbl-copy">' + esc(origin) + '</div>',
-      '<div class="zbl-prov-grid">',
-      '  <div class="zbl-kv"><small>' + esc(c.makerLabel) + '</small><strong>' + esc(maker) + '</strong></div>',
-      '  <div class="zbl-kv"><small>' + esc(c.synergyLabel) + '</small><strong>' + esc(synergy) + '</strong></div>',
-      '</div>',
-      rumor ? '<div class="zbl-kv"><small>' + esc(c.rumorLabel) + '</small><strong>' + esc(rumor) + '</strong></div>' : ''
-    ].join('');
+    var d = prov.data || {};
+    var note = ar
+      ? (d.noteAr || d.originAr || d.noteEn || d.originEn)
+      : (d.noteEn || d.originEn || d.noteAr || d.originAr);
+    var tierAttr = d.craftTier ? (' data-zbl-tier="' + esc(d.craftTier) + '"') : '';
+    return '<span class="zbl-pill"' + tierAttr + '>' + esc(c.provBadge) + '</span>' +
+      '<span class="zbl-copy">' + esc(cleanStreetLine(note)) + '</span>';
   }
 
   function setHtmlMemoized(el, html) {
@@ -395,7 +428,7 @@
       return;
     }
     var card = modal.querySelector('.z3d-inspector-card');
-    if (!card || !state.pack) return;
+    if (!card) return;
     var titleEl = modal.querySelector('.z3d-inspector-title');
     var eyebrowEl = modal.querySelector('.z3d-inspector-eyebrow');
     var titleText = titleEl ? titleEl.textContent.trim() : '';
@@ -423,7 +456,7 @@
   }
 
   function syncItemsInspector(main, screen) {
-    if (screen !== 'items' || !state.pack) {
+    if (screen !== 'items') {
       state.mounts.itemInspector = false;
       return;
     }
@@ -458,16 +491,13 @@
   }
 
   function syncRumorWire(main, screen) {
-    if ((screen !== 'newspaper' && screen !== 'city') || !state.pack) {
+    if (screen !== 'newspaper' && screen !== 'city') {
       removeEl('zbl-rumor-wire');
       state.mounts.rumorWire = false;
       return;
     }
 
-    var host = screen === 'city'
-      ? (main.querySelector('[data-zone-city-view="1"]') || main)
-      : main;
-
+    var host = main;
     var card = document.getElementById('zbl-rumor-wire');
     if (!card) {
       card = document.createElement('section');
@@ -492,22 +522,14 @@
     }).join('');
 
     var bodyHtml = '';
+    var headline = '';
     if (active) {
-      var headline = ar ? (active.headlineAr || active.headlineEn) : (active.headlineEn || active.headlineAr);
+      headline = ar ? (active.headlineAr || active.headlineEn) : (active.headlineEn || active.headlineAr);
       var body = ar ? (active.bodyAr || active.bodyEn) : (active.bodyEn || active.bodyAr);
-      var heat = ar ? (active.heatWarningAr || active.heatWarningEn) : (active.heatWarningEn || active.heatWarningAr);
-      var smuggle = ar ? (active.smugglingTipAr || active.smugglingTipEn) : (active.smugglingTipEn || active.smugglingTipAr);
       bodyHtml = [
         '<div class="zbl-body-box" data-zbl-rumor-id="' + esc(active.id) + '" data-zbl-district="' + esc(active.district) + '">',
-        '  <div class="zbl-prov-head">',
-        '    <span class="zbl-headline">' + esc(headline) + '</span>',
-        '    <span class="zbl-pill">' + esc(active.biasTag || 'Street-Alert') + '</span>',
-        '  </div>',
+        '  <div class="zbl-headline">' + esc(headline) + '</div>',
         '  <p class="zbl-copy">' + esc(body) + '</p>',
-        '  <div class="zbl-prov-grid">',
-        '    <div class="zbl-kv"><small>' + esc(c.heatLabel) + '</small><strong>' + esc(heat) + '</strong></div>',
-        '    <div class="zbl-kv"><small>' + esc(c.smuggleLabel) + '</small><strong>' + esc(smuggle) + '</strong></div>',
-        '  </div>',
         '  <div class="zbl-actions">',
         '    <button type="button" class="zbl-btn zbl-btn--primary" data-zbl-act="go-screen" data-screen="' + esc(active.linkedScreen || 'crimes') + '">' + esc(c.goBtn) + '</button>',
         '    <button type="button" class="zbl-btn" data-zbl-act="next-rumor">' + esc(c.nextRumorBtn) + ' (' + (idx + 1) + '/' + filtered.length + ')</button>',
@@ -518,19 +540,31 @@
 
     card.setAttribute('dir', ar ? 'rtl' : 'ltr');
     card.setAttribute('data-zbl-screen', screen);
-    setHtmlMemoized(card, [
-      '<div class="zbl-head">',
-      '  <div><div class="zbl-title">' + esc(c.wireTitle) + '</div><div class="zbl-sub">' + esc(c.wireSub) + '</div></div>',
-      '  <span class="zbl-pill zbl-pill--audit">' + esc(c.batchTag) + '</span>',
-      '</div>',
-      '<div class="zbl-filters" role="group">' + filterHtml + '</div>',
-      bodyHtml
-    ].join(''));
+
+    if (screen === 'city') {
+      setHtmlMemoized(card, [
+        '<details class="zbl-disclosure"' + (state.wireOpenOnCity ? ' open' : '') + '>',
+        '  <summary data-zbl-toggle="city-wire"><span>' + esc(c.wireTitle) + ': ' + esc(headline) + '</span><span class="zbl-pill">' + (idx + 1) + '/' + filtered.length + '</span></summary>',
+        '  <div style="margin-top:7px;display:flex;flex-direction:column;gap:6px">',
+        '    <div class="zbl-filters" role="group">' + filterHtml + '</div>',
+             bodyHtml,
+        '  </div>',
+        '</details>'
+      ].join(''));
+    } else {
+      setHtmlMemoized(card, [
+        '<div class="zbl-head">',
+        '  <div class="zbl-title">' + esc(c.wireTitle) + '</div>',
+        '  <div class="zbl-filters" role="group">' + filterHtml + '</div>',
+        '</div>',
+        bodyHtml
+      ].join(''));
+    }
     state.mounts.rumorWire = true;
   }
 
   function syncQuestHub(main, screen) {
-    if (screen !== 'missions' || !state.pack) {
+    if (screen !== 'missions') {
       removeEl('zbl-quest-hub');
       state.mounts.questHub = false;
       return;
@@ -550,26 +584,8 @@
     var ar = isArabic();
     var c = t();
     var contracts = getFlashContracts();
-    var comms = getTacticalComms();
-    var activeComm = comms.length ? comms[state.commIndex % comms.length] : null;
 
-    var commHtml = '';
-    if (activeComm) {
-      var spLabel = activeComm.speaker === 'luna' ? c.speakerLuna : c.speakerTariq;
-      var kicker = ar ? (activeComm.kickerAr || activeComm.kickerEn) : (activeComm.kickerEn || activeComm.kickerAr);
-      var line = ar ? (activeComm.lineAr || activeComm.lineEn) : (activeComm.lineEn || activeComm.lineAr);
-      commHtml = [
-        '<div class="zbl-comm-strip" data-zbl-comm-speaker="' + esc(activeComm.speaker) + '">',
-        '  <div style="flex:1;min-width:0">',
-        '    <div class="zbl-prov-head"><span class="zbl-pill zbl-pill--audit">' + esc(spLabel) + '</span><span class="zbl-pill">' + esc(kicker) + '</span></div>',
-        '    <p class="zbl-copy" style="margin-top:4px">' + esc(line) + '</p>',
-        '  </div>',
-        '  <button type="button" class="zbl-btn" data-zbl-act="next-comm">' + esc(c.nextCommBtn) + '</button>',
-        '</div>'
-      ].join('');
-    }
-
-    var contractsHtml = contracts.slice(0, 4).map(function (ct) {
+    var contractsHtml = contracts.slice(0, 2).map(function (ct) {
       var branches = Array.isArray(ct.branches) ? ct.branches : [];
       var chosenId = state.selectedBranches[ct.id] || (branches[0] ? branches[0].id : '');
       var chosen = branches.find(function (b) { return b.id === chosenId; }) || branches[0];
@@ -586,11 +602,10 @@
 
       return [
         '<article class="zbl-contract" data-zbl-contract-id="' + esc(ct.id) + '">',
-        '  <div class="zbl-prov-head"><span class="zbl-pill">' + esc(speakerTag) + '</span><span class="zbl-pill zbl-pill--audit">' + esc(String(ct.district || 'center').toUpperCase()) + '</span></div>',
-        '  <div class="zbl-headline">' + esc(title) + '</div>',
+        '  <div class="zbl-head"><span class="zbl-headline">' + esc(title) + '</span><span class="zbl-pill">' + esc(speakerTag) + '</span></div>',
         '  <p class="zbl-copy">' + esc(brief) + '</p>',
         '  <div class="zbl-filters">' + branchBtns + '</div>',
-        hintText ? '  <div class="zbl-kv"><small>' + esc(c.branchHintLabel) + '</small><strong>' + esc(hintText) + '</strong></div>' : '',
+        hintText ? '  <p class="zbl-copy">' + esc(hintText) + '</p>' : '',
         '  <div class="zbl-actions"><button type="button" class="zbl-btn zbl-btn--primary" data-zbl-act="go-screen" data-screen="' + esc(targetScreen) + '">' + esc(c.goBtn) + '</button></div>',
         '</article>'
       ].join('');
@@ -598,12 +613,10 @@
 
     card.setAttribute('dir', ar ? 'rtl' : 'ltr');
     setHtmlMemoized(card, [
-      '<div class="zbl-head">',
-      '  <div><div class="zbl-title">' + esc(c.questTitle) + '</div><div class="zbl-sub">' + esc(c.questSub) + '</div></div>',
-      '  <span class="zbl-pill zbl-pill--audit">' + esc(c.batchTag) + '</span>',
-      '</div>',
-      commHtml,
-      '<div class="zbl-contracts-grid">' + contractsHtml + '</div>'
+      '<details class="zbl-disclosure"' + (state.questOpen ? ' open' : '') + '>',
+      '  <summary data-zbl-toggle="quest-wire"><span>' + esc(c.questTitle) + '</span><span class="zbl-pill">' + contracts.slice(0, 2).length + '</span></summary>',
+      '  <div class="zbl-contracts-grid">' + contractsHtml + '</div>',
+      '</details>'
     ].join(''));
     state.mounts.questHub = true;
   }
@@ -612,23 +625,18 @@
     var main = document.getElementById('zone-main');
     var screen = getActiveScreen();
     var hasOpenInspector = Boolean(document.querySelector('.z3d-inspector-modal'));
+    var isTargetScreen = screen === 'items' || screen === 'newspaper' || screen === 'city' || screen === 'missions';
 
-    // Strict Home Zero-Clutter & Zero-Fetch Guard: NEVER fetch 100KB JSON or mount anything on Home
-    if (screen === 'home' && !hasOpenInspector) {
-      removeEl('zbl-rumor-wire');
-      removeEl('zbl-quest-hub');
+    if (!isTargetScreen && !hasOpenInspector) {
+      if (state.mounts.rumorWire) removeEl('zbl-rumor-wire');
+      if (state.mounts.questHub) removeEl('zbl-quest-hub');
+      state.mounts.modalProvenance = false;
       state.mounts.itemInspector = false;
       state.mounts.rumorWire = false;
       state.mounts.questHub = false;
       return true;
     }
 
-    if (!state.pack) {
-      if (!state.loading && (hasOpenInspector || screen === 'items' || screen === 'newspaper' || screen === 'city' || screen === 'missions')) {
-        loadPack();
-      }
-      return false;
-    }
     injectStyles();
     syncModalProvenance();
 
@@ -641,10 +649,11 @@
   }
 
   function loadPack(customUrl) {
-    if (state.loading) return Promise.resolve(state.pack);
+    if (!customUrl && state.pack) return Promise.resolve(state.pack);
+    if (state.loading && state.packPromise) return state.packPromise;
     if (typeof fetch !== 'function') return Promise.resolve(state.pack);
     state.loading = true;
-    return fetch(customUrl || PACK_URL, { credentials: 'same-origin' })
+    state.packPromise = fetch(customUrl || PACK_URL, { credentials: 'same-origin' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -653,16 +662,31 @@
         state.pack = data;
         state.loaded = true;
         state.loading = false;
+        state.packPromise = null;
         renderAll();
         return data;
       })
       .catch(function () {
         state.loading = false;
+        state.packPromise = null;
         return null;
       });
+    return state.packPromise;
   }
 
   document.addEventListener('click', function (ev) {
+    var sumTarget = ev.target && typeof ev.target.closest === 'function'
+      ? ev.target.closest('summary[data-zbl-toggle]')
+      : null;
+    if (sumTarget) {
+      var kind = sumTarget.getAttribute('data-zbl-toggle');
+      var det = sumTarget.parentElement;
+      var willOpen = det ? !det.hasAttribute('open') : true;
+      if (kind === 'city-wire') state.wireOpenOnCity = willOpen;
+      else if (kind === 'quest-wire') state.questOpen = willOpen;
+      return;
+    }
+
     var target = ev.target && typeof ev.target.closest === 'function'
       ? ev.target.closest('[data-zbl-act]')
       : null;
@@ -672,10 +696,12 @@
       ev.preventDefault();
       state.activeDistrict = target.getAttribute('data-district') || 'all';
       state.rumorIndex = 0;
+      state.wireOpenOnCity = true;
       renderAll();
     } else if (act === 'next-rumor') {
       ev.preventDefault();
       state.rumorIndex += 1;
+      state.wireOpenOnCity = true;
       renderAll();
     } else if (act === 'next-comm') {
       ev.preventDefault();
@@ -687,6 +713,7 @@
       var bid = target.getAttribute('data-branch') || '';
       if (cid && bid) {
         state.selectedBranches[cid] = bid;
+        state.questOpen = true;
         renderAll();
       }
     } else if (act === 'go-screen') {
@@ -797,14 +824,13 @@
         activeDistrict: state.activeDistrict,
         mounts: Object.assign({}, state.mounts),
         skillsDigested: meta ? meta.skillsDigestedCount : 0,
-        batchState: meta ? meta.state : null,
-        batchModel: meta ? meta.modelId : null
+        batchState: meta ? meta.state : null
       };
     }
   };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot, { once: true });
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
   }

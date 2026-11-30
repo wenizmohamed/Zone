@@ -1296,12 +1296,12 @@
       "cost": 22000,
       "mins": 75,
       "name": {
-        "en": "Sports Science",
-        "ar": "علوم الرياضة"
+        "en": "Applied Kinesiology & Endurance",
+        "ar": "علم الحركة والتحمّل"
       },
       "description": {
-        "en": "Grants +5% bonus Gym stat gains through biomechanics.",
-        "ar": "يمنح +5% زيادة إضافية في مكاسب تدريب النادي."
+        "en": "Grants +3% extra Gym endurance gains (stacks with Sports Science) & +10% stamina recovery.",
+        "ar": "يمنح +3% مكاسب تحمّل إضافية في النادي (تتراكم مع علوم الرياضة) و+10% استعادة للتحمّل."
       }
     },
     {

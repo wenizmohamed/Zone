@@ -10,7 +10,7 @@ const publicPaths = new Set(['auth/account', 'auth/claim', 'auth/login', 'auth/r
   'game/bootstrap', 'cities', 'gym/train', 'bank/deposit', 'bank/withdraw', 'hospital/heal', 'hospital/quote', 'hospital/patients', 'hospital/revive-player', 'travel',
   'foreign-market', 'foreign-market/action', 'faction-chain', 'faction-chain/action', 'player-profile', 'player-profile/avatar', 'events-feed',
   'story-campaign', 'story-campaign/action', 'player-rpg', 'player-rpg/action', 'ascension', 'ascension/action', 'tactical', 'tactical/action', 'economy-security', 'economy-security/action', 'faction-war', 'faction-war/action', 'synergies', 'synergies/action', 'settings', 'settings/action', 'syndicate-chat', 'syndicate-chat/action', 'chat', 'chat/action', 'companions', 'companions/action', 'city-activities', 'city-activities/action', 'syndicate-economy', 'syndicate-economy/action', 'faction-empire', 'faction-empire/action',
-  'casino/blackjack', 'casino/high-low', 'casino/roulette', 'casino/slots', 'social', 'social/action', 'jobs/work', 'attack', 'daily/login', 'daily/contract', 'daily/contract/claim', 'notifications']);
+  'casino/blackjack', 'casino/high-low', 'casino/roulette', 'casino/slots', 'social', 'social/action', 'jobs/work', 'attack', 'daily/login', 'daily/contract', 'daily/contract/claim', 'notifications', 'casino/craps', 'items', 'properties', 'casino', 'factions']);
 export function isPublicPath(path) {
   if (/^\/api\/v1\/assets\/[a-f0-9]{64}(?:\/content)?$/.test(path) || ['/api/v1/world', '/api/v1/world/claim'].includes(path)) return true;
   if (path === '/engine/theme.css') return true;

@@ -33,10 +33,10 @@
       hubTitle: 'Awards & Merits',
       hubSub: 'Permanent Torn-Style Upgrades, Collectible Honor Bars & Progressive Medals',
       backToGame: '← Back to Game',
-      overviewTitle: 'Merit & Award Ledger',
-      overviewTag: 'COST: 1 → 2 → … → 10 (55 MAX)',
+      overviewTitle: 'Merit Rules',
+      overviewTag: '1 -> 10 (55 MAX)',
       overviewBody:
-        'Earn +1 Merit every time you claim an unlocked Honor Bar or Medal tier. Invest Merits into permanent 10-rank upgrades that apply live to Nerve, Life, Gym gains, Crimes, Combat, Bank interest, and more. Upgrading rank N costs N merits (1 to 10).',
+        'Claim Honors and Medal tiers for +1 Merit each. Rank N costs N Merits (55 max per upgrade).',
       kpiAvailable: 'Available Merits',
       kpiAvailableSub: 'Ready to invest',
       kpiSpent: 'Merits Spent',
@@ -112,10 +112,10 @@
       hubTitle: 'الأوسمة والميرتس',
       hubSub: 'تطويرات دائمة بأسلوب تورن، شارات الشرف، والميداليات التراكمية',
       backToGame: 'العودة للعبة →',
-      overviewTitle: 'دفتر الأوسمة ونقاط الميرتس',
-      overviewTag: 'التكلفة: 1 ← 2 ← … ← 10 (55 كحد أقصى)',
+      overviewTitle: 'قواعد الميرتس',
+      overviewTag: '1 <- 10 (55 كحد أقصى)',
       overviewBody:
-        'اكسب +1 ميرتس عند استلام كل شارة شرف أو مستوى ميدالية جديد. استثمر الميرتس في 20 تطويراً دائماً من 10 مستويات تؤثر فوراً على الجرأة، الصحة، مكاسب النادي، الجرائم، القتال، وفوائد البنك. تكلفة المستوى N هي N ميرتس.',
+        'استلم شارات الشرف والميداليات لكسب +1 ميرتس. تكلفة المستوى N هي N ميرتس (55 كحد أقصى).',
       kpiAvailable: 'الميرتس المتاحة',
       kpiAvailableSub: 'جاهزة للاستثمار',
       kpiSpent: 'الميرتس المصروفة',
@@ -200,6 +200,7 @@
 
   function escHtml(str) {
     return String(str == null ? '' : str)
+      .replace(/[\u2014\u2013]/g, '-')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -1029,12 +1030,14 @@
           var upName = upItem ? (isArabic() ? upItem.nameAr : upItem.nameEn) : id;
           setFeedback(copy.msgUpgraded.replace('{name}', upName).replace('{rank}', String(upItem ? upItem.rank : 1)), 'sage');
         } else if (srvRes && srvRes.error) {
-          setFeedback(String(srvRes.error), 'warn');
+          var upErr = typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(String(srvRes.error), isArabic() ? 'ar' : 'en') : String(srvRes.error);
+          setFeedback(upErr, 'warn');
         }
         notifyLiveSync();
       });
     } else if (res && (res.error || res.message)) {
-      setFeedback(String(res.error || res.message), 'warn');
+      var locUpErr = typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(String(res.error || res.message), isArabic() ? 'ar' : 'en') : String(res.error || res.message);
+      setFeedback(locUpErr, 'warn');
     }
     notifyLiveSync();
   }
@@ -1052,12 +1055,14 @@
         if (srvRes && srvRes.ok) {
           setFeedback(copy.msgReset, 'gold');
         } else if (srvRes && srvRes.error) {
-          setFeedback(String(srvRes.error), 'warn');
+          var rstErr = typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(String(srvRes.error), isArabic() ? 'ar' : 'en') : String(srvRes.error);
+          setFeedback(rstErr, 'warn');
         }
         notifyLiveSync();
       });
     } else if (res && (res.error || res.message)) {
-      setFeedback(String(res.error || res.message), 'warn');
+      var locRstErr = typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(String(res.error || res.message), isArabic() ? 'ar' : 'en') : String(res.error || res.message);
+      setFeedback(locRstErr, 'warn');
     }
     notifyLiveSync();
   }
@@ -1076,7 +1081,8 @@
       var name = item ? (isArabic() ? item.titleAr : item.titleEn) : id;
       setFeedback(copy.msgClaimedOne.replace('{name}', name), 'sage');
     } else if (res && (res.error || res.message)) {
-      setFeedback(String(res.error || res.message), 'warn');
+      var locHErr = typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(String(res.error || res.message), isArabic() ? 'ar' : 'en') : String(res.error || res.message);
+      setFeedback(locHErr, 'warn');
     }
     notifyLiveSync();
   }
@@ -1117,7 +1123,8 @@
       var name = item ? (isArabic() ? item.titleAr : item.titleEn) : medalId;
       setFeedback(copy.msgClaimedOne.replace('{name}', name), 'sage');
     } else if (res && (res.error || res.message)) {
-      setFeedback(String(res.error || res.message), 'warn');
+      var locMErr = typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(String(res.error || res.message), isArabic() ? 'ar' : 'en') : String(res.error || res.message);
+      setFeedback(locMErr, 'warn');
     }
     notifyLiveSync();
   }
@@ -1223,7 +1230,6 @@
                 '<bdi class="zma-merit-rank-tag">' + up.rank + '/10</bdi>' +
               '</div>' +
               '<span class="zma-merit-bonus-pill' + (up.rank === 0 ? ' is-zero' : '') + '">' + escHtml(bonusText) + '</span>' +
-              (desc ? '<span class="zma-merit-desc">' + escHtml(desc) + '</span>' : '') +
             '</div>' +
           '</div>' +
           '<div class="zma-pip-wrap">' +
@@ -1574,7 +1580,6 @@
           '<button type="button" class="zma-back-btn" data-zma-act="close">' + escHtml(copy.backToGame) + '</button>' +
           '<div class="zma-title-wrap">' +
             '<h1 class="zma-title">' + escHtml(copy.hubTitle) + '</h1>' +
-            '<p class="zma-subtitle">' + escHtml(copy.hubSub) + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="zma-header-actions">' +
@@ -1584,35 +1589,33 @@
       '</header>' +
       resetConfirmHtml +
       feedbackHtml +
-      '<div class="zma-overview-card">' +
-        '<div class="zma-overview-head">' +
-          '<span>' + escHtml(copy.overviewTitle) + '</span>' +
-          '<bdi class="zma-overview-head-tag">' + escHtml(copy.overviewTag) + '</bdi>' +
-        '</div>' +
-        '<div class="zma-overview-body">' + escHtml(copy.overviewBody) + '</div>' +
-      '</div>' +
       '<div class="zma-kpi-grid">' +
         '<div class="zma-kpi-card" data-kpi="available">' +
           '<span class="zma-kpi-label">' + escHtml(copy.kpiAvailable) + '</span>' +
           '<bdi class="zma-kpi-val">' + formatInt(st.availableMerits) + '</bdi>' +
-          '<span class="zma-kpi-sub">' + escHtml(copy.kpiAvailableSub) + '</span>' +
         '</div>' +
         '<div class="zma-kpi-card" data-kpi="spent">' +
           '<span class="zma-kpi-label">' + escHtml(copy.kpiSpent) + '</span>' +
           '<bdi class="zma-kpi-val">' + formatInt(st.spentMerits) + '</bdi>' +
-          '<span class="zma-kpi-sub">' + escHtml(copy.kpiSpentSub) + '</span>' +
         '</div>' +
         '<div class="zma-kpi-card" data-kpi="honors">' +
           '<span class="zma-kpi-label">' + escHtml(copy.kpiHonors) + '</span>' +
           '<bdi class="zma-kpi-val">' + st.claimedHonorsCount + ' / ' + st.totalHonorsCount + '</bdi>' +
-          '<span class="zma-kpi-sub">' + (st.readyHonors > 0 ? ('+' + st.readyHonors + ' ' + escHtml(copy.readyTag)) : escHtml(copy.kpiHonorsSub)) + '</span>' +
+          (st.readyHonors > 0 ? ('<span class="zma-kpi-sub">+' + st.readyHonors + ' ' + escHtml(copy.readyTag) + '</span>') : '') +
         '</div>' +
         '<div class="zma-kpi-card" data-kpi="medals">' +
           '<span class="zma-kpi-label">' + escHtml(copy.kpiMedals) + '</span>' +
           '<bdi class="zma-kpi-val">' + st.claimedMedalTiers + ' / ' + st.totalMedalTiers + '</bdi>' +
-          '<span class="zma-kpi-sub">' + (st.readyMedals > 0 ? ('+' + st.readyMedals + ' ' + escHtml(copy.readyTag)) : escHtml(copy.kpiMedalsSub)) + '</span>' +
+          (st.readyMedals > 0 ? ('<span class="zma-kpi-sub">+' + st.readyMedals + ' ' + escHtml(copy.readyTag) + '</span>') : '') +
         '</div>' +
       '</div>' +
+      '<details class="zma-overview-card zma-disclosure">' +
+        '<summary class="zma-overview-head">' +
+          '<span>' + escHtml(copy.overviewTitle) + '</span>' +
+          '<bdi class="zma-overview-head-tag">' + escHtml(copy.overviewTag) + '</bdi>' +
+        '</summary>' +
+        '<div class="zma-overview-body">' + escHtml(copy.overviewBody) + '</div>' +
+      '</details>' +
       '<div class="zma-tabs" role="tablist" aria-label="' + escHtml(copy.hubTitle) + '">' +
         '<button type="button" role="tab" class="zma-tab-btn" data-zma-act="tab" data-zma-val="merits" aria-selected="' + (activeTab === 'merits' ? 'true' : 'false') + '">' +
           '<span class="zma-tab-ico" aria-hidden="true">' + MERIT_ICONS.star + '</span>' +

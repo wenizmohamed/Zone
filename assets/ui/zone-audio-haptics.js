@@ -19,14 +19,37 @@
   'use strict';
 
   var MASTER_HEADROOM_GAIN = 0.7;
+  var UI_BUS_TRIM = Math.pow(10, -20 / 20);       // -20 dB (never muffled by status LP)
+  var SFX_BUS_TRIM = Math.pow(10, -6 / 20);       // -6 dB
+  var AMB_BUS_TRIM = Math.pow(10, -24 / 20);      // -24 dB
+  var MUSIC_BUS_TRIM = Math.pow(10, -14 / 20);    // -14 dB
   var SIDECHAIN_DUCK_DB = -5;
   var SIDECHAIN_DUCK_LINEAR = Math.pow(10, SIDECHAIN_DUCK_DB / 20); // ~0.562341
-  var SIDECHAIN_DUCK_MS = 180;
-  var CROSSFADE_SEC = 0.6;
+  var SIDECHAIN_DUCK_MS = 320;
+  var CROSSFADE_SEC = 1.2;
   var OPEN_FILTER_HZ = 18000;
   var MUFFLED_FILTER_HZ = 680;
-  var MAX_ACTIVE_VOICES = 24;
+  var MAX_ACTIVE_VOICES_DESKTOP = 24;
+  var MAX_ACTIVE_VOICES_MOBILE = 16;
+  var DEFAULT_CUE_MIN_INTERVAL_MS = 45;
+  var TICK_CUE_MIN_INTERVAL_MS = 28;
+  var HOVER_CUE_MIN_INTERVAL_MS = 65;
   var STYLE_ID = 'zone-audio-haptics-v155-styles';
+
+  function sliderToGain(pct) {
+    var s = Math.max(0, Math.min(1, Number(pct || 0) / 100));
+    return s <= 0.001 ? 0 : s * s; // perceptual squared curve (-40dB at 10%, 0dB at 100%, hard 0 at 0%)
+  }
+
+  function jitterPitch(baseHz, pct) {
+    var amt = typeof pct === 'number' ? pct : 0.06;
+    return Math.max(20, baseHz * (1 + (Math.random() * 2 - 1) * amt));
+  }
+
+  function jitterGain(baseGain, db) {
+    var span = typeof db === 'number' ? db : 1.5;
+    return Math.max(0.0001, baseGain * Math.pow(10, ((Math.random() * 2 - 1) * span) / 20));
+  }
 
   var HAPTIC_PATTERNS = {
     light: 12,
@@ -37,32 +60,49 @@
     warning: [40, 30, 40]
   };
 
-  /* Calibrated Event Map & Voice Priority Tiers (0 = never stolen, 2 = UI/ambient) */
+  /* Calibrated Event Map & Voice Priority Tiers (0 = Hero/Jackpot/Sting, 1 = Combat/Vault/Weapon, 2 = Casino Tick/Chip, 3 = UI Hover/Click) */
   var CUE_SPECS = {
-    vault_tumbler:    { priority: 0, duck: true,  haptic: 'breach' },
-    equip_snap:       { priority: 1, duck: false, haptic: 'light' },
-    gunshot_pistol:   { priority: 1, duck: true,  haptic: 'crit' },
-    gunshot_rifle:    { priority: 1, duck: true,  haptic: 'crit' },
-    blade_slash:      { priority: 1, duck: true,  haptic: 'light' },
-    heavy_bag_impact: { priority: 1, duck: true,  haptic: 'light' },
-    cash_payout:      { priority: 1, duck: false, haptic: 'light' },
-    roulette_tick:    { priority: 2, duck: false, haptic: 'light' },
-    jackpot_fanfare:  { priority: 0, duck: true,  haptic: 'crit' },
-    era_breakthrough: { priority: 0, duck: true,  haptic: 'crit' },
-    stealth_alert:    { priority: 0, duck: true,  haptic: 'damage' },
-    step_fail:        { priority: 1, duck: false, haptic: 'damage' },
-    ui_nav:           { priority: 2, duck: false, haptic: 'light' },
-    wrong_order:      { priority: 2, duck: false, haptic: 'light' },
-    session_reset:    { priority: 2, duck: false, haptic: 'light' }
+    ui_hover:           { priority: 3, bus: 'ui',  duck: false, haptic: null,     minIntervalMs: HOVER_CUE_MIN_INTERVAL_MS },
+    ui_click:           { priority: 3, bus: 'ui',  duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    ui_nav:             { priority: 3, bus: 'ui',  duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    weapon_rack_clank:  { priority: 1, bus: 'sfx', duck: false, haptic: 'snap',   minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    cash_register:      { priority: 1, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    vault_tumbler_tick: { priority: 2, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: TICK_CUE_MIN_INTERVAL_MS },
+    vault_latch_open:   { priority: 0, bus: 'sfx', duck: true,  haptic: 'breach', minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    crime_tension_sting:{ priority: 0, bus: 'sfx', duck: true,  haptic: 'warning',minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS, duckDb: -6 },
+    casino_chip_clack:  { priority: 2, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    casino_wheel_tick:  { priority: 2, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: TICK_CUE_MIN_INTERVAL_MS },
+    casino_card_flick:  { priority: 2, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    vault_tumbler:      { priority: 0, bus: 'sfx', duck: true,  haptic: 'breach', minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    equip_snap:         { priority: 1, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    gunshot_pistol:     { priority: 1, bus: 'sfx', duck: true,  haptic: 'crit',   minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    gunshot_rifle:      { priority: 1, bus: 'sfx', duck: true,  haptic: 'crit',   minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    blade_slash:        { priority: 1, bus: 'sfx', duck: true,  haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    heavy_bag_impact:   { priority: 1, bus: 'sfx', duck: true,  haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    cash_payout:        { priority: 1, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    roulette_tick:      { priority: 2, bus: 'sfx', duck: false, haptic: 'light',  minIntervalMs: TICK_CUE_MIN_INTERVAL_MS },
+    jackpot_fanfare:    { priority: 0, bus: 'sfx', duck: true,  haptic: 'crit',   minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    era_breakthrough:   { priority: 0, bus: 'sfx', duck: true,  haptic: 'crit',   minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    stealth_alert:      { priority: 0, bus: 'sfx', duck: true,  haptic: 'damage', minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    step_fail:          { priority: 1, bus: 'sfx', duck: false, haptic: 'damage', minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    wrong_order:        { priority: 3, bus: 'ui',  duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS },
+    session_reset:      { priority: 3, bus: 'ui',  duck: false, haptic: 'light',  minIntervalMs: DEFAULT_CUE_MIN_INTERVAL_MS }
   };
 
   var CUE_ALIASES = {
-    vault: 'vault_tumbler',
-    crack: 'vault_tumbler',
-    breach: 'vault_tumbler',
-    lock: 'vault_tumbler',
-    equip: 'equip_snap',
-    outfit: 'equip_snap',
+    hover: 'ui_hover',
+    click: 'ui_click',
+    nav: 'ui_click',
+    primary: 'crime_tension_sting',
+    crime: 'crime_tension_sting',
+    weapon: 'weapon_rack_clank',
+    equip: 'weapon_rack_clank',
+    outfit: 'weapon_rack_clank',
+    vault: 'vault_latch_open',
+    crack: 'vault_latch_open',
+    breach: 'vault_latch_open',
+    lock: 'vault_tumbler_tick',
+    tumbler: 'vault_tumbler_tick',
     pistol: 'gunshot_pistol',
     fire: 'gunshot_pistol',
     shoot: 'gunshot_pistol',
@@ -78,26 +118,30 @@
     gym: 'heavy_bag_impact',
     hit: 'heavy_bag_impact',
     rush_interrupt: 'heavy_bag_impact',
-    cash: 'cash_payout',
-    payout: 'cash_payout',
-    pickup: 'cash_payout',
-    graze: 'cash_payout',
-    combo: 'cash_payout',
-    tick: 'roulette_tick',
-    wheel: 'roulette_tick',
-    spin: 'roulette_tick',
+    cash: 'cash_register',
+    payout: 'cash_register',
+    pickup: 'cash_register',
+    graze: 'cash_register',
+    combo: 'cash_register',
+    xp: 'cash_register',
+    chip: 'casino_chip_clack',
+    bet: 'casino_chip_clack',
+    card: 'casino_card_flick',
+    deal: 'casino_card_flick',
+    flip: 'casino_card_flick',
+    tick: 'casino_wheel_tick',
+    wheel: 'casino_wheel_tick',
+    spin: 'casino_wheel_tick',
     jackpot: 'jackpot_fanfare',
     era: 'era_breakthrough',
     breakthrough: 'era_breakthrough',
     levelup: 'era_breakthrough',
-    alert: 'stealth_alert',
-    hunted: 'stealth_alert',
-    detected: 'stealth_alert',
+    alert: 'crime_tension_sting',
+    hunted: 'crime_tension_sting',
+    detected: 'crime_tension_sting',
     fail: 'step_fail',
     crash: 'step_fail',
-    damage: 'step_fail',
-    nav: 'ui_nav',
-    click: 'ui_nav'
+    damage: 'step_fail'
   };
 
   /* Markov / Constraint-Based Dark-Noir Chord Vocabulary (D Minor 9th / Phrygian) */
@@ -119,9 +163,10 @@
   var CRIMES_PULSE_NOTES = [36.71, 36.71, 73.42, 36.71, 41.20, 36.71, 55.00, 36.71];
 
   var STEM_TARGET_GAINS = {
-    home_city: 0.22,
-    crimes: 0.24,
-    combat: 0.26
+    home_city: 0.24,
+    crimes: 0.26,
+    combat: 0.28,
+    velvet: 0.24
   };
 
   var SVG_MUSIC_ON =
@@ -152,10 +197,11 @@
 
   function mapScreenToStem(screenName) {
     var scr = String(screenName || 'home').trim().toLowerCase();
-    if (scr === 'crimes') return 'crimes';
+    if (scr === 'crimes' || scr === 'jail') return 'crimes';
     if (scr === 'attack' || scr === 'faction' || scr === 'missions' || scr === 'elimination') {
       return 'combat';
     }
+    if (scr === 'casino' || scr === 'market') return 'velvet';
     return 'home_city';
   }
 
@@ -192,7 +238,9 @@
     var storage = env.localStorage || getWindowLocalStorage(win);
 
     var audioCtx = null;
+    var uiBusGain = null;
     var sfxSubmixGain = null;
+    var ambBusGain = null;
     var musicMasterGain = null;
     var musicSubmixGain = null;
     var statusLowpassFilter = null;
@@ -201,13 +249,15 @@
     var stemGains = {
       home_city: null,
       crimes: null,
-      combat: null
+      combat: null,
+      velvet: null
     };
     var rainNodes = null;
     var whiteNoiseBuf = null;
     var pinkNoiseBuf = null;
 
     var activeVoices = [];
+    var lastCueAtMap = {};
     var voiceSeq = 0;
     var syncingMute = false;
     var schedulerTimer = null;
@@ -220,6 +270,10 @@
       muted: false,
       musicEnabled: true,
       masterVolume: MASTER_HEADROOM_GAIN,
+      sfxVolumeGain: 1.0,
+      musicVolumeGain: 1.0,
+      ambienceVolumeGain: 0.36,
+      uiClicksEnabled: true,
       muffled: false,
       muffleReason: 'none',
       activeScreen: 'home',
@@ -334,11 +388,12 @@
         if (typeof param.cancelScheduledValues === 'function') {
           param.cancelScheduledValues(now);
         }
-        if (typeof param.setValueAtTime === 'function') {
+        var tau = rampSec > 0 ? Math.max(0.015, rampSec / 3) : 0.02;
+        if (typeof param.setTargetAtTime === 'function') {
+          param.setTargetAtTime(targetValue, now, tau);
+        } else if (rampSec > 0 && typeof param.linearRampToValueAtTime === 'function') {
           var cur = typeof param.value === 'number' ? param.value : targetValue;
-          param.setValueAtTime(cur, now);
-        }
-        if (rampSec > 0 && typeof param.linearRampToValueAtTime === 'function') {
+          if (typeof param.setValueAtTime === 'function') param.setValueAtTime(cur, now);
           param.linearRampToValueAtTime(targetValue, now + rampSec);
         } else if (typeof param.setValueAtTime === 'function') {
           param.setValueAtTime(targetValue, now);
@@ -352,7 +407,7 @@
     function buildNoiseBuffers(ctx) {
       if (!ctx || typeof ctx.createBuffer !== 'function') return;
       var sr = ctx.sampleRate || 44100;
-      var len = Math.max(2048, Math.floor(sr * 1.5));
+      var len = Math.max(2048, Math.floor(sr * 2.0));
 
       if (!whiteNoiseBuf) {
         whiteNoiseBuf = ctx.createBuffer(1, len, sr);
@@ -381,15 +436,23 @@
     }
 
     function buildDspGraph(ctx) {
-      /* DSP Chain:
-       *   [SFX Voices]   -> sfxSubmixGain   \
-       *   [Music Stems]  -> musicMasterGain -> musicSubmixGain (sidechain -5dB) -> statusLowpassFilter -> masterCompressor -> masterGain (0.7) -> destination
+      /* 5-Bus Mute-Safe DSP Graph:
+       *   [UI Synth Voices]        -> uiBusGain (-20dB, NEVER muffled) ----------------\
+       *   [SFX Synth Voices]       -> sfxSubmixGain (-6dB)   -> statusLowpassFilter ----+--> masterCompressor (-1dBTP) -> masterGain -> destination
+       *   [Ambience (Pier 4 Rain)] -> ambBusGain (-24dB)     -> statusLowpassFilter ---/
+       *   [Music Stems (4 layers)] -> musicMasterGain (-14dB)-> musicSubmixGain (-5dB) /
        */
+      uiBusGain = ctx.createGain();
+      uiBusGain.gain.value = UI_BUS_TRIM;
+
       sfxSubmixGain = ctx.createGain();
-      sfxSubmixGain.gain.value = 1.0;
+      sfxSubmixGain.gain.value = SFX_BUS_TRIM * state.sfxVolumeGain;
+
+      ambBusGain = ctx.createGain();
+      ambBusGain.gain.value = AMB_BUS_TRIM * state.ambienceVolumeGain;
 
       musicMasterGain = ctx.createGain();
-      musicMasterGain.gain.value = (state.musicEnabled && !state.muted) ? 1.0 : 0.0;
+      musicMasterGain.gain.value = (state.musicEnabled && !state.muted) ? (MUSIC_BUS_TRIM * state.musicVolumeGain) : 0.0;
 
       musicSubmixGain = ctx.createGain();
       musicSubmixGain.gain.value = 1.0;
@@ -397,10 +460,12 @@
       stemGains.home_city = ctx.createGain();
       stemGains.crimes = ctx.createGain();
       stemGains.combat = ctx.createGain();
+      stemGains.velvet = ctx.createGain();
 
       stemGains.home_city.gain.value = state.activeStem === 'home_city' ? STEM_TARGET_GAINS.home_city : 0.0001;
       stemGains.crimes.gain.value = state.activeStem === 'crimes' ? STEM_TARGET_GAINS.crimes : 0.0001;
       stemGains.combat.gain.value = state.activeStem === 'combat' ? STEM_TARGET_GAINS.combat : 0.0001;
+      stemGains.velvet.gain.value = state.activeStem === 'velvet' ? STEM_TARGET_GAINS.velvet : 0.0001;
 
       statusLowpassFilter = ctx.createBiquadFilter();
       statusLowpassFilter.type = 'lowpass';
@@ -410,23 +475,26 @@
       }
 
       masterCompressor = ctx.createDynamicsCompressor();
-      if (masterCompressor.threshold) masterCompressor.threshold.value = -14;
-      if (masterCompressor.knee) masterCompressor.knee.value = 18;
-      if (masterCompressor.ratio) masterCompressor.ratio.value = 4;
-      if (masterCompressor.attack) masterCompressor.attack.value = 0.004;
-      if (masterCompressor.release) masterCompressor.release.value = 0.16;
+      if (masterCompressor.threshold) masterCompressor.threshold.value = -2.0;
+      if (masterCompressor.knee) masterCompressor.knee.value = 6.0;
+      if (masterCompressor.ratio) masterCompressor.ratio.value = 12.0;
+      if (masterCompressor.attack) masterCompressor.attack.value = 0.003;
+      if (masterCompressor.release) masterCompressor.release.value = 0.12;
 
       masterGain = ctx.createGain();
-      masterGain.gain.value = state.muted ? 0.0 : state.masterVolume;
+      masterGain.gain.value = (state.muted || state.masterVolume <= 0) ? 0.0 : state.masterVolume;
 
       stemGains.home_city.connect(musicMasterGain);
       stemGains.crimes.connect(musicMasterGain);
       stemGains.combat.connect(musicMasterGain);
+      stemGains.velvet.connect(musicMasterGain);
       musicMasterGain.connect(musicSubmixGain);
 
+      uiBusGain.connect(masterCompressor);
       sfxSubmixGain.connect(statusLowpassFilter);
-      musicSubmixGain.connect(statusLowpassFilter);
+      ambBusGain.connect(statusLowpassFilter);
       statusLowpassFilter.connect(masterCompressor);
+      musicSubmixGain.connect(masterCompressor);
       masterCompressor.connect(masterGain);
       masterGain.connect(ctx.destination);
 
@@ -441,13 +509,14 @@
         if (!Ctx) return null;
         try {
           audioCtx = new Ctx();
+          if (win) win.__zoneAudioCtxCount = 1;
           buildDspGraph(audioCtx);
         } catch (_) {
           audioCtx = null;
           return null;
         }
       }
-      if (audioCtx && audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+      if (audioCtx && audioCtx.state === 'suspended' && !(doc && doc.hidden) && typeof audioCtx.resume === 'function') {
         try {
           var p = audioCtx.resume();
           if (p && typeof p.catch === 'function') p.catch(function () {});
@@ -468,6 +537,11 @@
       return Boolean(ctx);
     }
 
+    function getMaxVoices() {
+      var vw = (win && win.innerWidth) || 1024;
+      return vw <= 640 ? MAX_ACTIVE_VOICES_MOBILE : MAX_ACTIVE_VOICES_DESKTOP;
+    }
+
     /* ---------------- Voice Polyphony Budget & Priority Stealing ---------------- */
     function registerVoice(cue, priority, durationSec, stopFn) {
       var nowMs = Date.now();
@@ -476,7 +550,8 @@
           activeVoices.splice(i, 1);
         }
       }
-      if (activeVoices.length >= MAX_ACTIVE_VOICES) {
+      var maxV = getMaxVoices();
+      if (activeVoices.length >= maxV) {
         var victimIdx = -1;
         var highestPrioNum = -1;
         for (var j = 0; j < activeVoices.length; j++) {
@@ -688,7 +763,19 @@
         }
       }
 
-      if (state.muted) return false;
+      if (state.muted || state.masterVolume <= 0) return false;
+      if (spec.bus === 'ui' && !state.uiClicksEnabled && (cue === 'ui_hover' || cue === 'ui_click' || cue === 'ui_nav')) {
+        return false;
+      }
+
+      /* Per-cue anti-machine-gun rate limiter (45ms default, 28ms roulette/vault tick, 65ms hover) */
+      var nowRateMs = Date.now();
+      var minInt = typeof spec.minIntervalMs === 'number' ? spec.minIntervalMs : DEFAULT_CUE_MIN_INTERVAL_MS;
+      if (opts.bypassRateLimit !== true && lastCueAtMap[cue] && (nowRateMs - lastCueAtMap[cue]) < minInt) {
+        return false;
+      }
+      lastCueAtMap[cue] = nowRateMs;
+
       var ctx = getAudioContextIfUnlocked();
       if (!ctx) return false;
 
@@ -698,20 +785,109 @@
       state.lastFrequencies = [];
 
       if (spec.duck && opts.duck !== false) {
-        triggerSidechainDuck(SIDECHAIN_DUCK_DB, SIDECHAIN_DUCK_MS);
+        triggerSidechainDuck(typeof spec.duckDb === 'number' ? spec.duckDb : SIDECHAIN_DUCK_DB, SIDECHAIN_DUCK_MS);
       }
 
       var prio = spec.priority;
+      var uiDest = uiBusGain || sfxSubmixGain;
+      var sfxDest = sfxSubmixGain;
 
       switch (cue) {
+        case 'ui_hover': {
+          /* Filtered pink-noise paper brush (2400Hz Q2.2, 18ms) + whisper sine tick (1680Hz +-5%, 14ms) */
+          synthNoiseBurst(ctx, uiDest, 18, { pink: true, filterType: 'bandpass', filterFreq: jitterPitch(2400, 0.05), Q: 2.2, peakGain: jitterGain(0.24, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, uiDest, jitterPitch(1680, 0.05), 14, { waveType: 'sine', peakGain: jitterGain(0.18, 1.5), attackMs: 2, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'ui_click': {
+          /* 2-layer mechanical switch: triangle drop 920->340Hz (+-6%, 22ms) + highpass 1800Hz white-noise snap (12ms) */
+          synthTone(ctx, uiDest, jitterPitch(920, 0.06), 22, { waveType: 'triangle', freqEnd: jitterPitch(340, 0.06), peakGain: jitterGain(0.45, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, uiDest, 12, { pink: false, filterType: 'highpass', filterFreq: jitterPitch(1800, 0.06), peakGain: jitterGain(0.32, 1.5), cue: cue, priority: prio });
+          break;
+        }
+
+        case 'weapon_rack_clank': {
+          /* 3-layer metallic bolt/rack: inharmonic metallic modes + +55ms slide-lock snap + low steel bench thud */
+          synthTone(ctx, sfxDest, jitterPitch(640, 0.05), 95, { waveType: 'square', filterType: 'bandpass', filterFreq: 1400, filterQ: 4.5, peakGain: jitterGain(0.24, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1095, 0.05), 92, { waveType: 'sawtooth', filterType: 'bandpass', filterFreq: 1450, filterQ: 4.5, peakGain: jitterGain(0.20, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1780, 0.05), 86, { waveType: 'square', filterType: 'bandpass', filterFreq: 1800, filterQ: 4.2, peakGain: jitterGain(0.16, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 24, { pink: false, filterType: 'bandpass', filterFreq: jitterPitch(3200, 0.05), Q: 3.0, peakGain: jitterGain(0.30, 1.5), delayMs: 55, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(420, 0.05), 45, { waveType: 'triangle', freqEnd: 190, peakGain: jitterGain(0.26, 1.5), attackMs: 2, delayMs: 55, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(125, 0.05), 65, { waveType: 'sine', freqEnd: 58, peakGain: jitterGain(0.36, 1.5), attackMs: 2, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'cash_register': {
+          /* 3-layer vintage syndicate register: drawer clack + +40ms dual-partial brass bell + bill flutter */
+          synthNoiseBurst(ctx, sfxDest, 35, { pink: false, filterType: 'bandpass', filterFreq: jitterPitch(900, 0.06), Q: 2.2, peakGain: jitterGain(0.26, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(280, 0.06), 35, { waveType: 'triangle', freqEnd: 140, peakGain: jitterGain(0.24, 1.5), attackMs: 2, cue: cue, priority: prio });
+          var bellBase = jitterPitch(2637, 0.03);
+          synthTone(ctx, sfxDest, bellBase, 420, { waveType: 'sine', peakGain: jitterGain(0.32, 1.2), attackMs: 3, delayMs: 40, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, bellBase * 2.0, 340, { waveType: 'sine', peakGain: jitterGain(0.11, 1.2), attackMs: 3, delayMs: 40, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, bellBase * 1.498, 300, { waveType: 'sine', peakGain: jitterGain(0.065, 1.2), attackMs: 3, delayMs: 40, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 22, { pink: true, filterType: 'highpass', filterFreq: 3400, peakGain: jitterGain(0.14, 1.5), delayMs: 75, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 20, { pink: true, filterType: 'highpass', filterFreq: 3600, peakGain: jitterGain(0.12, 1.5), delayMs: 105, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'vault_tumbler_tick': {
+          /* Tight heavy brass pin click (bandpass 1650Hz Q6 16ms) + resonant steel body 480->310Hz 32ms */
+          synthNoiseBurst(ctx, sfxDest, 16, { pink: false, filterType: 'bandpass', filterFreq: jitterPitch(1650, 0.05), Q: 6.0, peakGain: jitterGain(0.28, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(480, 0.04), 32, { waveType: 'sine', freqEnd: 310, peakGain: jitterGain(0.26, 1.5), attackMs: 2, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'vault_latch_open': {
+          /* Heavy steel bolt throw: sub-thud 110->42Hz + dual metallic latch clanks + air/hinge sigh */
+          synthTone(ctx, sfxDest, jitterPitch(110, 0.04), 140, { waveType: 'sine', freqEnd: 42, peakGain: jitterGain(0.50, 1.2), attackMs: 3, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(780, 0.05), 130, { waveType: 'square', filterType: 'bandpass', filterFreq: 900, filterQ: 5.0, peakGain: jitterGain(0.24, 1.5), attackMs: 2, delayMs: 35, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1320, 0.05), 125, { waveType: 'sawtooth', filterType: 'bandpass', filterFreq: 1400, filterQ: 5.0, peakGain: jitterGain(0.22, 1.5), attackMs: 2, delayMs: 42, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 240, { pink: true, filterType: 'bandpass', filterFreq: 620, filterFreqEnd: 280, Q: 1.4, peakGain: jitterGain(0.26, 1.5), delayMs: 110, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'crime_tension_sting': {
+          /* Dark noir minor-second brass/string sting: D2 73.4Hz + Eb2 77.8Hz + D3 146.8Hz through sweeping LP + sub-impact */
+          synthTone(ctx, sfxDest, jitterPitch(73.4, 0.03), 520, { waveType: 'sawtooth', filterType: 'lowpass', filterFreq: 1450, filterFreqEnd: 260, filterQ: 3.2, peakGain: jitterGain(0.28, 1.2), attackMs: 24, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(77.8, 0.03), 520, { waveType: 'sawtooth', filterType: 'lowpass', filterFreq: 1380, filterFreqEnd: 240, filterQ: 3.2, peakGain: jitterGain(0.26, 1.2), attackMs: 28, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(146.8, 0.03), 480, { waveType: 'sawtooth', filterType: 'lowpass', filterFreq: 1200, filterFreqEnd: 220, filterQ: 2.8, peakGain: jitterGain(0.18, 1.2), attackMs: 32, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(55, 0.04), 380, { waveType: 'sine', freqEnd: 32, peakGain: jitterGain(0.42, 1.2), attackMs: 6, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'casino_chip_clack': {
+          /* Clay-composite poker chip clack: dual resonant impulses separated by 14ms + 2280Hz micro-ping */
+          synthNoiseBurst(ctx, sfxDest, 18, { pink: false, filterType: 'bandpass', filterFreq: jitterPitch(3100, 0.07), Q: 8.0, peakGain: jitterGain(0.32, 1.5), cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 18, { pink: false, filterType: 'bandpass', filterFreq: jitterPitch(4850, 0.07), Q: 10.0, peakGain: jitterGain(0.28, 1.5), delayMs: 14, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(2280, 0.06), 15, { waveType: 'sine', peakGain: jitterGain(0.22, 1.5), attackMs: 1, delayMs: 6, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'casino_wheel_tick': {
+          /* Velocity-scaled wood-peg snap + triangle click */
+          var vel01 = Math.max(0, Math.min(1, typeof opts.velocity01 === 'number' ? opts.velocity01 : 0.55));
+          var basePeg = jitterPitch(950 + vel01 * 480, 0.04);
+          synthNoiseBurst(ctx, sfxDest, 14, { pink: false, filterType: 'bandpass', filterFreq: basePeg, Q: 5.0, peakGain: jitterGain(0.26, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, basePeg * 0.7, 16, { waveType: 'triangle', freqEnd: 260, peakGain: jitterGain(0.22, 1.5), attackMs: 1, cue: cue, priority: prio });
+          break;
+        }
+
+        case 'casino_card_flick': {
+          /* Paper snap: bandpass 1900->3800Hz swept pink noise (38ms) + soft felt thump (LP 260Hz, 28ms) */
+          synthNoiseBurst(ctx, sfxDest, 38, { pink: true, filterType: 'bandpass', filterFreq: jitterPitch(1900, 0.06), filterFreqEnd: jitterPitch(3800, 0.06), Q: 2.0, peakGain: jitterGain(0.30, 1.5), cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 28, { pink: true, filterType: 'lowpass', filterFreq: 260, peakGain: jitterGain(0.22, 1.5), delayMs: 10, cue: cue, priority: prio });
+          break;
+        }
+
         case 'vault_tumbler': {
           /* 400Hz cast-iron tumbler decay + 800Hz creak burst + 4200Hz 40ms sharp torque snap on lock pass */
-          synthNoiseBurst(ctx, sfxSubmixGain, 80, { filterFreq: 800, peakGain: 0.22, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 400, 80, { waveType: 'sawtooth', peakGain: 0.20, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 80, { filterFreq: jitterPitch(800, 0.06), peakGain: jitterGain(0.22, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(400, 0.06), 80, { waveType: 'sawtooth', peakGain: jitterGain(0.20, 1.5), cue: cue, priority: prio });
           if (opts.pass !== false) {
-            synthTone(ctx, sfxSubmixGain, 4200, 40, {
+            synthTone(ctx, sfxDest, jitterPitch(4200, 0.04), 40, {
               waveType: 'square',
-              peakGain: 0.30,
+              peakGain: jitterGain(0.30, 1.5),
               attackMs: 2,
               delayMs: typeof opts.snapDelayMs === 'number' ? opts.snapDelayMs : 42,
               cue: cue,
@@ -723,62 +899,62 @@
 
         case 'equip_snap': {
           /* 1850Hz metallic connector click + 2400Hz secondary lock confirmation */
-          synthTone(ctx, sfxSubmixGain, 1850, 60, { waveType: 'sine', peakGain: 0.38, attackMs: 3, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 2400, 50, { waveType: 'square', peakGain: 0.25, attackMs: 2, delayMs: 65, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1850, 0.05), 60, { waveType: 'sine', peakGain: jitterGain(0.38, 1.5), attackMs: 3, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(2400, 0.05), 50, { waveType: 'square', peakGain: jitterGain(0.25, 1.5), attackMs: 2, delayMs: 65, cue: cue, priority: prio });
           break;
         }
 
         case 'gunshot_pistol': {
           /* Layered sub-bass chest punch + filtered white/pink noise crack + slide transient click */
-          synthTone(ctx, sfxSubmixGain, 135, 110, { waveType: 'sine', freqEnd: 42, peakGain: 0.48, attackMs: 2, cue: cue, priority: prio });
-          synthNoiseBurst(ctx, sfxSubmixGain, 115, { pink: false, filterType: 'bandpass', filterFreq: 2200, filterFreqEnd: 750, Q: 0.9, peakGain: 0.36, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 3100, 22, { waveType: 'square', peakGain: 0.22, attackMs: 1, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(135, 0.06), 110, { waveType: 'sine', freqEnd: 42, peakGain: jitterGain(0.48, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 115, { pink: false, filterType: 'bandpass', filterFreq: jitterPitch(2200, 0.06), filterFreqEnd: 750, Q: 0.9, peakGain: jitterGain(0.36, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(3100, 0.06), 22, { waveType: 'square', peakGain: jitterGain(0.22, 1.5), attackMs: 1, cue: cue, priority: prio });
           break;
         }
 
         case 'gunshot_rifle': {
           /* Heavy rifle sub-bass thump + sawtooth body + swept pink noise + bolt carrier transient */
-          synthTone(ctx, sfxSubmixGain, 110, 155, { waveType: 'sine', freqEnd: 34, peakGain: 0.54, attackMs: 2, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 210, 95, { waveType: 'sawtooth', freqEnd: 65, filterFreq: 1400, peakGain: 0.28, attackMs: 2, cue: cue, priority: prio });
-          synthNoiseBurst(ctx, sfxSubmixGain, 165, { pink: true, filterType: 'lowpass', filterFreq: 2800, filterFreqEnd: 620, Q: 1.1, peakGain: 0.42, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 3600, 25, { waveType: 'square', peakGain: 0.26, attackMs: 1, delayMs: 18, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(110, 0.06), 155, { waveType: 'sine', freqEnd: 34, peakGain: jitterGain(0.54, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(210, 0.06), 95, { waveType: 'sawtooth', freqEnd: 65, filterFreq: 1400, peakGain: jitterGain(0.28, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 165, { pink: true, filterType: 'lowpass', filterFreq: jitterPitch(2800, 0.06), filterFreqEnd: 620, Q: 1.1, peakGain: jitterGain(0.42, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(3600, 0.05), 25, { waveType: 'square', peakGain: jitterGain(0.26, 1.5), attackMs: 1, delayMs: 18, cue: cue, priority: prio });
           break;
         }
 
         case 'blade_slash': {
           /* Bandpass air-cut noise sweep + steel harmonic shimmer + sub-weight */
-          synthTone(ctx, sfxSubmixGain, 160, 80, { waveType: 'sine', freqEnd: 58, peakGain: 0.26, attackMs: 3, cue: cue, priority: prio });
-          synthNoiseBurst(ctx, sfxSubmixGain, 130, { pink: true, filterType: 'bandpass', filterFreq: 900, filterFreqEnd: 3800, Q: 2.1, peakGain: 0.32, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 1640, 75, { waveType: 'triangle', freqEnd: 2480, peakGain: 0.25, attackMs: 4, delayMs: 12, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(160, 0.06), 80, { waveType: 'sine', freqEnd: 58, peakGain: jitterGain(0.26, 1.5), attackMs: 3, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 130, { pink: true, filterType: 'bandpass', filterFreq: jitterPitch(900, 0.06), filterFreqEnd: 3800, Q: 2.1, peakGain: jitterGain(0.32, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1640, 0.06), 75, { waveType: 'triangle', freqEnd: 2480, peakGain: jitterGain(0.25, 1.5), attackMs: 4, delayMs: 12, cue: cue, priority: prio });
           break;
         }
 
         case 'heavy_bag_impact': {
           /* Sub-bass leather thud + pink noise slap + transient impact click + chain ring */
-          synthTone(ctx, sfxSubmixGain, 96, 160, { waveType: 'sine', freqEnd: 32, peakGain: 0.52, attackMs: 2, cue: cue, priority: prio });
-          synthNoiseBurst(ctx, sfxSubmixGain, 95, { pink: true, filterType: 'lowpass', filterFreq: 1150, peakGain: 0.34, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 780, 28, { waveType: 'triangle', freqEnd: 340, peakGain: 0.22, attackMs: 2, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 2950, 38, { waveType: 'sine', peakGain: 0.14, attackMs: 2, delayMs: 28, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(96, 0.06), 160, { waveType: 'sine', freqEnd: 32, peakGain: jitterGain(0.52, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 95, { pink: true, filterType: 'lowpass', filterFreq: jitterPitch(1150, 0.06), peakGain: jitterGain(0.34, 1.5), cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(780, 0.06), 28, { waveType: 'triangle', freqEnd: 340, peakGain: jitterGain(0.22, 1.5), attackMs: 2, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(2950, 0.06), 38, { waveType: 'sine', peakGain: jitterGain(0.14, 1.5), attackMs: 2, delayMs: 28, cue: cue, priority: prio });
           break;
         }
 
         case 'cash_payout': {
           /* Calibrated 880Hz + 1320Hz confirmation chord + 1760Hz coin shimmer */
-          synthChord(ctx, sfxSubmixGain, [880, 1320], 120, { waveType: 'sine', peakGain: 0.30, attackMs: 5, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 1760, 150, { waveType: 'triangle', peakGain: 0.20, attackMs: 5, delayMs: 55, cue: cue, priority: prio });
+          synthChord(ctx, sfxDest, [jitterPitch(880, 0.04), jitterPitch(1320, 0.04)], 120, { waveType: 'sine', peakGain: jitterGain(0.30, 1.5), attackMs: 5, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1760, 0.04), 150, { waveType: 'triangle', peakGain: jitterGain(0.20, 1.5), attackMs: 5, delayMs: 55, cue: cue, priority: prio });
           break;
         }
 
         case 'roulette_tick': {
           /* Crisp ivory ball pocket fret click */
-          synthTone(ctx, sfxSubmixGain, 1420, 26, { waveType: 'triangle', freqEnd: 820, peakGain: 0.20, attackMs: 1, cue: cue, priority: prio });
-          synthNoiseBurst(ctx, sfxSubmixGain, 18, { filterType: 'highpass', filterFreq: 3200, peakGain: 0.12, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(1420, 0.05), 26, { waveType: 'triangle', freqEnd: 820, peakGain: jitterGain(0.20, 1.5), attackMs: 1, cue: cue, priority: prio });
+          synthNoiseBurst(ctx, sfxDest, 18, { filterType: 'highpass', filterFreq: 3200, peakGain: jitterGain(0.12, 1.5), cue: cue, priority: prio });
           break;
         }
 
         case 'jackpot_fanfare': {
           /* Exact calibrated 440Hz + 554Hz + 660Hz 600ms major chord swell + octave crown */
-          synthChord(ctx, sfxSubmixGain, [440, 554, 660], 600, {
+          synthChord(ctx, sfxDest, [440, 554, 660], 600, {
             waveType: 'sine',
             peakGain: 0.35,
             attackMs: 40,
@@ -786,14 +962,14 @@
             cue: cue,
             priority: prio
           });
-          synthTone(ctx, sfxSubmixGain, 880, 480, { waveType: 'triangle', peakGain: 0.22, attackMs: 35, delayMs: 110, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, 880, 480, { waveType: 'triangle', peakGain: 0.22, attackMs: 35, delayMs: 110, cue: cue, priority: prio });
           break;
         }
 
         case 'era_breakthrough': {
           /* Sovereign ascension sub-drop + rising noir major/9th swell */
-          synthTone(ctx, sfxSubmixGain, 110, 460, { waveType: 'sine', freqEnd: 55, peakGain: 0.42, attackMs: 12, cue: cue, priority: prio });
-          synthChord(ctx, sfxSubmixGain, [440, 554, 660, 880], 680, {
+          synthTone(ctx, sfxDest, 110, 460, { waveType: 'sine', freqEnd: 55, peakGain: 0.42, attackMs: 12, cue: cue, priority: prio });
+          synthChord(ctx, sfxDest, [440, 554, 660, 880], 680, {
             waveType: 'triangle',
             peakGain: 0.30,
             attackMs: 45,
@@ -801,38 +977,38 @@
             cue: cue,
             priority: prio
           });
-          synthTone(ctx, sfxSubmixGain, 1320, 420, { waveType: 'sine', peakGain: 0.22, attackMs: 30, delayMs: 160, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, 1320, 420, { waveType: 'sine', peakGain: 0.22, attackMs: 30, delayMs: 160, cue: cue, priority: prio });
           break;
         }
 
         case 'stealth_alert': {
           /* Perception breach alert sting + dissonant tritone pulse */
-          synthTone(ctx, sfxSubmixGain, 620, 110, { waveType: 'sawtooth', freqEnd: 880, filterFreq: 1850, peakGain: 0.28, attackMs: 3, cue: cue, priority: prio });
-          synthTone(ctx, sfxSubmixGain, 465, 145, { waveType: 'sawtooth', filterFreq: 1500, peakGain: 0.24, attackMs: 4, delayMs: 95, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(620, 0.04), 110, { waveType: 'sawtooth', freqEnd: 880, filterFreq: 1850, peakGain: jitterGain(0.28, 1.5), attackMs: 3, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(465, 0.04), 145, { waveType: 'sawtooth', filterFreq: 1500, peakGain: jitterGain(0.24, 1.5), attackMs: 4, delayMs: 95, cue: cue, priority: prio });
           break;
         }
 
         case 'step_fail': {
           /* Exact calibrated 220Hz 150ms decay thud (audio-haptic-feedback STEP_FAIL) */
-          synthTone(ctx, sfxSubmixGain, 220, 150, { waveType: 'triangle', peakGain: 0.28, attackMs: 4, cue: cue, priority: prio });
+          synthTone(ctx, sfxDest, jitterPitch(220, 0.04), 150, { waveType: 'triangle', peakGain: jitterGain(0.28, 1.5), attackMs: 4, cue: cue, priority: prio });
           break;
         }
 
         case 'wrong_order': {
-          /* Calibrated 330Hz 100ms neutral correction tone */
-          synthTone(ctx, sfxSubmixGain, 330, 100, { waveType: 'sine', peakGain: 0.20, attackMs: 4, cue: cue, priority: prio });
+          /* Calibrated 330Hz 100ms neutral correction tone (UI bus) */
+          synthTone(ctx, uiDest, jitterPitch(330, 0.04), 100, { waveType: 'sine', peakGain: jitterGain(0.32, 1.5), attackMs: 4, cue: cue, priority: prio });
           break;
         }
 
         case 'session_reset': {
-          /* Calibrated 180Hz 80ms short decay */
-          synthTone(ctx, sfxSubmixGain, 180, 80, { waveType: 'triangle', peakGain: 0.20, attackMs: 3, cue: cue, priority: prio });
+          /* Calibrated 180Hz 80ms short decay (UI bus) */
+          synthTone(ctx, uiDest, jitterPitch(180, 0.04), 80, { waveType: 'triangle', peakGain: jitterGain(0.32, 1.5), attackMs: 3, cue: cue, priority: prio });
           break;
         }
 
         case 'ui_nav':
         default: {
-          synthTone(ctx, sfxSubmixGain, 520, 32, { waveType: 'sine', freqEnd: 760, peakGain: 0.14, attackMs: 2, cue: 'ui_nav', priority: 2 });
+          synthTone(ctx, uiDest, jitterPitch(760, 0.06), 24, { waveType: 'triangle', freqEnd: jitterPitch(420, 0.06), peakGain: jitterGain(0.36, 1.5), attackMs: 2, cue: 'ui_nav', priority: 3 });
           break;
         }
       }
@@ -885,10 +1061,10 @@
       }
     }
 
-    /* ---------------- Adaptive Noir Soundtrack & Pier 4 Procedural Rain ---------------- */
+    /* ---------------- Adaptive Noir Soundtrack & Pier 4 Procedural Rain (Re-Enabled in Live Browsers!) ---------------- */
     function ensurePierRainBed(ctx) {
-      if (isLiveBrowser) return;
-      if (rainNodes || !ctx || !stemGains.home_city) return;
+      if (rainNodes || !ctx || !ambBusGain) return;
+      if (state.muted || state.ambienceVolumeGain <= 0.001) return;
       buildNoiseBuffers(ctx);
       if (!pinkNoiseBuf || typeof ctx.createBufferSource !== 'function') return;
       try {
@@ -898,18 +1074,46 @@
 
         var filter = ctx.createBiquadFilter();
         filter.type = 'bandpass';
-        filter.frequency.value = 960;
-        if (filter.Q) filter.Q.value = 0.65;
+        filter.frequency.value = 950;
+        if (filter.Q) filter.Q.value = 0.6;
 
         var gain = ctx.createGain();
-        gain.gain.value = 0.24;
+        gain.gain.value = 0.85;
+
+        // Subtle 0.08Hz LFO modulating rain swell +-15%
+        var lfo = null;
+        var lfoGain = null;
+        if (typeof ctx.createOscillator === 'function') {
+          lfo = ctx.createOscillator();
+          lfoGain = ctx.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.value = 0.08;
+          lfoGain.gain.value = 0.13;
+          lfo.connect(lfoGain);
+          lfoGain.connect(gain.gain);
+          lfo.start(ctx.currentTime || 0);
+        }
+
+        // Distant low harbor swell (lowpass 160Hz)
+        var swellSrc = ctx.createBufferSource();
+        swellSrc.buffer = pinkNoiseBuf;
+        swellSrc.loop = true;
+        var swellLp = ctx.createBiquadFilter();
+        swellLp.type = 'lowpass';
+        swellLp.frequency.value = 160;
+        var swellGain = ctx.createGain();
+        swellGain.gain.value = 0.42;
+        swellSrc.connect(swellLp);
+        swellLp.connect(swellGain);
+        swellGain.connect(ambBusGain);
+        swellSrc.start(ctx.currentTime || 0);
 
         src.connect(filter);
         filter.connect(gain);
-        gain.connect(stemGains.home_city);
+        gain.connect(ambBusGain);
         src.start(ctx.currentTime || 0);
 
-        rainNodes = { src: src, filter: filter, gain: gain };
+        rainNodes = { src: src, filter: filter, gain: gain, lfo: lfo, swellSrc: swellSrc };
       } catch (_) {
         rainNodes = null;
       }
@@ -919,6 +1123,8 @@
       if (!rainNodes) return;
       try { rainNodes.src.stop(); } catch (_) {}
       try { rainNodes.src.disconnect(); } catch (_) {}
+      try { if (rainNodes.lfo) rainNodes.lfo.stop(); } catch (_) {}
+      try { if (rainNodes.swellSrc) rainNodes.swellSrc.stop(); } catch (_) {}
       rainNodes = null;
     }
 
@@ -927,7 +1133,7 @@
       state.lastCrossfadeSec = dur;
       if (!audioCtx) return;
       var now = audioCtx.currentTime || 0;
-      var keys = ['home_city', 'crimes', 'combat'];
+      var keys = ['home_city', 'crimes', 'combat', 'velvet'];
       for (var i = 0; i < keys.length; i++) {
         var k = keys[i];
         var node = stemGains[k];
@@ -1064,6 +1270,33 @@
             priority: 2
           });
         }
+      } else if (stem === 'velvet' && stemGains.velvet) {
+        /* Stem 4 (Casino / Market Velvet Noir): Smooth smoky Rhodes bass + soft brushed jazz pulse */
+        if (step % 8 === 0) {
+          state.chordState = pickMarkovNext(NOIR_MARKOV, state.chordState);
+          var vNotes = NOIR_CHORDS[state.chordState] || NOIR_CHORDS.Dm9;
+          for (var vc = 0; vc < vNotes.length; vc++) {
+            synthTone(ctx, stemGains.velvet, vNotes[vc], 1280, {
+              waveType: 'sine',
+              filterFreq: 1120,
+              peakGain: vc === 0 ? 0.16 : 0.08,
+              attackMs: 110,
+              delayMs: vc * 22,
+              cue: 'stem_velvet_pad',
+              priority: 2
+            });
+          }
+        } else if (step % 4 === 2) {
+          synthNoiseBurst(ctx, stemGains.velvet, 42, {
+            pink: true,
+            filterType: 'bandpass',
+            filterFreq: 3800,
+            Q: 1.8,
+            peakGain: 0.07,
+            cue: 'stem_velvet_brush',
+            priority: 2
+          });
+        }
       }
     }
 
@@ -1094,12 +1327,17 @@
 
     function syncMusicEngineState() {
       var active = Boolean(state.gestureUnlocked && state.musicEnabled && !state.muted && !(doc && doc.hidden));
+      var ambActive = Boolean(state.gestureUnlocked && !state.muted && !(doc && doc.hidden) && state.ambienceVolumeGain > 0.001);
       if (audioCtx && musicMasterGain && musicMasterGain.gain) {
         var now = audioCtx.currentTime || 0;
-        setParamSmooth(musicMasterGain.gain, active ? 1.0 : 0.0001, now, 0.18);
+        setParamSmooth(musicMasterGain.gain, active ? (MUSIC_BUS_TRIM * state.musicVolumeGain) : 0.0001, now, 0.18);
+      }
+      if (ambActive) {
+        ensurePierRainBed(audioCtx);
+      } else {
+        stopPierRainBed();
       }
       if (active) {
-        ensurePierRainBed(audioCtx);
         if (!schedulerTimer) {
           stepAdaptiveNoirSequencer();
           scheduleNextMusicTick();
@@ -1109,7 +1347,6 @@
           clearTimeout(schedulerTimer);
           schedulerTimer = null;
         }
-        stopPierRainBed();
       }
     }
 
@@ -1279,13 +1516,44 @@
     }
 
     function setMasterVolume(vol) {
-      var clamped = Math.max(0, Math.min(1, Number(vol)));
+      var raw = Number(vol);
+      var clamped = raw > 1 ? sliderToGain(raw) : Math.max(0, Math.min(1, raw));
       if (!Number.isFinite(clamped)) clamped = MASTER_HEADROOM_GAIN;
       state.masterVolume = clamped;
       if (audioCtx && masterGain && masterGain.gain && !state.muted) {
-        setParamSmooth(masterGain.gain, clamped, audioCtx.currentTime || 0, 0.03);
+        setParamSmooth(masterGain.gain, clamped <= 0.001 ? 0.0 : clamped, audioCtx.currentTime || 0, 0.06);
       }
       return state.masterVolume;
+    }
+
+    function setSfxVolume(pct) {
+      state.sfxVolumeGain = sliderToGain(pct);
+      if (audioCtx && sfxSubmixGain && sfxSubmixGain.gain) {
+        setParamSmooth(sfxSubmixGain.gain, SFX_BUS_TRIM * state.sfxVolumeGain, audioCtx.currentTime || 0, 0.06);
+      }
+      return state.sfxVolumeGain;
+    }
+
+    function setMusicVolume(pct) {
+      state.musicVolumeGain = sliderToGain(pct);
+      if (audioCtx && musicMasterGain && musicMasterGain.gain && state.musicEnabled && !state.muted) {
+        setParamSmooth(musicMasterGain.gain, MUSIC_BUS_TRIM * state.musicVolumeGain, audioCtx.currentTime || 0, 0.06);
+      }
+      return state.musicVolumeGain;
+    }
+
+    function setAmbienceVolume(pct) {
+      state.ambienceVolumeGain = sliderToGain(pct);
+      if (audioCtx && ambBusGain && ambBusGain.gain) {
+        setParamSmooth(ambBusGain.gain, AMB_BUS_TRIM * state.ambienceVolumeGain, audioCtx.currentTime || 0, 0.06);
+      }
+      syncMusicEngineState();
+      return state.ambienceVolumeGain;
+    }
+
+    function setUiClicksEnabled(flag) {
+      state.uiClicksEnabled = Boolean(flag);
+      return state.uiClicksEnabled;
     }
 
     /* ---------------- Zero-Friction Auto-Listeners (3D, Tactical, AudioCue, DOM) ---------------- */
@@ -1448,6 +1716,27 @@
         }, { passive: true });
 
         doc.addEventListener('visibilitychange', function () {
+          if (doc.hidden) {
+            if (audioCtx && masterGain && masterGain.gain) {
+              setParamSmooth(masterGain.gain, 0.0, audioCtx.currentTime || 0, 0.05);
+            }
+            if (audioCtx && typeof audioCtx.suspend === 'function' && audioCtx.state === 'running') {
+              try {
+                var sp = audioCtx.suspend();
+                if (sp && typeof sp.catch === 'function') sp.catch(function () {});
+              } catch (_) {}
+            }
+          } else {
+            if (audioCtx && typeof audioCtx.resume === 'function' && audioCtx.state === 'suspended') {
+              try {
+                var rp = audioCtx.resume();
+                if (rp && typeof rp.catch === 'function') rp.catch(function () {});
+              } catch (_) {}
+            }
+            if (audioCtx && masterGain && masterGain.gain) {
+              setParamSmooth(masterGain.gain, state.muted ? 0.0 : state.masterVolume, audioCtx.currentTime || 0, 0.06);
+            }
+          }
           syncMusicEngineState();
         });
       }
@@ -1511,14 +1800,19 @@
 
     function diagnostics() {
       return {
-        version: '155.0',
+        version: '187.0',
         audioContextCreated: Boolean(audioCtx),
+        audioCtxCount: audioCtx ? 1 : 0,
+        busCount: 5,
         audioContextState: audioCtx ? audioCtx.state : 'uninitialized',
         gestureUnlocked: state.gestureUnlocked,
         muted: state.muted,
         musicEnabled: state.musicEnabled,
         masterVolume: state.masterVolume,
         masterGainValue: masterGain && masterGain.gain ? masterGain.gain.value : null,
+        uiBusGainValue: uiBusGain && uiBusGain.gain ? uiBusGain.gain.value : null,
+        sfxBusGainValue: sfxSubmixGain && sfxSubmixGain.gain ? sfxSubmixGain.gain.value : null,
+        ambBusGainValue: ambBusGain && ambBusGain.gain ? ambBusGain.gain.value : null,
         muffled: state.muffled,
         muffleReason: state.muffleReason,
         lowpassFilterHz: statusLowpassFilter && statusLowpassFilter.frequency ? statusLowpassFilter.frequency.value : null,
@@ -1534,7 +1828,7 @@
         stealthThreat: state.stealthThreat,
         chordState: state.chordState,
         activeVoiceCount: activeVoices.length,
-        maxVoices: MAX_ACTIVE_VOICES,
+        maxVoices: getMaxVoices(),
         cuesPlayed: state.cuesPlayed,
         cueCounts: Object.assign({}, state.cueCounts),
         lastCue: state.lastCue,
@@ -1575,6 +1869,8 @@
 
     return {
       play: play,
+      playCue: play,
+      sliderToGain: sliderToGain,
       triggerHaptic: triggerHaptic,
       triggerSidechainDuck: triggerSidechainDuck,
       setMuted: setMuted,
@@ -1584,6 +1880,10 @@
       isMusicEnabled: isMusicEnabled,
       toggleMusic: toggleMusic,
       setMasterVolume: setMasterVolume,
+      setSfxVolume: setSfxVolume,
+      setMusicVolume: setMusicVolume,
+      setAmbienceVolume: setAmbienceVolume,
+      setUiClicksEnabled: setUiClicksEnabled,
       setScreenRoute: setScreenRoute,
       setStealthThreat: setStealthThreat,
       setMuffled: setMuffled,

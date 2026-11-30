@@ -1361,19 +1361,18 @@
 
   // src/helmet.ts
   var DESIGN_DOC_MODE_RE = /<meta\b[^>]*\bname\s*=\s*["']design_doc_mode["'][^>]*\b(?:content|value)\s*=\s*["'](\w+)["']/i;
-  var CANVAS_BG_LIGHT = "#f0eee6";
-  var CANVAS_BG_DARK = "#2e2c26";
+  var CANVAS_BG_LIGHT = "#f3f4f7";
+  var CANVAS_BG_DARK = "#0d0e12";
   function createHelmetManager(doc, isStreaming) {
     const mounted = /* @__PURE__ */ new Set();
     const live = /* @__PURE__ */ new Map();
     let designDocMode = null;
     let canvasStyleEl = null;
-    let appTheme = "light";
+    let appTheme = "dark";
     try {
       const ds = doc.documentElement.dataset.theme;
-      appTheme = ds === "dark" || ds === "light" ? ds : new URLSearchParams(doc.defaultView?.location.search ?? "").get(
-        "theme"
-      ) === "dark" ? "dark" : "light";
+      const qTheme = new URLSearchParams(doc.defaultView?.location.search ?? "").get("theme");
+      appTheme = ds === "dark" || ds === "light" ? ds : qTheme === "light" ? "light" : "dark";
     } catch {
     }
     function applyCanvasBg() {

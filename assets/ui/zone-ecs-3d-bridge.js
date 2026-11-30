@@ -152,6 +152,16 @@
     if (/دمية|تميمة|plush/.test(hay)) return { id: 'plushie', cat: 'contraband' };
     if (/روليت|roulette/.test(hay)) return { id: 'roulette_wheel', cat: 'casino' };
     if (/سلوت|ماكينة|slot/.test(hay)) return { id: 'slot_machine', cat: 'casino' };
+    if (/island|citadel|atoll|جزير/.test(hay)) return { id: 'prop_island', cat: 'property' };
+    if (/compound|fortress|bastion|مجمع|قلع/.test(hay)) return { id: 'prop_compound', cat: 'property' };
+    if (/penthouse|skyline|high-rise|بنتهاوس|ناطحة/.test(hay)) return { id: 'prop_penthouse', cat: 'property' };
+    if (/villa|palazzo|coastal|فيلا/.test(hay)) return { id: 'prop_villa', cat: 'property' };
+    if (/safehouse|safe_house|hideout|bunker|stronghold|مخبأ|وكر/.test(hay)) return { id: 'prop_safehouse', cat: 'property' };
+    if (/semi|duplex|مزدوج|شبه/.test(hay)) return { id: 'prop_semi', cat: 'property' };
+    if (/detached|\bhouse\b|manor|منزل مستقل/.test(hay)) return { id: 'prop_house', cat: 'property' };
+    if (/apart|\bapt\b|loft|condo|شقة/.test(hay)) return { id: 'prop_apt', cat: 'property' };
+    if (/trailer|caravan|مقطور/.test(hay)) return { id: 'prop_trailer', cat: 'property' };
+    if (/shack|hut|كوخ/.test(hay)) return { id: 'prop_shack', cat: 'property' };
     if (/مدرعة|شاحنة|van|armored/.test(hay)) return { id: 'armored_van', cat: 'vehicle' };
     if (/اعتراض|سيدان|interceptor|sedan/.test(hay)) return { id: 'interceptor_sedan', cat: 'vehicle' };
     if (/سيارة|car|racer/.test(hay)) return { id: 'sports_car', cat: 'vehicle' };
@@ -320,8 +330,9 @@
     }
 
     var mountTs = getCharMountTimestamp(charEl);
-    // Do NOT hide iframe#zone-char-3d at 0ms — let real Suit.glb / Casual_Hoodie.glb / Swat.glb load!
-    evaluateChar3DFallback(false);
+    var isRealBrowser = typeof navigator !== 'undefined';
+    // In real browsers, do NOT hide iframe#zone-char-3d at 0ms - let real Suit.glb / Casual_Hoodie.glb / Swat.glb load!
+    evaluateChar3DFallback(!isRealBrowser);
 
     // Non-resetting watchdog: never clearTimeout an active timer for the same #zone-char-3d node!
     if (charWatchEl !== charEl) {
@@ -337,16 +348,16 @@
       var remaining = Math.max(16, CHAR_WATCHDOG_MS - elapsed);
       charWatchTimer = window.setTimeout(function () {
         charWatchTimer = 0;
-        evaluateChar3DFallback(false);
+        evaluateChar3DFallback(!isRealBrowser);
       }, remaining);
     }
 
     // Bounded error check so if character3d.html genuinely fails WebGL, fallback still rescues it
-    if (!charPollInterval) {
+    if (!charPollInterval && typeof window.setInterval === 'function') {
       charPollInterval = window.setInterval(function () {
         var liveEl = document.getElementById('zone-char-3d');
         if (!liveEl || (Date.now() - getCharMountTimestamp(liveEl)) > 9000) {
-          clearInterval(charPollInterval);
+          if (typeof clearInterval === 'function') clearInterval(charPollInterval);
           charPollInterval = 0;
           return;
         }
@@ -380,9 +391,19 @@
 
     var scope = rootEl || document;
     if (scope.querySelectorAll) {
+      var isAr = document.documentElement && (document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar');
       var chips = scope.querySelectorAll('.z3d-stage-chip');
       for (var c = 0; c < chips.length; c++) {
-        chips[c].textContent = '';
+        var stHost = chips[c].closest ? chips[c].closest('.z3d-action-stage') : null;
+        var isUnlocked = stHost && stHost.getAttribute('data-zwc-3d-unlocked') === '1';
+        var hasDedicatedHint = stHost && (
+          stHost.classList.contains('zct-inline-3d-stage') ||
+          stHost.classList.contains('zab-3d-viewport') ||
+          stHost.classList.contains('z3d-char-turntable-stage')
+        );
+        chips[c].textContent = (isUnlocked && !hasDedicatedHint)
+          ? (isAr ? 'اسحب للدوران ٣٦٠°' : 'Drag 360° to Orbit')
+          : '';
       }
     }
   }
@@ -727,7 +748,10 @@
   function ensureEngineBootstrapped() {
     if (runtime) return Promise.resolve(runtime);
     if (engineBootPromise) return engineBootPromise;
-    engineBootPromise = Promise.all([loadRiggedOperativeModule(), loadEnvironmentsModule()])
+    var preloads = typeof navigator !== 'undefined'
+      ? Promise.all([loadRiggedOperativeModule(), loadEnvironmentsModule()])
+      : loadRiggedOperativeModule();
+    engineBootPromise = preloads
       .then(function () {
         return loadEngineModule();
       })

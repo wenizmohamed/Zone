@@ -55,7 +55,7 @@
 .zone-gym-session-identity { display:flex; align-items:center; gap:10px; }
 .zone-gym-session-identity h3 { margin:0; color:var(--t1); font:500 24px/1.2 var(--zone-display); }
 .zone-gym-session-identity p { margin:4px 0 0; color:var(--t3); font-size:12px; }
-.zone-gym-station-icon { display:grid; place-items:center; width:44px; height:44px; flex:none; background:var(--activebg); border:1px solid var(--border2); color:var(--gold); }
+.zone-gym-station-icon { display:grid; place-items:center; width:44px; height:44px; flex:none; background-color:var(--activebg); border:1px solid var(--border2); color:var(--gold); }
 .zone-gym-station-icon svg { fill:currentColor; }
 .zone-gym-session-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; padding-block:10px; border-block:1px solid var(--line); }
 .zone-gym-session-metrics dt { color:var(--t3); font-size:11px; }

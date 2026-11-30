@@ -168,32 +168,9 @@ html.zaaa-rail-open #zhud-root {
 /* --------------------------------------------------------------------------
  * 3. SLEEK WATERCOLOR-INKED "RADAR & A11Y" TRIGGER PILL (INLINE TOP STATUS BAR)
  * -------------------------------------------------------------------------- */
-#zhud-trigger {
-  pointer-events: auto;
-  position: static !important;
-  flex: 0 0 auto !important;
-  flex-shrink: 0 !important;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px !important;
-  min-height: 24px !important;
-  max-height: 24px !important;
-  padding: 1px 8px !important;
-  background: var(--ztl-btn-bg, var(--zhud-paper));
-  color: var(--ztl-ink, var(--zhud-ink));
-  border: 1.2px solid var(--ztl-border-strong, var(--zhud-border));
-  border-radius: 999px;
-  box-shadow: 1px 1.5px 0 var(--ztl-shadow-solid, var(--zhud-border));
-  font-family: var(--ztl-font-ui, var(--zwc-font-hand, "Rubik", "Noto Sans Arabic", system-ui, sans-serif));
-  font-size: 11.5px !important;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  touch-action: manipulation;
-  white-space: nowrap;
-  box-sizing: border-box;
-  transition: transform 0.12s ease, background-color 0.12s ease;
+#zhud-trigger,
+#zhud-trigger[hidden] {
+  display: none !important;
 }
 
 #zhud-trigger:hover {
@@ -763,13 +740,7 @@ html[dir="rtl"] .zhud-wp-kicker {
   }
 
   #zhud-trigger {
-    flex: 0 0 auto !important;
-    flex-shrink: 0 !important;
-    height: 24px !important;
-    min-height: 24px !important;
-    max-height: 24px !important;
-    padding: 1px 8px !important;
-    font-size: 11px !important;
+    display: none !important;
   }
 
   .zhud-close-btn,

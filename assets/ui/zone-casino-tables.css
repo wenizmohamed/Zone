@@ -718,7 +718,7 @@ html[data-zone-reduced-motion="true"] .zct-scope * {
 }
 
 /* ==========================================================================
- * LUNA SIGNATURE STYLE: HOUSE OF OBSIDIAN & CHAMPAGNE GOLD — MONTE-CARLO NOIR
+ * LUNA SIGNATURE STYLE: HOUSE OF OBSIDIAN & CHAMPAGNE GOLD - MONTE-CARLO NOIR
  * Restyles Native [data-zone-casino-pit="1"] + Inline 3D Roulette/Slots + Salon
  * ========================================================================== */
 #zone-main[data-zone-screen="casino"] [data-zone-casino-pit="1"],
@@ -756,6 +756,24 @@ html[data-theme="light"] #zone-main[data-zone-screen="casino"] [data-casino-tabl
   overflow: hidden;
 }
 
+.zct-vip-strip.is-compact .zct-stat-cell--secondary,
+.zct-secondary-fold:not(.is-open) {
+  display: none;
+}
+
+.zct-fold-toggle {
+  background: transparent;
+  color: var(--zct-ink-muted);
+  border: 1px dashed var(--zct-border);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
 .zct-inline-3d-stage {
   width: 100%;
   height: 196px;
@@ -775,6 +793,23 @@ html[data-theme="light"] #zone-main[data-zone-screen="casino"] [data-casino-tabl
   font-size: 10.5px;
   color: #f3c969;
   font-weight: 800;
+}
+
+/* Eliminate Triple-Repeated 3D Hint Clutter:
+   - While .zwc-3d-locked (closed behind Mafia Sketchbook gate), hide ALL sibling/header 3D bars.
+   - Once .zwc-3d-unlocked, show ONLY the single concise .zct-viewport-live-pill orbit hint! */
+.zct-live-3d-wrap .zct-inline-3d-bar,
+.z3d-action-stage.zwc-3d-locked ~ .zct-inline-3d-bar,
+.z3d-action-stage:not([data-zwc-3d-unlocked="1"]) ~ .zct-inline-3d-bar,
+.zwc-stage-host-locked .zct-inline-3d-bar,
+.z3d-action-stage.zwc-3d-locked ~ .zct-viewport-live-pill,
+.z3d-action-stage:not([data-zwc-3d-unlocked="1"]) ~ .zct-viewport-live-pill,
+.zwc-stage-host-locked .zct-viewport-live-pill,
+.zct-roulette-salon:has(.zwc-3d-locked) .zct-table-head .zct-inline-3d-inspect,
+.zct-roulette-salon:has(.z3d-action-stage:not([data-zwc-3d-unlocked="1"])) .zct-table-head .zct-inline-3d-inspect,
+.zct-table-card:has(.zwc-3d-locked) .zct-table-head .zct-inline-3d-inspect,
+.zct-table-card:has(.z3d-action-stage:not([data-zwc-3d-unlocked="1"])) .zct-table-head .zct-inline-3d-inspect {
+  display: none !important;
 }
 
 .zct-inline-3d-inspect {

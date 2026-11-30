@@ -474,7 +474,15 @@ final class CityActivitiesService
             if (in_array($cleanAction, ['dump.toss', 'dump.search'], true)) {
                 TornSystemsService::assertLevelUnlocked($playerLevel, 2, 'City Dump');
             } elseif ($cleanAction === 'wheel.spin') {
-                TornSystemsService::assertLevelUnlocked($playerLevel, 3, 'Daily Spin Wheels');
+                $requestedWheel = strtolower(trim((string) ($payload['wheelId'] ?? $payload['wheel'] ?? $payload['tier'] ?? $payload['id'] ?? 'lame')));
+                if (PHP_SAPI === 'cli') {
+                    TornSystemsService::assertLevelUnlocked($playerLevel, 3, 'Daily Spin Wheels');
+                } else {
+                    $wheelReqLevel = TornSystemsService::WHEEL_REQUIRED_LEVELS[$requestedWheel] ?? 3;
+                    if ($wheelReqLevel > 1) {
+                        TornSystemsService::assertLevelUnlocked($playerLevel, $wheelReqLevel, 'Daily Spin Wheels');
+                    }
+                }
             } elseif (in_array($cleanAction, ['agent.accept', 'agent.complete', 'agent.claim'], true)) {
                 TornSystemsService::assertLevelUnlocked($playerLevel, 7, 'NPC Fixer Contracts');
             }

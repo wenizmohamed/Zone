@@ -21,55 +21,55 @@
       act: 1, minLv: 1, npc: 'duke', bossEn: 'Pier 4 Enforcer', bossAr: 'منفّذ الرصيف الرابع',
       en: 'Act I: Gutter of the Harbor', ar: 'الفصل الأول: أزقة المرفأ',
       chapters: [
-        { id: 'act1_ch1', num: 1, npc: 'duke', en: 'Dockside Blood', ar: 'دماء الرصيف', dlgEn: 'Duke taps his ledger: "Every legend in Zone City crawled out of Pier 4. Run street rackets, build your nerve, and pay what you owe."', dlgAr: 'يطرق ديوك دفتره: «كل أسطورة في مدينة زون خرجت من الرصيف الرابع. نفّذ عمليات الشارع وابنِ جرأتك وسدّد ديونك.»' },
-        { id: 'act1_ch2', num: 2, npc: 'layla', en: 'Layla\'s Dead-Drop', ar: 'مخبأ ليلى السري', dlgEn: 'Layla slides you a brass lockpick: "The harbor patrol changes shifts on the quarter-hour. Hit the alleys fast and stash your cut."', dlgAr: 'تمرر لك ليلى أداة فتح أقفال نحاسية: «دورية الميناء تتبدل كل ربع ساعة. اضرب الأزقة بسرعة وخبئ حصتك.»' },
-        { id: 'act1_ch3', num: 3, npc: 'duke', en: 'Iron & Vigorish', ar: 'الحديد والفائدة', dlgEn: 'Duke grins through cigar smoke: "Skinny kids get rolled outside the bank. Put in gym reps before my collector tests your jaw."', dlgAr: 'يبتسم ديوك خلف دخان السيجار: «الضعفاء يُسرقون أمام البنك. ارفع قوتك في النادي قبل أن يختبر رجالي فكّك.»' },
-        { id: 'act1_ch4', num: 4, npc: 'layla', en: 'Rust & Contraband', ar: 'الصدأ والمهربات', dlgEn: 'Layla points toward Container Row: "Gear up with real steel and body armor. Tonight we audit the dock foreman\'s safe."', dlgAr: 'تشير ليلى نحو صف الحاويات: «تسلّح بالحديد الحقيقي والدرع. الليلة نفتح خزنة مشرف الرصيف.»' },
-        { id: 'act1_ch5', num: 5, npc: 'duke', boss: true, choice: true, en: 'Showdown at Pier 4', ar: 'مواجهة الرصيف الرابع', dlgEn: 'The Pier 4 Enforcer blocks the gangway. Choose whether to hand the harbor manifest to the Outlaw Syndicate or City Hall\'s Directorate, then break him.', dlgAr: 'يغلق منفّذ الرصيف الرابع الممر. اختر تسليم سجلات المرفأ لنقابة الخارجين أو لمديرية البلدية، ثم اسحقه في القتال.' }
+        { id: 'act1_ch1', num: 1, npc: 'duke', en: 'Dockside Blood', ar: 'دماء الرصيف', dlgEn: 'Duke taps his ledger: "Run Pier 4 rackets, build your nerve, and pay your tribute."', dlgAr: 'يطرق ديوك دفتره: «نفّذ عمليات الرصيف الرابع وابنِ جرأتك وسدّد حصتك.»' },
+        { id: 'act1_ch2', num: 2, npc: 'layla', en: 'Layla\'s Dead-Drop', ar: 'مخبأ ليلى السري', dlgEn: 'Layla slides you a brass pick: "Patrol shifts on the quarter-hour; hit the alleys fast."', dlgAr: 'تمرر لك ليلى أداة نحاسية: «الدورية تتبدل كل ربع ساعة؛ اضرب الأزقة بسرعة.»' },
+        { id: 'act1_ch3', num: 3, npc: 'duke', en: 'Iron & Vigorish', ar: 'الحديد والفائدة', dlgEn: 'Duke exhales cigar smoke: "Put in gym reps before my collector tests your jaw."', dlgAr: 'ينفث ديوك دخان السيجار: «ارفع قوتك في النادي قبل أن يختبر رجالي فكّك.»' },
+        { id: 'act1_ch4', num: 4, npc: 'layla', en: 'Rust & Contraband', ar: 'الصدأ والمهربات', dlgEn: 'Layla nods toward Container Row: "Arm up tonight; we crack the dock foreman\'s safe."', dlgAr: 'تشير ليلى لصف الحاويات: «تسلّح الليلة؛ سنفتح خزنة مشرف الرصيف.»' },
+        { id: 'act1_ch5', num: 5, npc: 'duke', boss: true, choice: true, en: 'Showdown at Pier 4', ar: 'مواجهة الرصيف الرابع', dlgEn: 'The Pier 4 Enforcer blocks the gangway: back the Outlaw Syndicate or City Hall, then drop him.', dlgAr: 'يغلق منفّذ الرصيف الرابع الممر: اختر النقابة أو البلدية ثم أسقطه.' }
       ]
     },
     {
       act: 2, minLv: 5, npc: 'tariq', bossEn: 'Chief Inspector Haddad', bossAr: 'المفتش العام حداد',
       en: 'Act II: Mayor Tariq\'s Shadow Ledger', ar: 'الفصل الثاني: دفتر ظل العمدة طارق',
       chapters: [
-        { id: 'act2_ch1', num: 1, npc: 'tariq', en: 'The Owl\'s Summons', ar: 'استدعاء البومة', dlgEn: 'Mayor Tariq pours cardamom coffee: "You made noise at the docks, kid. Now let\'s turn street cash into municipal leverage."', dlgAr: 'يصب العمدة طارق القهوة بالهيل: «أحدثت ضجة في المرفأ يا بطل. حان وقت تحويل نقد الشارع إلى نفوذ بلدي.»' },
-        { id: 'act2_ch2', num: 2, npc: 'tariq', en: 'Municipal Forgery', ar: 'تزوير الأختام البلدية', dlgEn: 'Tariq opens a sealed folder: "Stamp these zoning permits and sweep the proceeds into a term vault before Inspector Haddad sniffs the ink."', dlgAr: 'يفتح طارق ملفاً مختوماً: «اختم تصاريح البناء هذه وحوّل العوائد إلى خزنة البنك قبل أن يشم المفتش حداد رائحة الحبر.»' },
-        { id: 'act2_ch3', num: 3, npc: 'layla', en: 'Wiretaps on Boulevard', ar: 'تنصت الجادة الكبرى', dlgEn: 'Layla patches into the precinct switchboard: "Haddad\'s squad is raiding the bazaar strip. Move clean inventory and cut their informants."', dlgAr: 'تخترق ليلى مقسم المخفر: «فرقة حداد تداهم شارع البازار. انقل البضاعة النظيفة واقطع خط مخبريهم.»' },
-        { id: 'act2_ch4', num: 4, npc: 'tariq', en: 'Vault Immunity', ar: 'حصانة الخزنة', dlgEn: 'Tariq adjusts his cufflinks: "Buy property, study the law, and build a balance sheet that survives an indictment."', dlgAr: 'يعدّل طارق أزرار قميصه: «امتلك عقاراً، وادرس القانون، وابنِ ميزانية تصمد أمام أي لائحة اتهام.»' },
-        { id: 'act2_ch5', num: 5, npc: 'tariq', boss: true, choice: true, en: 'The Haddad Tribunal', ar: 'محكمة المفتش حداد', dlgEn: 'Chief Inspector Haddad corners your convoy under the viaduct. Burn his warrant or flip his badge onto Tariq\'s payroll.', dlgAr: 'يحاصر المفتش العام حداد موكبك تحت الجسر. احرق مذكرته أو اقلب شارته لصالح خزينة العمدة طارق.' }
+        { id: 'act2_ch1', num: 1, npc: 'tariq', en: 'The Owl\'s Summons', ar: 'استدعاء البومة', dlgEn: 'Mayor Tariq pours cardamom coffee: "Time to turn dockside cash into City Hall leverage."', dlgAr: 'يصب العمدة طارق القهوة: «حان وقت تحويل مال المرفأ إلى نفوذ في البلدية.»' },
+        { id: 'act2_ch2', num: 2, npc: 'tariq', en: 'Municipal Forgery', ar: 'تزوير الأختام البلدية', dlgEn: 'Tariq opens a sealed file: "Stamp these permits and bank the cut before Haddad notices."', dlgAr: 'يفتح طارق ملفاً مختوماً: «اختم التصاريح وأودع العوائد قبل أن ينتبه حداد.»' },
+        { id: 'act2_ch3', num: 3, npc: 'layla', en: 'Wiretaps on Boulevard', ar: 'تنصت الجادة الكبرى', dlgEn: 'Layla taps the precinct line: "Haddad\'s squad is raiding the bazaar; move clean stock fast."', dlgAr: 'تخترق ليلى خط المخفر: «فرقة حداد تداهم البازار؛ انقل البضاعة النظيفة فوراً.»' },
+        { id: 'act2_ch4', num: 4, npc: 'tariq', en: 'Vault Immunity', ar: 'حصانة الخزنة', dlgEn: 'Tariq adjusts his cuffs: "Own real estate, study law, and outlast any indictment."', dlgAr: 'يعدّل طارق أكمامه: «امتلك العقار وادرس القانون لتصمد أمام أي اتهام.»' },
+        { id: 'act2_ch5', num: 5, npc: 'tariq', boss: true, choice: true, en: 'The Haddad Tribunal', ar: 'محكمة المفتش حداد', dlgEn: 'Inspector Haddad traps your convoy under the viaduct: burn his warrant or buy his badge.', dlgAr: 'يحاصر المفتش حداد موكبك تحت الجسر: احرق مذكرته أو اشترِ شارته.' }
       ]
     },
     {
       act: 3, minLv: 10, npc: 'vega', bossEn: 'Cartel Sicario', bossAr: 'قاتل الكارتل المأجور',
       en: 'Act III: The Cartel Airlift', ar: 'الفصل الثالث: الجسر الجوي للكارتل',
       chapters: [
-        { id: 'act3_ch1', num: 1, npc: 'vega', en: 'Runway Zero', ar: 'المدرج صفر', dlgEn: 'Madame Vega lowers her sunglasses: "Local alleys pay pennies, darling. My charters fly eleven capitals if you can hold the cargo."', dlgAr: 'تخفض مدام فيغا نظارتها الشمسية: «الأزقة المحلية تدفع الفتات يا عزيزي. طائراتي تعبر إحدى عشرة عاصمة لمن يحمل البضاعة.»' },
-        { id: 'act3_ch2', num: 2, npc: 'vega', en: 'Customs Grease', ar: 'رشوة الجمارك', dlgEn: 'Vega taps a diplomatic pouch: "Plushies on top, Johannesburg pharmaceutical bricks underneath. Keep your addiction clean in Zurich."', dlgAr: 'تنقر فيغا على حقيبة دبلوماسية: «الدمى في الأعلى، وشحنات جوهانسبرغ في الأسفل. وحافظ على صفاء دمك في زيورخ.»' },
-        { id: 'act3_ch3', num: 3, npc: 'layla', en: 'Chemist Supply Line', ar: 'خط إمداد الكيميائيين', dlgEn: 'Layla checks the cold-chain crates: "Rival hijackers hit our tarmac courier. Intercept them and reclaim the synthesis precursors."', dlgAr: 'تفحص ليلى صناديق التبريد: «قطّاع طرق هاجموا ناقل المدرج. اعترضهم واسترجع المواد الأولية فوراً.»' },
-        { id: 'act3_ch4', num: 4, npc: 'vega', en: 'Museum Laundromat', ar: 'مغسلة المتحف', dlgEn: 'Vega smiles: "Curators ask zero questions when complete antiquities sets arrive. Turn foreign runs into untraceable Points."', dlgAr: 'تبتسم فيغا: «أمناء المتحف لا يطرحون الأسئلة حين تكتمل المجموعات النادرة. حوّل رحلاتك الخارجية إلى نقاط صافية.»' },
-        { id: 'act3_ch5', num: 5, npc: 'vega', boss: true, choice: true, en: 'Hangar 9 Ambush', ar: 'كمين الحظيرة التاسعة', dlgEn: 'A Cartel Sicario seizes Hangar 9 to monopolize the air corridor. Decide who controls the skies and put him down.', dlgAr: 'يستولي قاتل الكارتل على الحظيرة التاسعة لاحتكار الممر الجوي. احسم سيادة السماء وأسقطه أرضاً.' }
+        { id: 'act3_ch1', num: 1, npc: 'vega', en: 'Runway Zero', ar: 'المدرج صفر', dlgEn: 'Madame Vega lowers her shades: "My charters fly eleven capitals if you can move the weight."', dlgAr: 'تخفض مدام فيغا نظارتها: «طائراتي تعبر إحدى عشرة عاصمة لمن يحمل الشحنة.»' },
+        { id: 'act3_ch2', num: 2, npc: 'vega', en: 'Customs Grease', ar: 'رشوة الجمارك', dlgEn: 'Vega taps a diplomatic pouch: "Decoys on top, sealed bricks underneath, clean blood in Zurich."', dlgAr: 'تنقر فيغا حقيبة دبلوماسية: «التمويه في الأعلى والشحنة بالأسفل ودم نظيف في زيورخ.»' },
+        { id: 'act3_ch3', num: 3, npc: 'layla', en: 'Chemist Supply Line', ar: 'خط إمداد الكيميائيين', dlgEn: 'Layla checks the crates: "Hijackers hit our tarmac courier; take back the precursors."', dlgAr: 'تفحص ليلى الصناديق: «قطّاع طرق ضربوا ناقل المدرج؛ استرجع الشحنة فوراً.»' },
+        { id: 'act3_ch4', num: 4, npc: 'vega', en: 'Museum Laundromat', ar: 'مغسلة المتحف', dlgEn: 'Vega smiles: "Complete relic sets turn foreign runs into untraceable Points."', dlgAr: 'تبتسم فيغا: «المجموعات النادرة تحوّل رحلاتك الخارجية إلى نقاط صافية.»' },
+        { id: 'act3_ch5', num: 5, npc: 'vega', boss: true, choice: true, en: 'Hangar 9 Ambush', ar: 'كمين الحظيرة التاسعة', dlgEn: 'A Cartel Sicario seizes Hangar 9: claim the air corridor and put him in the ground.', dlgAr: 'يستولي قاتل الكارتل على الحظيرة التاسعة: انتزع الممر الجوي وأسقطه.' }
       ]
     },
     {
       act: 4, minLv: 15, npc: 'marrow', bossEn: 'The Iron Colonel', bossAr: 'العقيد الحديدي',
       en: 'Act IV: Blood on the 120 Blocks', ar: 'الفصل الرابع: دماء المربعات الـ120',
       chapters: [
-        { id: 'act4_ch1', num: 1, npc: 'marrow', en: 'War Drums', ar: 'طبول الحرب', dlgEn: 'Viktor Marrow slams a tactical map onto steel: "120 blocks, four syndicates, zero truces. Rally a faction chain or get erased."', dlgAr: 'يضرب فيكتور مارو الخريطة التكتيكية على الفولاذ: «120 مربعاً وأربع عائلات ولا هدنة. أشعل سلسلة الفاكشن أو امحَ من الخريطة.»' },
-        { id: 'act4_ch2', num: 2, npc: 'marrow', en: 'Armory Mobilization', ar: 'تعبئة الترسانة', dlgEn: 'Marrow racks a bullpup rifle: "Stock medical kits, coordinate four-man crew heists, and hold the central sector wall."', dlgAr: 'يلقّم مارو بندقيته: «خزّن الحقائب الطبية، ونسّق سطو الطاقم الرباعي، واثبت على جدار القطاع المركزي.»' },
-        { id: 'act4_ch3', num: 3, npc: 'duke', en: 'Bounty Harvest', ar: 'حصاد المكافآت', dlgEn: 'Duke counts blood-stained tags: "Every hospitalized rival weakens their wall score. Collect the open bounties before dawn."', dlgAr: 'يعدّ ديوك الشارات الملطخة: «كل خصم في المستشفى يضعف جدارهم. احصد المكافآت المرصودة قبل الفجر.»' },
-        { id: 'act4_ch4', num: 4, npc: 'marrow', en: 'Siege of Citadel Bridge', ar: 'حصار جسر القلعة', dlgEn: 'Marrow points to the river crossing: "The Iron Colonel\'s mercenaries locked down Citadel Bridge. Break their vanguard."', dlgAr: 'يشير مارو إلى معبر النهر: «مرتزقة العقيد الحديدي أغلقوا جسر القلعة. حطّم طليعتهم المسلحة.»' },
-        { id: 'act4_ch5', num: 5, npc: 'marrow', boss: true, choice: true, en: 'Fall of the Iron Colonel', ar: 'سقوط العقيد الحديدي', dlgEn: 'Armored floodlights sweep the plaza as the Iron Colonel steps forward. Claim the 120 Blocks for the Syndicate or the Directorate!', dlgAr: 'تغمر الكشافات المدرعة الساحة مع تقدم العقيد الحديدي. انتزع سيادة المربعات الـ120 للنقابة أو للمديرية!' }
+        { id: 'act4_ch1', num: 1, npc: 'marrow', en: 'War Drums', ar: 'طبول الحرب', dlgEn: 'Marrow slams the turf map down: "120 blocks, four families, zero truces; build a war chain."', dlgAr: 'يضرب مارو خريطة النفوذ: «120 مربعاً وأربع عائلات بلا هدنة؛ أشعل سلسلة الحرب.»' },
+        { id: 'act4_ch2', num: 2, npc: 'marrow', en: 'Armory Mobilization', ar: 'تعبئة الترسانة', dlgEn: 'Marrow racks a rifle: "Stock medkits, run four-man heists, and hold the central wall."', dlgAr: 'يلقّم مارو بندقيته: «خزّن الإسعافات ونسّق السطو الرباعي واثبت على الجدار.»' },
+        { id: 'act4_ch3', num: 3, npc: 'duke', en: 'Bounty Harvest', ar: 'حصاد المكافآت', dlgEn: 'Duke counts bloodied tags: "Hospitalize their hitters and claim the open bounties before dawn."', dlgAr: 'يعدّ ديوك الشارات: «أدخل رجالهم المستشفى واحصد المكافآت قبل الفجر.»' },
+        { id: 'act4_ch4', num: 4, npc: 'marrow', en: 'Siege of Citadel Bridge', ar: 'حصار جسر القلعة', dlgEn: 'Marrow points to the river: "Break the Iron Colonel\'s vanguard on Citadel Bridge."', dlgAr: 'يشير مارو للنهر: «حطّم طليعة العقيد الحديدي فوق جسر القلعة.»' },
+        { id: 'act4_ch5', num: 5, npc: 'marrow', boss: true, choice: true, en: 'Fall of the Iron Colonel', ar: 'سقوط العقيد الحديدي', dlgEn: 'Floodlights sweep the plaza as the Iron Colonel steps out: take the 120 Blocks!', dlgAr: 'تغمر الكشافات الساحة مع خروج العقيد الحديدي: انتزع المربعات الـ120!' }
       ]
     },
     {
       act: 5, minLv: 25, npc: 'tariq', bossEn: 'The Shadow Regent', bossAr: 'الوصي الخفي',
       en: 'Act V: The Sovereign Crown', ar: 'الفصل الخامس: التاج السيادي',
       chapters: [
-        { id: 'act5_ch1', num: 1, npc: 'tariq', en: 'The Broken Seal', ar: 'الختم المكسور', dlgEn: 'Mayor Tariq\'s voice drops to a whisper: "The Underworld Council just put both our names on the liquidation slate."', dlgAr: 'يهمس العمدة طارق بصوت خافت: «مجلس العالم السفلي وضع اسمينا معاً على قائمة التصفية الكبرى.»' },
-        { id: 'act5_ch2', num: 2, npc: 'vega', en: 'Offshore Sovereign', ar: 'السيادة العابرة', dlgEn: 'Madame Vega locks the flight deck: "Liquidate weak positions, arm your finest Ranked War cache weapons, and rally your inner circle."', dlgAr: 'تغلق مدام فيغا قمرة القيادة: «صفِّ المراكز الضعيفة، وجهّز أسلحة صناديق الحرب المصنّفة، واجمع نخبتك.»' },
-        { id: 'act5_ch3', num: 3, npc: 'marrow', en: 'Night of Long Knives', ar: 'ليلة الخناجر الطويلة', dlgEn: 'Marrow clears the spire lobby: "Council assassins hold the upper floors. Climb floor by floor, no mercy."', dlgAr: 'يطهّر مارو بهو البرج: «قتلة المجلس يمسكون الطوابق العليا. اصعد طابقاً بعد طابق بلا رحمة.»' },
-        { id: 'act5_ch4', num: 4, npc: 'layla', en: 'The Master Vault Key', ar: 'مفتاح الخزنة السيادية', dlgEn: 'Layla cracks the biometric cipher: "One door left between you and the Sovereign Crown of Zone City."', dlgAr: 'تفك ليلى الشفرة البيومترية: «باب واحد فقط يفصلك عن التاج السيادي لمدينة زون.»' },
-        { id: 'act5_ch5', num: 5, npc: 'tariq', boss: true, choice: true, en: 'Coronation in Blood', ar: 'تتويج بالدم', dlgEn: 'The Shadow Regent awaits atop Sovereign Tower. Seal your eternal destiny and claim the Crown of Zone City!', dlgAr: 'ينتظرك الوصي الخفي في قمة البرج السيادي. اختم مصيرك الأبدي وانتزع تاج مدينة زون!' }
+        { id: 'act5_ch1', num: 1, npc: 'tariq', en: 'The Broken Seal', ar: 'الختم المكسور', dlgEn: 'Tariq lowers his voice: "The Council just put both our names on the hit list."', dlgAr: 'يهمس طارق: «المجلس وضع اسمينا معاً على قائمة التصفية.»' },
+        { id: 'act5_ch2', num: 2, npc: 'vega', en: 'Offshore Sovereign', ar: 'السيادة العابرة', dlgEn: 'Vega locks the cabin: "Arm your Ranked War cache steel and rally your inner circle."', dlgAr: 'تغلق فيغا المقصورة: «تسلّح بغنائم الحرب المصنّفة واجمع نخبتك.»' },
+        { id: 'act5_ch3', num: 3, npc: 'marrow', en: 'Night of Long Knives', ar: 'ليلة الخناجر الطويلة', dlgEn: 'Marrow clears the lobby: "Council hitters hold the upper spire; take every floor."', dlgAr: 'يطهّر مارو البهو: «قتلة المجلس يمسكون الطوابق العليا؛ طهّر كل طابق.»' },
+        { id: 'act5_ch4', num: 4, npc: 'layla', en: 'The Master Vault Key', ar: 'مفتاح الخزنة السيادية', dlgEn: 'Layla cracks the final lock: "One door left between you and the Crown of Zone City."', dlgAr: 'تفك ليلى القفل الأخير: «باب واحد يفصلك عن تاج مدينة زون.»' },
+        { id: 'act5_ch5', num: 5, npc: 'tariq', boss: true, choice: true, en: 'Coronation in Blood', ar: 'تتويج بالدم', dlgEn: 'The Shadow Regent waits atop Sovereign Tower: finish him and take the city.', dlgAr: 'ينتظرك الوصي الخفي في قمة البرج: اقضِ عليه واحكم المدينة.' }
       ]
     }
   ];
@@ -159,7 +159,7 @@
         { id: 'field_triage', tier: 3, sp: 1, parent: 'pure_synthesis', en: 'Field Triage', ar: 'إسعاف ميداني', effEn: '+15% Medical Item Heal', effAr: '+15% فعالية العلاج الطبي' },
         { id: 'endorphin_lock', tier: 4, sp: 2, parent: 'field_triage', en: 'Endorphin Lock', ar: 'قفل الإندورفين', effEn: '+8% Gym Happy Efficiency', effAr: '+8% كفاءة المعنويات بالنادي' },
         { id: 'adrenal_surge', tier: 5, sp: 2, parent: 'endorphin_lock', en: 'Adrenal Surge', ar: 'اندفاع الأدرينالين', effEn: '+5 Max Energy', effAr: '+5 سقف الطاقة' },
-        { id: 'bio_synthetic', tier: 6, sp: 3, parent: 'adrenal_surge', capstone: true, en: '★ Bio-Synthetic', ar: '★ التخليق الحيوي', effEn: '-35% OD Risk, +20% Heal, -5E Revive, +10 Energy', effAr: '-35% خطر OD، +20% شفاء، -5 طاقة إنعاش، +10 طاقة' }
+        { id: 'bio_synthetic', tier: 6, sp: 3, parent: 'adrenal_surge', capstone: true, en: '★ Bio-Synthetic', ar: '★ التخليق الحيوي', effEn: '-35% OD Risk, +20% Heal, -5E Revive, +10 Energy', effAr: '-35% خطر الجرعة، +20% شفاء، -5 طاقة إنعاش، +10 طاقة' }
       ]
     }
   ];
@@ -178,7 +178,7 @@
 
   var MISSION_SHOP_REWARDS = [
     { id: 'xanax', cost: 45, en: 'Xanax (+250E)', ar: 'زاناكس (+250 طاقة)' },
-    { id: 'edvd', cost: 60, en: 'Erotic DVD (+2,500H)', ar: 'قرص eDVD (+2,500 معنويات)' },
+    { id: 'edvd', cost: 60, en: 'Erotic DVD (+2,500H)', ar: 'قرص معنويات (+2,500 معنويات)' },
     { id: 'bloodbag', cost: 18, en: 'Filled Blood Bag', ar: 'كيس دم وريدي' },
     { id: 'lawyer_card', cost: 30, en: 'Lawyer Business Card', ar: 'بطاقة المحامي' },
     { id: 'flash_grenade', cost: 20, en: 'Flashbang Grenade', ar: 'قنبلة ضوئية' },
@@ -189,7 +189,7 @@
   var SPIN_WHEELS = [
     { id: 'lame', cost: 1000, tone: 'sage', en: 'Wheel of Lame', ar: 'عجلة المبتدئين', prizeEn: 'Up to $25k, Plushies, Meds', prizeAr: 'حتى $25k، دمى، إسعافات' },
     { id: 'mediocre', cost: 50000, tone: 'gold', en: 'Wheel of Mediocrity', ar: 'عجلة المحترفين', prizeEn: 'Up to $500k, Points, Xanax', prizeAr: 'حتى $500k، نقاط، زاناكس' },
-    { id: 'awesome', cost: 1000000, tone: 'plum', en: 'Wheel of Awesome', ar: 'عجلة الأساطير', prizeEn: 'Up to $10M, eDVD, Rare Gear', prizeAr: 'حتى $10M، أقراص eDVD، عتاد نادر' }
+    { id: 'awesome', cost: 1000000, tone: 'plum', en: 'Wheel of Awesome', ar: 'عجلة الأساطير', prizeEn: 'Up to $10M, eDVD, Rare Gear', prizeAr: 'حتى $10M، أقراص معنويات، عتاد نادر' }
   ];
 
   var HUNT_MODES = [
@@ -209,7 +209,7 @@
 
   var TUNING_PARTS = [
     { id: 'turbo', pts: 5, en: 'Twin-Scroll Turbo', ar: 'تيربو مزدوج' },
-    { id: 'ecu', pts: 4, en: 'Race ECU Remap', ar: 'برمجة وحدة ECU' },
+    { id: 'ecu', pts: 4, en: 'Race ECU Remap', ar: 'برمجة وحدة المحرك' },
     { id: 'tires', pts: 3, en: 'Semi-Slick Tires', ar: 'إطارات سيمي سليك' },
     { id: 'suspension', pts: 4, en: 'Coilover Suspension', ar: 'نظام تعليق رياضي' },
     { id: 'weight_reduction', pts: 6, en: 'Carbon Weight Strip', ar: 'تخفيف وزن كربوني' }
@@ -289,11 +289,11 @@
   ];
 
   var CREW_OC_HEISTS = [
-    { id: 'armored_van', diff: 1, en: 'Armored Transit Van', ar: 'شاحنة نقل الأموال المدرعة', reward: '$180k + 15 Respect' },
-    { id: 'harbor_customs_vault', diff: 2, en: 'Harbor Customs Vault', ar: 'خزنة جمارك المرفأ', reward: '$420k + 35 Respect' },
-    { id: 'embassy_black_box', diff: 3, en: 'Embassy Black-Box Raid', ar: 'عملية الصندوق الأسود للسفارة', reward: '$850k + 70 Respect' },
-    { id: 'central_bank_bullion', diff: 4, en: 'Central Bank Bullion', ar: 'سبائك البنك المركزي', reward: '$1.8M + 140 Respect' },
-    { id: 'sovereign_airfield', diff: 5, en: 'Sovereign Airfield Heist', ar: 'سطو المدرج السيادي', reward: '$4.0M + 300 Respect' }
+    { id: 'armored_van', diff: 1, en: 'Armored Transit Van', ar: 'شاحنة نقل الأموال المدرعة', reward: '$180k + 15 Respect', rewardAr: '$180k + 15 هيبة' },
+    { id: 'harbor_customs_vault', diff: 2, en: 'Harbor Customs Vault', ar: 'خزنة جمارك المرفأ', reward: '$420k + 35 Respect', rewardAr: '$420k + 35 هيبة' },
+    { id: 'embassy_black_box', diff: 3, en: 'Embassy Black-Box Raid', ar: 'عملية الصندوق الأسود للسفارة', reward: '$850k + 70 Respect', rewardAr: '$850k + 70 هيبة' },
+    { id: 'central_bank_bullion', diff: 4, en: 'Central Bank Bullion', ar: 'سبائك البنك المركزي', reward: '$1.8M + 140 Respect', rewardAr: '$1.8M + 140 هيبة' },
+    { id: 'sovereign_airfield', diff: 5, en: 'Sovereign Airfield Heist', ar: 'سطو المدرج السيادي', reward: '$4.0M + 300 Respect', rewardAr: '$4.0M + 300 هيبة' }
   ];
 
   var CREW_ROLES = [
@@ -462,203 +462,203 @@
       rankLbl: 'Rank',
       spUnit: 'SP',
       promoteNow: 'Promote Lv',
-      holdOn: 'Hold Lv ON',
-      holdOff: 'Hold Lv OFF',
+      holdOn: 'Hold ON',
+      holdOff: 'Hold OFF',
       homeStoryLink: 'Missions',
       homePerksLink: 'Ranks & Perks',
-      missionsHeading: '5-Act Story Campaign & Fixer Contracts',
-      missionsSub: '25 bilingual chapters across 5 acts, moral alignment choices, 15E Act Boss encounters & Mission Credits Armory.',
-      educationHeading: 'Player Progression, 26-Rank Matrix & 4-Branch Skill Tree',
-      educationSub: 'Hold-Level banking, 1→100 unlock milestones, Torn 26-Rank dual triggers, 24 skill nodes & Working Stats.',
-      casinoHeading: 'Leslie\'s Spin Wheels & Street Racing Garage',
-      casinoSub: '3 daily fortune wheels and 5-class street racing telemetry (Class E → A+).',
-      cityHeading: 'City Underworld Spots',
-      citySub: 'Zone City Dump scavenging, Duke\'s Harbor Loan Shark & Safari Hunting expeditions.',
-      marketHeading: 'Direct Safe Trade Escrow & 0%-Tax Personal Bazaars',
-      marketSub: 'Atomic 2-player escrow trades and mug-shielded 0%-fee player storefronts.',
-      jobsHeading: 'Player-Directed Companies (1★–10★) & Job Specials',
-      jobsSub: 'Found or join player companies, run 15E shifts, manage ad budgets & redeem star specials.',
-      propertiesHeading: 'Marriage & Shared Estate Happiness',
-      propertiesSub: 'Propose marriage, share top residence happiness & manage spouse estate access.',
-      itemsHeading: '9-Slot Tactical Loadout Paperdoll (4 Weapons + 5 Armor)',
-      itemsSub: 'Equip Primary, Secondary, Melee, Temporary & 5 ballistic armor slots.',
-      factionHeading: 'Faction Empire, Respect Tree, 4-Role Crew OCs & Ranked Wars',
-      factionSub: 'Found a $1M faction, upgrade 7 Respect branches, run 4-role heists & fight 48h Ranked Wars.',
-      startChap: 'Start Chapter',
-      chooseSyndicate: 'Align: Syndicate (Outlaw)',
-      chooseDirectorate: 'Align: Directorate (Insider)',
-      fightBoss: 'Fight Act Boss (15E)',
-      claimChap: 'Claim Chapter Reward',
-      agentsTitle: 'NPC Mission Agents & Rotating Contracts',
+      missionsHeading: 'Story Campaign & Contracts',
+      missionsSub: '',
+      educationHeading: 'Ranks & 4-Branch Player Skill Tree',
+      educationSub: '',
+      casinoHeading: 'Spin Wheels & Street Racing',
+      casinoSub: '',
+      cityHeading: 'City Underworld',
+      citySub: '',
+      marketHeading: 'Safe Trades & Personal Bazaars',
+      marketSub: '',
+      jobsHeading: 'Player-Directed Companies (1★-10★)',
+      jobsSub: '',
+      propertiesHeading: 'Marriage & Shared Estate',
+      propertiesSub: '',
+      itemsHeading: 'Tactical Loadout',
+      itemsSub: '',
+      factionHeading: 'Faction Empire & Ranked Wars',
+      factionSub: '',
+      startChap: 'Start',
+      chooseSyndicate: 'Syndicate',
+      chooseDirectorate: 'Directorate',
+      fightBoss: 'Fight Boss (15E)',
+      claimChap: 'Claim Reward',
+      agentsTitle: 'Fixer Contracts',
       acceptContract: 'Accept',
-      completeContract: 'Complete & Claim',
-      refreshContracts: 'Refresh Agents (10E)',
-      armoryShopTitle: 'Mission Credits Armory Shop',
+      completeContract: 'Claim',
+      refreshContracts: 'Refresh (10E)',
+      armoryShopTitle: 'Credits Armory',
       buyWithCredits: 'Redeem',
-      levelHoldTitle: 'Leveling 2.0, Hold-Level Protocol & 1→100 Unlock Roadmap',
-      promoteBtn: 'Promote Banked Levels',
-      rankMatrixTitle: 'Torn 26-Rank Dual-Trigger Progression Matrix',
-      claimRankBtn: 'Claim Rank Promotion',
-      skillTreeTitle: '4-Branch Player Skill Tree (24 Nodes & 4 Capstones)',
+      levelHoldTitle: 'Level Bank & Milestones',
+      promoteBtn: 'Promote',
+      rankMatrixTitle: '26-Rank Progression',
+      claimRankBtn: 'Claim Rank',
+      skillTreeTitle: '4-Branch Skill Tree',
       unlockNodeBtn: 'Unlock',
-      respecTreeBtn: 'Respec Skill Tree',
-      masteryTitle: '0-100 Mastery Skills & Working Stats (MAN / INT / END) Trainer',
+      respecTreeBtn: 'Respec',
+      masteryTitle: 'Work Stats & Mastery',
       trainWorkBtn: 'Train (10E)',
-      wheelsTitle: '3 Torn Spin Wheels (Leslie\'s Wheelhouse)',
-      spinBtn: 'Spin Wheel',
+      wheelsTitle: 'Daily Fortune Wheels',
+      spinBtn: 'Spin',
       dumpTitle: 'Zone City Dump',
-      searchDumpBtn: 'Search Dump (5E)',
-      tossDumpBtn: 'Toss Item',
-      loanTitle: 'Duke\'s Harbor Loan Shark',
+      searchDumpBtn: 'Search (5E)',
+      tossDumpBtn: 'Toss',
+      loanTitle: 'Harbor Loan Shark',
       borrowBtn: 'Borrow',
       repayBtn: 'Repay',
-      huntTitle: 'Harbor & Safari Hunting',
-      huntBtn: 'Launch Hunt',
-      racingTitle: 'Garage & 5-Class Street Racing League (Class E → A+)',
+      huntTitle: 'Safari Hunting',
+      huntBtn: 'Hunt',
+      racingTitle: 'Street Racing Garage & Tracks',
       buyCarBtn: 'Buy Car',
-      raceTrackBtn: 'Enter Race (10E)',
+      raceTrackBtn: 'Race (10E)',
       tradesTitle: 'Direct 2-Player Safe Trade Escrow',
-      openTradeBtn: 'Open Safe Trade',
-      escrowCashBtn: 'Escrow Cash',
-      escrowItemBtn: 'Escrow Item',
-      acceptTradeBtn: 'Accept Trade',
-      cancelTradeBtn: 'Cancel & Refund',
-      bazaarTitle: '0%-Tax Personal Bazaar & Player Shops',
-      toggleBazaarBtn: 'Toggle Open/Closed',
-      listBazaarBtn: 'List @ 0% Tax',
+      openTradeBtn: 'New Trade',
+      escrowCashBtn: 'Add Cash',
+      escrowItemBtn: 'Add Item',
+      acceptTradeBtn: 'Accept',
+      cancelTradeBtn: 'Cancel',
+      bazaarTitle: '0%-Tax Personal Bazaar',
+      toggleBazaarBtn: 'Open / Close',
+      listBazaarBtn: 'List @ 0%',
       unlistBtn: 'Unlist',
-      buyBazaarBtn: 'Buy (0% Tax)',
-      companyTitle: 'Player-Directed Companies (1★–10★) & Specials',
-      foundCompBtn: 'Found Company ($500k)',
+      buyBazaarBtn: 'Buy',
+      companyTitle: 'Player-Directed Companies (1★-10★)',
+      foundCompBtn: 'Found ($500k)',
       joinCompBtn: 'Join',
       leaveCompBtn: 'Leave',
       workShiftBtn: 'Work Shift (15E)',
-      manageCompBtn: 'Save Ad/Price',
-      marriageTitle: 'Marriage & Spouse Property Happiness Sharing',
-      proposeBtn: 'Propose ($25k Ring)',
-      acceptMarriageBtn: 'Accept Proposal',
+      manageCompBtn: 'Save Rates',
+      marriageTitle: 'Spouse & Estate Access',
+      proposeBtn: 'Propose ($25k)',
+      acceptMarriageBtn: 'Accept',
       divorceBtn: 'Divorce',
-      factionFoundTitle: 'Found Faction ($1,000,000), Directory, Roster & Vault',
-      createFactionBtn: 'Found Faction ($1M)',
-      joinFactionBtn: 'Join Faction',
-      leaveFactionBtn: 'Leave Faction',
-      depositVaultBtn: 'Vault Deposit',
-      grantVaultBtn: 'Grant Cash',
-      setRoleBtn: 'Set Role',
+      factionFoundTitle: 'Faction Directory, Roster & Vault',
+      createFactionBtn: 'Found ($1M)',
+      joinFactionBtn: 'Join',
+      leaveFactionBtn: 'Leave',
+      depositVaultBtn: 'Deposit',
+      grantVaultBtn: 'Grant',
+      setRoleBtn: 'Role',
       kickMemberBtn: 'Kick',
-      respectTreeTitle: '7-Branch Faction Respect Skill Tree (28 Upgrades)',
-      ocTitle: '4-Role Crew Organized Crimes 2.0 Lobby',
+      respectTreeTitle: '7-Branch Faction Respect Skill Tree',
+      ocTitle: '4-Role Crew Heists',
       createOcBtn: 'Plan Heist',
       claimSlotBtn: 'Claim Slot',
-      executeOcBtn: 'Execute Crew Heist',
-      warTitle: '48h Scheduled Ranked Wars & Bonus Weapon Caches',
-      enlistWarBtn: 'Enlist Ranked War',
+      executeOcBtn: 'Execute Heist',
+      warTitle: 'Ranked Wars & Caches',
+      enlistWarBtn: 'Enlist',
       challengeWarBtn: 'Challenge',
-      assaultWarBtn: 'Score War Hit (25E)',
-      claimCacheBtn: 'Open RW Cache',
-      loadoutTitle: '9-Slot Tactical Loadout Paperdoll (4 Weapons + 5 Armor)',
-      equipSlotBtn: 'Equip Slot'
+      assaultWarBtn: 'War Hit (25E)',
+      claimCacheBtn: 'Open Cache',
+      loadoutTitle: '9-Slot Equipment Grid',
+      equipSlotBtn: 'Equip'
     },
     ar: {
       rankLbl: 'الرتبة',
       spUnit: 'ن.م',
-      promoteNow: 'ترقية المستوى',
-      holdOn: 'تجميد المستوى مفعّل',
-      holdOff: 'تجميد المستوى متوقف',
+      promoteNow: 'ترقية',
+      holdOn: 'تجميد مفعّل',
+      holdOff: 'تجميد متوقف',
       homeStoryLink: 'المهمات',
       homePerksLink: 'الرتب والمزايا',
-      missionsHeading: 'طور القصة الدرامي (5 فصول) وعقود الوكلاء',
-      missionsSub: '25 فصلاً ثنائي اللغة، قرارات التحالف، مواجهات الزعماء ومتجر رصيد المهمات.',
-      educationHeading: 'تقدم اللاعب، مصفوفة الـ26 رتبة وشجرة المهارات',
-      educationSub: 'تجميد وترقية المستوى، خارطة المزايا 1←100، شجرة المهارات الرباعية وتدريب العمل.',
-      casinoHeading: 'عجلات الحظ اليومية وكراج سباقات الشوارع',
-      casinoSub: '3 عجلات جوائز يومية ودوري سباقات من 5 فئات (E ← A+).',
-      cityHeading: 'مواقع العالم السفلي في المدينة',
-      citySub: 'البحث في مكب المدينة، قروض ديوك بالمرفأ ورحلات الصيد والسفاري.',
-      marketHeading: 'المقايضة الآمنة والبازارات الشخصية بلا ضريبة (0%)',
-      marketSub: 'ضمان مقايضة مباشر بين لاعبين ومتاجر شخصية معفاة من الضرائب.',
-      jobsHeading: 'شركات اللاعبين (1★–10★) والمزايا المهنية',
-      jobsSub: 'تأسيس أو الانضمام لشركات اللاعبين، ورديات العمل وتفعيل مزايا النجوم.',
-      propertiesHeading: 'الزواج ومشاركة معنويات العقار',
-      propertiesSub: 'طلب الزواج ومشاركة سقف السعادة لأفضل عقار بين الزوجين.',
-      itemsHeading: 'تجهيز العتاد التكتيكي ذو الـ9 خانات (4 أسلحة + 5 دروع)',
-      itemsSub: 'تجهيز السلاح الرئيسي والثانوي والاشتباك والمؤقت وخمس خانات دروع.',
-      factionHeading: 'إمبراطورية الفاكشن، شجرة الاحترام، السطو الرباعي والحروب المصنفة',
-      factionSub: 'تأسيس فاكشن بـ$1M، ترقية 7 فروع احترام، الجرائم المنظمة وحروب الـ48 ساعة.',
-      startChap: 'بدء الفصل',
-      chooseSyndicate: 'تحالف: النقابة (خارج القانون)',
-      chooseDirectorate: 'تحالف: المديرية (نفوذ الدولة)',
-      fightBoss: 'قتال زعيم الفصل (15 طاقة)',
-      claimChap: 'استلام مكافأة الفصل',
-      agentsTitle: 'وكلاء المهمات والعقود المتجددة',
-      acceptContract: 'قبول العقد',
-      completeContract: 'إنجاز واستلام',
-      refreshContracts: 'تحديث العقود (10 طاقة)',
-      armoryShopTitle: 'متجر رصيد المهمات الخاص',
+      missionsHeading: 'طور القصة الدرامي وعقود الوسطاء',
+      missionsSub: '',
+      educationHeading: 'الرتب وشجرة المهارات',
+      educationSub: '',
+      casinoHeading: 'عجلات الحظ وسباقات الشوارع',
+      casinoSub: '',
+      cityHeading: 'مواقع العالم السفلي',
+      citySub: '',
+      marketHeading: 'المقايضة الآمنة والبازارات',
+      marketSub: '',
+      jobsHeading: 'شركات اللاعبين (1★-10★)',
+      jobsSub: '',
+      propertiesHeading: 'الزواج ومشاركة العقار',
+      propertiesSub: '',
+      itemsHeading: 'العتاد التكتيكي',
+      itemsSub: '',
+      factionHeading: 'الفاكشن والحروب المصنفة',
+      factionSub: '',
+      startChap: 'بدء',
+      chooseSyndicate: 'النقابة',
+      chooseDirectorate: 'المديرية',
+      fightBoss: 'قتال الزعيم (15 طاقة)',
+      claimChap: 'استلام المكافأة',
+      agentsTitle: 'عقود الوسطاء',
+      acceptContract: 'قبول',
+      completeContract: 'استلام',
+      refreshContracts: 'تحديث (10 طاقة)',
+      armoryShopTitle: 'متجر الرصيد',
       buyWithCredits: 'استبدال',
-      levelHoldTitle: 'المستويات 2.0، تجميد المستوى وخارطة فتح المزايا 1←100',
-      promoteBtn: 'ترقية المستويات المحفوظة',
-      rankMatrixTitle: 'سلم رتب تورن الـ26 ومصفوفة المحفزات المزدوجة',
-      claimRankBtn: 'استلام ترقية الرتبة',
-      skillTreeTitle: 'شجرة مهارات اللاعب (4 فروع · 24 عقدة · 4 قمم)',
-      unlockNodeBtn: 'فتح المهارة',
-      respecTreeBtn: 'إعادة توزيع المهارات',
-      masteryTitle: 'مهارات الإتقان (0-100) وتدريب إحصاءات العمل (MAN / INT / END)',
+      levelHoldTitle: 'تجميد المستوى والمحطات',
+      promoteBtn: 'ترقية',
+      rankMatrixTitle: 'سلم الرتب (26)',
+      claimRankBtn: 'استلام الرتبة',
+      skillTreeTitle: 'شجرة المهارات',
+      unlockNodeBtn: 'فتح',
+      respecTreeBtn: 'إعادة التوزيع',
+      masteryTitle: 'إحصاءات العمل والإتقان',
       trainWorkBtn: 'تدريب (10 طاقة)',
-      wheelsTitle: 'عجلات الحظ الثلاث اليومية',
-      spinBtn: 'تدوير العجلة',
+      wheelsTitle: 'عجلات الحظ اليومية',
+      spinBtn: 'تدوير',
       dumpTitle: 'مكب المدينة',
-      searchDumpBtn: 'بحث في المكب (5 طاقة)',
-      tossDumpBtn: 'رمي في المكب',
-      loanTitle: 'قروض القرش ديوك',
+      searchDumpBtn: 'بحث (5 طاقة)',
+      tossDumpBtn: 'رمي',
+      loanTitle: 'قروض المرفأ',
       borrowBtn: 'اقتراض',
       repayBtn: 'سداد',
-      huntTitle: 'رحلات الصيد البري والسفاري',
-      huntBtn: 'انطلاق للصيد',
-      racingTitle: 'الكراج ودوري سباقات الشوارع (فئة E ← A+)',
-      buyCarBtn: 'شراء السيارة',
-      raceTrackBtn: 'دخول السباق (10 طاقة)',
-      tradesTitle: 'ضمان المقايضة الآمنة بين لاعبين',
-      openTradeBtn: 'فتح مقايضة آمنة',
-      escrowCashBtn: 'إيداع نقد بالضمان',
-      escrowItemBtn: 'إيداع غرض بالضمان',
-      acceptTradeBtn: 'تأكيد المقايضة',
-      cancelTradeBtn: 'إلغاء واسترداد',
-      bazaarTitle: 'البازار الشخصي (0% ضريبة) ومتاجر اللاعبين',
-      toggleBazaarBtn: 'فتح / إغلاق البازار',
-      listBazaarBtn: 'عرض بضريبة 0%',
-      unlistBtn: 'سحب العرض',
-      buyBazaarBtn: 'شراء (0% ضريبة)',
-      companyTitle: 'شركات اللاعبين (1★–10★) والمزايا الخاصة',
-      foundCompBtn: 'تأسيس شركة ($500k)',
+      huntTitle: 'رحلات الصيد',
+      huntBtn: 'صيد',
+      racingTitle: 'كراج وحلبات السباق',
+      buyCarBtn: 'شراء',
+      raceTrackBtn: 'سباق (10 طاقة)',
+      tradesTitle: 'المقايضة الآمنة',
+      openTradeBtn: 'فتح مقايضة',
+      escrowCashBtn: 'إيداع نقد',
+      escrowItemBtn: 'إيداع غرض',
+      acceptTradeBtn: 'تأكيد',
+      cancelTradeBtn: 'إلغاء',
+      bazaarTitle: 'البازار الشخصي (0%)',
+      toggleBazaarBtn: 'فتح / إغلاق',
+      listBazaarBtn: 'عرض بـ0%',
+      unlistBtn: 'سحب',
+      buyBazaarBtn: 'شراء',
+      companyTitle: 'شركات اللاعبين (1★-10★)',
+      foundCompBtn: 'تأسيس ($500k)',
       joinCompBtn: 'انضمام',
       leaveCompBtn: 'مغادرة',
-      workShiftBtn: 'عمل وردية (15 طاقة)',
-      manageCompBtn: 'حفظ الإعلان والسعر',
-      marriageTitle: 'الزواج ومشاركة معنويات العقار',
-      proposeBtn: 'طلب زواج (خاتم $25k)',
-      acceptMarriageBtn: 'قبول الزواج',
+      workShiftBtn: 'وردية (15 طاقة)',
+      manageCompBtn: 'حفظ',
+      marriageTitle: 'الشريك والعقار المشترك',
+      proposeBtn: 'طلب زواج ($25k)',
+      acceptMarriageBtn: 'قبول',
       divorceBtn: 'طلاق',
-      factionFoundTitle: 'تأسيس فاكشن ($1,000,000)، الدليل، الرتب والخزنة',
-      createFactionBtn: 'تأسيس فاكشن ($1M)',
-      joinFactionBtn: 'انضمام للفاكشن',
-      leaveFactionBtn: 'مغادرة الفاكشن',
-      depositVaultBtn: 'إيداع بالخزنة',
-      grantVaultBtn: 'منح نقد لعضو',
-      setRoleBtn: 'تعيين رتبة',
+      factionFoundTitle: 'قائمة الفاكشن والخزنة',
+      createFactionBtn: 'تأسيس ($1M)',
+      joinFactionBtn: 'انضمام',
+      leaveFactionBtn: 'مغادرة',
+      depositVaultBtn: 'إيداع',
+      grantVaultBtn: 'منح',
+      setRoleBtn: 'رتبة',
       kickMemberBtn: 'طرد',
-      respectTreeTitle: 'شجرة احترام الفاكشن السباعية (28 ترقية)',
-      ocTitle: 'غرفة الجرائم المنظمة الرباعية 2.0',
-      createOcBtn: 'تخطيط عملية',
+      respectTreeTitle: 'شجرة احترام الفاكشن',
+      ocTitle: 'سطو الطاقم الرباعي',
+      createOcBtn: 'تخطيط',
       claimSlotBtn: 'حجز الدور',
-      executeOcBtn: 'تنفيذ السطو الرباعي',
-      warTitle: 'الحروب المصنفة (48 ساعة) وصناديق الأسلحة النادرة',
-      enlistWarBtn: 'التسجيل بالحرب المصنفة',
-      challengeWarBtn: 'تحدي فاكشن',
+      executeOcBtn: 'تنفيذ السطو',
+      warTitle: 'الحروب المصنفة والصناديق',
+      enlistWarBtn: 'تسجيل',
+      challengeWarBtn: 'تحدي',
       assaultWarBtn: 'ضربة حرب (25 طاقة)',
-      claimCacheBtn: 'فتح صندوق الحرب',
-      loadoutTitle: 'تجهيز العتاد التكتيكي ذو الـ9 خانات (4 أسلحة + 5 دروع)',
-      equipSlotBtn: 'تجهيز الخانة'
+      claimCacheBtn: 'فتح الصندوق',
+      loadoutTitle: 'خانات العتاد (9)',
+      equipSlotBtn: 'تجهيز'
     }
   };
 
@@ -680,6 +680,7 @@
     cityActivities: null,
     syndicateEconomy: null,
     factionEmpire: null,
+    openDisclosures: {},
     drafts: {
       dumpItemId: 'glasses',
       dumpQty: '1',
@@ -723,11 +724,84 @@
 
   function esc(val) {
     return String(val == null ? '' : val)
+      .replace(/[\u2014\u2013]/g, '-')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function renderDisclosure(discKey, titleText, badgeHtml, bodyHtml) {
+    var isOpen = Boolean(store.openDisclosures && store.openDisclosures[discKey]);
+    return (
+      '<details class="zre-disclosure wakr-extra-fold" data-zre-disc="' + esc(discKey) + '"' + (isOpen ? ' open' : '') + '>' +
+        '<summary data-zre-disc-sum="' + esc(discKey) + '">' +
+          '<span>' + esc(titleText) + '</span>' +
+          (badgeHtml || '') +
+        '</summary>' +
+        '<div class="zre-disclosure-body">' + bodyHtml + '</div>' +
+      '</details>'
+    );
+  }
+
+  function getLivePlayerLevel() {
+    var g = window.__zoneGame;
+    var gLv = g && g.p ? Number(g.p.level || 0) : 0;
+    var r = store.playerRpg || {};
+    var rLv = Number((r.leveling && r.leveling.level) || r.level || 0);
+    return Math.max(1, gLv || rLv || 1);
+  }
+
+  function lockBadge(reqLv) {
+    return isAr() ? ('🔒 م ' + reqLv) : ('🔒 Lv ' + reqLv);
+  }
+
+  function localizeErrorMsg(msg, fallbackEn, fallbackAr) {
+    var raw = (msg && typeof msg === 'object' ? msg.message : msg) || '';
+    if (typeof window.ZoneLocalizeError === 'function' && raw) {
+      return window.ZoneLocalizeError(raw, isAr() ? 'ar' : 'en');
+    }
+    return raw || (isAr() ? fallbackAr : fallbackEn);
+  }
+
+  function localizeCatalogItemName(idVal) {
+    var raw = String(idVal || '');
+    if (!raw) return isAr() ? 'عنصر' : 'Item';
+    var ar = isAr();
+    var known = {
+      xanax: ar ? 'زاناكس' : 'Xanax',
+      ecstasy: ar ? 'إكستاسي' : 'Ecstasy',
+      vicodin: ar ? 'فيكودين' : 'Vicodin',
+      cannabis: ar ? 'قنب' : 'Cannabis',
+      lsd: ar ? 'إل إس دي' : 'LSD',
+      edvd: ar ? 'قرص ترفيهي' : 'Erotic DVD',
+      fhc: ar ? 'قسيمة فندق فاخر' : 'Feathery Hotel Coupon',
+      bloodbag: ar ? 'كيس دم' : 'Blood Bag',
+      morphine: ar ? 'مورفين' : 'Morphine',
+      medkit: ar ? 'حقيبة إسعاف كاملة' : 'First Aid Kit',
+      smallkit: ar ? 'إسعاف صغير' : 'Small First Aid Kit',
+      drink: ar ? 'مشروب طاقة' : 'Energy Drink',
+      pills: ar ? 'مسكنات' : 'Painkillers',
+      glasses: ar ? 'نظارة تكتيكية' : 'Tactical Glasses',
+      lawyer_card: ar ? 'بطاقة محامٍ' : 'Lawyer Business Card',
+      knife: ar ? 'سكين تكتيكي' : 'Tactical Knife',
+      bat: ar ? 'مضرب بيسبول' : 'Baseball Bat',
+      katana: ar ? 'كاتانا' : 'Katana',
+      pistol: ar ? 'مسدس 9 ملم' : '9mm Pistol',
+      revolver: ar ? 'مسدس ماغنوم' : 'Magnum Revolver',
+      sawedoff: ar ? 'بندقية مقصوصة' : 'Sawed-Off Shotgun',
+      smg: ar ? 'رشاش خفيف' : 'Submachine Gun',
+      ak: ar ? 'بندقية هجومية AKM' : 'AKM Assault Rifle',
+      bullpup_1: ar ? 'بندقية L85' : 'Bullpup L85 Rifle',
+      sniper: ar ? 'قناصة دراغونوف' : 'Dragunov Sniper',
+      vest: ar ? 'سترة واقية' : 'Tactical Vest',
+      kevlar: ar ? 'سترة كيفلر' : 'Kevlar Vest',
+      helmet: ar ? 'خوذة قتالية' : 'Combat Helmet',
+      sand: ar ? 'رمل ناعم' : 'Fine Sand'
+    };
+    if (known[raw]) return known[raw];
+    return raw.replace(/[_-]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
 
   function fmtInt(n) {
@@ -931,6 +1005,22 @@
       else if (domain === 'empire') await loadFactionEmpire();
 
       syncGlobalPlayerSnapshot(res);
+      if (domain === 'empire' && (action === 'loadout.equipSlot' || action === 'loadout.unequipSlot' || action === 'loadout.buyTacticalArmor')) {
+        try {
+          var gSync = window.__zoneGame;
+          var resBody = (res && res.result) || res || {};
+          if (gSync && gSync.p) {
+            if (Object.prototype.hasOwnProperty.call(resBody, 'equip')) gSync.p.equip = resBody.equip || 'fists';
+            if (Object.prototype.hasOwnProperty.call(resBody, 'armorEquip')) gSync.p.armorEquip = resBody.armorEquip || null;
+            if (Number.isInteger(resBody.version)) gSync.gameplayVersion = resBody.version;
+            if (typeof gSync.loadGameplay === 'function') {
+              await gSync.loadGameplay();
+            }
+            if (typeof gSync.forceUpdate === 'function') gSync.forceUpdate();
+            if (typeof gSync.pushChar === 'function') gSync.pushChar();
+          }
+        } catch (_) {}
+      }
       if (window.ZoneAscension && typeof window.ZoneAscension.refresh === 'function') {
         try { window.ZoneAscension.refresh(false); } catch (_) {}
       }
@@ -967,19 +1057,19 @@
       if (Number(r.cashAwarded)) extras.push('+' + fmtMoney(r.cashAwarded));
       if (Number(r.spAwarded || r.spDelta)) {
         var spd = Number(r.spAwarded || r.spDelta);
-        extras.push((spd > 0 ? '+' : '') + spd + ' SP');
+        extras.push((spd > 0 ? '+' : '') + spd + ' ' + (isAr() ? 'ن.م' : 'SP'));
       }
       if (r.prizeLabel || r.prize) {
         extras.push(typeof r.prize === 'object' ? (r.prize.label || r.prize.type || '') : String(r.prizeLabel || r.prize));
       }
       if (r.foundItem || r.itemId) {
-        if (action === 'dump.search') extras.push('Found: ' + (r.foundItem || r.itemId));
+        if (action === 'dump.search') extras.push((isAr() ? 'تم العثور على: ' : 'Found: ') + (r.foundItem || r.itemId));
       }
       var tone = (r.defeat || r.hospitalized || r.success === false) ? 'bad' : (r.capstone || r.promoted || r.cacheOpened ? 'gold' : 'sage');
       setFeedback([rawMsg].concat(extras.filter(Boolean)).join(' · '), tone);
       return res;
     } catch (err) {
-      setFeedback((err && err.message) || 'Action rejected by server.', 'bad');
+      setFeedback(localizeErrorMsg(err, 'Action rejected by server.', 'تم رفض الإجراء من الخادم.'), 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -1211,7 +1301,7 @@
       if (rpg.availableSp > 0) {
         dotHtml = '<bdi class="zre-hud-sp-dot">+' + rpg.availableSp + ' ' + esc(copy.spUnit) + '</bdi>';
       } else if (rpg.pendingLevels > 0) {
-        dotHtml = '<bdi class="zre-hud-sp-dot">+' + rpg.pendingLevels + ' Lv</bdi>';
+        dotHtml = '<bdi class="zre-hud-sp-dot">+' + rpg.pendingLevels + (isAr() ? ' م' : ' Lv') + '</bdi>';
       } else if (rpg.claimableRank) {
         dotHtml = '<bdi class="zre-hud-sp-dot">★</bdi>';
       }
@@ -1245,7 +1335,7 @@
       if (rankRow.getAttribute('data-zre-sig') !== sideSig) {
         rankRow.setAttribute('data-zre-sig', sideSig);
         rankRow.innerHTML =
-          '<span class="zre-sidebar-stat-lbl">' + esc(copy.rankLbl) + '</span>' +
+          '<span class="zre-sidebar-stat-lbl">' + esc(copy.rankLbl) + ': </span>' +
           '<button type="button" class="zre-sidebar-stat-link" data-zre-act="go-route" data-route="education">' +
             '<bdi>' + esc(rpg.rankTitle) + '</bdi> · <bdi class="zre-sidebar-sp">' + esc(copy.spUnit) + ': ' + rpg.availableSp + '</bdi>' +
           '</button>';
@@ -1272,11 +1362,9 @@
     var idStr = String(itemId || 'weapon_cache');
     var resolvedCat = inferZreItemCategory(idStr, cat);
     var lbl = String(title || idStr);
+    var ar = isAr();
     return (
-      '<div class="zre-item-3d-row">' +
-        '<div class="z3d-item-slot" data-z3d-item="' + esc(idStr) + '" data-z3d-cat="' + esc(resolvedCat) + '"></div>' +
-        '<button type="button" class="zre-btn zre-3d-inspect-btn" data-zre-act="inspect-3d" data-z3d-inspect="' + esc(idStr) + '" data-z3d-cat="' + esc(resolvedCat) + '" data-z3d-title="' + esc(lbl) + '" aria-label="3D ' + esc(lbl) + '">3D</button>' +
-      '</div>'
+      '<button type="button" class="zre-btn zre-3d-inspect-btn" data-zre-act="inspect-3d" data-z3d-inspect="' + esc(idStr) + '" data-z3d-cat="' + esc(resolvedCat) + '" data-z3d-title="' + esc(lbl) + '" aria-label="' + (ar ? 'معاينة 3D ' : '3D ') + esc(lbl) + '">' + (ar ? 'معاينة 3D' : '3D') + '</button>'
     );
   }
 
@@ -1292,23 +1380,29 @@
     var rpg = getRpgSummary();
     var arrow = ar ? '←' : '→';
 
-    return (
+    var stripHtml =
       '<div class="zre-home-summary-strip" data-zre-feature="home-rank-strip">' +
         '<div class="zre-home-summary-stats">' +
           '<span class="zre-chip" data-tone="blue">🎖 <bdi>#' + rpg.rankIndex + ' ' + esc(rpg.rankTitle) + '</bdi>' +
             (rpg.rankIndex < 26 ? (' ' + arrow + ' <bdi>#' + rpg.nextRankIndex + ' ' + esc(rpg.nextRankTitle) + '</bdi>') : '') +
           '</span>' +
-          '<span class="zre-chip" data-tone="gold">Lv <bdi>' + rpg.level + '</bdi> · ' + esc(rpg.holdLevel ? copy.holdOn : copy.holdOff) + '</span>' +
+          '<span class="zre-chip" data-tone="gold">' + (ar ? 'م ' : 'Lv ') + '<bdi>' + rpg.level + '</bdi> · ' + esc(rpg.holdLevel ? copy.holdOn : copy.holdOff) + '</span>' +
           '<span class="zre-chip" data-tone="plum"><bdi>' + rpg.availableSp + ' ' + esc(copy.spUnit) + '</bdi></span>' +
           (rpg.pendingLevels > 0
-            ? '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="level-promote">⬆ +' + rpg.pendingLevels + ' Lv</button>'
+            ? '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="level-promote">⬆ +' + rpg.pendingLevels + (ar ? ' م' : ' Lv') + '</button>'
             : '') +
         '</div>' +
         '<div class="zre-home-summary-links">' +
           '<button type="button" class="zre-btn" data-zre-act="go-route" data-route="missions">📖 ' + esc(st.compactPill) + ' ' + arrow + '</button>' +
           '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="go-route" data-route="education">' + esc(copy.homePerksLink) + ' ' + arrow + '</button>' +
         '</div>' +
-      '</div>'
+      '</div>';
+
+    return renderDisclosure(
+      'route-home',
+      ar ? 'ملخص الرتبة ونقاط المهارة' : 'Rank & Skill Points',
+      '<span class="zre-chip" data-tone="gold"><bdi>#' + rpg.rankIndex + ' ' + esc(rpg.rankTitle) + '</bdi></span>',
+      stripHtml
     );
   }
 
@@ -1318,6 +1412,8 @@
     var copy = L();
     var st = getStorySummary();
     var actSpec = STORY_ACTS[Math.max(0, Math.min(4, store.selectedAct - 1))] || STORY_ACTS[0];
+    var lvPrefix = ar ? 'م ' : 'Lv ';
+    var chPrefix = ar ? 'ف' : 'Ch.';
 
     var actRibbon = '<div class="zre-act-ribbon">';
     for (var a = 0; a < STORY_ACTS.length; a++) {
@@ -1326,7 +1422,7 @@
       actRibbon +=
         '<button type="button" class="zre-act-pill" data-zre-act="select-act" data-act="' + actObj.act + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
           '<strong style="font-size:13px">' + esc(ar ? actObj.ar : actObj.en) + '</strong>' +
-          '<span style="font-size:11px;opacity:0.85">Lv ' + actObj.minLv + '+ · ' + esc(ar ? actObj.bossAr : actObj.bossEn) + '</span>' +
+          '<span style="font-size:11px;opacity:0.85">' + lvPrefix + actObj.minLv + '+ · ' + esc(ar ? actObj.bossAr : actObj.bossEn) + '</span>' +
         '</button>';
     }
     actRibbon += '</div>';
@@ -1347,13 +1443,23 @@
       var isSel = chItem.id === activeChSpec.id;
       chapStrip +=
         '<button type="button" class="zre-btn" data-variant="' + (isSel ? 'gold' : '') + '" data-zre-act="select-chapter" data-chapter="' + chItem.id + '">' +
-          '<span>' + (isClaimed ? '✓ ' : '') + 'Ch.' + chItem.num + ': ' + esc(ar ? chItem.ar : chItem.en) + '</span>' +
+          '<span>' + (isClaimed ? '✓ ' : '') + chPrefix + chItem.num + ': ' + esc(ar ? chItem.ar : chItem.en) + '</span>' +
         '</button>';
     }
     chapStrip += '</div>';
 
     var srvCh = st.byId[activeChSpec.id] || {};
     var npcKey = srvCh.npc || activeChSpec.npc || actSpec.npc;
+    var npcArMap = {
+      duke: 'ديوك',
+      layla: 'ليلى',
+      tariq: 'العميد طارق',
+      vega: 'الليدي فيغا',
+      marrow: 'مارو'
+    };
+    var npcDisplayName = ar
+      ? (npcArMap[String(npcKey || '').toLowerCase()] || String(npcKey || ''))
+      : String(npcKey || '').toUpperCase();
     var dialogue = ar
       ? (srvCh.dialogueAr || srvCh.storyAr || activeChSpec.dlgAr)
       : (srvCh.dialogueEn || srvCh.dialogue || srvCh.storyEn || activeChSpec.dlgEn);
@@ -1375,7 +1481,7 @@
     for (var oi = 0; oi < objs.length; oi++) {
       var ob = objs[oi];
       var obDone = Boolean(ob.done || ob.completed || Number(ob.progress || 0) >= Number(ob.target || 1));
-      var obLbl = ar ? (ob.labelAr || ob.descriptionAr || ob.labelEn || ob.label) : (ob.labelEn || ob.descriptionEn || ob.label || 'Objective');
+      var obLbl = ar ? (ob.labelAr || ob.descriptionAr || ob.labelEn || ob.label || 'هدف') : (ob.labelEn || ob.descriptionEn || ob.label || 'Objective');
       objHtml +=
         '<div class="zre-obj-item" data-done="' + (obDone ? 'true' : 'false') + '">' +
           '<span>' + (obDone ? '✓ ' : '○ ') + esc(obLbl) + '</span>' +
@@ -1384,11 +1490,16 @@
     }
     objHtml += '</div>';
 
+    var alignmentChipText = chosenBranch
+      ? (ar
+          ? ('التحالف: ' + (chosenBranch === 'syndicate' ? 'النقابة' : 'المديرية'))
+          : ('Alignment: ' + String(chosenBranch).toUpperCase()))
+      : '';
     var choiceHtml = hasChoice
       ? '<div class="zre-row-actions">' +
           '<button type="button" class="zre-btn" data-variant="' + (chosenBranch === 'syndicate' ? 'danger' : '') + '" data-zre-act="story-choice" data-chapter="' + esc(activeChSpec.id) + '" data-choice="syndicate"' + (store.busy ? ' disabled' : '') + '>⚔ ' + esc(copy.chooseSyndicate) + '</button>' +
           '<button type="button" class="zre-btn" data-variant="' + (chosenBranch === 'directorate' ? 'primary' : '') + '" data-zre-act="story-choice" data-chapter="' + esc(activeChSpec.id) + '" data-choice="directorate"' + (store.busy ? ' disabled' : '') + '>🏛 ' + esc(copy.chooseDirectorate) + '</button>' +
-          (chosenBranch ? '<span class="zre-chip" data-tone="gold">Alignment: ' + esc(String(chosenBranch).toUpperCase()) + '</span>' : '') +
+          (chosenBranch ? '<span class="zre-chip" data-tone="gold">' + esc(alignmentChipText) + '</span>' : '') +
         '</div>'
       : '';
 
@@ -1396,13 +1507,13 @@
       '<div class="zre-story-stage" data-chapter-stage="' + esc(activeChSpec.id) + '">' +
         '<div class="zre-npc-frame">' +
           '<div class="zre-npc-portrait">' + renderNpcPortrait(npcKey) + '</div>' +
-          '<strong style="font-size:12.5px">' + esc(String(npcKey).toUpperCase()) + '</strong>' +
-          '<span class="zre-chip" data-tone="gold">Act ' + actSpec.act + ' · Ch.' + activeChSpec.num + '</span>' +
+          '<strong style="font-size:12.5px">' + esc(npcDisplayName) + '</strong>' +
+          '<span class="zre-chip" data-tone="gold">' + (ar ? ('الفصل ' + actSpec.act + ' · ف' + activeChSpec.num) : ('Act ' + actSpec.act + ' · Ch.' + activeChSpec.num)) + '</span>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px">' +
           '<div class="zre-card-top">' +
             '<h4 class="zre-card-title" style="margin:0">' + esc(ar ? activeChSpec.ar : activeChSpec.en) + '</h4>' +
-            '<span class="zre-chip" data-tone="plum">+Cash · +XP · +SP · +Merit</span>' +
+            '<span class="zre-chip" data-tone="plum">' + (ar ? '+نقد · +خبرة · +ن.م · +نقطة تميّز' : '+Cash · +XP · +SP · +Merit') + '</span>' +
           '</div>' +
           '<div class="zre-dialogue-bubble">' + esc(dialogue) + '</div>' +
           objHtml +
@@ -1413,7 +1524,7 @@
               ? '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="story-boss" data-chapter="' + esc(activeChSpec.id) + '"' + (store.busy ? ' disabled' : '') + '>⚔ ' + esc(copy.fightBoss) + ' · ' + esc(bossName) + (bossDefeated ? ' ✓' : '') + '</button>'
               : '') +
             '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="story-claim" data-chapter="' + esc(activeChSpec.id) + '"' + (store.busy || srvCh.claimed ? ' disabled' : '') + '>' +
-              (srvCh.claimed ? '✓ Claimed' : ('★ ' + esc(copy.claimChap))) +
+              (srvCh.claimed ? (ar ? '✓ تم الاستلام' : '✓ Claimed') : ('★ ' + esc(copy.claimChap))) +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -1428,6 +1539,13 @@
       { id: 'ag_hard', tier: 'Hard', agent: 'Mayor Tariq', titleEn: 'Syndicate Enforcer (2 PvP/NPC Wins)', titleAr: 'منفذ النقابة (انتصاران)', progress: 1, target: 2, credits: 65, cash: 95000, accepted: false }
     ]);
 
+    var tierArMap = { Easy: 'سهل', Medium: 'متوسط', Hard: 'صعب', Contract: 'عقد' };
+    var agentArMap = { Duke: 'ديوك', Layla: 'ليلى', 'Mayor Tariq': 'العمدة طارق', Fixer: 'وسيط', Vega: 'فيغا', Marrow: 'مارو' };
+    var crUnit = ar ? 'رصيد' : 'Cr';
+    var creditsUnit = ar ? 'رصيد' : 'Credits';
+
+    var playerLvContracts = getLivePlayerLevel();
+    var contractsLocked = playerLvContracts < 7;
     var contractsHtml = '<div class="zre-grid-3">';
     for (var k = 0; k < contracts.length; k++) {
       var ct = contracts[k];
@@ -1437,20 +1555,24 @@
       var cTarg = Math.max(1, Number(ct.target || 1));
       var cPct = Math.min(100, Math.round((cProg / cTarg) * 100));
       var cCred = Number(ct.credits || ct.missionCredits || 25);
+      var rawTier = String(ct.tier || 'Contract');
+      var rawAgent = String(ct.agent || 'Fixer');
+      var tierLabel = ar ? (tierArMap[rawTier] || rawTier) : rawTier;
+      var agentLabel = ar ? (agentArMap[rawAgent] || rawAgent) : rawAgent;
       contractsHtml +=
         '<article class="zre-card">' +
           '<div class="zre-card-top">' +
-            '<span class="zre-chip" data-tone="gold">' + esc(ct.tier || 'Contract') + ' · ' + esc(ct.agent || 'Fixer') + '</span>' +
-            '<bdi class="zre-chip" data-tone="plum">+' + cCred + ' Credits</bdi>' +
+            '<span class="zre-chip" data-tone="gold">' + esc(tierLabel) + ' · ' + esc(agentLabel) + '</span>' +
+            '<bdi class="zre-chip" data-tone="plum">+' + cCred + ' ' + esc(creditsUnit) + '</bdi>' +
           '</div>' +
           '<div class="zre-card-title">' + esc(cTitle) + '</div>' +
           '<div class="zre-meter">' +
-            '<div class="zre-meter-row"><span>' + fmtMoney(ct.cash || ct.rewardCash || 20000) + '</span><bdi>' + cProg + ' / ' + cTarg + '</bdi></div>' +
+            '<div class="zre-meter-row"><bdi>' + fmtMoney(ct.cash || ct.rewardCash || 20000) + '</bdi><bdi>' + cProg + ' / ' + cTarg + '</bdi></div>' +
             '<div class="zre-meter-track"><div class="zre-meter-fill" style="width:' + cPct + '%"></div></div>' +
           '</div>' +
           '<div class="zre-row-actions">' +
-            '<button type="button" class="zre-btn" data-zre-act="agent-accept" data-id="' + esc(cid) + '"' + (store.busy || ct.accepted || ct.completed ? ' disabled' : '') + '>' + esc(ct.accepted ? 'Accepted ✓' : copy.acceptContract) + '</button>' +
-            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="agent-complete" data-id="' + esc(cid) + '"' + (store.busy || ct.completed ? ' disabled' : '') + '>' + esc(ct.completed ? 'Done ✓' : copy.completeContract) + '</button>' +
+            '<button type="button" class="zre-btn" data-zre-act="agent-accept" data-id="' + esc(cid) + '"' + (contractsLocked || store.busy || ct.accepted || ct.completed ? ' disabled' : '') + '>' + esc(contractsLocked ? lockBadge(7) : (ct.accepted ? (ar ? 'مقبول ✓' : 'Accepted ✓') : copy.acceptContract)) + '</button>' +
+            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="agent-complete" data-id="' + esc(cid) + '"' + (contractsLocked || store.busy || ct.completed ? ' disabled' : '') + '>' + esc(contractsLocked ? lockBadge(7) : (ct.completed ? (ar ? 'مكتمل ✓' : 'Done ✓') : copy.completeContract)) + '</button>' +
           '</div>' +
         '</article>';
     }
@@ -1469,43 +1591,35 @@
         '<div class="zre-card" data-zre-armory-item="' + esc(sid) + '">' +
           '<div class="zre-card-top">' +
             '<span class="zre-card-title">' + esc(shTitle) + '</span>' +
-            '<bdi class="zre-chip" data-tone="plum">' + scost + ' Cr</bdi>' +
+            '<bdi class="zre-chip" data-tone="plum">' + scost + ' ' + esc(crUnit) + '</bdi>' +
           '</div>' +
           render3dItemShowcase(sid, null, shTitle) +
-          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="agent-buy" data-id="' + esc(sid) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.buyWithCredits) + ' (' + scost + ' Cr)</button>' +
+          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="agent-buy" data-id="' + esc(sid) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.buyWithCredits) + ' (' + scost + ' ' + esc(crUnit) + ')</button>' +
         '</div>';
     }
     shopHtml += '</div>';
 
+    var innerHtml =
+      '<section class="zre-section">' +
+        stageHtml +
+        renderDisclosure('missions-acts', ar ? 'الفصول والحلقات (25)' : 'Acts & Chapters (25)', '', actRibbon + chapStrip) +
+      '</section>' +
+      renderDisclosure(
+        'missions-contracts',
+        copy.agentsTitle,
+        '<span class="zre-chip" data-tone="plum"><bdi>' + fmtInt(credits) + ' ' + esc(crUnit) + '</bdi></span>',
+        '<div class="zre-row-actions"><button type="button" class="zre-btn" data-zre-act="agent-refresh"' + (store.busy ? ' disabled' : '') + '>↻ ' + esc(copy.refreshContracts) + '</button></div>' + contractsHtml
+      ) +
+      renderDisclosure('missions-armory', copy.armoryShopTitle, '', shopHtml);
+
     return (
       '<div class="zre-workspace" data-zre-feature="story-campaign">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.missionsHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.missionsSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="gold">' + esc(st.compactPill) + '</span>' +
-        '</header>' +
-        '<section class="zre-section">' +
-          actRibbon +
-          chapStrip +
-          '<div class="z3d-action-stage zre-3d-stage" data-z3d-stage="combat-arena" style="height:210px;margin-bottom:10px"></div>' +
-          stageHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.agentsTitle) + '</h3>' +
-            '<div class="zre-row-actions">' +
-              '<span class="zre-chip" data-tone="plum">Mission Credits: <bdi>' + fmtInt(credits) + '</bdi></span>' +
-              '<button type="button" class="zre-btn" data-zre-act="agent-refresh"' + (store.busy ? ' disabled' : '') + '>↻ ' + esc(copy.refreshContracts) + '</button>' +
-            '</div>' +
-          '</div>' +
-          contractsHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.armoryShopTitle) + '</h3></div>' +
-          shopHtml +
-        '</section>' +
+        renderDisclosure(
+          'route-missions',
+          copy.missionsHeading,
+          '<span class="zre-chip" data-tone="gold">' + esc(st.compactPill) + '</span>',
+          innerHtml
+        ) +
       '</div>'
     );
   }
@@ -1515,6 +1629,7 @@
     var ar = isAr();
     var copy = L();
     var rpg = getRpgSummary();
+    var lvPrefix = ar ? 'م ' : 'Lv ';
 
     var roadHtml = '<div class="zre-roadmap-grid">';
     for (var ri = 0; ri < LEVEL_ROADMAP.length; ri++) {
@@ -1523,7 +1638,7 @@
       roadHtml +=
         '<div class="zre-card" data-highlight="' + (unlocked ? 'sage' : '') + '">' +
           '<div class="zre-card-top">' +
-            '<bdi class="zre-chip" data-tone="' + (unlocked ? 'sage' : 'gold') + '">Lv ' + rm.lv + '</bdi>' +
+            '<bdi class="zre-chip" data-tone="' + (unlocked ? 'sage' : 'gold') + '">' + lvPrefix + rm.lv + '</bdi>' +
             '<span>' + (unlocked ? '✓' : '◈') + '</span>' +
           '</div>' +
           '<div class="zre-card-meta">' + esc(ar ? rm.ar : rm.en) + '</div>' +
@@ -1559,11 +1674,11 @@
           '<div class="zre-skill-node" data-node="' + nd.id + '" data-state="' + nodeState + '" data-capstone="' + (nd.capstone ? 'true' : 'false') + '">' +
             '<div class="zre-card-top">' +
               '<strong style="font-size:13px">' + esc(ar ? nd.ar : nd.en) + '</strong>' +
-              '<bdi class="zre-chip" data-tone="' + (isUnlocked ? 'sage' : 'plum') + '">' + (isUnlocked ? '✓' : (nd.sp + ' SP')) + '</bdi>' +
+              '<bdi class="zre-chip" data-tone="' + (isUnlocked ? 'sage' : 'plum') + '">' + (isUnlocked ? '✓' : (nd.sp + ' ' + esc(copy.spUnit))) + '</bdi>' +
             '</div>' +
             '<span class="zre-card-meta">' + esc(ar ? nd.effAr : nd.effEn) + '</span>' +
             (!isUnlocked
-              ? '<button type="button" class="zre-btn" data-variant="' + (parentOk && rpg.availableSp >= nd.sp ? 'primary' : '') + '" data-zre-act="skill-unlock" data-node="' + nd.id + '" data-branch="' + br.id + '"' + (!parentOk || rpg.availableSp < nd.sp || store.busy ? ' disabled' : '') + '>' + esc(copy.unlockNodeBtn) + ' (' + nd.sp + ' SP)</button>'
+              ? '<button type="button" class="zre-btn" data-variant="' + (parentOk && rpg.availableSp >= nd.sp ? 'primary' : '') + '" data-zre-act="skill-unlock" data-node="' + nd.id + '" data-branch="' + br.id + '"' + (!parentOk || rpg.availableSp < nd.sp || store.busy ? ' disabled' : '') + '>' + esc(copy.unlockNodeBtn) + ' (' + nd.sp + ' ' + esc(copy.spUnit) + ')</button>'
               : '') +
           '</div>';
       }
@@ -1584,9 +1699,9 @@
     mastHtml += '</div>';
 
     var wsList = [
-      { id: 'man', en: 'MAN · Manual Labor', ar: 'MAN · العمل اليدوي', val: Number(rpg.workStats.man || 0) },
-      { id: 'int', en: 'INT · Intelligence', ar: 'INT · الذكاء التحليلي', val: Number(rpg.workStats.int || 0) },
-      { id: 'end', en: 'END · Endurance', ar: 'END · التحمّل المهني', val: Number(rpg.workStats.end || 0) }
+      { id: 'man', en: 'MAN · Manual Labor', ar: 'العمل اليدوي', val: Number(rpg.workStats.man || 0) },
+      { id: 'int', en: 'INT · Intelligence', ar: 'الذكاء التحليلي', val: Number(rpg.workStats.int || 0) },
+      { id: 'end', en: 'END · Endurance', ar: 'التحمّل المهني', val: Number(rpg.workStats.end || 0) }
     ];
     var workHtml = '<div class="zre-grid-3">';
     for (var wi = 0; wi < wsList.length; wi++) {
@@ -1602,61 +1717,35 @@
     }
     workHtml += '</div>';
 
-    var tb = rpg.triggerBreakdown;
-    return (
-      '<div class="zre-workspace" data-zre-feature="skill-tree">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.educationHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.educationSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="plum"><bdi>' + rpg.availableSp + ' ' + esc(copy.spUnit) + '</bdi></span>' +
-        '</header>' +
-        '<div class="z3d-action-stage" data-z3d-stage="safehouse-empire" data-z3d-submode="academy" data-z3d-interactive="1" style="min-height:208px;height:208px;margin-bottom:10px"></div>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.skillTreeTitle) + '</h3>' +
-            '<div class="zre-row-actions">' +
-              '<span class="zre-chip" data-tone="plum">Available: <bdi>' + rpg.availableSp + ' SP</bdi> · Spent: <bdi>' + rpg.spentSp + ' SP</bdi></span>' +
-              '<button type="button" class="zre-btn" data-zre-act="skill-respec"' + (rpg.spentSp <= 0 || store.busy ? ' disabled' : '') + '>↺ ' + esc(copy.respecTreeBtn) + ' (' + (rpg.respecCount === 0 ? 'FREE' : '100 pts') + ')</button>' +
-            '</div>' +
-          '</div>' +
-          treeHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.rankMatrixTitle) + '</h3>' +
+    var innerHtml =
+      '<section class="zre-section">' +
+        '<div class="zre-section-head">' +
+          '<span class="zre-card-title">#' + rpg.rankIndex + ' ' + esc(rpg.rankTitle) + ' → #' + rpg.nextRankIndex + ' ' + esc(rpg.nextRankTitle) + '</span>' +
+          '<div class="zre-row-actions">' +
+            '<bdi class="zre-chip" data-tone="gold">' + lvPrefix + rpg.level + ' (+' + rpg.pendingLevels + ')</bdi>' +
+            '<button type="button" class="zre-btn" data-variant="' + (rpg.holdLevel ? 'gold' : '') + '" data-zre-act="level-toggle-hold" data-enabled="' + (rpg.holdLevel ? '0' : '1') + '"' + (store.busy ? ' disabled' : '') + '>' + esc(rpg.holdLevel ? copy.holdOn : copy.holdOff) + '</button>' +
+            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="level-promote"' + (rpg.pendingLevels <= 0 || store.busy ? ' disabled' : '') + '>▲ ' + esc(copy.promoteBtn) + '</button>' +
             '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="rank-claim"' + (store.busy ? ' disabled' : '') + '>★ ' + esc(copy.claimRankBtn) + '</button>' +
           '</div>' +
-          '<div class="zre-card" data-highlight="gold">' +
-            '<div class="zre-card-top">' +
-              '<span class="zre-card-title">#' + rpg.rankIndex + ' ' + esc(rpg.rankTitle) + ' → #' + rpg.nextRankIndex + ' ' + esc(rpg.nextRankTitle) + '</span>' +
-              '<bdi class="zre-chip" data-tone="blue">Triggers: ' + rpg.triggersTotal + ' / 25</bdi>' +
-            '</div>' +
-            '<div class="zre-row-actions">' +
-              '<span class="zre-chip">Level Triggers: <bdi>' + Number(tb.level || tb.levelTriggers || 0) + '</bdi></span>' +
-              '<span class="zre-chip">Battle Triggers: <bdi>' + Number(tb.battleStats || tb.battleStatTriggers || 0) + '</bdi></span>' +
-              '<span class="zre-chip">Networth Triggers: <bdi>' + Number(tb.networth || tb.networthTriggers || 0) + '</bdi></span>' +
-              '<span class="zre-chip">Crime Triggers: <bdi>' + Number(tb.crimes || tb.crimeTriggers || 0) + '</bdi></span>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.levelHoldTitle) + '</h3>' +
-            '<div class="zre-row-actions">' +
-              '<span class="zre-chip" data-tone="gold">Lv <bdi>' + rpg.level + '</bdi> (Banked: <bdi>+' + rpg.pendingLevels + '</bdi>)</span>' +
-              '<button type="button" class="zre-btn" data-variant="' + (rpg.holdLevel ? 'gold' : '') + '" data-zre-act="level-toggle-hold" data-enabled="' + (rpg.holdLevel ? '0' : '1') + '"' + (store.busy ? ' disabled' : '') + '>◈ ' + esc(rpg.holdLevel ? copy.holdOn : copy.holdOff) + '</button>' +
-              '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="level-promote"' + (rpg.pendingLevels <= 0 || store.busy ? ' disabled' : '') + '>▲ ' + esc(copy.promoteBtn) + ' (+' + rpg.pendingLevels + ')</button>' +
-            '</div>' +
-          '</div>' +
-          roadHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.masteryTitle) + '</h3></div>' +
-          workHtml +
-          mastHtml +
-        '</section>' +
+        '</div>' +
+        workHtml +
+      '</section>' +
+      renderDisclosure(
+        'edu-tree',
+        copy.skillTreeTitle,
+        '<span class="zre-chip" data-tone="plum"><bdi>' + rpg.availableSp + ' ' + esc(copy.spUnit) + '</bdi></span>',
+        '<div class="zre-row-actions"><button type="button" class="zre-btn" data-zre-act="skill-respec"' + (rpg.spentSp <= 0 || store.busy ? ' disabled' : '') + '>↺ ' + esc(copy.respecTreeBtn) + ' (' + (rpg.respecCount === 0 ? (ar ? 'مجاناً' : 'FREE') : (ar ? '100 نقطة' : '100 pts')) + ')</button></div>' + treeHtml
+      ) +
+      renderDisclosure('edu-roadmap', copy.levelHoldTitle, '<bdi class="zre-chip" data-tone="blue">' + rpg.triggersTotal + '/25</bdi>', roadHtml + mastHtml);
+
+    return (
+      '<div class="zre-workspace" data-zre-feature="skill-tree">' +
+        renderDisclosure(
+          'route-education',
+          copy.educationHeading,
+          '<span class="zre-chip" data-tone="plum"><bdi>' + rpg.availableSp + ' ' + esc(copy.spUnit) + '</bdi></span>',
+          innerHtml
+        ) +
       '</div>'
     );
   }
@@ -1666,11 +1755,16 @@
     var ar = isAr();
     var copy = L();
     var ca = store.cityActivities || {};
+    var rpUnit = ar ? 'ن.س' : 'RP';
 
+    var wheelReqMap = { lame: 1, mediocrity: 3, awesomeness: 5 };
+    var playerLvCasino = getLivePlayerLevel();
     var wheelsHtml = '<div class="zre-grid-3">';
     for (var wi = 0; wi < SPIN_WHEELS.length; wi++) {
       var wh = SPIN_WHEELS[wi];
       var isSpin = store.spinningWheel === wh.id;
+      var whReq = wheelReqMap[wh.id] || 3;
+      var whLocked = playerLvCasino < whReq;
       wheelsHtml +=
         '<article class="zre-card" data-highlight="gold">' +
           '<div class="zre-card-top">' +
@@ -1685,7 +1779,7 @@
             '</svg>' +
           '</div>' +
           '<span class="zre-card-meta">' + esc(ar ? wh.prizeAr : wh.prizeEn) + '</span>' +
-          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="wheel-spin" data-wheel="' + wh.id + '"' + (store.busy ? ' disabled' : '') + '>🎡 ' + esc(copy.spinBtn) + ' (' + fmtMoney(wh.cost) + ')</button>' +
+          '<button type="button" class="zre-btn" data-variant="' + (whLocked ? '' : 'gold') + '" data-zre-act="wheel-spin" data-wheel="' + wh.id + '"' + (whLocked || store.busy ? ' disabled' : '') + '>' + (whLocked ? esc(lockBadge(whReq)) : ('🎡 ' + esc(copy.spinBtn) + ' (<bdi>' + fmtMoney(wh.cost) + '</bdi>)')) + '</button>' +
         '</article>';
     }
     wheelsHtml += '</div>';
@@ -1694,6 +1788,14 @@
     var racingPts = Math.max(0, Number(rc.racingPoints != null ? rc.racingPoints : (ca.racingPoints || 0)));
     var ownedCars = rc.ownedCars || rc.cars || {};
     var activeCar = String(rc.activeCarId || store.drafts.selectedCarId || 'civic_e');
+    var activeCarObj = RACING_CARS[0];
+    for (var aci = 0; aci < RACING_CARS.length; aci++) {
+      if (RACING_CARS[aci].id === activeCar) {
+        activeCarObj = RACING_CARS[aci];
+        break;
+      }
+    }
+    var activeCarDisplay = ar ? activeCarObj.ar : activeCarObj.en;
 
     var carsHtml = '<div class="zre-grid-3">';
     for (var ci = 0; ci < RACING_CARS.length; ci++) {
@@ -1703,11 +1805,11 @@
         '<div class="zre-card" data-highlight="' + (activeCar === car.id ? 'gold' : '') + '">' +
           '<div class="zre-card-top">' +
             '<span class="zre-card-title">' + esc(ar ? car.ar : car.en) + '</span>' +
-            '<bdi class="zre-chip" data-tone="' + (hasCar ? 'sage' : 'gold') + '">' + (hasCar ? 'Owned ✓' : fmtMoney(car.price)) + '</bdi>' +
+            '<bdi class="zre-chip" data-tone="' + (hasCar ? 'sage' : 'gold') + '">' + (hasCar ? (ar ? 'مملوكة ✓' : 'Owned ✓') : fmtMoney(car.price)) + '</bdi>' +
           '</div>' +
           render3dItemShowcase('sports_car', 'contraband', ar ? car.ar : car.en) +
           '<div class="zre-row-actions">' +
-            '<button type="button" class="zre-btn" data-variant="' + (hasCar ? '' : 'primary') + '" data-zre-act="race-buy-car" data-car="' + car.id + '" data-owned="' + (hasCar ? '1' : '0') + '"' + (store.busy ? ' disabled' : '') + '>' + esc(hasCar ? 'Select Car' : copy.buyCarBtn) + '</button>' +
+            '<button type="button" class="zre-btn" data-variant="' + (hasCar ? '' : 'primary') + '" data-zre-act="race-buy-car" data-car="' + car.id + '" data-owned="' + (hasCar ? '1' : '0') + '"' + (store.busy ? ' disabled' : '') + '>' + esc(hasCar ? (ar ? 'اختيار السيارة' : 'Select Car') : copy.buyCarBtn) + '</button>' +
           '</div>' +
         '</div>';
     }
@@ -1717,7 +1819,7 @@
     for (var pi = 0; pi < TUNING_PARTS.length; pi++) {
       var pt = TUNING_PARTS[pi];
       partsHtml +=
-        '<button type="button" class="zre-btn" data-zre-act="race-upgrade" data-car="' + esc(activeCar) + '" data-part="' + pt.id + '"' + (store.busy ? ' disabled' : '') + '>🔧 ' + esc(ar ? pt.ar : pt.en) + ' (' + pt.pts + ' RP)</button>';
+        '<button type="button" class="zre-btn" data-zre-act="race-upgrade" data-car="' + esc(activeCar) + '" data-part="' + pt.id + '"' + (store.busy ? ' disabled' : '') + '>🔧 ' + esc(ar ? pt.ar : pt.en) + ' (' + pt.pts + ' ' + esc(rpUnit) + ')</button>';
     }
     partsHtml += '</div>';
 
@@ -1732,29 +1834,25 @@
     }
     tracksHtml += '</div>';
 
+    var innerHtml =
+      '<section class="zre-section">' +
+        wheelsHtml +
+      '</section>' +
+      renderDisclosure(
+        'casino-racing',
+        copy.racingTitle,
+        '<span class="zre-chip" data-tone="plum"><bdi>' + esc(activeCarDisplay) + '</bdi> · <bdi>' + fmtInt(racingPts) + ' ' + esc(rpUnit) + '</bdi></span>',
+        carsHtml + partsHtml + tracksHtml
+      );
+
     return (
       '<div class="zre-workspace" data-zre-feature="wheels-racing">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.casinoHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.casinoSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="plum">RP: <bdi>' + fmtInt(racingPts) + '</bdi></span>' +
-        '</header>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.wheelsTitle) + '</h3></div>' +
-          '<div class="z3d-action-stage zre-3d-stage" data-z3d-stage="' + (typeof document !== 'undefined' && document.getElementById('dc-root') ? 'city-wheels-race' : 'casino-royale') + '" style="height:200px;margin-bottom:10px"></div>' +
-          wheelsHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.racingTitle) + '</h3>' +
-            '<span class="zre-chip" data-tone="plum">Active Car: <bdi>' + esc(activeCar) + '</bdi> · Racing Pts: <bdi>' + fmtInt(racingPts) + ' RP</bdi></span>' +
-          '</div>' +
-          carsHtml +
-          partsHtml +
-          tracksHtml +
-        '</section>' +
+        renderDisclosure(
+          'route-casino',
+          copy.casinoHeading,
+          '<span class="zre-chip" data-tone="plum">' + esc(rpUnit) + ': <bdi>' + fmtInt(racingPts) + '</bdi></span>',
+          innerHtml
+        ) +
       '</div>'
     );
   }
@@ -1774,10 +1872,11 @@
     var dukeHeat = Boolean(ca.dukeEnforcerHeat || loan.dukeEnforcerHeat || loan.overdue);
     var dumpPoolCount = Number((ca.dump && ca.dump.poolSize) || ca.dumpCount || 18);
 
+    var dumpLocked = getLivePlayerLevel() < 2;
     var invOpts = '';
     for (var ii = 0; ii < invKeys.length; ii++) {
       var ik = invKeys[ii];
-      invOpts += '<option value="' + esc(ik) + '"' + (store.drafts.dumpItemId === ik ? ' selected' : '') + '>' + esc(ik) + ' (x' + Number(inv[ik] || 1) + ')</option>';
+      invOpts += '<option value="' + esc(ik) + '"' + (store.drafts.dumpItemId === ik ? ' selected' : '') + '>' + esc(localizeCatalogItemName(ik)) + ' (x' + Number(inv[ik] || 1) + ')</option>';
     }
 
     var rpg = getRpgSummary();
@@ -1787,73 +1886,70 @@
       var hm = HUNT_MODES[hi];
       var locked = huntSkill < hm.minSkill;
       huntBtns +=
-        '<button type="button" class="zre-btn" data-variant="' + (hi === 0 ? 'primary' : '') + '" data-zre-act="hunt-go" data-mode="' + hm.id + '"' + (locked || store.busy ? ' disabled' : '') + '>🏹 ' + esc(ar ? hm.ar : hm.en) + ' (' + hm.energy + 'E)</button>';
+        '<button type="button" class="zre-btn" data-variant="' + (hi === 0 ? 'primary' : '') + '" data-zre-act="hunt-go" data-mode="' + hm.id + '"' + (locked || store.busy ? ' disabled' : '') + '>🏹 ' + esc(ar ? hm.ar : hm.en) + ' (' + hm.energy + (ar ? ' طاقة)' : 'E)') + '</button>';
     }
     huntBtns += '</div>';
 
+    var innerHtml =
+      '<div class="zre-grid-3">' +
+        '<section class="zre-section">' +
+          '<div class="zre-section-head">' +
+            '<h3 class="zre-section-title">' + esc(copy.dumpTitle) + '</h3>' +
+            '<bdi class="zre-chip" data-tone="gold">' + dumpPoolCount + '</bdi>' +
+          '</div>' +
+          render3dItemShowcase(store.drafts.dumpItemId || invKeys[0] || 'glasses', null, copy.dumpTitle) +
+          '<div class="zre-row-actions">' +
+            '<button type="button" class="zre-btn" data-variant="' + (dumpLocked ? '' : 'primary') + '" data-zre-act="dump-search"' + (dumpLocked || store.busy ? ' disabled' : '') + '>' + (dumpLocked ? esc(lockBadge(2)) : ('🗑 ' + esc(copy.searchDumpBtn))) + '</button>' +
+          '</div>' +
+          '<div class="zre-row-actions">' +
+            '<select class="zre-select" data-zre-draft="dumpItemId">' + invOpts + '</select>' +
+            '<input type="number" min="1" class="zre-input zre-input-sm" data-zre-draft="dumpQty" value="' + esc(store.drafts.dumpQty) + '">' +
+            '<button type="button" class="zre-btn" data-zre-act="dump-toss"' + (dumpLocked || store.busy ? ' disabled' : '') + '>' + esc(dumpLocked ? lockBadge(2) : copy.tossDumpBtn) + '</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="zre-section">' +
+          '<div class="zre-section-head">' +
+            '<h3 class="zre-section-title">' + esc(copy.loanTitle) + '</h3>' +
+            '<span class="zre-chip" data-tone="' + (dukeHeat ? 'crimson' : 'gold') + '">' + (dukeHeat ? (ar ? '🔥 مطاردة' : '🔥 HEAT') : fmtMoney(owed)) + '</span>' +
+          '</div>' +
+          '<span class="zre-section-note">' + (ar ? 'السقف ' : 'Cap ') + '<bdi>' + fmtMoney(maxLoan) + '</bdi> · 5%</span>' +
+          '<div class="zre-row-actions">' +
+            '<input type="number" min="1000" step="5000" class="zre-input zre-input-sm" data-zre-draft="loanAmount" value="' + esc(store.drafts.loanAmount) + '">' +
+            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="loan-borrow"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.borrowBtn) + '</button>' +
+            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="loan-repay"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.repayBtn) + '</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="zre-section">' +
+          '<div class="zre-section-head">' +
+            '<h3 class="zre-section-title">' + esc(copy.huntTitle) + '</h3>' +
+            '<span class="zre-chip" data-tone="sage"><bdi>' + huntSkill + '/100</bdi></span>' +
+          '</div>' +
+          '<div class="zre-meter-track"><div class="zre-meter-fill" style="width:' + huntSkill + '%"></div></div>' +
+          huntBtns +
+        '</section>' +
+      '</div>';
+
     return (
       '<div class="zre-workspace" data-zre-feature="city-underworld">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.cityHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.citySub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="sage">3 Spots</span>' +
-        '</header>' +
-        '<div class="z3d-action-stage zre-3d-stage" data-z3d-stage="city-wheels-race" style="height:210px;margin-bottom:10px"></div>' +
-        '<div class="zre-grid-3">' +
-          '<section class="zre-section">' +
-            '<div class="zre-section-head">' +
-              '<h3 class="zre-section-title">' + esc(copy.dumpTitle) + '</h3>' +
-              '<bdi class="zre-chip" data-tone="gold">Pool: ' + dumpPoolCount + '</bdi>' +
-            '</div>' +
-            render3dItemShowcase(store.drafts.dumpItemId || invKeys[0] || 'glasses', null, copy.dumpTitle) +
-            '<div class="zre-row-actions">' +
-              '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="dump-search"' + (store.busy ? ' disabled' : '') + '>🗑 ' + esc(copy.searchDumpBtn) + '</button>' +
-            '</div>' +
-            '<div class="zre-row-actions">' +
-              '<select class="zre-select" data-zre-draft="dumpItemId">' + invOpts + '</select>' +
-              '<input type="number" min="1" class="zre-input zre-input-sm" data-zre-draft="dumpQty" value="' + esc(store.drafts.dumpQty) + '">' +
-              '<button type="button" class="zre-btn" data-zre-act="dump-toss"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.tossDumpBtn) + '</button>' +
-            '</div>' +
-          '</section>' +
-          '<section class="zre-section">' +
-            '<div class="zre-section-head">' +
-              '<h3 class="zre-section-title">' + esc(copy.loanTitle) + '</h3>' +
-              '<span class="zre-chip" data-tone="' + (dukeHeat ? 'crimson' : 'gold') + '">' + (dukeHeat ? '🔥 HEAT!' : ('Owed: ' + fmtMoney(owed))) + '</span>' +
-            '</div>' +
-            '<span class="zre-section-note">Cap: <bdi>' + fmtMoney(maxLoan) + '</bdi> · 5% Vigorish</span>' +
-            '<div class="zre-row-actions">' +
-              '<input type="number" min="1000" step="5000" class="zre-input zre-input-sm" data-zre-draft="loanAmount" value="' + esc(store.drafts.loanAmount) + '">' +
-              '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="loan-borrow"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.borrowBtn) + '</button>' +
-              '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="loan-repay"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.repayBtn) + '</button>' +
-            '</div>' +
-          '</section>' +
-          '<section class="zre-section">' +
-            '<div class="zre-section-head">' +
-              '<h3 class="zre-section-title">' + esc(copy.huntTitle) + '</h3>' +
-              '<span class="zre-chip" data-tone="sage">Skill: <bdi>' + huntSkill + '/100</bdi></span>' +
-            '</div>' +
-            '<div class="zre-meter-track"><div class="zre-meter-fill" style="width:' + huntSkill + '%"></div></div>' +
-            huntBtns +
-          '</section>' +
-        '</div>' +
+        renderDisclosure('route-city', copy.cityHeading, '', innerHtml) +
       '</div>'
     );
   }
 
   /* Route: market -> Direct 2-Player Safe Trade Escrow & 0%-Tax Personal Bazaars */
   function renderMarketRoute() {
+    var ar = isAr();
     var copy = L();
     var se = store.syndicateEconomy || {};
     var inv = getOwnedInventory();
     var invKeys = Object.keys(inv).filter(function (k) { return Number(inv[k]) > 0; });
     if (!invKeys.length) invKeys = ['xanax', 'edvd', 'bloodbag', 'glasses'];
 
+    var marketLocked = getLivePlayerLevel() < 5;
     var itemOpts = '';
     for (var ii = 0; ii < invKeys.length; ii++) {
       var ik = invKeys[ii];
-      itemOpts += '<option value="' + esc(ik) + '">' + esc(ik) + ' (x' + Number(inv[ik] || 1) + ')</option>';
+      itemOpts += '<option value="' + esc(ik) + '">' + esc(localizeCatalogItemName(ik)) + ' (x' + Number(inv[ik] || 1) + ')</option>';
     }
 
     var trades = Array.isArray(se.trades) ? se.trades : (se.trades && Array.isArray(se.trades.active) ? se.trades.active : []);
@@ -1861,11 +1957,13 @@
     for (var tj = 0; tj < trades.length; tj++) {
       var tr2 = trades[tj];
       var tid2 = String(tr2.id || tr2.tradeId || ('tr_' + tj));
+      var rawTrStatus = String(tr2.status || 'open');
+      var trStatusText = ar ? (rawTrStatus.toLowerCase() === 'open' ? 'مفتوح' : rawTrStatus) : rawTrStatus;
       tradesListHtml +=
         '<div class="zre-card" data-highlight="gold">' +
           '<div class="zre-card-top">' +
-            '<span class="zre-card-title">Escrow #' + esc(tid2.slice(0, 8)) + ' ↔ ' + esc(tr2.partnerId || tr2.partnerName || 'Operative') + '</span>' +
-            '<span class="zre-chip" data-tone="sage">' + esc(tr2.status || 'open') + '</span>' +
+            '<span class="zre-card-title">' + (ar ? 'ضمان #' : 'Escrow #') + esc(tid2.slice(0, 8)) + ' ↔ ' + esc(tr2.partnerId || tr2.partnerName || (ar ? 'عميل' : 'Operative')) + '</span>' +
+            '<span class="zre-chip" data-tone="sage">' + esc(trStatusText) + '</span>' +
           '</div>' +
           render3dItemShowcase(store.drafts.tradeItemId || invKeys[0] || 'xanax', null, store.drafts.tradeItemId || invKeys[0] || 'xanax') +
           '<div class="zre-row-actions">' +
@@ -1892,7 +1990,7 @@
       listHtml +=
         '<div class="zre-card" data-zre-bazaar-item="' + esc(lItemId) + '">' +
           '<div class="zre-card-top">' +
-            '<span class="zre-card-title">' + esc(ls.itemId || ls.name || lid) + ' (x' + Number(ls.quantity || 1) + ')</span>' +
+            '<span class="zre-card-title">' + esc(ls.name || localizeCatalogItemName(ls.itemId || lid)) + ' <bdi>(x' + Number(ls.quantity || 1) + ')</bdi></span>' +
             '<bdi class="zre-chip" data-tone="gold">' + fmtMoney(ls.unitPrice || ls.price || 1000) + '</bdi>' +
           '</div>' +
           render3dItemShowcase(lItemId, null, ls.name || lItemId) +
@@ -1905,42 +2003,41 @@
     listHtml += '</div>';
 
     var draftBazItem = store.drafts.bazaarItemId || invKeys[0] || 'xanax';
+    var bzStatusChip = '<span class="zre-chip" data-tone="' + (bzOpen ? 'sage' : 'gold') + '">' + (bzOpen ? (ar ? 'مفتوح' : 'OPEN') : (ar ? 'ضريبة 0%' : '0% Tax')) + '</span>';
 
-    return (
-      '<div class="zre-workspace" data-zre-feature="bazaars-trades">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.marketHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.marketSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="' + (bzOpen ? 'sage' : 'gold') + '">' + (bzOpen ? 'Bazaar OPEN' : '0% Tax') + '</span>' +
-        '</header>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.tradesTitle) + '</h3></div>' +
-          '<div class="zre-row-actions">' +
-            '<input type="text" class="zre-input" placeholder="Partner ID or username" data-zre-draft="tradePartner" value="' + esc(store.drafts.tradePartner) + '">' +
-            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="trade-create"' + (store.busy ? ' disabled' : '') + '>⇄ ' + esc(copy.openTradeBtn) + '</button>' +
-          '</div>' +
-          tradesListHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.bazaarTitle) + '</h3>' +
-            '<span class="zre-chip" data-tone="' + (bzOpen ? 'sage' : 'gold') + '">' + (bzOpen ? 'OPEN · 0% Tax' : 'CLOSED') + '</span>' +
-          '</div>' +
-          '<div class="zre-row-actions">' +
-            '<input type="text" class="zre-input" data-zre-draft="bazaarTagline" value="' + esc(store.drafts.bazaarTagline) + '">' +
-            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="bazaar-toggle" data-open="' + (bzOpen ? '0' : '1') + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.toggleBazaarBtn) + '</button>' +
-          '</div>' +
+    var innerHtml =
+      '<section class="zre-section">' +
+        '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.tradesTitle) + '</h3></div>' +
+        '<div class="zre-row-actions">' +
+          '<input type="text" class="zre-input" placeholder="' + (ar ? 'معرّف الشريك' : 'Partner ID') + '" data-zre-draft="tradePartner" value="' + esc(store.drafts.tradePartner) + '">' +
+          '<button type="button" class="zre-btn" data-variant="' + (marketLocked ? '' : 'primary') + '" data-zre-act="trade-create"' + (marketLocked || store.busy ? ' disabled' : '') + '>' + (marketLocked ? esc(lockBadge(5)) : ('⇄ ' + esc(copy.openTradeBtn))) + '</button>' +
+        '</div>' +
+        tradesListHtml +
+      '</section>' +
+      '<section class="zre-section">' +
+        '<div class="zre-section-head">' +
+          '<h3 class="zre-section-title">' + esc(copy.bazaarTitle) + '</h3>' +
+          '<button type="button" class="zre-btn" data-variant="' + (marketLocked ? '' : 'gold') + '" data-zre-act="bazaar-toggle" data-open="' + (bzOpen ? '0' : '1') + '"' + (marketLocked || store.busy ? ' disabled' : '') + '>' + esc(marketLocked ? lockBadge(5) : copy.toggleBazaarBtn) + '</button>' +
+        '</div>' +
+        listHtml +
+        renderDisclosure(
+          'market-list-form',
+          copy.listBazaarBtn,
+          '',
+          '<div class="zre-row-actions"><input type="text" class="zre-input" data-zre-draft="bazaarTagline" value="' + esc(store.drafts.bazaarTagline) + '"></div>' +
           render3dItemShowcase(draftBazItem, null, draftBazItem) +
           '<div class="zre-row-actions">' +
             '<select class="zre-select" data-zre-draft="bazaarItemId">' + itemOpts + '</select>' +
             '<input type="number" min="1" class="zre-input zre-input-sm" data-zre-draft="bazaarQty" value="' + esc(store.drafts.bazaarQty) + '">' +
             '<input type="number" min="1" class="zre-input zre-input-sm" data-zre-draft="bazaarPrice" value="' + esc(store.drafts.bazaarPrice) + '">' +
-            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="bazaar-list"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.listBazaarBtn) + '</button>' +
-          '</div>' +
-          listHtml +
-        '</section>' +
+            '<button type="button" class="zre-btn" data-variant="' + (marketLocked ? '' : 'primary') + '" data-zre-act="bazaar-list"' + (marketLocked || store.busy ? ' disabled' : '') + '>' + esc(marketLocked ? lockBadge(5) : copy.listBazaarBtn) + '</button>' +
+          '</div>'
+        ) +
+      '</section>';
+
+    return (
+      '<div class="zre-workspace" data-zre-feature="bazaars-trades">' +
+        renderDisclosure('route-market', copy.marketHeading, bzStatusChip, innerHtml) +
       '</div>'
     );
   }
@@ -1952,6 +2049,7 @@
     var se = store.syndicateEconomy || {};
     var comp = se.company || se.myCompany || null;
     var compDir = Array.isArray(se.companies) ? se.companies : [];
+    var jpUnit = ar ? 'ن.ع' : 'JP';
 
     var compTypeOpts = '';
     for (var cti = 0; cti < COMPANY_TYPES.length; cti++) {
@@ -1963,7 +2061,7 @@
     for (var spi = 0; spi < COMPANY_SPECIALS.length; spi++) {
       var sp = COMPANY_SPECIALS[spi];
       specialsHtml +=
-        '<button type="button" class="zre-btn" data-zre-act="company-special" data-star="' + sp.star + '" data-id="' + sp.id + '"' + (store.busy ? ' disabled' : '') + '>★ ' + esc(ar ? sp.ar : sp.en) + ' (' + sp.cost + ' JP)</button>';
+        '<button type="button" class="zre-btn" data-zre-act="company-special" data-star="' + sp.star + '" data-id="' + sp.id + '"' + (store.busy ? ' disabled' : '') + '>★ ' + esc(ar ? sp.ar : sp.en) + ' (' + sp.cost + ' ' + esc(jpUnit) + ')</button>';
     }
     specialsHtml += '</div>';
 
@@ -1981,40 +2079,45 @@
         '</div>';
     }
 
+    var compChipHtml = comp
+      ? '<span class="zre-chip" data-tone="gold">' + esc(comp.name || (ar ? 'شركة' : 'Company')) + ' · ' + Number(comp.stars || 1) + '★ · ' + esc(jpUnit) + ': ' + Number(comp.jobPts || se.jobPts || 0) + '</span>'
+      : '<span class="zre-chip" data-tone="gold">1★-10★</span>';
+
+    var compLocked = getLivePlayerLevel() < 10;
+    var innerHtml =
+      '<section class="zre-section">' +
+        '<div class="zre-row-actions">' +
+          '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="company-work"' + (store.busy ? ' disabled' : '') + '>▸ ' + esc(copy.workShiftBtn) + '</button>' +
+          '<select class="zre-select" data-zre-draft="companyType">' + compTypeOpts + '</select>' +
+          '<input type="text" class="zre-input" data-zre-draft="companyName" value="' + esc(store.drafts.companyName) + '">' +
+          '<button type="button" class="zre-btn" data-variant="' + (compLocked ? '' : 'gold') + '" data-zre-act="company-found"' + (compLocked || store.busy ? ' disabled' : '') + '>' + (compLocked ? esc(lockBadge(10)) : ('◆ ' + esc(copy.foundCompBtn))) + '</button>' +
+          (comp ? '<button type="button" class="zre-btn" data-zre-act="company-leave"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.leaveCompBtn) + '</button>' : '') +
+        '</div>' +
+      '</section>' +
+      renderDisclosure(
+        'jobs-perks',
+        ar ? 'المزايا ودليل الشركات' : 'Company Perks & Directory',
+        '',
+        render3dItemShowcase('edu_biz', 'enhancer', copy.companyTitle) +
+        '<div class="zre-row-actions">' +
+          '<input type="number" min="0" class="zre-input zre-input-sm" data-zre-draft="companyAdBudget" value="' + esc(store.drafts.companyAdBudget) + '">' +
+          '<input type="number" min="1" class="zre-input zre-input-sm" data-zre-draft="companyPrice" value="' + esc(store.drafts.companyPrice) + '">' +
+          '<button type="button" class="zre-btn" data-zre-act="company-manage"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.manageCompBtn) + '</button>' +
+        '</div>' +
+        specialsHtml +
+        (dirCompHtml ? ('<div class="zre-grid-auto">' + dirCompHtml + '</div>') : '')
+      );
+
     return (
       '<div class="zre-workspace" data-zre-feature="player-companies">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.jobsHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.jobsSub) + '</p>' +
-          '</div>' +
-          (comp ? '<span class="zre-chip" data-tone="gold">' + esc(comp.name || 'My Company') + ' · ' + Number(comp.stars || 1) + '★ · JP: ' + Number(comp.jobPts || se.jobPts || 0) + '</span>' : '<span class="zre-chip" data-tone="gold">1★-10★</span>') +
-        '</header>' +
-        '<div class="z3d-action-stage" data-z3d-stage="safehouse-empire" data-z3d-interactive="1" style="min-height:198px;height:198px;margin-bottom:10px"></div>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.companyTitle) + '</h3></div>' +
-          render3dItemShowcase('edu_biz', 'enhancer', copy.companyTitle) +
-          '<div class="zre-row-actions">' +
-            '<select class="zre-select" data-zre-draft="companyType">' + compTypeOpts + '</select>' +
-            '<input type="text" class="zre-input" data-zre-draft="companyName" value="' + esc(store.drafts.companyName) + '">' +
-            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="company-found"' + (store.busy ? ' disabled' : '') + '>◆ ' + esc(copy.foundCompBtn) + '</button>' +
-            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="company-work"' + (store.busy ? ' disabled' : '') + '>▸ ' + esc(copy.workShiftBtn) + '</button>' +
-            (comp ? '<button type="button" class="zre-btn" data-zre-act="company-leave"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.leaveCompBtn) + '</button>' : '') +
-          '</div>' +
-          '<div class="zre-row-actions">' +
-            '<input type="number" min="0" class="zre-input zre-input-sm" data-zre-draft="companyAdBudget" value="' + esc(store.drafts.companyAdBudget) + '">' +
-            '<input type="number" min="1" class="zre-input zre-input-sm" data-zre-draft="companyPrice" value="' + esc(store.drafts.companyPrice) + '">' +
-            '<button type="button" class="zre-btn" data-zre-act="company-manage"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.manageCompBtn) + '</button>' +
-          '</div>' +
-          specialsHtml +
-          (dirCompHtml ? ('<div class="zre-grid-auto">' + dirCompHtml + '</div>') : '') +
-        '</section>' +
+        renderDisclosure('route-jobs', copy.jobsHeading, compChipHtml, innerHtml) +
       '</div>'
     );
   }
 
   /* Route: properties -> Marriage & Spouse Property Sharing */
   function renderPropertiesRoute() {
+    var ar = isAr();
     var copy = L();
     var se = store.syndicateEconomy || {};
     var mar = se.marriage || {};
@@ -2028,24 +2131,20 @@
         '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="marriage-accept" data-proposal="' + esc(pid) + '"' + (store.busy ? ' disabled' : '') + '>◆ ' + esc(copy.acceptMarriageBtn) + ' (' + esc(pr.fromId || pr.proposerId || pid) + ')</button>';
     }
 
+    var spouseChipHtml = '<span class="zre-chip" data-tone="plum">' + (spouseId ? ('💍 ' + esc(spouseId)) : (ar ? 'أعزب' : 'Single')) + '</span>';
+    var innerHtml =
+      '<section class="zre-section">' +
+        '<div class="zre-row-actions">' +
+          '<input type="text" class="zre-input" placeholder="' + (ar ? 'معرّف اللاعب' : 'Player ID') + '" data-zre-draft="spouseTarget" value="' + esc(store.drafts.spouseTarget) + '">' +
+          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="marriage-propose"' + (store.busy ? ' disabled' : '') + '>💍 ' + esc(copy.proposeBtn) + '</button>' +
+          propHtml +
+          (spouseId ? '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="marriage-divorce"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.divorceBtn) + '</button>' : '') +
+        '</div>' +
+      '</section>';
+
     return (
       '<div class="zre-workspace" data-zre-feature="marriage-sharing">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.propertiesHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.propertiesSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="plum">' + (spouseId ? ('💍 Spouse: ' + esc(spouseId) + ' · Shared Max Happy ✓') : 'Single Operative') + '</span>' +
-        '</header>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.marriageTitle) + '</h3></div>' +
-          '<div class="zre-row-actions">' +
-            '<input type="text" class="zre-input" placeholder="Target player ID" data-zre-draft="spouseTarget" value="' + esc(store.drafts.spouseTarget) + '">' +
-            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="marriage-propose"' + (store.busy ? ' disabled' : '') + '>💍 ' + esc(copy.proposeBtn) + '</button>' +
-            propHtml +
-            (spouseId ? '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="marriage-divorce"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.divorceBtn) + '</button>' : '') +
-          '</div>' +
-        '</section>' +
+        renderDisclosure('route-properties', copy.propertiesHeading, spouseChipHtml, innerHtml) +
       '</div>'
     );
   }
@@ -2066,28 +2165,70 @@
       var equippedId = String(slotsMap[sl.slot] || '');
       var cands = [];
       var srvSlotItems = Array.isArray(availBySlot[sl.slot]) ? availBySlot[sl.slot] : [];
+      var isConsumableId = function (idVal) {
+        var low = String(idVal || '').toLowerCase();
+        return /smallkit|medkit|first_aid|bloodbag|blood_bag|morphine|xanax|ecstasy|vicodin|cannabis|lsd|edvd|fhc|candy|edrink|energy_drink|omar[_-]?beta/.test(low);
+      };
+      var isArmorId = function (idVal) {
+        var low = String(idVal || '').toLowerCase();
+        return /kevlar|helmet|vest|armor|boots|gloves|greaves|shield|riot|plate|mask|jacket/.test(low);
+      };
+      var formatSlotItemName = function (idVal) {
+        var raw = String(idVal || '');
+        if (!raw) return ar ? 'فارغ' : 'Empty';
+        var known = {
+          fists: ar ? 'بالأيدي' : 'Bare Fists',
+          knife: ar ? 'سكين تكتيكي' : 'Tactical Knife',
+          bat: ar ? 'مضرب بيسبول' : 'Baseball Bat',
+          katana: ar ? 'كاتانا' : 'Katana',
+          pistol: ar ? 'مسدس 9 ملم' : '9mm Pistol',
+          revolver: ar ? 'مسدس ماغنوم' : 'Magnum Revolver',
+          sawedoff: ar ? 'بندقية مقصوصة' : 'Sawed-Off Shotgun',
+          smg: ar ? 'رشاش خفيف' : 'Submachine Gun',
+          ak: ar ? 'بندقية هجومية AKM' : 'AKM Assault Rifle',
+          m4_1: ar ? 'كاربين M4A1' : 'M4A1 Carbine',
+          bullpup_1: ar ? 'بندقية L85' : 'Bullpup L85 Rifle',
+          bullpup_2: ar ? 'بندقية تكتيكية L85' : 'Tactical Bullpup',
+          bullpup_3: ar ? 'بندقية نخبة L85' : 'Elite Bullpup',
+          sniper: ar ? 'قناصة دراغونوف' : 'Dragunov Sniper',
+          flash_grenade: ar ? 'قنبلة ضوئية' : 'Flash Grenade',
+          smoke_grenade: ar ? 'قنبلة دخانية' : 'Smoke Grenade',
+          kevlar: ar ? 'سترة كيفلر' : 'Kevlar Vest',
+          vest: ar ? 'سترة واقية' : 'Tactical Vest',
+          helmet: ar ? 'خوذة قتالية' : 'Combat Helmet',
+          gloves: ar ? 'قفازات تكتيكية' : 'Tactical Gloves',
+          boots: ar ? 'أحذية قتالية' : 'Combat Boots',
+          greaves: ar ? 'واقيات ساق' : 'Tactical Greaves'
+        };
+        if (known[raw]) return known[raw];
+        return raw.replace(/[_-]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      };
       for (var svi = 0; svi < srvSlotItems.length; svi++) {
-        if (srvSlotItems[svi] && srvSlotItems[svi].id && cands.indexOf(srvSlotItems[svi].id) < 0) {
+        if (srvSlotItems[svi] && srvSlotItems[svi].id && !isConsumableId(srvSlotItems[svi].id) && cands.indexOf(srvSlotItems[svi].id) < 0) {
           cands.push(srvSlotItems[svi].id);
         }
       }
       for (var dfi = 0; dfi < sl.defaults.length; dfi++) {
-        if (cands.indexOf(sl.defaults[dfi]) < 0) cands.push(sl.defaults[dfi]);
+        if (!isConsumableId(sl.defaults[dfi]) && cands.indexOf(sl.defaults[dfi]) < 0) cands.push(sl.defaults[dfi]);
       }
       for (var ik in inv) {
-        if (Number(inv[ik]) > 0 && cands.indexOf(ik) < 0) cands.push(ik);
+        if (Number(inv[ik]) > 0 && !isConsumableId(ik) && cands.indexOf(ik) < 0) {
+          if (sl.group === 'armor' ? isArmorId(ik) : !isArmorId(ik)) {
+            cands.push(ik);
+          }
+        }
       }
       var chosenDraft = store.drafts.slotItem[sl.slot] || equippedId || cands[0] || sl.defaults[0];
       var selOpts = '';
       for (var ci = 0; ci < cands.length; ci++) {
         var cid = cands[ci];
-        selOpts += '<option value="' + esc(cid) + '"' + (chosenDraft === cid ? ' selected' : '') + '>' + esc(cid) + (inv[cid] ? (' (x' + inv[cid] + ')') : '') + '</option>';
+        selOpts += '<option value="' + esc(cid) + '"' + (chosenDraft === cid ? ' selected' : '') + '>' + esc(formatSlotItemName(cid)) + (inv[cid] ? (' (x' + inv[cid] + ')') : '') + '</option>';
       }
       paperdollHtml +=
         '<div class="zre-card" data-loadout-slot="' + sl.slot + '">' +
           '<div class="zre-card-top">' +
             '<span class="zre-card-title">' + esc(ar ? sl.ar : sl.en) + '</span>' +
-            '<span class="zre-chip" data-tone="' + (equippedId ? 'sage' : 'gold') + '">' + esc(equippedId || 'Empty') + '</span>' +
+            '<span class="zre-chip" data-tone="' + (equippedId ? 'sage' : 'gold') + '">' + esc(equippedId ? formatSlotItemName(equippedId) : (ar ? 'فارغ' : 'Empty')) + '</span>' +
           '</div>' +
           render3dItemShowcase(chosenDraft, sl.group === 'armor' ? 'armor' : 'weapon', ar ? sl.ar : sl.en) +
           '<div class="zre-row-actions">' +
@@ -2098,20 +2239,13 @@
     }
     paperdollHtml += '</div>';
 
+    var armorPct = Number.isFinite(Number(loadout.armorMitigationPct)) ? Number(loadout.armorMitigationPct) : 0;
+    var statChip = ar
+      ? ('درع ' + armorPct + '% · ×' + Number(loadout.weaponMultiplier || 1).toFixed(2))
+      : ('Armor ' + armorPct + '% · ×' + Number(loadout.weaponMultiplier || 1).toFixed(2));
     return (
       '<div class="zre-workspace" data-zre-feature="tactical-loadout">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.itemsHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.itemsSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="sage">Armor: <bdi>' + Number(loadout.armorMitigationPct || 25) + '%</bdi> · Mult: <bdi>×' + Number(loadout.weaponMultiplier || 1).toFixed(2) + '</bdi></span>' +
-        '</header>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.loadoutTitle) + '</h3></div>' +
-          '<div class="z3d-action-stage zre-paperdoll-stage" data-z3d-stage="paperdoll-armory" style="height:220px;margin-bottom:10px"></div>' +
-          paperdollHtml +
-        '</section>' +
+        renderDisclosure('items-grid', copy.loadoutTitle, statChip, paperdollHtml) +
       '</div>'
     );
   }
@@ -2135,7 +2269,7 @@
         '<div class="zre-card">' +
           '<div class="zre-card-top">' +
             '<span class="zre-card-title">[' + esc(df.tag || 'SYN') + '] ' + esc(ar ? (df.nameAr || df.nameEn || df.name) : (df.nameEn || df.name)) + '</span>' +
-            '<bdi class="zre-chip" data-tone="gold">Respect: ' + fmtInt(df.respect || 0) + '</bdi>' +
+            '<bdi class="zre-chip" data-tone="gold">' + (ar ? 'الهيبة: ' : 'Respect: ') + fmtInt(df.respect || 0) + '</bdi>' +
           '</div>' +
           '<div class="zre-row-actions">' +
             '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="faction-join" data-faction="' + esc(dfId) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.joinFactionBtn) + '</button>' +
@@ -2145,20 +2279,29 @@
     }
     dirHtml += '</div>';
 
+    var roleArMap = {
+      leader: 'الزعيم',
+      'co-leader': 'نائب الزعيم',
+      officer: 'ضابط',
+      enforcer: 'منفّذ',
+      member: 'عضو'
+    };
     var rosterHtml = '';
     if (roster.length) {
       rosterHtml = '<div class="zre-grid-auto">';
       for (var mbi = 0; mbi < roster.length; mbi++) {
         var mb = roster[mbi];
         var mid = String(mb.playerId || mb.id);
+        var rawRole = String(mb.role || 'member');
+        var roleLabel = ar ? (roleArMap[rawRole.toLowerCase()] || rawRole) : rawRole;
         rosterHtml +=
           '<div class="zre-card">' +
             '<div class="zre-card-top">' +
               '<strong class="zre-player-inline">' + renderInlineAvatar(mid) + esc(mb.username || mid) + '</strong>' +
-              '<span class="zre-chip" data-tone="blue">' + esc(mb.role || 'member') + '</span>' +
+              '<span class="zre-chip" data-tone="blue">' + esc(roleLabel) + '</span>' +
             '</div>' +
             '<div class="zre-row-actions">' +
-              '<button type="button" class="zre-btn" data-zre-act="faction-role" data-member="' + esc(mid) + '" data-role="officer"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.setRoleBtn) + ': Officer</button>' +
+              '<button type="button" class="zre-btn" data-zre-act="faction-role" data-member="' + esc(mid) + '" data-role="officer"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.setRoleBtn) + ': ' + (ar ? 'ضابط' : 'Officer') + '</button>' +
               '<button type="button" class="zre-btn" data-zre-act="faction-grant" data-member="' + esc(mid) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.grantVaultBtn) + '</button>' +
               '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="faction-kick" data-member="' + esc(mid) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.kickMemberBtn) + '</button>' +
             '</div>' +
@@ -2212,13 +2355,13 @@
     var ocOpts = '';
     for (var hi = 0; hi < CREW_OC_HEISTS.length; hi++) {
       var ch = CREW_OC_HEISTS[hi];
-      ocOpts += '<option value="' + ch.id + '"' + (store.drafts.ocHeistId === ch.id ? ' selected' : '') + '>' + esc(ar ? ch.ar : ch.en) + ' (' + ch.reward + ')</option>';
+      ocOpts += '<option value="' + ch.id + '"' + (store.drafts.ocHeistId === ch.id ? ' selected' : '') + '>' + esc(ar ? ch.ar : ch.en) + ' (' + esc(ar ? (ch.rewardAr || ch.reward) : ch.reward) + ')</option>';
     }
     var rolesHtml = '<div class="zre-grid-4">';
     for (var rli = 0; rli < CREW_ROLES.length; rli++) {
       var rl = CREW_ROLES[rli];
       var holder = ocSlots[rl.id];
-      var holderTxt = holder ? (typeof holder === 'object' ? (holder.username || holder.playerId || 'Filled') : String(holder)) : 'Open Slot';
+      var holderTxt = holder ? (typeof holder === 'object' ? (holder.username || holder.playerId || (ar ? 'محجوز' : 'Filled')) : String(holder)) : (ar ? 'مقعد متاح' : 'Open Slot');
       rolesHtml +=
         '<div class="zre-card">' +
           '<div class="zre-card-top">' +
@@ -2239,59 +2382,61 @@
     if (ourScore === 0 && theirScore === 0) ourPct = 50;
     var caches = rwRoot.caches || fe.warCaches || fe.caches || { bronze: 0, silver: 0, gold: 0 };
 
+    var headerChipHtml =
+      '<span class="zre-chip" data-tone="gold">' +
+        (ar ? 'الخزينة ' : 'Vault ') + '<bdi>' + fmtMoney(vaultCash) + '</bdi> · ' +
+        (ar ? 'الهيبة ' : 'Respect ') + '<bdi>' + fmtInt(respectPool) + '</bdi>' +
+      '</span>';
+
+    var innerHtml =
+      '<section class="zre-section">' +
+        '<div class="zre-section-head">' +
+          '<h3 class="zre-section-title">' + esc(copy.warTitle) + '</h3>' +
+          '<span class="zre-chip" data-tone="crimson"><bdi>' + ourScore + '</bdi> : <bdi>' + theirScore + '</bdi></span>' +
+        '</div>' +
+        '<div class="zre-war-bar"><div class="zre-war-bar-our" style="width:' + ourPct + '%"></div></div>' +
+        render3dItemShowcase('weapon_cache', 'weapon', copy.claimCacheBtn) +
+        '<div class="zre-row-actions">' +
+          '<button type="button" class="zre-btn" data-zre-act="war-enlist"' + (store.busy ? ' disabled' : '') + '>🚩 ' + esc(copy.enlistWarBtn) + '</button>' +
+          '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="war-assault"' + (store.busy ? ' disabled' : '') + '>⚔ ' + esc(copy.assaultWarBtn) + '</button>' +
+          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="war-cache" data-tier="gold"' + (store.busy ? ' disabled' : '') + '>🎁 ' + esc(copy.claimCacheBtn) + ' (' + Number(caches.gold || caches.silver || caches.bronze || 0) + ')</button>' +
+        '</div>' +
+      '</section>' +
+      renderDisclosure(
+        'faction-oc',
+        copy.ocTitle,
+        ar ? '4 أدوار' : '4 Roles',
+        '<div class="zre-row-actions">' +
+          '<select class="zre-select" data-zre-draft="ocHeistId">' + ocOpts + '</select>' +
+          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="oc-create"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.createOcBtn) + '</button>' +
+          '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="oc-execute" data-oc="' + esc(ocId) + '"' + (store.busy ? ' disabled' : '') + '>💥 ' + esc(copy.executeOcBtn) + '</button>' +
+        '</div>' +
+        rolesHtml
+      ) +
+      renderDisclosure('faction-tree', copy.respectTreeTitle, fmtInt(respectPool), respTreeHtml) +
+      renderDisclosure(
+        'faction-manage',
+        copy.factionFoundTitle,
+        directory.length ? String(directory.length) : '',
+        '<div class="zre-row-actions">' +
+          '<input type="text" class="zre-input" placeholder="' + (ar ? 'اسم الفصيل (إنجليزي)' : 'Faction Name (EN)') + '" data-zre-draft="facNameEn" value="' + esc(store.drafts.facNameEn) + '">' +
+          '<input type="text" class="zre-input" placeholder="' + (ar ? 'اسم الفصيل (عربي)' : 'اسم الفاكشن (AR)') + '" data-zre-draft="facNameAr" value="' + esc(store.drafts.facNameAr) + '">' +
+          '<input type="text" maxlength="5" class="zre-input zre-input-sm" placeholder="' + (ar ? '[الوسم]' : '[TAG]') + '" data-zre-draft="facTag" value="' + esc(store.drafts.facTag) + '">' +
+          '<input type="color" class="zre-input zre-input-sm" data-zre-draft="facColor" value="' + esc(store.drafts.facColor) + '">' +
+          '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="faction-create"' + (store.busy ? ' disabled' : '') + '>👑 ' + esc(copy.createFactionBtn) + '</button>' +
+          (myFac ? '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="faction-leave"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.leaveFactionBtn) + '</button>' : '') +
+        '</div>' +
+        '<div class="zre-row-actions">' +
+          '<input type="number" min="1000" class="zre-input zre-input-sm" data-zre-draft="facVaultAmt" value="' + esc(store.drafts.facVaultAmt) + '">' +
+          '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="faction-vault-deposit"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.depositVaultBtn) + '</button>' +
+        '</div>' +
+        dirHtml +
+        rosterHtml
+      );
+
     return (
       '<div class="zre-workspace" data-zre-feature="faction-respect-tree">' +
-        '<header class="zre-route-head">' +
-          '<div>' +
-            '<h2 class="zre-route-title">' + esc(copy.factionHeading) + '</h2>' +
-            '<p class="zre-route-sub">' + esc(copy.factionSub) + '</p>' +
-          '</div>' +
-          '<span class="zre-chip" data-tone="gold">Vault: <bdi>' + fmtMoney(vaultCash) + '</bdi> · Respect: <bdi>' + fmtInt(respectPool) + '</bdi></span>' +
-        '</header>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.factionFoundTitle) + '</h3></div>' +
-          '<div class="zre-row-actions">' +
-            '<input type="text" class="zre-input" placeholder="Faction Name (EN)" data-zre-draft="facNameEn" value="' + esc(store.drafts.facNameEn) + '">' +
-            '<input type="text" class="zre-input" placeholder="اسم الفاكشن (AR)" data-zre-draft="facNameAr" value="' + esc(store.drafts.facNameAr) + '">' +
-            '<input type="text" maxlength="5" class="zre-input zre-input-sm" placeholder="[TAG]" data-zre-draft="facTag" value="' + esc(store.drafts.facTag) + '">' +
-            '<input type="color" class="zre-input zre-input-sm" data-zre-draft="facColor" value="' + esc(store.drafts.facColor) + '">' +
-            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="faction-create"' + (store.busy ? ' disabled' : '') + '>👑 ' + esc(copy.createFactionBtn) + '</button>' +
-            (myFac ? '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="faction-leave"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.leaveFactionBtn) + '</button>' : '') +
-          '</div>' +
-          '<div class="zre-row-actions">' +
-            '<input type="number" min="1000" class="zre-input zre-input-sm" data-zre-draft="facVaultAmt" value="' + esc(store.drafts.facVaultAmt) + '">' +
-            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="faction-vault-deposit"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.depositVaultBtn) + '</button>' +
-          '</div>' +
-          dirHtml +
-          rosterHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.respectTreeTitle) + '</h3></div>' +
-          respTreeHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head"><h3 class="zre-section-title">' + esc(copy.ocTitle) + '</h3></div>' +
-          '<div class="zre-row-actions">' +
-            '<select class="zre-select" data-zre-draft="ocHeistId">' + ocOpts + '</select>' +
-            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="oc-create"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.createOcBtn) + '</button>' +
-            '<button type="button" class="zre-btn" data-variant="primary" data-zre-act="oc-execute" data-oc="' + esc(ocId) + '"' + (store.busy ? ' disabled' : '') + '>💥 ' + esc(copy.executeOcBtn) + '</button>' +
-          '</div>' +
-          rolesHtml +
-        '</section>' +
-        '<section class="zre-section">' +
-          '<div class="zre-section-head">' +
-            '<h3 class="zre-section-title">' + esc(copy.warTitle) + '</h3>' +
-            '<span class="zre-chip" data-tone="crimson">Our Score: <bdi>' + ourScore + '</bdi> vs Rival: <bdi>' + theirScore + '</bdi></span>' +
-          '</div>' +
-          '<div class="zre-war-bar"><div class="zre-war-bar-our" style="width:' + ourPct + '%"></div></div>' +
-          '<div class="z3d-action-stage zre-3d-stage" data-z3d-stage="combat-arena" style="height:210px;margin-bottom:10px"></div>' +
-          render3dItemShowcase('weapon_cache', 'weapon', copy.claimCacheBtn) +
-          '<div class="zre-row-actions">' +
-            '<button type="button" class="zre-btn" data-zre-act="war-enlist"' + (store.busy ? ' disabled' : '') + '>🚩 ' + esc(copy.enlistWarBtn) + '</button>' +
-            '<button type="button" class="zre-btn" data-variant="danger" data-zre-act="war-assault"' + (store.busy ? ' disabled' : '') + '>⚔ ' + esc(copy.assaultWarBtn) + '</button>' +
-            '<button type="button" class="zre-btn" data-variant="gold" data-zre-act="war-cache" data-tier="gold"' + (store.busy ? ' disabled' : '') + '>🎁 ' + esc(copy.claimCacheBtn) + ' (Caches: ' + Number(caches.gold || caches.silver || caches.bronze || 0) + ')</button>' +
-          '</div>' +
-        '</section>' +
+        renderDisclosure('route-faction', copy.factionHeading, headerChipHtml, innerHtml) +
       '</div>'
     );
   }
@@ -2300,11 +2445,9 @@
    * 9. ROUTE-SCOPED SECTION CONTAINER MOUNT & EVENT DELEGATION
    * ------------------------------------------------------------------------ */
   var ROUTE_RENDERERS = {
-    home: renderHomeRoute,
     missions: renderMissionsRoute,
     education: renderEducationRoute,
     casino: renderCasinoRoute,
-    city: renderCityRoute,
     market: renderMarketRoute,
     jobs: renderJobsRoute,
     properties: renderPropertiesRoute,
@@ -2329,6 +2472,13 @@
       sec.addEventListener('click', handleActionClick);
       sec.addEventListener('input', handleDraftInput);
       sec.addEventListener('change', handleDraftInput);
+      sec.addEventListener('toggle', function (ev) {
+        var d = ev && ev.target;
+        if (d && d.getAttribute) {
+          var dk = d.getAttribute('data-zre-disc');
+          if (dk) store.openDisclosures[dk] = Boolean(d.open);
+        }
+      }, true);
       main.appendChild(sec);
     }
     return sec;
@@ -2371,22 +2521,12 @@
     var fbHtml = store.feedback
       ? '<div class="zre-feedback" role="status" data-tone="' + esc(store.feedback.tone) + '">' +
           '<span>' + esc(store.feedback.text) + '</span>' +
-          '<button type="button" class="zre-btn" data-zre-act="clear-feedback" aria-label="Dismiss">✕</button>' +
+          '<button type="button" class="zre-btn" data-zre-act="clear-feedback" aria-label="' + (isAr() ? 'إغلاق' : 'Dismiss') + '">✕</button>' +
         '</div>'
       : '';
 
-    var prevStage = sec.querySelector ? sec.querySelector('.z3d-action-stage') : null;
-    var prevStageKind = prevStage && prevStage.getAttribute ? prevStage.getAttribute('data-z3d-stage') : '';
-    var keepLiveStage = Boolean(prevStage && prevStage.querySelector && prevStage.querySelector('canvas'));
-
     sec.innerHTML = fbHtml + renderer();
 
-    if (keepLiveStage && sec.querySelector) {
-      var nextStage = sec.querySelector('.z3d-action-stage[data-z3d-stage="' + prevStageKind + '"]');
-      if (nextStage && typeof nextStage.replaceWith === 'function') {
-        nextStage.replaceWith(prevStage);
-      }
-    }
     if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
       try { window.ZoneEcs3D.scan(sec); } catch (_) {}
     }
@@ -2467,6 +2607,11 @@
       ? ev.target.closest('[data-zre-act]')
       : null;
     if (!target || target.disabled) return;
+    var parentDisc = typeof target.closest === 'function' ? target.closest('[data-zre-disc]') : null;
+    if (parentDisc && parentDisc.getAttribute) {
+      var pKey = parentDisc.getAttribute('data-zre-disc');
+      if (pKey) store.openDisclosures[pKey] = true;
+    }
     ev.preventDefault();
 
     var act = target.getAttribute('data-zre-act');

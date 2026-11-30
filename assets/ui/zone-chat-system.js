@@ -1,15 +1,8 @@
 /* ==========================================================================
- * ZONE v159 — Wave-3 Track 15: Live MMO Syndicate Chat, Radio Channels & /roll
+ * ZONE v159 - Wave-3 Track 15: Live Syndicate Radio Channels & /roll
  * Hand-Drawn Watercolor Sketchbook Edition (Light + Dark + EN + AR RTL)
- * Exclusive Ownership: chat-comms-mmo (assets/ui/zone-chat-system.js)
+ * Exclusive Ownership: chat-comms (assets/ui/zone-chat-system.js)
  * Exposes: window.ZoneChatSystem
- *
- * Skills Applied:
- *   - chat-system: MVP + ChatStateMachine (Init/Default/Focused/Members/Minimized/Hidden)
- *                  + IChatMessagesBus decorator chain + TranslationService EN/AR Gloss
- *   - dice-roller: Server-authoritative & client-verified `/roll 2d6+3`, `1d20+5`, `4dF`, `d100`
- *   - mmo-zone-architecture & mmo-action-relay: 4 AoI radio channels (global, district, faction, trade)
- *   - realtime-multiplayer: Delta-seq polling (`sinceId`), optimistic UI echo, anti-flood 1.5s rate guard
  *
  * Strictly Inline HUD Docking:
  *   - Docks compact `💬 Chat` (`الدردشة`) pill inside `#ztl-hud-inner` right beside `Players` / `Events`.
@@ -28,48 +21,48 @@
   var POLL_INTERVAL_MS = 12000;
 
   var CHANNELS = [
-    { id: 'global', icon: '◈', en: 'Global', ar: 'العامة', subEn: 'City-Wide Radio', subAr: 'راديو المدينة العام' },
-    { id: 'district', icon: '⌖', en: 'District', ar: 'الحي', subEn: 'Local Sector AoI', subAr: 'شبكة القطاع المحلي' },
-    { id: 'faction', icon: '❖', en: 'Faction', ar: 'النقابة', subEn: 'Encrypted Family Relay', subAr: 'تردد العائلة المشفر' },
-    { id: 'trade', icon: '◆', en: 'Trade', ar: 'التجارة', subEn: 'Bazaar & Contraband', subAr: 'سوق البازار والمهربات' }
+    { id: 'global', icon: '◈', en: 'Global', ar: 'العامة', subEn: 'City Radio', subAr: 'راديو المدينة' },
+    { id: 'district', icon: '⌖', en: 'District', ar: 'الحي', subEn: 'Sector Radio', subAr: 'راديو الحي' },
+    { id: 'faction', icon: '❖', en: 'Faction', ar: 'النقابة', subEn: 'Family Channel', subAr: 'قناة العائلة' },
+    { id: 'trade', icon: '◆', en: 'Trade', ar: 'التجارة', subEn: 'Bazaar Wire', subAr: 'سوق البازار' }
   ];
 
   var COPY = {
     en: {
       hudBtn: 'Chat',
-      drawerTitle: 'Syndicate MMO Radio & Comms',
-      drawerSub: '4-Channel AoI Relay · /roll Dice · Bilingual Gloss',
-      glossBtn: 'EN/AR Gloss',
+      drawerTitle: 'Syndicate Radio',
+      drawerSub: '',
+      glossBtn: 'EN/AR',
       mutedBtn: 'Muted',
       closeBtn: 'Close',
       mutePlayerTitle: 'Mute Operative',
       unmuteBtn: 'Unmute',
       noMuted: 'No operatives muted.',
-      inputPlaceholder: 'Transmit message or /roll 2d6+3, /me, /help...',
+      inputPlaceholder: 'Message or /roll 2d6+3, /me, /help...',
       sendBtn: 'Send',
       rollTotal: 'Total',
-      rateWait: 'Rate guard: wait 1.5s between transmissions.',
-      msgMutedToast: 'Operative muted from your radio feed.',
-      msgUnmutedToast: 'Operative restored to your radio feed.',
-      hotkeyHint: 'Hotkey: [C] Toggle · [/roll 2d6+3] Cryptographic Dice'
+      rateWait: 'Wait 1.5s between messages.',
+      msgMutedToast: 'Operative muted.',
+      msgUnmutedToast: 'Operative unmuted.',
+      hotkeyHint: '[C] Toggle · /roll'
     },
     ar: {
       hudBtn: 'الدردشة',
-      drawerTitle: 'راديو واتصالات النقابة الحية',
-      drawerSub: '4 قنوات ميدانية · رمي النرد /roll · ترجمة فورية',
-      glossBtn: 'ترجمة EN/AR',
+      drawerTitle: 'راديو النقابة',
+      drawerSub: '',
+      glossBtn: 'EN/AR',
       mutedBtn: 'المكتومون',
       closeBtn: 'إغلاق',
       mutePlayerTitle: 'كتم العميل',
       unmuteBtn: 'إلغاء الكتم',
       noMuted: 'لا يوجد عملاء في قائمة الكتم.',
-      inputPlaceholder: 'أرسل رسالة أو /roll 2d6+3 أو /me أو /help...',
+      inputPlaceholder: 'رسالة أو /roll 2d6+3 أو /me أو /help...',
       sendBtn: 'إرسال',
       rollTotal: 'المجموع',
-      rateWait: 'حماية الإغراق: انتظر 1.5 ثانية بين الرسائل.',
-      msgMutedToast: 'تم كتم العميل من موجز الراديو الخاص بك.',
-      msgUnmutedToast: 'تمت إعادة العميل إلى موجز الراديو.',
-      hotkeyHint: 'اختصار: [C] فتح/إغلاق · [/roll 2d6+3] رمي النرد'
+      rateWait: 'انتظر 1.5 ثانية بين الرسائل.',
+      msgMutedToast: 'تم كتم العميل.',
+      msgUnmutedToast: 'تم إلغاء كتم العميل.',
+      hotkeyHint: '[C] فتح/إغلاق · /roll'
     }
   };
 
@@ -102,8 +95,8 @@
       senderFactionNameAr: 'أفاعي الرمل',
       senderRole: 'oracle',
       messageType: 'relay',
-      bodyEn: '📡 [LUNA OVERWATCH] Encrypted Syndicate frequencies online. Use /roll 2d6+3 for high-stakes street checks or switch channels above.',
-      bodyAr: '📡 [مراقبة لونا] ترددات النقابة المشفرة متصلة الآن. استخدم /roll 2d6+3 لرميات الحظ الميدانية أو بدّل القنوات أعلاه.',
+      bodyEn: '📡 Street channels live. Type /roll 2d6+3 for dice or switch tabs above.',
+      bodyAr: '📡 قنوات الشارع متصلة. اكتب /roll 2d6+3 لرمي النرد أو بدّل القناة أعلاه.',
       roll: null,
       createdAt: 'Just now'
     },
@@ -119,8 +112,8 @@
       senderFactionNameAr: 'الحرس القديم',
       senderRole: 'directorate',
       messageType: 'chat',
-      bodyEn: 'City Hall reminds all syndicates: Pier 4 customs sweeps rotate on the quarter-hour. Keep your ledgers clean.',
-      bodyAr: 'تذكّر البلدية جميع النقابات: دوريات جمارك الرصيف الرابع تتناوب كل ربع ساعة. حافظوا على نظافة دفاتركم.',
+      bodyEn: 'Pier 4 customs sweeps rotate on the quarter-hour. Keep your ledgers clean.',
+      bodyAr: 'دوريات جمارك الرصيف الرابع تتناوب كل ربع ساعة. حافظوا على نظافة دفاتركم.',
       roll: null,
       createdAt: '1m ago'
     },
@@ -153,8 +146,8 @@
       senderFactionNameAr: 'أفاعي الرمل',
       senderRole: 'oracle',
       messageType: 'chat',
-      bodyEn: 'Downtown Core heat is rising near Financial Spire. Watch the rooftop zip-lines before breaching.',
-      bodyAr: 'ترتفع حرارة قلب وسط المدينة قرب الحي المالي. راقبوا خطوط الانزلاق على الأسطح قبل الاقتحام.',
+      bodyEn: 'Heat rising near Financial Spire; watch the rooftops before breaching.',
+      bodyAr: 'حرارة مرتفعة قرب الحي المالي؛ راقبوا الأسطح قبل الاقتحام.',
       roll: null,
       createdAt: '2m ago'
     },
@@ -187,8 +180,8 @@
       senderFactionNameAr: 'أفاعي الرمل',
       senderRole: 'officer',
       messageType: 'chat',
-      bodyEn: 'Chain timer is hot! Stack Xanax, check armory blood bags, and hold the central sector wall.',
-      bodyAr: 'مؤقت السلسلة مشتعل! جهزوا الزاناكس، وافحصوا أكياس الدم في الترسانة، واثبتوا على جدار القطاع المركزي.',
+      bodyEn: 'Chain timer hot. Check blood bags and hold the central wall.',
+      bodyAr: 'مؤقت السلسلة نشط. افحصوا أكياس الدم واثبتوا على الجدار المركزي.',
       roll: null,
       createdAt: '3m ago'
     },
@@ -204,8 +197,8 @@
       senderFactionNameAr: 'أفاعي الرمل',
       senderRole: 'directorate',
       messageType: 'chat',
-      bodyEn: 'Municipal immunity vouchers are staged in the vault for whichever squad locks down the 100-hit chain bonus.',
-      bodyAr: 'تصاريح الحصانة البلدية جاهزة في الخزنة للفرقة التي تحسم مكافأة السلسلة عند 100 ضربة.',
+      bodyEn: 'Vault bonus staged for whichever squad hits the 100-chain.',
+      bodyAr: 'مكافأة الخزنة جاهزة للفرقة التي تحسم سلسلة 100 ضربة.',
       roll: null,
       createdAt: '3m ago'
     },
@@ -221,8 +214,8 @@
       senderFactionNameAr: 'السوق الليلي',
       senderRole: 'officer',
       messageType: 'chat',
-      bodyEn: 'WTS Johannesburg Xanax bricks ($740k) + full Exotic Flower Set for Museum Points. 0% Bazaar tax active.',
-      bodyAr: 'للبيع شحنات زاناكس جوهانسبرغ ($740k) + مجموعة الزهور النادرة الكاملة لنقاط المتحف. ضريبة البازار 0% نشطة.',
+      bodyEn: 'WTS Xanax bricks ($740k) + Exotic Flower Set. 0% Bazaar tax.',
+      bodyAr: 'للبيع شحنات زاناكس ($740k) ومجموعة الزهور. ضريبة البازار 0%.',
       roll: null,
       createdAt: '4m ago'
     },
@@ -238,8 +231,8 @@
       senderFactionNameAr: 'السوق الليلي',
       senderRole: 'leader',
       messageType: 'chat',
-      bodyEn: 'WTB Lawyer Business Cards & Feathery Hotel Coupons — paying instant escrow cash at Financial Spire.',
-      bodyAr: 'مطلوب شراء بطاقات المحامي وقسائم فندق فيذري — دفع نقدي فوري عبر الضمان في الحي المالي.',
+      bodyEn: 'WTB Lawyer Cards & Hotel Coupons - instant escrow cash at Financial Spire.',
+      bodyAr: 'مطلوب بطاقات المحامي وقسائم الفندق - دفع نقدي فوري بالضمان.',
       roll: null,
       createdAt: '4m ago'
     }
@@ -285,6 +278,7 @@
 
   function esc(val) {
     return String(val == null ? '' : val)
+      .replace(/[\u2014\u2013]/g, '-')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -466,7 +460,7 @@
       drawer.className = 'ztl-scope zcs-drawer';
       drawer.setAttribute('role', 'dialog');
       drawer.setAttribute('aria-modal', 'true');
-      drawer.setAttribute('aria-label', 'Syndicate MMO Chat Drawer');
+      drawer.setAttribute('aria-label', 'Syndicate Radio Drawer');
       drawer.hidden = true;
       drawer.addEventListener('click', handleDrawerClick);
       drawer.addEventListener('input', handleDrawerInput);
@@ -601,7 +595,6 @@
       '<header class="zcs-drawer-head">' +
         '<div class="zcs-drawer-title-wrap">' +
           '<h2 class="zcs-drawer-title">💬 ' + esc(copy.drawerTitle) + '</h2>' +
-          '<span class="zcs-drawer-sub">' + esc(copy.drawerSub) + '</span>' +
         '</div>' +
         '<div class="zcs-head-actions">' +
           '<button type="button" class="zcs-icon-btn" data-zcs-act="toggle-all-gloss" data-active="' + (store.autoGloss ? '1' : '0') + '">🌐 ' + esc(copy.glossBtn) + '</button>' +
@@ -731,7 +724,10 @@
     try {
       clean = sanitizeMessageText(text);
     } catch (err) {
-      setFeedback(err.message, 'bad');
+      var chatSanErr = (typeof window.ZoneLocalizeError === 'function')
+        ? window.ZoneLocalizeError(err && err.message ? err.message : '', isArabic() ? 'ar' : 'en')
+        : (err && err.message ? err.message : '');
+      setFeedback(chatSanErr, 'bad');
       return null;
     }
 
@@ -758,7 +754,10 @@
         try {
           rollData = rollDiceExpression(argStr || '1d20');
         } catch (rollErr) {
-          setFeedback(rollErr.message, 'bad');
+          var rollMsg = (typeof window.ZoneLocalizeError === 'function')
+            ? window.ZoneLocalizeError(rollErr && rollErr.message ? rollErr.message : '', isArabic() ? 'ar' : 'en')
+            : (rollErr && rollErr.message ? rollErr.message : '');
+          setFeedback(rollMsg, 'bad');
           return null;
         }
         msgType = 'roll';
@@ -767,7 +766,7 @@
         bodyAr = '🎲 ' + me.username + ' رمى النرد ' + rollData.expression + ' ← [' + rollData.rolls.join(', ') + ']' + modPart + ' = ' + rollData.total;
       } else if (cmd === '/me' || cmd === '/emote') {
         if (!argStr) {
-          setFeedback('Usage: /me <action>', 'bad');
+          setFeedback(isArabic() ? 'الاستخدام: /me <الحركة>' : 'Usage: /me <action>', 'bad');
           return null;
         }
         msgType = 'emote';
@@ -778,7 +777,7 @@
         bodyEn = '⚙ Commands: /roll <NdM+K> (2d6+3, 1d20+5, 4dF), /me <emote>, /help';
         bodyAr = '⚙ الأوامر: /roll <NdM+K> (مثل 2d6+3 أو 1d20+5)، /me <حركة>، /help';
       } else {
-        setFeedback('Unknown command: ' + cmd, 'bad');
+        setFeedback(isArabic() ? ('أمر غير معروف: ' + cmd) : ('Unknown command: ' + cmd), 'bad');
         return null;
       }
     }

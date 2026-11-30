@@ -58,8 +58,8 @@
     actionArg: 'release',
     cdEn: 'Instant Release',
     cdAr: 'إفراج فوري',
-    effEn: 'Clears remaining Jail sentence immediately (100% legal immunity)',
-    effAr: 'إسقاط حكم السجن المتبقي فوراً بحصانة قانونية كاملة',
+    effEn: 'Clears remaining jail time immediately.',
+    effAr: 'إسقاط حكم السجن المتبقي فوراً.',
     en: 'Lawyer Business Card',
     ar: 'بطاقة المحامي المعتمد',
     price: 95000
@@ -109,10 +109,10 @@
   ];
 
   var ISLAND_STAFF = [
-    { id: 'pilot', cost: 150000, en: 'Airstrip Pilot', ar: 'طيار المدرج الخاص', perkEn: '-30% Flight Time & $0 Airfare +10 Luggage', perkAr: '-30% وقت الطيران وإعفاء التذكرة +10 أمتعة' },
-    { id: 'doctor', cost: 65000, en: 'Estate Physician', ar: 'طبيب القصر المقيم', perkEn: 'Faster Hospital Recovery & Blood Care', perkAr: 'تسريع التعافي الطبي والعناية الوريدية' },
-    { id: 'vault_guard', cost: 95000, en: 'Vault Security Detail', ar: 'حرس الخزنة المسلح', perkEn: 'Unlocks Vault Access & Anti-Mug Guard', perkAr: 'فتح وتأمين الخزنة ضد النشل' },
-    { id: 'butler', cost: 35000, en: 'Senior Butler', ar: 'كبير الخدم', perkEn: '+Max Happiness & Upkeep Care', perkAr: 'رفع سقف المعنويات وخدمة العقار' }
+    { id: 'pilot', cost: 150000, en: 'Airstrip Pilot', ar: 'طيار المدرج الخاص', perkEn: '-30% flight time & free fare', perkAr: '-30% وقت الطيران وتذكرة مجانية' },
+    { id: 'doctor', cost: 65000, en: 'Estate Physician', ar: 'طبيب القصر المقيم', perkEn: 'Faster hospital recovery', perkAr: 'تسريع التعافي الطبي' },
+    { id: 'vault_guard', cost: 95000, en: 'Vault Security Detail', ar: 'حرس الخزنة المسلح', perkEn: 'Unlocks mug-proof vault', perkAr: 'تأمين الخزنة ضد النشل' },
+    { id: 'butler', cost: 35000, en: 'Senior Butler', ar: 'كبير الخدم', perkEn: 'Raises max estate morale', perkAr: 'رفع سقف معنويات العقار' }
   ];
 
   var CHAIN_MILESTONES = [10, 25, 50, 100, 250, 500, 1000];
@@ -164,99 +164,99 @@
       chainLbl: 'Chain',
       playersBtn: 'Players',
       eventsBtn: 'Events',
-      crimesTitle: 'Crimes 2.0 Live Board (13 Archetypes · Server 4-Tier Rolls)',
-      crimesNote: 'Spends real Nerve, scales 0-100 Skill, checks owned Enhancers (+12%), and settles Critical Fail / Fail / Success / Unique Loot.',
+      crimesTitle: 'Street Crimes',
+      crimesNote: 'Spend Nerve to build crime skill.',
       skillLbl: 'Skill',
       enhOwned: 'Enhancer Owned (+12%)',
-      enhMissing: 'No Enhancer',
+      enhMissing: 'No Tool',
       buyEnh: 'Buy Tool',
       commitCrime: 'Commit',
-      shopliftSecTitle: 'Live Rotating Shoplifting Security (15m Cycle)',
+      shopliftSecTitle: 'Store Security',
       camOff: 'Cam OFF',
       camOn: 'Cam ON',
       guardOff: 'Guard Away',
       guardOn: 'Guard Active',
       shopliftAct: 'Shoplift',
-      searchModTitle: 'Search for Cash Live Street Modifiers',
+      searchModTitle: 'Street Modifiers',
       searchAct: 'Search (2N)',
-      pharmTitle: 'Pharmacy & Medical Consumables',
-      pharmNote: 'Enforces server Drug, Medical (6h cap), and Booster (24h cap) cooldowns plus Overdose & Addiction.',
-      addictionMeter: 'Clinical Addiction & Overdose Rehabilitation',
+      pharmTitle: 'Pharmacy & Boosters',
+      pharmNote: 'Drugs, medkits, and morale boosters.',
+      addictionMeter: 'Rehab Clinic',
       rehabBtn: 'Clinical Rehab',
-      happyJumpTitle: 'Happy Jump Conditioning Protocol',
-      happyJumpDesc: 'Consumes owned Xanax + eDVD + Ecstasy (or $120k stack pack) when Drug CD is clear.',
+      happyJumpTitle: 'Happy Jump Stack',
+      happyJumpDesc: 'Stack Xanax, eDVD, and Ecstasy.',
       happyJumpBtn: 'Run Happy Jump',
-      pointsTitle: 'Points Building Refills (1 / UTC Day)',
-      pointsNote: 'Instant 25-Point Energy & Nerve refills settled directly on the server.',
+      pointsTitle: 'Points Building',
+      pointsNote: 'Daily 25-point bar refills.',
       refillEnergyBtn: 'Refill Energy (25 pts)',
       refillNerveBtn: 'Refill Nerve (25 pts)',
       ownedLbl: 'Owned',
       useBtn: 'Use',
       buyMarketBtn: 'Buy',
       drawBloodBtn: 'Draw Blood (-15% HP)',
-      stocksTitle: 'Zone Stock Exchange (8 Tickers & 7-Day Benefit Blocks)',
-      stocksNote: 'Prices update live every 5 minutes. Own the full Benefit Block and wait for maturity to claim dividends.',
+      stocksTitle: 'Zone Stock Exchange',
+      stocksNote: 'Hold full blocks for weekly payouts.',
       blockProg: 'Benefit Block',
       buyShares: 'Buy Shares',
       sellShares: 'Sell (-1%)',
       collectDiv: 'Collect Benefit',
       needBlock: 'Need Block',
       maturing: 'Maturing',
-      bankCdTitle: 'Bank Term Certificates of Deposit (Principal Locked)',
+      bankCdTitle: 'Fixed-Term Deposit',
       principalLbl: 'Principal ($5k - $2B)',
       lockCdBtn: 'Lock Term CD',
       claimCdBtn: 'Claim Matured CD',
       cdActiveLbl: 'Active Term CD',
-      vaultTitle: 'Property Cash Vault (100% PvP Mug-Protected) & Private Island Staff',
-      vaultNote: 'Cash stored in your Property Vault cannot be mugged in PvP combat.',
+      vaultTitle: 'Safehouse Vault & Staff',
+      vaultNote: 'Mug-proof cash storage.',
       depositVault: 'Deposit to Vault',
       withdrawVault: 'Withdraw Cash',
       hireStaff: 'Hire Staff',
       hiredTag: 'Hired ✓',
-      airportTitle: 'Zone International Airport & 11 Foreign Markets',
-      airstripActive: 'Private Airstrip Active (-30% Flight Time · $0 Fare · +10 Cargo)',
-      airstripNone: 'Standard Commercial Charter (5 Base Luggage)',
-      luggageLbl: 'Luggage Capacity',
+      airportTitle: 'City Airport',
+      airstripActive: 'Private Airstrip (-30% time)',
+      airstripNone: 'Commercial Charter',
+      luggageLbl: 'Luggage',
       flyBtn: 'Fly',
-      flyHomeBtn: 'Fly Home to Zone City',
-      foreignShopTitle: 'Foreign City Market Inventory (Global 15m Restock)',
+      flyHomeBtn: 'Fly Home',
+      foreignShopTitle: 'Foreign Market',
       stockLeft: 'In Stock',
-      zurichTitle: 'Zurich Switzerland Addiction Rehabilitation Clinic',
+      zurichTitle: 'Zurich Rehab Clinic',
       zurichBtn: 'Undergo Zurich Rehab',
-      museumTitle: 'Zone Antiquities Museum (Set -> +10 Points)',
-      plushieSetTitle: 'Plushie Collection (6 Unique)',
-      flowerSetTitle: 'Exotic Flower Collection (6 Unique)',
+      museumTitle: 'Antiquities Museum',
+      plushieSetTitle: 'Plushie Set',
+      flowerSetTitle: 'Exotic Flower Set',
       exchangePlushBtn: 'Exchange Plushies (+10 pts)',
       exchangeFlowerBtn: 'Exchange Flowers (+10 pts)',
-      histUnlocked: 'History (hist) Course Completed ✓',
+      histUnlocked: 'History Course Done ✓',
       histRequired: 'Requires University History (hist) Course',
       enrollHistBtn: 'Enroll History (hist)',
-      hospWardTitle: 'Live Ward Player Revives (25E Bio / 75E Base)',
-      hospWardEmpty: 'No hospitalized players waiting in the ward right now.',
-      hospMedTitle: 'Blood Bags & Field Medical Supplies',
-      openDirBtn: 'Open Player Directory',
-      jailLegalTitle: 'Lawyer Business Card — Instant Legal Release',
-      jailLegalNote: 'Use an owned Lawyer Business Card to clear active Jail time immediately without Nerve risk.',
+      hospWardTitle: 'Emergency Ward',
+      hospWardEmpty: 'No patients in the ward.',
+      hospMedTitle: 'Medical Supplies',
+      openDirBtn: 'Player Directory',
+      jailLegalTitle: 'Legal Counsel',
+      jailLegalNote: 'Clears active jail sentence immediately.',
       releaseNowBtn: 'Use Lawyer Card (Release)',
-      chainTitle: 'Shared Faction 5-Minute Chain Bar',
-      armoryTitle: 'Shared Faction Armory (Deposit & Loan)',
+      chainTitle: 'Faction Hit Chain',
+      armoryTitle: 'Shared Faction Armory',
       depositArmory: 'Deposit +1',
       useArmory: 'Use / Loan',
-      wallTitle: 'Territory Wall Live Tug-of-War',
+      wallTitle: 'Territory Wall',
       joinWallBtn: 'Join Wall (5E)',
       assaultWallBtn: 'Assault Wall (25E)',
-      dirTitle: 'Player Directory & Searchable Profiles',
-      searchPlaceholder: 'Search player name or ID...',
+      dirTitle: 'Player Directory',
+      searchPlaceholder: 'Search name or ID...',
       searchGo: 'Search',
-      hospPlayersTitle: 'Hospitalized Operatives (Live Revive)',
+      hospPlayersTitle: 'Ward Patients',
       attackBtn: 'Attack (25E)',
       reviveBtn: 'Revive',
       bountyBtn: 'Place Bounty',
       sendCashBtn: 'Send Cash',
       sendMailBtn: 'Send Mail',
-      recentAttacksTitle: 'Recent Combat Log',
-      eventsTitle: 'Chronological Events Feed (Latest 40)',
-      drawerTitleEvents: 'Events Feed & Player Directory',
+      recentAttacksTitle: 'Recent Hits',
+      eventsTitle: 'Recent Events',
+      drawerTitleEvents: 'Events & Players',
       closeLbl: 'Close',
       freeAirstrip: 'FREE (Airstrip)',
       kvLevelCity: 'Level / City',
@@ -264,8 +264,8 @@
       kvFaction: 'Faction',
       kvAwardsWins: 'Awards / Wins',
       mailPlaceholder: 'Write mail to ',
-      noEvents: 'No recent events logged yet.',
-      loadOperativesHint: 'Click Search to load active operatives.'
+      noEvents: 'No recent events.',
+      loadOperativesHint: 'Search to find players.'
     },
     ar: {
       drugCd: 'مخدر',
@@ -276,99 +276,99 @@
       chainLbl: 'السلسلة',
       playersBtn: 'اللاعبون',
       eventsBtn: 'الأحداث',
-      crimesTitle: 'لوحة الجرائم 2.0 الحية (13 تخصصاً · نتائج خادم رباعية)',
-      crimesNote: 'تستهلك الجرأة الفعلية، وترفع المهارة 0-100، وتفحص أداة التعزيز (+12%)، وتحسب الفشل الحرج / النجاح / الغنيمة النادرة.',
+      crimesTitle: 'جرائم الشارع',
+      crimesNote: 'استهلك الجرأة لرفع مهارتك.',
       skillLbl: 'المهارة',
       enhOwned: 'المعزز مملوك (+12%)',
-      enhMissing: 'بدون معزز',
+      enhMissing: 'بدون أداة',
       buyEnh: 'شراء الأداة',
       commitCrime: 'تنفيذ',
-      shopliftSecTitle: 'حالة كاميرات وحراسة المتاجر المتغيرة (كل 15 دقيقة)',
+      shopliftSecTitle: 'أمن المتاجر',
       camOff: 'الكاميرا معطلة',
       camOn: 'الكاميرا نشطة',
       guardOff: 'الحارس غائب',
       guardOn: 'الحارس متواجد',
       shopliftAct: 'سرقة متجر',
-      searchModTitle: 'مؤشرات البحث عن النقد الميدانية الحية',
+      searchModTitle: 'مؤشرات الشارع',
       searchAct: 'بحث (2 جرأة)',
-      pharmTitle: 'الصيدلية والمستهلكات الطبية والمعززات',
-      pharmNote: 'تطبق أوقات تهدئة المخدرات والطب (سقف 6س) والمعززات (سقف 24س) ومخاطر الجرعة الزائدة والإدمان.',
-      addictionMeter: 'عيادة تأهيل الإدمان والجرعات الزائدة',
+      pharmTitle: 'الصيدلية والمعززات',
+      pharmNote: 'عقاقير وحقائب طبية ومعززات.',
+      addictionMeter: 'عيادة التأهيل',
       rehabBtn: 'علاج الإدمان',
-      happyJumpTitle: 'بروتوكول قفزة المعنويات (Happy Jump)',
-      happyJumpDesc: 'يستهلك زاناكس + eDVD + إكستاسي (أو حزمة السوق بـ $120k) عند خلو تهدئة المخدرات.',
+      happyJumpTitle: 'حزمة قفزة المعنويات',
+      happyJumpDesc: 'استخدام زاناكس وقرص معنويات وإكستاسي.',
       happyJumpBtn: 'تنفيذ قفزة المعنويات',
-      pointsTitle: 'مبنى النقاط للتعبئة الفورية (مرة يومياً)',
-      pointsNote: 'تعبئة فورية للطاقة والجرأة مقابل 25 نقطة مباشرة عبر الخادم.',
+      pointsTitle: 'مبنى النقاط',
+      pointsNote: 'تعبئة يومية مقابل 25 نقطة.',
       refillEnergyBtn: 'تعبئة الطاقة (25 نقطة)',
       refillNerveBtn: 'تعبئة الجرأة (25 نقطة)',
       ownedLbl: 'مملوك',
       useBtn: 'استخدام',
       buyMarketBtn: 'شراء',
       drawBloodBtn: 'سحب كيس دم (-15% صحة)',
-      stocksTitle: 'بورصة زون الحية (8 أسهم وحزم عوائد أسبوعية)',
-      stocksNote: 'تتحدث الأسعار كل 5 دقائق. امتلك الحزمة الكاملة وانتظر الاستحقاق لتحصيل العائد.',
+      stocksTitle: 'بورصة زون للأسهم',
+      stocksNote: 'امتلك الحزمة الكاملة لعائد أسبوعي.',
       blockProg: 'حزمة العائد',
       buyShares: 'شراء أسهم',
       sellShares: 'بيع (-1%)',
       collectDiv: 'تحصيل العائد',
       needBlock: 'أكمل الحزمة',
       maturing: 'قيد الاستحقاق',
-      bankCdTitle: 'ودائع البنك لأجل (حجز أصل المبلغ الفعلي)',
+      bankCdTitle: 'وديعة مصرفية لأجل',
       principalLbl: 'المبلغ ($5k - $2B)',
       lockCdBtn: 'ربط وديعة لأجل',
       claimCdBtn: 'صرف الوديعة المستحقة',
       cdActiveLbl: 'الوديعة النشطة',
-      vaultTitle: 'خزنة العقار المحصنة من النشل وطاقم الجزيرة الخاصة',
-      vaultNote: 'الأموال المودعة في خزنة العقار محمية بنسبة 100% من النشل.',
+      vaultTitle: 'خزنة العقار والطاقم',
+      vaultNote: 'تخزين نقدي محمي من النشل.',
       depositVault: 'إيداع في الخزنة',
       withdrawVault: 'سحب من الخزنة',
       hireStaff: 'تعيين الطاقم',
       hiredTag: 'مُعيّن ✓',
-      airportTitle: 'مطار زون الدولي و 11 سوقاً خارجياً للتهريب',
-      airstripActive: 'المدرج الخاص مفعل (-30% وقت الطيران · تذكرة مجانية · +10 أمتعة)',
-      airstripNone: 'رحلات تجارية قياسية (سعة أساسية 5)',
-      luggageLbl: 'سعة الأمتعة',
+      airportTitle: 'مطار المدينة',
+      airstripActive: 'مدرج خاص (-30% وقت)',
+      airstripNone: 'رحلات تجارية',
+      luggageLbl: 'الأمتعة',
       flyBtn: 'سفر',
-      flyHomeBtn: 'العودة إلى مدينة زون',
-      foreignShopTitle: 'مخزون السوق الخارجي (تحديث عالمي كل 15 دقيقة)',
+      flyHomeBtn: 'العودة للمدينة',
+      foreignShopTitle: 'السوق الخارجي',
       stockLeft: 'المتوفر',
-      zurichTitle: 'عيادة زيورخ السويسرية لعلاج الإدمان',
-      zurichBtn: 'بدء جلسة تأهيل زيورخ',
-      museumTitle: 'متحف النوادر (استبدال المجموعة مقابل +10 نقاط)',
-      plushieSetTitle: 'مجموعة الدمى الإقليمية (6 قطع)',
-      flowerSetTitle: 'مجموعة الزهور النادرة (6 قطع)',
+      zurichTitle: 'عيادة تأهيل زيورخ',
+      zurichBtn: 'بدء تأهيل زيورخ',
+      museumTitle: 'متحف النوادر',
+      plushieSetTitle: 'مجموعة الدمى',
+      flowerSetTitle: 'مجموعة الزهور',
       exchangePlushBtn: 'استبدال الدمى (+10 نقاط)',
       exchangeFlowerBtn: 'استبدال الزهور (+10 نقاط)',
-      histUnlocked: 'مساق التاريخ (hist) مكتمل ✓',
+      histUnlocked: 'مساق التاريخ مكتمل ✓',
       histRequired: 'يتطلب إتمام مساق التاريخ (hist) في الجامعة',
       enrollHistBtn: 'التسجيل في مساق التاريخ',
-      hospWardTitle: 'إنعاش مصابي الجناح الطبي المباشر (25 أو 75 طاقة)',
-      hospWardEmpty: 'لا يوجد مصابون في جناح المستشفى حالياً.',
-      hospMedTitle: 'أكياس الدم والإمدادات الطبية الوريدية',
-      openDirBtn: 'فتح دليل اللاعبين',
-      jailLegalTitle: 'بطاقة المحامي المعتمد — إفراج قانوني فوري',
-      jailLegalNote: 'استخدم بطاقة المحامي لإسقاط عقوبة السجن فوراً دون مخاطرة بالجرأة.',
+      hospWardTitle: 'جناح الطوارئ',
+      hospWardEmpty: 'لا يوجد مصابون في الجناح.',
+      hospMedTitle: 'الإمدادات الطبية',
+      openDirBtn: 'دليل اللاعبين',
+      jailLegalTitle: 'الدفاع القانوني',
+      jailLegalNote: 'إفراج فوري دون مخاطرة بالجرأة.',
       releaseNowBtn: 'استخدام بطاقة المحامي (إفراج)',
-      chainTitle: 'سلسلة ضربات العائلة المشتركة (عداد 5 دقائق)',
-      armoryTitle: 'مخزن أسلحة وإمدادات العائلة المشترك',
+      chainTitle: 'سلسلة ضربات العائلة',
+      armoryTitle: 'مخزن العائلة المشترك',
       depositArmory: 'إيداع +1',
       useArmory: 'استعارة / استخدام',
-      wallTitle: 'جدار حرب القطاع المباشر',
+      wallTitle: 'جدار القطاع',
       joinWallBtn: 'التمركز بالجدار (5 طاقة)',
       assaultWallBtn: 'اقتحام الجدار (25 طاقة)',
-      dirTitle: 'دليل اللاعبين والملفات الشخصية التفاعلية',
-      searchPlaceholder: 'ابحث باسم اللاعب أو رقمه...',
+      dirTitle: 'دليل اللاعبين',
+      searchPlaceholder: 'ابحث بالاسم أو الرقم...',
       searchGo: 'بحث',
-      hospPlayersTitle: 'مصابو المستشفى المتاحون للإنعاش',
+      hospPlayersTitle: 'مصابو الجناح',
       attackBtn: 'هجوم (25 طاقة)',
       reviveBtn: 'إنعاش طبي',
       bountyBtn: 'رصد مكافأة',
       sendCashBtn: 'إرسال نقد',
       sendMailBtn: 'إرسال بريد',
-      recentAttacksTitle: 'سجل المواجهات الأخير',
-      eventsTitle: 'سجل الأحداث الزمني المباشر (آخر 40 حدثاً)',
-      drawerTitleEvents: 'سجل الأحداث ودليل اللاعبين',
+      recentAttacksTitle: 'آخر المواجهات',
+      eventsTitle: 'آخر الأحداث',
+      drawerTitleEvents: 'الأحداث واللاعبون',
       closeLbl: 'إغلاق',
       freeAirstrip: 'مجاناً (مدرج خاص)',
       kvLevelCity: 'المستوى / المدينة',
@@ -376,8 +376,8 @@
       kvFaction: 'العائلة',
       kvAwardsWins: 'الأوسمة / الانتصارات',
       mailPlaceholder: 'اكتب برقية إلى ',
-      noEvents: 'لا توجد أحداث مسجلة بعد.',
-      loadOperativesHint: 'اضغط بحث لتحميل قائمة العملاء النشطين.'
+      noEvents: 'لا توجد أحداث حديثة.',
+      loadOperativesHint: 'ابحث لعرض اللاعبين.'
     }
   };
 
@@ -394,7 +394,7 @@
     selectedProfile: null,
     hospitalPatients: [],
     busy: false,
-    feedback: null, // { text, tone } — strictly null on boot, auto-dismisses after 4000ms
+    feedback: null, // { text, tone } - strictly null on boot, auto-dismisses after 4000ms
     feedbackAt: 0,
     lastCrimeOutcome: null, // { crimeId, tier, text, loot, at }
     drawerOpen: false,
@@ -533,6 +533,86 @@
     return json;
   }
 
+  var NPC_AR_NAMES = {
+    Marrow: 'مارو',
+    Silas: 'سيلاس',
+    Duke_X: 'ديوك',
+    Duke: 'ديوك',
+    Tariq: 'طارق',
+    'Mayor Tariq': 'العمدة طارق',
+    Lady_Vega: 'الليدي فيغا',
+    Vega: 'فيغا',
+    K1ng: 'كينغ',
+    Sami: 'سامي',
+    Noor: 'نور',
+    Omar_Z: 'عمر',
+    Rayan_Black: 'ريان بلاك',
+    Dmitri: 'ديمتري',
+    Layla_R: 'ليلى',
+    Layla: 'ليلى',
+    BigSal: 'بيغ سال',
+    Kaya_V: 'كايا',
+    NadiaQuick: 'نادية'
+  };
+
+  function localizeNpcName(rawName) {
+    var s = String(rawName == null ? '' : rawName).trim();
+    if (!s || !isAr()) return s;
+    return NPC_AR_NAMES[s] || s;
+  }
+
+  function syncGameNpcLocalization() {
+    var g = window.__zoneGame;
+    if (!g) return;
+    var ar = isAr();
+    var changed = false;
+
+    function syncNameList(arr, field) {
+      if (!Array.isArray(arr)) return;
+      for (var i = 0; i < arr.length; i++) {
+        var row = arr[i];
+        if (!row || typeof row !== 'object') continue;
+        var cur = row[field];
+        if (!cur || typeof cur !== 'string') continue;
+        if (!row['_en_' + field]) {
+          row['_en_' + field] = cur;
+        }
+        var enVal = row['_en_' + field];
+        if (field === 'name' && !row.id) {
+          row.id = enVal;
+        }
+        var nextVal = ar ? (NPC_AR_NAMES[enVal] || enVal) : enVal;
+        if (row[field] !== nextVal) {
+          row[field] = nextVal;
+          changed = true;
+        }
+      }
+    }
+
+    syncNameList(g.inmates, 'name');
+    syncNameList(g.patients, 'name');
+    syncNameList(g.market, 'who');
+    syncNameList(g.market, 'seller');
+    syncNameList(g.market, 'sellerName');
+    if (g.p) {
+      syncNameList(g.p.inmates, 'name');
+      syncNameList(g.p.patients, 'name');
+      syncNameList(g.p.market, 'who');
+      syncNameList(g.p.market, 'seller');
+      syncNameList(g.p.market, 'sellerName');
+    }
+    if (g.peerResources && g.peerResources.market && g.peerResources.market.snapshot) {
+      var mListings = g.peerResources.market.snapshot.listings;
+      syncNameList(mListings, 'who');
+      syncNameList(mListings, 'seller');
+      syncNameList(mListings, 'sellerName');
+    }
+
+    if (changed && typeof g.forceUpdate === 'function') {
+      try { g.forceUpdate(); } catch (_) {}
+    }
+  }
+
   function applyGameplaySnapshot(snap) {
     if (!snap || typeof snap !== 'object') return;
     store.gameplay = snap;
@@ -547,6 +627,7 @@
         g.forceUpdate();
       } catch (_) {}
     }
+    syncGameNpcLocalization();
     if (typeof window.ZoneSyncHudBars === 'function') {
       try { window.ZoneSyncHudBars(snap); } catch (_) {}
     }
@@ -927,18 +1008,25 @@
       applyGameplaySnapshot(snap);
       var res = (snap && snap.result) || {};
 
+      var arMsg = isAr();
+      var locErr = function (e, fbEn, fbAr) {
+        var raw = (e && e.message) ? e.message : '';
+        if (typeof window.ZoneLocalizeError === 'function' && raw) return window.ZoneLocalizeError(raw, arMsg ? 'ar' : 'en');
+        return raw || (arMsg ? fbAr : fbEn);
+      };
       if (action === 'torn.crime2Execute' || action === 'torn.shoplift' || action === 'torn.searchCash') {
         var rawTier = String(res.crimeTier || res.tier || res.outcome || (res.success === false ? 'FAIL' : 'SUCCESS')).toUpperCase().replace(/_/g, ' ');
+        var tierDisplay = arMsg ? ({ SUCCESS: 'نجاح', UNIQUE: 'نتيجة نادرة', 'UNIQUE RESULT': 'نتيجة نادرة', FAIL: 'فشل', 'CRITICAL FAIL': 'فشل حرج', CRITICAL: 'فشل حرج' }[rawTier] || rawTier) : rawTier;
         var loot = res.lootItem || res.itemGranted || res.loot || '';
         var delta = Number(res.cashDelta || 0);
         var skDelta = res.skillDelta != null ? Number(res.skillDelta) : null;
         var xpGain = Number(res.xpAwarded || res.xpDelta || 0);
         var skimmed = Number(res.nemesisSkimmed || 0);
-        var summary = rawTier + (delta ? (' · ' + (delta > 0 ? '+' : '') + fmtMoney(delta)) : '') +
-          (xpGain > 0 ? (' · +' + xpGain + ' XP') : '') +
-          (skDelta !== null ? (' · Skill ' + (skDelta >= 0 ? '+' : '') + skDelta) : '') +
-          (skimmed > 0 ? (' · Nemesis Tax -' + fmtMoney(skimmed)) : '') +
-          (loot ? (' · Loot: ' + loot) : '');
+        var summary = tierDisplay + (delta ? (' · ' + (delta > 0 ? '+' : '') + fmtMoney(delta)) : '') +
+          (xpGain > 0 ? (' · +' + xpGain + (arMsg ? ' خبرة' : ' XP')) : '') +
+          (skDelta !== null ? (' · ' + (arMsg ? 'المهارة ' : 'Skill ') + (skDelta >= 0 ? '+' : '') + skDelta) : '') +
+          (skimmed > 0 ? (' · ' + (arMsg ? 'إتاوة العدو -' : 'Nemesis Tax -') + fmtMoney(skimmed)) : '') +
+          (loot ? (' · ' + (arMsg ? 'غنيمة: ' : 'Loot: ') + loot) : '');
         store.lastCrimeOutcome = { crimeId: String(id), tier: rawTier, text: summary, loot: loot, at: Date.now() };
         var tone = rawTier.indexOf('UNIQUE') >= 0 ? 'unique' : (rawTier.indexOf('CRITICAL') >= 0 ? 'bad' : (rawTier === 'FAIL' ? 'warn' : 'sage'));
         setFeedback(summary, tone);
@@ -949,23 +1037,38 @@
           try { window.ZoneAscension.refresh(false); } catch (_) {}
         }
       } else {
-        var msgParts = [res.message || res.summary || (action + (id ? ' (' + id + ')' : ''))];
+        var baseText = res.message || res.summary || (action + (id ? ' (' + id + ')' : ''));
+        if (arMsg && typeof window.ZoneLocalizeError === 'function' && res.message) {
+          baseText = window.ZoneLocalizeError(res.message, 'ar');
+        }
+        var msgParts = [baseText];
         if (res.overdosed || res.overdose || res.outcome === 'overdose') {
-          setFeedback('OVERDOSE! ' + (res.message || 'Sent to Hospital · Energy drained.'), 'bad');
+          setFeedback(
+            arMsg
+              ? ('جرعة زائدة! ' + (res.message ? locErr({ message: res.message }, '', 'تم نقلك إلى المستشفى · استُنفدت الطاقة.') : 'تم نقلك إلى المستشفى · استُنفدت الطاقة.'))
+              : ('OVERDOSE! ' + (res.message || 'Sent to Hospital · Energy drained.')),
+            'bad'
+          );
         } else {
           if (Number(res.cashDelta)) msgParts.push((res.cashDelta > 0 ? '+' : '') + fmtMoney(res.cashDelta));
-          if (Number(res.bankDelta)) msgParts.push('Bank ' + (res.bankDelta > 0 ? '+' : '') + fmtMoney(res.bankDelta));
+          if (Number(res.bankDelta)) msgParts.push((arMsg ? 'البنك ' : 'Bank ') + (res.bankDelta > 0 ? '+' : '') + fmtMoney(res.bankDelta));
           var ptsDelta = Number(
             res.pointsDelta != null ? res.pointsDelta :
             (res.pointsAwarded ? Number(res.pointsAwarded) : (res.pointsSpent ? -Number(res.pointsSpent) : 0))
           );
-          if (ptsDelta) msgParts.push((ptsDelta > 0 ? '+' : '') + ptsDelta + ' pts');
+          if (ptsDelta) msgParts.push((ptsDelta > 0 ? '+' : '') + ptsDelta + (arMsg ? ' نقطة' : ' pts'));
           setFeedback(msgParts.join(' · '), res.success === false ? 'warn' : 'sage');
         }
       }
       return snap;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : 'Action rejected by server.', 'bad');
+      var errTxt = (err && err.message) ? err.message : '';
+      if (typeof window.ZoneLocalizeError === 'function') {
+        errTxt = window.ZoneLocalizeError(errTxt || 'Action rejected by server.', isAr() ? 'ar' : 'en');
+      } else if (!errTxt) {
+        errTxt = isAr() ? 'رفض الخادم تنفيذ الإجراء.' : 'Action rejected by server.';
+      }
+      setFeedback(errTxt, 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -990,17 +1093,22 @@
         }
       }
       await loadGameplayState();
+      var arF = isAr();
       var act = payload.action;
       var msg = data && data.message
-        ? data.message
-        : (act === 'depart' ? ('Departed for ' + payload.destination) :
-           act === 'return' ? 'Flight home departed for Zone City.' :
-           act === 'buy' ? ('Purchased ' + (payload.quantity || 1) + 'x ' + payload.itemId) :
-           'Zurich rehabilitation complete!');
+        ? (arF && typeof window.ZoneLocalizeError === 'function' ? window.ZoneLocalizeError(data.message, 'ar') : data.message)
+        : (act === 'depart' ? (arF ? ('تم الإقلاع إلى ' + payload.destination) : ('Departed for ' + payload.destination)) :
+           act === 'return' ? (arF ? 'أقلعت رحلة العودة إلى مدينة الزون.' : 'Flight home departed for Zone City.') :
+           act === 'buy' ? (arF ? ('تم شراء ' + (payload.quantity || 1) + '× ' + payload.itemId) : ('Purchased ' + (payload.quantity || 1) + 'x ' + payload.itemId)) :
+           (arF ? 'اكتمل التأهيل الطبي في زيورخ!' : 'Zurich rehabilitation complete!'));
       setFeedback(msg, 'sage');
       return data;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : 'Travel action failed.', 'bad');
+      var fErr = (err && err.message) ? err.message : '';
+      fErr = typeof window.ZoneLocalizeError === 'function'
+        ? window.ZoneLocalizeError(fErr || 'Travel action failed.', isAr() ? 'ar' : 'en')
+        : (fErr || (isAr() ? 'فشل إجراء السفر.' : 'Travel action failed.'));
+      setFeedback(fErr, 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -1024,12 +1132,17 @@
       if ((payload.action === 'wall.join' || payload.action === 'wall.assault') && window.ZoneEcs3D && typeof window.ZoneEcs3D.triggerStageAction === 'function') {
         try { window.ZoneEcs3D.triggerStageAction('combat-arena', payload.action, r); } catch (_) {}
       }
+      var arFac = isAr();
       var note = (data && data.message) ||
-        (payload.action + (r.scoreDelta ? (' · +' + r.scoreDelta + ' Wall') : '') + (r.respectAwarded ? (' · +' + r.respectAwarded + ' Respect') : ''));
+        (payload.action + (r.scoreDelta ? (' · +' + r.scoreDelta + (arFac ? ' جدار' : ' Wall')) : '') + (r.respectAwarded ? (' · +' + r.respectAwarded + (arFac ? ' احترام' : ' Respect')) : ''));
       setFeedback(note, 'sage');
       return data;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : 'Faction action failed.', 'bad');
+      var facErr = (err && err.message) ? err.message : '';
+      facErr = typeof window.ZoneLocalizeError === 'function'
+        ? window.ZoneLocalizeError(facErr || 'Faction action failed.', isAr() ? 'ar' : 'en')
+        : (facErr || (isAr() ? 'فشل إجراء العائلة.' : 'Faction action failed.'));
+      setFeedback(facErr, 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -1044,10 +1157,14 @@
     try {
       var data = await apiPost('/api/v1/hospital/revive-player', { targetPlayerId: String(targetPlayerId) });
       await Promise.all([loadGameplayState(), loadHospitalPatients(), loadPlayerDirectory(null, targetPlayerId), loadEventsFeedState()]);
-      setFeedback((data && data.message) || ('Revived operative ' + targetPlayerId + '!'), 'sage');
+      setFeedback((data && data.message) || (isAr() ? ('تم إنعاش العميل ' + targetPlayerId + '!') : ('Revived operative ' + targetPlayerId + '!')), 'sage');
       return data;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : 'Revive failed.', 'bad');
+      var revErr = (err && err.message) ? err.message : '';
+      revErr = typeof window.ZoneLocalizeError === 'function'
+        ? window.ZoneLocalizeError(revErr || 'Revive failed.', isAr() ? 'ar' : 'en')
+        : (revErr || (isAr() ? 'فشل الإنعاش الطبي.' : 'Revive failed.'));
+      setFeedback(revErr, 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -1069,10 +1186,14 @@
         reason: reason
       });
       await Promise.all([loadGameplayState(), loadEventsFeedState()]);
-      setFeedback('Bounty placed on ' + target + ' (' + fmtMoney(amt) + ')!', 'gold');
+      setFeedback(isAr() ? ('تم وضع مكافأة على ' + target + ' (' + fmtMoney(amt) + ')!') : ('Bounty placed on ' + target + ' (' + fmtMoney(amt) + ')!'), 'gold');
       return data;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : 'Bounty placement failed.', 'bad');
+      var bErr = (err && err.message) ? err.message : '';
+      bErr = typeof window.ZoneLocalizeError === 'function'
+        ? window.ZoneLocalizeError(bErr || 'Bounty placement failed.', isAr() ? 'ar' : 'en')
+        : (bErr || (isAr() ? 'فشل وضع المكافأة.' : 'Bounty placement failed.'));
+      setFeedback(bErr, 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -1094,10 +1215,14 @@
         body: body
       });
       store.drafts.mailBody = '';
-      setFeedback('Encrypted mail delivered to ' + recipient + '.', 'sage');
+      setFeedback(isAr() ? ('تم إرسال الرسالة المشفرة إلى ' + recipient + '.') : ('Encrypted mail delivered to ' + recipient + '.'), 'sage');
       return data;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : 'Mail dispatch failed.', 'bad');
+      var mErr = (err && err.message) ? err.message : '';
+      mErr = typeof window.ZoneLocalizeError === 'function'
+        ? window.ZoneLocalizeError(mErr || 'Mail dispatch failed.', isAr() ? 'ar' : 'en')
+        : (mErr || (isAr() ? 'فشل إرسال الرسالة المشفرة.' : 'Mail dispatch failed.'));
+      setFeedback(mErr, 'bad');
       return null;
     } finally {
       store.busy = false;
@@ -1114,7 +1239,7 @@
         amount: amt
       });
       await loadGameplayState();
-      setFeedback('Wired ' + fmtMoney(amt) + ' to ' + (targetName || targetId) + '.', 'sage');
+      setFeedback(isAr() ? ('تم تحويل ' + fmtMoney(amt) + ' إلى ' + (targetName || targetId) + '.') : ('Wired ' + fmtMoney(amt) + ' to ' + (targetName || targetId) + '.'), 'sage');
       return socialRes;
     } catch (_) {
       return execGameplayAction('social.sendCash', String(targetId), amt);
@@ -1151,7 +1276,7 @@
     if (window.ZoneEcs3D && typeof window.ZoneEcs3D.triggerStageAction === 'function') {
       try { window.ZoneEcs3D.triggerStageAction('combat-arena', 'attack', { targetId: profile.id, targetName: profile.username }); } catch (_) {}
     }
-    setFeedback('Opened PvP Combat Arena targeting ' + (profile.username || profile.id) + '.', 'gold');
+    setFeedback(isAr() ? ('تم فتح ساحة قتال اللاعبين ضد ' + (profile.username || profile.id) + '.') : ('Opened PvP Combat Arena targeting ' + (profile.username || profile.id) + '.'), 'gold');
   }
 
   /* ------------------------------------------------------------------------
@@ -1173,10 +1298,17 @@
     var idStr = String(itemId || 'medkit');
     var resolvedCat = inferZtlItemCategory(idStr, cat);
     var lbl = String(title || idStr);
+    var ar = isAr();
+    var icoMap = {
+      drug: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="6" rx="3" transform="rotate(-35 12 12)"/><line x1="10" y1="8" x2="14" y2="16"/></svg>',
+      medical: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M12 10v6M9 13h6"/><path d="M9 6V4h6v2"/></svg>',
+      booster: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    };
+    var ico = icoMap[resolvedCat] || icoMap.medical;
     return (
-      '<div class="ztl-item-3d-row">' +
-        '<div class="z3d-item-slot" data-z3d-item="' + esc(idStr) + '" data-z3d-cat="' + esc(resolvedCat) + '"></div>' +
-        '<button type="button" class="ztl-btn ztl-3d-inspect-btn" data-ztl-act="inspect-3d" data-z3d-inspect="' + esc(idStr) + '" data-z3d-cat="' + esc(resolvedCat) + '" data-z3d-title="' + esc(lbl) + '" aria-label="3D ' + esc(lbl) + '">3D</button>' +
+      '<div class="ztl-item-compact-row">' +
+        '<span class="ztl-item-ico-badge" aria-hidden="true">' + ico + '</span>' +
+        '<button type="button" class="ztl-btn ztl-3d-inspect-btn" data-ztl-act="inspect-3d" data-z3d-inspect="' + esc(idStr) + '" data-z3d-cat="' + esc(resolvedCat) + '" data-z3d-title="' + esc(lbl) + '" aria-label="' + (ar ? 'معاينة 3D ' : '3D ') + esc(lbl) + '">' + (ar ? 'معاينة 3D' : '3D') + '</button>' +
       '</div>'
     );
   }
@@ -1189,7 +1321,7 @@
     return (
       '<div class="ztl-feedback" role="status" data-tone="' + esc(store.feedback.tone) + '">' +
         '<span>' + esc(store.feedback.text) + '</span>' +
-        '<button type="button" class="ztl-btn" data-ztl-act="clear-feedback" aria-label="Dismiss">✕</button>' +
+        '<button type="button" class="ztl-btn" data-ztl-act="clear-feedback" aria-label="' + (isAr() ? 'إغلاق' : 'Dismiss') + '">✕</button>' +
       '</div>'
     );
   }
@@ -1256,6 +1388,7 @@
         '</div>';
     }
 
+    var nerveUnit = ar ? ' ج' : 'N';
     var cardsHtml = '<div class="ztl-grid-cards">';
     for (var i = 0; i < CRIMES_2_CATALOG.length; i++) {
       var c = CRIMES_2_CATALOG[i];
@@ -1288,7 +1421,7 @@
       var commitBtnHtml = isTierOpen
         ? (
             '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="crime2" data-id="' + c.id + '"' + (store.busy ? ' disabled' : '') + '>' +
-              esc(copy.commitCrime) + ' <bdi>(' + nerveCost + 'N)</bdi>' +
+              esc(copy.commitCrime) + ' <bdi>(' + nerveCost + nerveUnit + ')</bdi>' +
             '</button>'
           )
         : (
@@ -1301,7 +1434,7 @@
         '<article class="ztl-card" data-ztl-crime-card="' + c.id + '" data-ztl-crime-unlocked="' + (isTierOpen ? '1' : '0') + '">' +
           '<div class="ztl-card-top">' +
             '<span class="ztl-card-title"><bdi>#' + c.id + '</bdi> ' + esc(title) + '</span>' +
-            '<bdi class="ztl-chip" data-tone="crimson">' + nerveCost + 'N</bdi>' +
+            '<bdi class="ztl-chip" data-tone="crimson">' + nerveCost + nerveUnit + '</bdi>' +
           '</div>' +
           render3dItemShowcase(enhId, 'enhancer', enhLabel) +
           '<div class="ztl-row-actions">' +
@@ -1330,7 +1463,6 @@
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head"><h3 class="ztl-section-title">' + esc(copy.crimesTitle) + '</h3><span class="ztl-section-note">' + esc(copy.crimesNote) + '</span></div>' +
           nemesisBannerHtml +
-          '<div class="z3d-action-stage ztl-3d-stage" data-z3d-stage="heist-breach" style="height:210px;margin-bottom:10px"></div>' +
           cardsHtml +
         '</section>' +
       '</div>'
@@ -1360,12 +1492,12 @@
             '<bdi class="ztl-chip" data-tone="' + (owned > 0 ? 'sage' : 'gold') + '">' + esc(copy.ownedLbl) + ': ' + owned + '</bdi>' +
           '</div>' +
           render3dItemShowcase(it.id, it.kind, ar ? it.ar : it.en) +
-          '<div class="ztl-card-meta">' + esc(ar ? it.effAr : it.effEn) + ' · ' + esc(ar ? it.cdAr : it.cdEn) + (it.odPct !== '0%' ? (' · OD ' + it.odPct) : '') + '</div>' +
+          '<div class="ztl-card-meta">' + esc(ar ? it.effAr : it.effEn) + ' · ' + esc(ar ? it.cdAr : it.cdEn) + (it.odPct !== '0%' ? ((ar ? ' · خطر ' : ' · OD ') + it.odPct) : '') + '</div>' +
           '<div class="ztl-row-actions">' +
-            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="use-pharm" data-action="' + it.action + '" data-id="' + (it.actionArg || it.id) + '"' + ((owned <= 0 || cdBlocked || store.busy) ? ' disabled' : '') + '>' +
+            '<button type="button" class="ztl-btn" data-variant="' + ((owned <= 0 || cdBlocked) ? 'muted' : 'primary') + '" data-ztl-act="use-pharm" data-action="' + it.action + '" data-id="' + (it.actionArg || it.id) + '"' + ((owned <= 0 || cdBlocked || store.busy) ? ' disabled' : '') + '>' +
               esc(copy.useBtn) +
             '</button>' +
-            '<button type="button" class="ztl-btn" data-ztl-act="buy-item" data-id="' + it.id + '"' + (store.busy ? ' disabled' : '') + '>' +
+            '<button type="button" class="ztl-btn" data-ztl-act="buy-item" data-id="' + it.id + '"' + ((store.busy || Number(ctx.cash || 0) < Number(it.price || 0)) ? ' disabled data-variant="muted"' : '') + '>' +
               esc(copy.buyMarketBtn) + ' <bdi>(' + fmtMoney(it.price) + ')</bdi>' +
             '</button>' +
             (it.id === 'bloodbag'
@@ -1376,27 +1508,25 @@
     }
     itemsHtml += '</div>';
 
+    var isFoldOpen = Boolean(store.openFolds && store.openFolds['items-pharmacy']);
     return (
       '<div class="ztl-workspace" data-workspace="items">' +
-        '<section class="ztl-section-box">' +
-          '<div class="ztl-section-head">' +
-            '<h3 class="ztl-section-title">' + esc(copy.pharmTitle) + '</h3>' +
-            '<div class="ztl-row-actions">' +
-              '<span class="ztl-chip" data-tone="' + (cds.drugSec > 0 ? 'crimson' : 'sage') + '">' + esc(copy.drugCd) + ': <bdi data-ztl-cd="drug">' + (cds.drugSec > 0 ? fmtClock(cds.drugSec) : copy.ready) + '</bdi></span>' +
-              '<span class="ztl-chip" data-tone="' + (cds.medSec > 0 ? 'gold' : 'sage') + '">' + esc(copy.medCd) + ': <bdi data-ztl-cd="med">' + (cds.medSec > 0 ? fmtClock(cds.medSec) : copy.ready) + '</bdi></span>' +
-              '<span class="ztl-chip" data-tone="' + (cds.boostSec > 0 ? 'blue' : 'sage') + '">' + esc(copy.boostCd) + ': <bdi data-ztl-cd="boost">' + (cds.boostSec > 0 ? fmtClock(cds.boostSec) : copy.ready) + '</bdi></span>' +
+        '<details class="ztl-section-box ztl-simple-fold" data-ztl-fold="items-pharmacy"' + (isFoldOpen ? ' open' : '') + '>' +
+          '<summary class="ztl-simple-fold-summary">' +
+            '<span class="ztl-section-title">' + esc(copy.pharmTitle) + '</span>' +
+            '<span class="ztl-chip" data-tone="' + (cds.drugSec > 0 ? 'crimson' : 'sage') + '">' + esc(cds.drugSec > 0 ? fmtClock(cds.drugSec) : copy.ready) + '</span>' +
+          '</summary>' +
+          '<div class="ztl-simple-fold-body">' +
+            itemsHtml +
+            '<div class="ztl-card" data-ztl-happy-jump="1">' +
+              '<div class="ztl-card-top">' +
+                '<span class="ztl-card-title">' + esc(copy.happyJumpTitle) + '</span>' +
+                '<button type="button" class="ztl-btn" data-variant="gold" data-ztl-act="happy-jump"' + (cds.drugSec > 0 || store.busy ? ' disabled' : '') + '>' + esc(copy.happyJumpBtn) + '</button>' +
+              '</div>' +
+              '<span class="ztl-card-meta">' + esc(copy.happyJumpDesc) + '</span>' +
             '</div>' +
           '</div>' +
-          '<span class="ztl-section-note">' + esc(copy.pharmNote) + '</span>' +
-          itemsHtml +
-          '<div class="ztl-card" data-ztl-happy-jump="1">' +
-            '<div class="ztl-card-top">' +
-              '<span class="ztl-card-title">' + esc(copy.happyJumpTitle) + '</span>' +
-              '<button type="button" class="ztl-btn" data-variant="gold" data-ztl-act="happy-jump"' + (cds.drugSec > 0 || store.busy ? ' disabled' : '') + '>' + esc(copy.happyJumpBtn) + '</button>' +
-            '</div>' +
-            '<span class="ztl-card-meta">' + esc(copy.happyJumpDesc) + '</span>' +
-          '</div>' +
-        '</section>' +
+        '</details>' +
       '</div>'
     );
   }
@@ -1409,8 +1539,16 @@
     var nowMs = Date.now();
     var v2Stocks = ctx.tornV2.stocks || {};
     var stateStocks = ctx.state.stocks || {};
+    var perShareUnit = ar ? '/سهم' : '/sh';
+    var sharesUnit = ar ? ' سهم' : ' sh';
 
-    var stockRowsHtml = '<div class="ztl-stock-list">';
+    var playerLvBank = Math.max(1, Number((ctx.player && ctx.player.level) || (window.__zoneGame && window.__zoneGame.p && window.__zoneGame.p.level) || 1));
+    var stockLocked = playerLvBank < 12;
+    var cdLocked = playerLvBank < 10;
+    var lockLbl = function (lv) { return ar ? ('🔒 م ' + lv) : ('🔒 Lv ' + lv); };
+
+    var primaryStockHtml = '<div class="ztl-stock-list">';
+    var moreStockHtml = '<div class="ztl-stock-list ztl-fold-body">';
     for (var i = 0; i < STOCK_CATALOG.length; i++) {
       var sc = STOCK_CATALOG[i];
       var srvS = (Array.isArray(v2Stocks)
@@ -1431,25 +1569,36 @@
         ? copy.needBlock
         : (matured ? copy.collectDiv : (copy.maturing + ' ' + fmtClock((readyAt - nowMs) / 1000)));
 
-      stockRowsHtml +=
+      var rowHtml =
         '<div class="ztl-stock-row" data-ztl-ticker="' + sc.ticker + '">' +
           '<div>' +
-            '<div class="ztl-card-title"><bdi>[' + sc.ticker + ']</bdi> ' + esc(ar ? sc.ar : sc.en) + ' · <bdi>' + fmtMoney(price) + '/sh</bdi></div>' +
+            '<div class="ztl-card-title"><bdi>[' + sc.ticker + ']</bdi> ' + esc(ar ? sc.ar : sc.en) + ' · <bdi>' + fmtMoney(price) + perShareUnit + '</bdi></div>' +
             '<div class="ztl-card-meta">' + esc(ar ? sc.perkAr : sc.perkEn) + '</div>' +
           '</div>' +
           '<div class="ztl-meter">' +
-            '<div class="ztl-meter-row"><span>' + esc(copy.blockProg) + '</span><bdi>' + fmtInt(owned) + ' / ' + fmtInt(blockShares) + ' sh</bdi></div>' +
+            '<div class="ztl-meter-row"><span>' + esc(copy.blockProg) + '</span><bdi>' + fmtInt(owned) + ' / ' + fmtInt(blockShares) + sharesUnit + '</bdi></div>' +
             '<div class="ztl-meter-track"><div class="ztl-meter-fill" data-tone="' + (hasBlock ? 'gold' : 'sage') + '" style="width:' + progPct + '%"></div></div>' +
           '</div>' +
           '<div class="ztl-stock-controls">' +
             '<input type="number" min="1" step="10" class="ztl-input ztl-stock-qty" data-ztl-draft="stockQty" data-ticker="' + sc.ticker + '" value="' + esc(draftQty) + '" aria-label="' + sc.ticker + ' shares">' +
-            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="stock-buy" data-ticker="' + sc.ticker + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.buyShares) + '</button>' +
-            '<button type="button" class="ztl-btn" data-ztl-act="stock-sell" data-ticker="' + sc.ticker + '"' + (owned <= 0 || store.busy ? ' disabled' : '') + '>' + esc(copy.sellShares) + '</button>' +
+            '<button type="button" class="ztl-btn" data-variant="' + (stockLocked ? '' : 'primary') + '" data-ztl-act="stock-buy" data-ticker="' + sc.ticker + '"' + (stockLocked || store.busy ? ' disabled' : '') + '>' + esc(stockLocked ? lockLbl(12) : copy.buyShares) + '</button>' +
+            '<button type="button" class="ztl-btn" data-ztl-act="stock-sell" data-ticker="' + sc.ticker + '"' + (stockLocked || owned <= 0 || store.busy ? ' disabled' : '') + '>' + esc(stockLocked ? lockLbl(12) : copy.sellShares) + '</button>' +
             '<button type="button" class="ztl-btn" data-variant="gold" data-ztl-act="stock-div" data-ticker="' + sc.ticker + '"' + (!matured || store.busy ? ' disabled aria-disabled="true"' : '') + '>' + esc(divLabel) + '</button>' +
           '</div>' +
         '</div>';
+      if (i < 4 || owned > 0) {
+        primaryStockHtml += rowHtml;
+      } else {
+        moreStockHtml += rowHtml;
+      }
     }
-    stockRowsHtml += '</div>';
+    primaryStockHtml += '</div>';
+    moreStockHtml += '</div>';
+    var stockRowsHtml = primaryStockHtml +
+      '<details class="ztl-fold">' +
+        '<summary class="ztl-fold-summary">' + esc(ar ? 'المزيد من الأسهم المدرجة' : 'More Listed Tickers') + '</summary>' +
+        moreStockHtml +
+      '</details>';
 
     var activeCd = ctx.tornV2.activeCd || ctx.state.activeCd || (ctx.state.tornState && ctx.state.tornState.activeCd) || null;
     var cdMaturesAt = activeCd ? Number(activeCd.maturesAt || 0) : 0;
@@ -1465,7 +1614,7 @@
             '<span class="ztl-card-title">' + esc(copy.cdActiveLbl) + ': <bdi>' + esc(activeCd.term || '7d') + '</bdi></span>' +
             '<bdi class="ztl-chip" data-tone="' + (cdMatured ? 'sage' : 'gold') + '" data-ztl-cd="bankcd">' + (cdMatured ? copy.ready : fmtClock(cdRemSec)) + '</bdi>' +
           '</div>' +
-          '<div class="ztl-card-meta">Principal: <bdi>' + fmtMoney(activeCd.principal || 0) + '</bdi> → Payout: <bdi>' + fmtMoney(activeCd.payout || activeCd.yield || 0) + '</bdi></div>' +
+          '<div class="ztl-card-meta">' + (ar ? 'الأصل: ' : 'Principal: ') + '<bdi>' + fmtMoney(activeCd.principal || 0) + '</bdi> → ' + (ar ? 'العائد: ' : 'Payout: ') + '<bdi>' + fmtMoney(activeCd.payout || activeCd.yield || 0) + '</bdi></div>' +
           '<button type="button" class="ztl-btn" data-variant="gold" data-ztl-act="bank-claim-cd"' + (!cdMatured || store.busy ? ' disabled' : '') + '>' + esc(copy.claimCdBtn) + '</button>' +
         '</div>';
     }
@@ -1479,7 +1628,6 @@
 
     return (
       '<div class="ztl-workspace" data-workspace="bank">' +
-        '<div class="z3d-action-stage" data-z3d-stage="heist-breach" data-z3d-interactive="1" style="min-height:204px;height:204px;margin-bottom:10px"></div>' +
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head"><h3 class="ztl-section-title">' + esc(copy.stocksTitle) + '</h3><span class="ztl-section-note">' + esc(copy.stocksNote) + '</span></div>' +
           render3dItemShowcase('gold_bullion', 'contraband', copy.stocksTitle) +
@@ -1491,7 +1639,7 @@
           '<div class="ztl-row-actions">' +
             '<input type="number" min="5000" step="5000" class="ztl-input" data-ztl-draft="cdPrincipal" value="' + esc(store.drafts.cdPrincipal) + '" placeholder="' + esc(copy.principalLbl) + '" aria-label="CD Principal">' +
             '<select class="ztl-select" data-ztl-draft="cdTerm" aria-label="CD Term">' + termOpts + '</select>' +
-            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="bank-lock-cd"' + (Boolean(activeCd && !cdMatured) || store.busy ? ' disabled' : '') + '>' + esc(copy.lockCdBtn) + '</button>' +
+            '<button type="button" class="ztl-btn" data-variant="' + (cdLocked ? '' : 'primary') + '" data-ztl-act="bank-lock-cd"' + (cdLocked || Boolean(activeCd && !cdMatured) || store.busy ? ' disabled' : '') + '>' + esc(cdLocked ? lockLbl(10) : copy.lockCdBtn) + '</button>' +
           '</div>' +
         '</section>' +
       '</div>'
@@ -1500,6 +1648,7 @@
 
   /* Route 4: `market` ONLY -> Points Building Refills (25 pts Energy / Nerve) */
   function renderMarketPointsSection() {
+    var ar = isAr();
     var copy = L();
     var ctx = getPlayerAndState();
     var pointsNow = Number(ctx.state.points != null ? ctx.state.points : ctx.player.points || 0);
@@ -1510,7 +1659,7 @@
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head">' +
             '<h3 class="ztl-section-title">' + esc(copy.pointsTitle) + '</h3>' +
-            '<bdi class="ztl-chip" data-tone="gold">Points: ' + fmtInt(pointsNow) + '</bdi>' +
+            '<bdi class="ztl-chip" data-tone="gold">' + (ar ? 'النقاط: ' : 'Points: ') + fmtInt(pointsNow) + '</bdi>' +
           '</div>' +
           '<span class="ztl-section-note">' + esc(copy.pointsNote) + '</span>' +
           '<div class="ztl-row-actions">' +
@@ -1566,10 +1715,9 @@
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head"><h3 class="ztl-section-title">' + esc(copy.vaultTitle) + '</h3><bdi class="ztl-chip" data-tone="sage">' + fmtMoney(vaultBal) + ' / ' + fmtMoney(vaultCap) + '</bdi></div>' +
           '<span class="ztl-section-note">' + esc(copy.vaultNote) + '</span>' +
-          '<div class="z3d-action-stage ztl-3d-stage" data-z3d-stage="safehouse-empire" style="height:210px;margin-bottom:10px"></div>' +
           '<div class="ztl-meter-track"><div class="ztl-meter-fill" style="width:' + vaultPct + '%"></div></div>' +
           '<div class="ztl-row-actions">' +
-            '<input type="number" min="100" step="1000" class="ztl-input" data-ztl-draft="vaultAmount" value="' + esc(store.drafts.vaultAmount) + '" aria-label="Vault amount">' +
+            '<input type="number" min="100" step="1000" class="ztl-input" data-ztl-draft="vaultAmount" value="' + esc(store.drafts.vaultAmount) + '" aria-label="' + (ar ? 'مبلغ الخزنة' : 'Vault amount') + '">' +
             '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="vault-deposit"' + (vaultCap <= 0 || store.busy ? ' disabled' : '') + '>' + esc(copy.depositVault) + '</button>' +
             '<button type="button" class="ztl-btn" data-ztl-act="vault-withdraw"' + (vaultBal <= 0 || store.busy ? ' disabled' : '') + '>' + esc(copy.withdrawVault) + '</button>' +
           '</div>' +
@@ -1646,26 +1794,41 @@
         '</section>';
     }
 
-    var destHtml = '<div class="ztl-grid-cards">';
+    var playerLvTravel = Math.max(1, Number((ctx.player && ctx.player.level) || (window.__zoneGame && window.__zoneGame.p && window.__zoneGame.p.level) || 1));
+    var travelLocked = playerLvTravel < 15;
+    var featuredHubs = { mexico: true, zurich: true, dubai: true, johannesburg: true };
+    var primaryDestHtml = '<div class="ztl-grid-cards">';
+    var moreDestHtml = '<div class="ztl-grid-cards ztl-fold-body">';
     for (var di = 0; di < DESTINATIONS_11.length; di++) {
       var d = DESTINATIONS_11[di];
       var effMins = fl.hasAirstrip ? Math.max(1, Math.round(d.mins * 0.7 * 10) / 10) : d.mins;
       var effFare = fl.hasAirstrip ? 0 : d.fare;
       var atThisCity = fl.isAbroad && fl.destination.toLowerCase() === d.id;
-      destHtml +=
+      var cardHtml =
         '<article class="ztl-card" data-ztl-dest="' + d.id + '">' +
           '<div class="ztl-card-top">' +
             '<span class="ztl-card-title">' + esc(ar ? d.ar : d.en) + '</span>' +
             '<span class="ztl-chip" data-tone="blue">' + esc(ar ? d.tagAr : d.tagEn) + '</span>' +
           '</div>' +
-          '<div class="ztl-card-meta">✈ <bdi>' + effMins + 'm</bdi> · <bdi>' + (effFare === 0 ? esc(copy.freeAirstrip) : fmtMoney(effFare)) + '</bdi></div>' +
+          '<div class="ztl-card-meta">✈ <bdi>' + effMins + (ar ? ' د' : 'm') + '</bdi> · <bdi>' + (effFare === 0 ? esc(copy.freeAirstrip) : fmtMoney(effFare)) + '</bdi></div>' +
           '<div class="ztl-card-meta">' + esc(ar ? d.goodsAr : d.goodsEn) + '</div>' +
-          '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="foreign-depart" data-dest="' + d.id + '"' + (fl.status === 'traveling' || !fl.isHome || atThisCity || store.busy ? ' disabled' : '') + '>' +
-            '✈ ' + esc(copy.flyBtn) +
+          '<button type="button" class="ztl-btn" data-variant="' + (travelLocked ? '' : 'primary') + '" data-ztl-act="foreign-depart" data-dest="' + d.id + '"' + (travelLocked || fl.status === 'traveling' || !fl.isHome || atThisCity || store.busy ? ' disabled' : '') + '>' +
+            (travelLocked ? (ar ? '🔒 م 15' : '🔒 Lv 15') : ('✈ ' + esc(copy.flyBtn))) +
           '</button>' +
         '</article>';
+      if (featuredHubs[d.id] || atThisCity) {
+        primaryDestHtml += cardHtml;
+      } else {
+        moreDestHtml += cardHtml;
+      }
     }
-    destHtml += '</div>';
+    primaryDestHtml += '</div>';
+    moreDestHtml += '</div>';
+    var destHtml = primaryDestHtml +
+      '<details class="ztl-fold">' +
+        '<summary class="ztl-fold-summary">' + esc(ar ? 'وجهات طيران إضافية (7 مدن)' : 'More Destinations (7 Cities)') + '</summary>' +
+        moreDestHtml +
+      '</details>';
 
     var hasHist = Boolean(ctx.eduDone.hist);
     var plushCount = 0;
@@ -1742,6 +1905,8 @@
     var revCost = (ctx.eduDone.bio || ctx.eduDone.med) ? 25 : 75;
     var rehabCost = Math.max(10000, cds.addiction * 15000);
     var addPct = Math.min(100, cds.addiction * 5);
+    var lvPrefix = ar ? 'م.' : 'Lv.';
+    var energySuffix = ar ? ' طاقة' : 'E';
 
     var realPatients = store.hospitalPatients.filter(function (pt) { return pt && pt.npc === false; });
     var patientsHtml = '';
@@ -1757,9 +1922,9 @@
         var hp = realPatients[hi];
         patientsHtml +=
           '<div class="ztl-card" data-ztl-ward-patient="' + esc(hp.id) + '">' +
-            '<div class="ztl-card-title">' + renderInlineAvatar(hp.id) + esc(hp.username || hp.name || hp.id) + ' <bdi>Lv.' + (hp.level || hp.lvl || 1) + '</bdi></div>' +
+            '<div class="ztl-card-title">' + renderInlineAvatar(hp.id) + esc(localizeNpcName(hp.username || hp.name || hp.id)) + ' <bdi>' + lvPrefix + (hp.level || hp.lvl || 1) + '</bdi></div>' +
             '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="revive-player" data-id="' + esc(hp.id) + '"' + (store.busy ? ' disabled' : '') + '>' +
-              esc(copy.reviveBtn) + ' <bdi>(' + revCost + 'E)</bdi>' +
+              esc(copy.reviveBtn) + ' <bdi>(' + revCost + energySuffix + ')</bdi>' +
             '</button>' +
           '</div>';
       }
@@ -1792,7 +1957,6 @@
 
     return (
       '<div class="ztl-workspace" data-workspace="hospital">' +
-        '<div class="z3d-action-stage" data-z3d-stage="safehouse-empire" data-z3d-submode="medbay" data-z3d-interactive="1" style="min-height:208px;height:208px;margin-bottom:10px"></div>' +
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head">' +
             '<h3 class="ztl-section-title">' + esc(copy.hospWardTitle) + '</h3>' +
@@ -1807,7 +1971,7 @@
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head"><h3 class="ztl-section-title">' + esc(copy.addictionMeter) + '</h3></div>' +
           '<div class="ztl-meter">' +
-            '<div class="ztl-meter-row"><span>' + esc(copy.addictWarn) + ': <bdi>' + cds.addiction + '%</bdi> · OD: <bdi>' + cds.odCount + '</bdi></span><bdi>' + fmtMoney(rehabCost) + '</bdi></div>' +
+            '<div class="ztl-meter-row"><span>' + esc(copy.addictWarn) + ': <bdi>' + cds.addiction + '%</bdi> · ' + (ar ? 'جرعات زائدة: ' : 'OD: ') + '<bdi>' + cds.odCount + '</bdi></span><bdi>' + fmtMoney(rehabCost) + '</bdi></div>' +
             '<div class="ztl-meter-track"><div class="ztl-meter-fill" data-tone="crimson" style="width:' + addPct + '%"></div></div>' +
           '</div>' +
           '<div class="ztl-row-actions">' +
@@ -1829,7 +1993,6 @@
 
     return (
       '<div class="ztl-workspace" data-workspace="jail">' +
-        '<div class="z3d-action-stage" data-z3d-stage="heist-breach" data-z3d-interactive="1" style="min-height:198px;height:198px;margin-bottom:10px"></div>' +
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head">' +
             '<h3 class="ztl-section-title">' + esc(copy.jailLegalTitle) + '</h3>' +
@@ -1888,7 +2051,7 @@
         '<div class="ztl-card">' +
           '<div class="ztl-card-top">' +
             '<span class="ztl-card-title">' + esc(ar ? ad.ar : ad.en) + '</span>' +
-            '<bdi class="ztl-chip" data-tone="blue">Armory: ' + fStock + '</bdi>' +
+            '<bdi class="ztl-chip" data-tone="blue">' + (ar ? 'المخزن: ' : 'Armory: ') + fStock + '</bdi>' +
           '</div>' +
           render3dItemShowcase(ad.id, inferZtlItemCategory(ad.id, 'medical'), ar ? ad.ar : ad.en) +
           '<span class="ztl-card-meta">' + esc(copy.ownedLbl) + ': <bdi>' + pOwned + '</bdi></span>' +
@@ -1911,12 +2074,12 @@
           '<div class="ztl-section-head">' +
             '<h3 class="ztl-section-title">' + esc(copy.chainTitle) + (ch.factionName ? (' · ' + esc(ch.factionName)) : '') + '</h3>' +
             '<div class="ztl-row-actions">' +
-              '<bdi class="ztl-chip" data-tone="gold">×' + ch.multiplier + ' Respect</bdi>' +
+              '<bdi class="ztl-chip" data-tone="gold">×' + ch.multiplier + ' ' + (ar ? 'هيبة' : 'Respect') + '</bdi>' +
               '<bdi class="ztl-chip" data-tone="' + (ch.remSec > 0 ? 'crimson' : 'sage') + '" data-ztl-cd="chain">' + fmtClock(ch.remSec) + '</bdi>' +
             '</div>' +
           '</div>' +
           '<div class="ztl-meter">' +
-            '<div class="ztl-meter-row"><span>Chain <bdi>' + ch.count + ' / ' + ch.nextMilestone + '</bdi></span><span>Best: <bdi>' + ch.best + '</bdi></span></div>' +
+            '<div class="ztl-meter-row"><span>' + (ar ? 'السلسلة ' : 'Chain ') + '<bdi>' + ch.count + ' / ' + ch.nextMilestone + '</bdi></span><span>' + (ar ? 'الأفضل: ' : 'Best: ') + '<bdi>' + ch.best + '</bdi></span></div>' +
             '<div class="ztl-meter-track"><div class="ztl-meter-fill" data-tone="gold" style="width:' + chainPct + '%"></div></div>' +
           '</div>' +
           pipsHtml +
@@ -1928,7 +2091,7 @@
         '<section class="ztl-section-box">' +
           '<div class="ztl-section-head">' +
             '<h3 class="ztl-section-title">' + esc(copy.wallTitle) + ' · <bdi>' + esc(wall.territoryId || 'ZC-046') + '</bdi></h3>' +
-            '<bdi class="ztl-chip" data-tone="gold">' + fmtInt(att) + ' vs ' + fmtInt(def) + ' (Target ' + fmtInt(wall.targetScore || 1000) + ')</bdi>' +
+            '<bdi class="ztl-chip" data-tone="gold">' + fmtInt(att) + (ar ? ' ضد ' : ' vs ') + fmtInt(def) + ' (' + (ar ? 'الهدف ' : 'Target ') + fmtInt(wall.targetScore || 1000) + ')</bdi>' +
           '</div>' +
           '<div class="ztl-wall-bar"><div class="ztl-wall-def-fill" style="width:' + attPct + '%"></div></div>' +
           '<div class="ztl-row-actions">' +
@@ -1942,9 +2105,18 @@
 
   /* Slide-Over Drawer Content: Player Directory, Profiles & Chronological Events */
   function renderDirectoryAndEventsHtml(compactMode) {
+    var ar = isAr();
     var copy = L();
     var ctx = getPlayerAndState();
     var revCost = (ctx.eduDone.bio || ctx.eduDone.med) ? 25 : 75;
+    var lvPrefix = ar ? 'م.' : 'Lv.';
+    var energySuffix = ar ? ' طاقة' : 'E';
+    var statusArMap = {
+      okay: 'سليم',
+      hospital: 'المستشفى',
+      jail: 'السجن',
+      traveling: 'مسافر'
+    };
 
     var dirList = store.directory;
     var dirRowsHtml = '<div class="ztl-dir-list">';
@@ -1957,10 +2129,11 @@
         if (store.drafts.statusFilter !== 'all' && st.toLowerCase() !== store.drafts.statusFilter) continue;
         var stTone = /hosp/i.test(st) ? 'crimson' : (/jail/i.test(st) ? 'gold' : (/travel/i.test(st) ? 'blue' : 'sage'));
         var isSel = store.selectedProfile && String(store.selectedProfile.id) === String(p.id);
+        var stLabel = ar ? (statusArMap[st.toLowerCase()] || st) : st;
         dirRowsHtml +=
           '<button type="button" class="ztl-dir-item' + (isSel ? ' is-selected' : '') + '" data-ztl-act="select-profile" data-id="' + esc(p.id) + '">' +
-            '<span class="ztl-player-inline">' + renderInlineAvatar(p.id) + '<strong>' + esc(p.username || p.name || p.id) + '</strong> <bdi>Lv.' + (p.level || 1) + '</bdi></span>' +
-            '<span class="ztl-chip" data-tone="' + stTone + '">' + esc(st) + '</span>' +
+            '<span class="ztl-player-inline">' + renderInlineAvatar(p.id) + '<strong>' + esc(localizeNpcName(p.username || p.name || p.id)) + '</strong> <bdi>' + lvPrefix + (p.level || 1) + '</bdi></span>' +
+            '<span class="ztl-chip" data-tone="' + stTone + '">' + esc(stLabel) + '</span>' +
           '</button>';
       }
     }
@@ -1972,33 +2145,34 @@
       var pStatus = String(prof.status || 'Okay');
       var inHosp = /hosp/i.test(pStatus);
       var pTone = inHosp ? 'crimson' : (/jail/i.test(pStatus) ? 'gold' : (/travel/i.test(pStatus) ? 'blue' : 'sage'));
+      var pStatusLabel = ar ? (statusArMap[pStatus.toLowerCase()] || pStatus) : pStatus;
       var attacks = Array.isArray(prof.recentAttacks) ? prof.recentAttacks : [];
       var attHtml = '';
       for (var ai = 0; ai < Math.min(4, attacks.length); ai++) {
         var a = attacks[ai];
-        var attName = (a.stealthed && isAr() && a.attackerName === 'Someone')
+        var attName = (a.stealthed && ar && a.attackerName === 'Someone')
           ? 'مجهول'
-          : (a.attackerName || a.attacker || 'Operative');
-        var defName = a.defenderName || a.defender || prof.username || prof.id;
-        var outStr = [a.approach, a.result || a.outcome].filter(Boolean).join(' · ') || 'Hit';
+          : localizeNpcName(a.attackerName || a.attacker || (ar ? 'عميل' : 'Operative'));
+        var defName = localizeNpcName(a.defenderName || a.defender || prof.username || prof.id);
+        var outStr = [a.approach, a.result || a.outcome].filter(Boolean).join(' · ') || (ar ? 'ضربة' : 'Hit');
         attHtml += '<div class="ztl-card-meta">• ' + esc(a.summary || a.headline || (attName + ' → ' + defName + ' (' + outStr + ')')) + '</div>';
       }
 
       profHtml =
         '<div class="ztl-card" data-ztl-profile-card="' + esc(prof.id) + '">' +
           '<div class="ztl-card-top">' +
-            '<span class="ztl-card-title ztl-player-inline">' + renderInlineAvatar(prof.id) + esc(prof.username || prof.name || prof.id) + ' <bdi>[#' + esc(prof.numericId || prof.id) + ']</bdi></span>' +
-            '<span class="ztl-chip" data-tone="' + pTone + '">' + esc(pStatus) + '</span>' +
+            '<span class="ztl-card-title ztl-player-inline">' + renderInlineAvatar(prof.id) + esc(localizeNpcName(prof.username || prof.name || prof.id)) + ' <bdi>[#' + esc(prof.numericId || prof.id) + ']</bdi></span>' +
+            '<span class="ztl-chip" data-tone="' + pTone + '">' + esc(pStatusLabel) + '</span>' +
           '</div>' +
           '<div class="ztl-profile-kv">' +
-            '<div class="ztl-kv-cell"><span>' + esc(copy.kvLevelCity) + '</span><strong><bdi>Lv.' + (prof.level || 1) + '</bdi> · ' + esc(prof.city || 'Zone City') + '</strong></div>' +
+            '<div class="ztl-kv-cell"><span>' + esc(copy.kvLevelCity) + '</span><strong><bdi>' + lvPrefix + (prof.level || 1) + '</bdi> · ' + esc(prof.city || (ar ? 'مدينة زون' : 'Zone City')) + '</strong></div>' +
             '<div class="ztl-kv-cell"><span>' + esc(copy.kvNetworth) + '</span><strong><bdi>' + (prof.netWorth != null ? fmtMoney(prof.netWorth) : esc(prof.cashTier || '$50k+')) + '</bdi></strong></div>' +
-            '<div class="ztl-kv-cell"><span>' + esc(copy.kvFaction) + '</span><strong>' + esc((prof.faction && (prof.faction.name || prof.faction)) || 'Independent') + '</strong></div>' +
-            '<div class="ztl-kv-cell"><span>' + esc(copy.kvAwardsWins) + '</span><strong><bdi>' + Number(prof.honorsCount || 0) + 'H · ' + Number(prof.medalsCount || 0) + 'M · ' + Number((prof.combatStats && prof.combatStats.wins) || prof.wins || 0) + 'W</bdi></strong></div>' +
+            '<div class="ztl-kv-cell"><span>' + esc(copy.kvFaction) + '</span><strong>' + esc((prof.faction && (prof.faction.name || prof.faction)) || (ar ? 'مستقل' : 'Independent')) + '</strong></div>' +
+            '<div class="ztl-kv-cell"><span>' + esc(copy.kvAwardsWins) + '</span><strong><bdi>' + Number(prof.honorsCount || 0) + (ar ? ' شرف · ' : 'H · ') + Number(prof.medalsCount || 0) + (ar ? ' وسام · ' : 'M · ') + Number((prof.combatStats && prof.combatStats.wins) || prof.wins || 0) + (ar ? ' فوز' : 'W') + '</bdi></strong></div>' +
           '</div>' +
           '<div class="ztl-row-actions">' +
             '<button type="button" class="ztl-btn" data-variant="danger" data-ztl-act="attack-player">' + esc(copy.attackBtn) + '</button>' +
-            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="revive-player" data-id="' + esc(prof.id) + '"' + (!inHosp || store.busy ? ' disabled' : '') + '>' + esc(copy.reviveBtn) + ' <bdi>(' + revCost + 'E)</bdi></button>' +
+            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="revive-player" data-id="' + esc(prof.id) + '"' + (!inHosp || store.busy ? ' disabled' : '') + '>' + esc(copy.reviveBtn) + ' <bdi>(' + revCost + energySuffix + ')</bdi></button>' +
           '</div>' +
           '<div class="ztl-row-actions">' +
             '<input type="number" min="1000" step="5000" class="ztl-input ztl-stock-qty" data-ztl-draft="bountyAmount" value="' + esc(store.drafts.bountyAmount) + '" aria-label="Bounty cash">' +
@@ -2007,7 +2181,7 @@
             '<button type="button" class="ztl-btn" data-ztl-act="send-cash" data-id="' + esc(prof.id) + '" data-name="' + esc(prof.username || '') + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.sendCashBtn) + '</button>' +
           '</div>' +
           '<div class="ztl-row-actions">' +
-            '<input type="text" class="ztl-input" style="flex:1" data-ztl-draft="mailBody" value="' + esc(store.drafts.mailBody) + '" placeholder="' + esc(copy.mailPlaceholder + (prof.username || 'player')) + '..." aria-label="Mail message">' +
+            '<input type="text" class="ztl-input" style="flex:1" data-ztl-draft="mailBody" value="' + esc(store.drafts.mailBody) + '" placeholder="' + esc(copy.mailPlaceholder + localizeNpcName(prof.username || (ar ? 'لاعب' : 'player'))) + '..." aria-label="Mail message">' +
             '<button type="button" class="ztl-btn" data-ztl-act="send-mail" data-target="' + esc(prof.username || prof.id) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.sendMailBtn) + '</button>' +
           '</div>' +
           (attHtml ? ('<div><strong>' + esc(copy.recentAttacksTitle) + '</strong>' + attHtml + '</div>') : '') +
@@ -2022,8 +2196,8 @@
         var hp = realPatients[hi];
         hospStrip +=
           '<div class="ztl-card">' +
-            '<div class="ztl-card-title ztl-player-inline">' + renderInlineAvatar(hp.id) + esc(hp.username || hp.name || hp.id) + ' <bdi>Lv.' + (hp.level || hp.lvl || 1) + '</bdi></div>' +
-            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="revive-player" data-id="' + esc(hp.id) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.reviveBtn) + ' <bdi>(' + revCost + 'E)</bdi></button>' +
+            '<div class="ztl-card-title ztl-player-inline">' + renderInlineAvatar(hp.id) + esc(localizeNpcName(hp.username || hp.name || hp.id)) + ' <bdi>' + lvPrefix + (hp.level || hp.lvl || 1) + '</bdi></div>' +
+            '<button type="button" class="ztl-btn" data-variant="primary" data-ztl-act="revive-player" data-id="' + esc(hp.id) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(copy.reviveBtn) + ' <bdi>(' + revCost + energySuffix + ')</bdi></button>' +
           '</div>';
       }
       hospStrip += '</div></div>';
@@ -2035,12 +2209,12 @@
     } else {
       for (var ei = 0; ei < store.eventsFeed.length; ei++) {
         var ev = store.eventsFeed[ei];
-        var evTitle = (isAr()
+        var evTitle = (ar
           ? (ev.messageAr || ev.message || ev.messageEn)
           : (ev.messageEn || ev.message || ev.messageAr)
-        ) || ev.headline || ev.text || ev.summary || ev.type || 'Syndicate Event';
+        ) || ev.headline || ev.text || ev.summary || ev.type || (ar ? 'حدث النقابة' : 'Syndicate Event');
         var evTime = ev.timeLabel || ev.occurredAt || ev.createdAt || ev.time || '';
-        var evCat = String(ev.type || ev.category || 'event').replace(/_/g, ' ');
+        var evCat = String(ev.type || ev.category || (ar ? 'حدث' : 'event')).replace(/_/g, ' ');
         evHtml +=
           '<div class="ztl-event-item">' +
             '<div><span class="ztl-chip" data-tone="gold">' + esc(evCat) + '</span> ' + esc(evTitle) + '</div>' +
@@ -2097,7 +2271,7 @@
       inner.id = 'ztl-hud-inner';
       inner.className = 'ztl-hud-inner';
 
-      /* Persistent slot for zone-rpg-empire.js (Story & Rank pills) — NEVER overwritten */
+      /* Persistent slot for zone-rpg-empire.js (Story & Rank pills) - NEVER overwritten */
       var storySlot = document.createElement('span');
       storySlot.id = 'ztl-hud-story-slot';
       storySlot.className = 'ztl-hud-story-slot';
@@ -2138,7 +2312,7 @@
       : '';
 
     var chainTimerPart = ch.remSec > 0
-      ? (' · <span data-ztl-cd="chain">' + fmtClock(ch.remSec) + '</span>')
+      ? ('<span class="ztl-chain-timer-part"> · <span data-ztl-cd="chain">' + fmtClock(ch.remSec) + '</span></span>')
       : '';
 
     /* Flight pill ONLY shown when travel.status === 'traveling' */
@@ -2160,7 +2334,7 @@
       '</button>' +
       addHtml +
       '<button type="button" id="ztl-hud-chain-pill" class="ztl-hud-pill" data-tone="' + (ch.count > 0 ? 'warn' : 'ready') + '" data-ztl-act="go-screen" data-screen="faction">' +
-        '⛓ <span>' + esc(copy.chainLbl) + '</span> <bdi>' + ch.count + '/' + ch.nextMilestone + chainTimerPart + '</bdi>' +
+        '⛓ <span class="ztl-chain-word">' + esc(copy.chainLbl) + '</span> <bdi>' + ch.count + '/' + ch.nextMilestone + chainTimerPart + '</bdi>' +
       '</button>' +
       flightPillHtml;
 
@@ -2198,6 +2372,13 @@
       sec.addEventListener('click', handleActionClick);
       sec.addEventListener('input', handleDraftInput);
       sec.addEventListener('change', handleDraftInput);
+      sec.addEventListener('toggle', function (ev) {
+        var d = ev && ev.target;
+        if (d && d.getAttribute) {
+          var fk = d.getAttribute('data-ztl-fold');
+          if (fk) { store.openFolds = store.openFolds || {}; store.openFolds[fk] = Boolean(d.open); }
+        }
+      }, true);
       main.appendChild(sec);
     } else if (main.children && main.children.length > 0 && main.children[main.children.length - 1] !== sec) {
       /* Always keep #zone-torn-route-section AFTER newly mounted native screen nodes */
@@ -2235,28 +2416,25 @@
     }
 
     var bodyHtml = '';
-    if (screen === 'crimes') bodyHtml = renderCrimesSection();
-    else if (screen === 'items') bodyHtml = renderItemsPharmacySection();
-    else if (screen === 'bank') bodyHtml = renderBankEconomySection();
-    else if (screen === 'market') bodyHtml = renderMarketPointsSection();
-    else if (screen === 'properties') bodyHtml = renderPropertiesVaultSection();
-    else if (screen === 'city') bodyHtml = renderCityTravelSection();
-    else if (screen === 'hospital') bodyHtml = renderHospitalWardSection();
-    else if (screen === 'jail') bodyHtml = renderJailLegalSection();
-    else if (screen === 'faction') bodyHtml = renderFactionChainSection();
-
-    var prevStage = sec.querySelector ? sec.querySelector('.z3d-action-stage') : null;
-    var prevStageKind = prevStage && prevStage.getAttribute ? prevStage.getAttribute('data-z3d-stage') : '';
-    var keepLiveStage = Boolean(prevStage && prevStage.querySelector && prevStage.querySelector('canvas'));
+    function wrapSimpleFold(key, labelEn, labelAr, inner) {
+      if (!inner) return '';
+      var isOpen = Boolean(store.openFolds && store.openFolds[key]);
+      return '<details class="ztl-section-box ztl-simple-fold wakr-extra-fold" data-ztl-fold="' + key + '"' + (isOpen ? ' open' : '') + '>' +
+        '<summary class="ztl-simple-fold-summary"><span class="ztl-section-title">' + esc(isAr() ? labelAr : labelEn) + '</span></summary>' +
+        '<div class="ztl-simple-fold-body">' + inner + '</div></details>';
+    }
+    if (screen === 'crimes') bodyHtml = wrapSimpleFold('crimes-ops', 'Advanced Operations & Contracts', 'العمليات المتقدمة والعقود', renderCrimesSection());
+    else if (screen === 'items') bodyHtml = wrapSimpleFold('items-pharmacy', 'Pharmacy, Drugs & Boosters', 'الصيدلية والعقاقير والمعززات', renderItemsPharmacySection());
+    else if (screen === 'bank') bodyHtml = wrapSimpleFold('bank-stocks', 'Stock Exchange & Term CDs', 'البورصة والودائع الاستثمارية', renderBankEconomySection());
+    else if (screen === 'market') bodyHtml = wrapSimpleFold('market-points', 'Points & Refills', 'النقاط والتعبئة السريعة', renderMarketPointsSection());
+    else if (screen === 'properties') bodyHtml = wrapSimpleFold('props-vault', 'Property Vault & Upgrades', 'خزينة العقار والترقيات', renderPropertiesVaultSection());
+    else if (screen === 'city') bodyHtml = wrapSimpleFold('city-travel', 'Airport & Foreign Markets', 'السفر والأسواق الدولية', renderCityTravelSection());
+    else if (screen === 'hospital') bodyHtml = wrapSimpleFold('hospital-ward', 'Medical Ward, Pharmacy & Rehab', 'جناح الطوارئ والصيدلية والتأهيل', renderHospitalWardSection());
+    else if (screen === 'jail') bodyHtml = wrapSimpleFold('jail-legal', 'Legal Counsel & Release', 'التمثيل القانوني والإفراج الفوري', renderJailLegalSection());
+    else if (screen === 'faction') bodyHtml = wrapSimpleFold('faction-chain', 'Faction Chain, Armory & Territory Wall', 'سلسلة الفصيل والمخزن وجدار المنطقة', renderFactionChainSection());
 
     sec.innerHTML = renderFeedbackHtml() + bodyHtml;
 
-    if (keepLiveStage && sec.querySelector) {
-      var nextStage = sec.querySelector('.z3d-action-stage');
-      if (nextStage && nextStage.getAttribute('data-z3d-stage') === prevStageKind && typeof nextStage.replaceWith === 'function') {
-        nextStage.replaceWith(prevStage);
-      }
-    }
     if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
       try { window.ZoneEcs3D.scan(sec); } catch (_) {}
     }
@@ -2267,33 +2445,9 @@
     if (document.querySelector('x-dc')) return;
     var main = document.getElementById('zone-main');
     if (!main) return;
-    var screen = getActiveScreen();
     var existing = document.getElementById('ztl-attack-3d-stage');
-
-    if (screen !== 'attack') {
-      if (existing && existing.parentElement) {
-        existing.parentElement.removeChild(existing);
-      }
-      return;
-    }
-
-    if (!existing) {
-      existing = document.createElement('div');
-      existing.id = 'ztl-attack-3d-stage';
-      existing.className = 'z3d-action-stage ztl-attack-3d-stage';
-      existing.setAttribute('data-z3d-stage', 'combat-arena');
-      existing.style.cssText = 'width:100%;height:220px;min-height:220px;margin-bottom:10px;border-radius:12px;overflow:hidden;';
-      var anchor = document.getElementById('zig-brawl-hud') || document.getElementById('zone-combat-frame') || main.querySelector('.zone-attack-layout');
-      if (anchor && anchor.parentElement) {
-        anchor.parentElement.insertBefore(existing, anchor);
-      } else {
-        var heading = main.querySelector('.zone-page-heading');
-        if (heading && heading.insertAdjacentElement) heading.insertAdjacentElement('afterend', existing);
-        else main.insertBefore(existing, main.firstChild);
-      }
-      if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
-        try { window.ZoneEcs3D.scan(existing.parentElement || main); } catch (_) {}
-      }
+    if (existing && existing.parentElement) {
+      existing.parentElement.removeChild(existing);
     }
 
     if (main !== attackCombatBound && typeof main.addEventListener === 'function') {
@@ -2621,6 +2775,7 @@
   function renderAll() {
     if (document.querySelector('x-dc')) return;
     try {
+      syncGameNpcLocalization();
       renderHudStrip();
       renderRouteSection();
       syncAttackArenaStage();

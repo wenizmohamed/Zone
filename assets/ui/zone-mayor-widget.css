@@ -540,8 +540,18 @@ html:lang(ar) .zmw-avatar-tag {
   }
 
   .zmw-line {
-    font-size: 13.2px;
+    font-size: 13px;
     font-weight: 600;
+  }
+
+  .zmw-action-btn,
+  .zmw-tab-btn,
+  .zmw-icon-btn {
+    min-height: 44px;
+  }
+
+  .zmw-icon-btn {
+    min-width: 44px;
   }
 
   html[dir="rtl"] .zmw-line,

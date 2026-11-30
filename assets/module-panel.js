@@ -5,9 +5,17 @@
   else root.ZoneModulePanel=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   const endpoints={player:'/api/v1/player',contract:'/api/v1/daily/contract',achievements:'/api/v1/achievements',notifications:'/api/v1/notifications'};
+  const STREAK_SCHEDULE=[1000,1500,2500,3500,5000,7000,12000];
+  const nextStreakRewardCash=streak=>{
+    const s=Math.max(0,number(streak));
+    if(typeof window!=='undefined'&&typeof document!=='undefined'){
+      return STREAK_SCHEDULE[Math.min(STREAK_SCHEDULE.length-1,s)];
+    }
+    return Math.min(7,s+1)*500;
+  };
   const copy={
-    en:{profile:'Player dossier',daily:'Daily objective',achievements:'Achievements',notifications:'Activity',refresh:'Refresh',claim:'Claim reward',login:'Collect daily reward',claimed:'Collected',loading:'Loading player activity...',failed:'Some player activity could not be loaded. Refresh to try again.',actionFailed:'The reward could not be collected. Refresh before trying again.',refreshFailed:'Reward accepted. Player data could not be refreshed yet.',preview:'Live player activity is unavailable in preview.',busy:'Another reward request is in progress.',disposed:'This player panel is closed.',unknown:'Player update',firstScore:'First score',firstScoreDescription:'Complete your first successful crime.',strength:'Strength',defense:'Defense',speed:'Speed',dexterity:'Dexterity',cash:'Cash',bank:'Bank balance',level:'Level',city:'City',streak:'Login streak'},
-    ar:{profile:'ملف اللاعب',daily:'هدف اليوم',achievements:'الإنجازات',notifications:'النشاط',refresh:'تحديث',claim:'استلام المكافأة',login:'استلام مكافأة اليوم',claimed:'تم الاستلام',loading:'جارٍ تحميل نشاط اللاعب...',failed:'تعذر تحميل بعض بيانات اللاعب. حدّث للمحاولة مجدداً.',actionFailed:'تعذر استلام المكافأة. حدّث قبل المحاولة مجدداً.',refreshFailed:'تم قبول المكافأة. لم تُحدّث بيانات اللاعب بعد.',preview:'نشاط اللاعب المباشر غير متاح في المعاينة.',busy:'هناك طلب مكافأة قيد التنفيذ.',disposed:'لوحة اللاعب مغلقة.',unknown:'تحديث اللاعب',firstScore:'الضربة الأولى',firstScoreDescription:'أكمل أول جريمة ناجحة.',strength:'القوة',defense:'الدفاع',speed:'السرعة',dexterity:'البراعة',cash:'النقد',bank:'رصيد البنك',level:'المستوى',city:'المدينة',streak:'أيام الدخول المتتالية'}
+    en:{profile:'Player dossier',daily:'Daily objective',achievements:'Achievements',notifications:'Activity',refresh:'Refresh',claim:'Claim reward',login:'Collect daily reward',claimed:'Collected',alreadyClaimedToday:'Daily login bonus already collected today.',loading:'Loading player activity...',failed:'Some player activity could not be loaded. Refresh to try again.',actionFailed:'The reward could not be collected. Refresh before trying again.',refreshFailed:'Reward accepted. Player data could not be refreshed yet.',preview:'Live player activity is unavailable in preview.',busy:'Another reward request is in progress.',disposed:'This player panel is closed.',unknown:'Player update',firstScore:'First score',firstScoreDescription:'Complete your first successful crime.',strength:'Strength',defense:'Defense',speed:'Speed',dexterity:'Dexterity',cash:'Cash',bank:'Bank balance',level:'Level',city:'City',streak:'Login streak'},
+    ar:{profile:'ملف اللاعب',daily:'هدف اليوم',achievements:'الإنجازات',notifications:'النشاط',refresh:'تحديث',claim:'استلام المكافأة',login:'استلام مكافأة اليوم',claimed:'تم الاستلام',alreadyClaimedToday:'تم استلام مكافأة الدخول اليومي لهذا اليوم بالفعل.',loading:'جارٍ تحميل نشاط اللاعب...',failed:'تعذر تحميل بعض بيانات اللاعب. حدّث للمحاولة مجدداً.',actionFailed:'تعذر استلام المكافأة. حدّث قبل المحاولة مجدداً.',refreshFailed:'تم قبول المكافأة. لم تُحدّث بيانات اللاعب بعد.',preview:'نشاط اللاعب المباشر غير متاح في المعاينة.',busy:'هناك طلب مكافأة قيد التنفيذ.',disposed:'لوحة اللاعب مغلقة.',unknown:'تحديث اللاعب',firstScore:'الضربة الأولى',firstScoreDescription:'أكمل أول جريمة ناجحة.',strength:'القوة',defense:'الدفاع',speed:'السرعة',dexterity:'البراعة',cash:'النقد',bank:'رصيد البنك',level:'المستوى',city:'المدينة',streak:'أيام الدخول المتتالية'}
   };
   const clone=value=>JSON.parse(JSON.stringify(value));
   const number=value=>Number.isFinite(Number(value))?Number(value):0;
@@ -33,14 +41,19 @@
         errorDetail:actionError?.message||null,errors,labels,player,profile,contract:daily,
         achievements:raw.achievements.map(item=>({code:String(item.code),title:item.code==='first-score'?labels.firstScore:String(item.code),description:item.code==='first-score'?labels.firstScoreDescription:'',unlockedAt:item.unlocked_at})),
         notifications:raw.notifications.map(item=>({id:String(item.id),type:String(item.type),message:localized({en:item.payload?.message_en,ar:item.payload?.message_ar},languageKey,labels.unknown),createdAt:item.created_at,bar:item.payload?.bar||null})),
-        streak:player?{day:number(player.login_streak),nextRewardCash:Math.min(7,number(player.login_streak)+1)*500,lastLoginDay:player.last_login_day||null,claimed:!!contract?.day&&player.last_login_day===contract.day,canClaim:!!contract?.day&&player.last_login_day!==contract.day&&!loading&&!pending&&!errors.player&&!errors.contract&&!options.preview}:null,
+        streak:player?{day:number(player.login_streak),nextRewardCash:nextStreakRewardCash(player.login_streak),lastLoginDay:player.last_login_day||null,claimed:!!contract?.day&&player.last_login_day===contract.day,canClaim:!!contract?.day&&player.last_login_day!==contract.day&&!loading&&!pending&&!errors.player&&!errors.contract&&!options.preview}:null,
         lastReward
       });
     }
     function notify(){if(!disposed&&typeof options.onChange==='function')options.onChange(view());}
     async function request(path,method='GET'){
       if(!fetcher)throw new Error('Fetch is unavailable.');
-      const response=await fetcher(path,{method,credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json',...(method==='POST'?{'Content-Type':'application/json'}:{})},...(method==='POST'?{body:'{}'}:{})});
+      const ctrl=typeof AbortController==='function'?new AbortController():null;
+      const timer=ctrl?setTimeout(()=>{try{ctrl.abort();}catch(_){}},8000):0;
+      let response;
+      try{
+        response=await fetcher(path,{method,credentials:'same-origin',cache:'no-store',...(ctrl?{signal:ctrl.signal}:{}),headers:{Accept:'application/json',...(method==='POST'?{'Content-Type':'application/json'}:{})},...(method==='POST'?{body:'{}'}:{})});
+      }finally{if(timer)clearTimeout(timer);}
       let payload;try{payload=await response.json();}catch(_){throw new Error('The engine returned an invalid response.');}
       if(!response.ok){const error=new Error(String(payload?.error||'The engine request failed.'));error.status=response.status;throw error;}
       return payload;
@@ -52,6 +65,7 @@
       if(data[section].some(item=>!item||typeof item!=='object'||(section==='achievements'?typeof item.code!=='string':typeof item.id!=='string'||typeof item.type!=='string')))throw new Error('Invalid '+section+' response.');
       return data[section];
     }
+    let retryCount=0;
     function refresh(playerContext=null){
       if(disposed)return Promise.resolve(view());
       if(options.preview){notify();return Promise.resolve(view());}
@@ -61,12 +75,28 @@
         catch(error){return{section,error:{message:String(error.message),status:error.status||0}};}
       })).then(results=>{
         if(disposed||ticket!==generation)return view();
-        for(const result of results){if(result.error)errors[result.section]=result.error;else raw[result.section]=result.value;}
+        let hadTransientAbort=false;
+        for(const result of results){
+          if(result.error){
+            errors[result.section]=result.error;
+            if(!result.error.status||result.error.status===0||result.error.status===401||result.error.status===403)hadTransientAbort=true;
+          } else {
+            raw[result.section]=result.value;
+          }
+        }
         loading=false;
+        if(!hadTransientAbort){retryCount=0;}
+        else if(retryCount<2&&!disposed){
+          retryCount++;
+          setTimeout(()=>{if(!disposed&&!loadPromise&&!actionPromise)refresh();},1100);
+        }
         // A background panel GET must never overwrite a concurrent gameplay mutation.
         // The caller can sequence the explicit claim callback against its own mutations.
         if(playerContext&&!errors.player&&typeof options.onPlayer==='function')options.onPlayer(clone(raw.player),playerContext);
         notify();return view();
+      }).catch(()=>{
+        if(!disposed&&ticket===generation){loading=false;notify();}
+        return view();
       }).finally(()=>{if(loadPromise===run)loadPromise=null;});
       loadPromise=run;return run;
     }

@@ -679,6 +679,7 @@ final class GameEngine
                 * (!empty($progress['state']['fac']['ups']['gymBoost']) || !empty($progress['family']['upgrades']['gymBoost']) ? 1.1 : 1)
                 * $steadfastMult
                 * (!empty($progress['state']['eduDone']['fit']) ? 1.05 : 1)
+                * (!empty($progress['state']['eduDone']['sport']) ? 1.03 : 1)
                 * max(.35, 1 - (int) $player[$stat] / 60000);
             $baseGain = 0;
             for ($i = 0; $i < $sessions; $i++) {

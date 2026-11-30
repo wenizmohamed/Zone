@@ -1,5 +1,5 @@
 /* ==========================================================================
- * ZONE v152 — PLAYER PROFILE PHOTO STUDIO & 0ms LIVE AVATAR SYNC
+ * ZONE v152 - PLAYER PROFILE PHOTO STUDIO & 0ms LIVE AVATAR SYNC
  * Runs cleanly on BOTH index.html AND account.html!
  * Exposes: window.ZoneProfileAvatar
  * ========================================================================== */
@@ -107,70 +107,70 @@
   var COPY = {
     en: {
       cameraAria: 'Upload Profile Picture',
-      uploadPhoto: 'Upload Photo',
-      changePhoto: 'Change Photo',
-      homeTitle: 'Operative Dossier Portrait',
-      homeSubCustom: 'Custom syndicate photo active across Zone City',
-      homeSubPreset: 'Illustrated syndicate portrait active',
-      homeSubDefault: 'Upload your custom photo or select an illustrated portrait',
-      omarOwnSub: 'Visible on your Dossier, Faction Roster & PvP Directory',
-      omarOtherSub: 'Verified Zone City Operative Portrait',
+      uploadPhoto: 'Portrait',
+      changePhoto: 'Portrait',
+      homeTitle: 'Portrait',
+      homeSubCustom: 'Custom photo set',
+      homeSubPreset: 'Portrait set',
+      homeSubDefault: 'Set portrait',
+      omarOwnSub: 'Shown on your Dossier, Faction & Directory',
+      omarOtherSub: 'Zone City Operative',
       accountHeading: 'Player Profile Picture',
-      accountDesc: 'Upload a custom square photo (PNG, JPEG, WebP) or choose one of 8 illustrated syndicate portraits. Saved permanently to PostgreSQL.',
-      accountSignedOutDesc: 'Sign in or start a guest character first to upload and save a persistent profile photo.',
+      accountDesc: 'Upload a square photo (PNG, JPEG, WebP) or pick one of 8 syndicate portraits.',
+      accountSignedOutDesc: 'Sign in or start a guest character first to save a profile photo.',
       accountOpenBtn: 'Upload / Change Profile Photo',
       accountRemoveBtn: 'Remove Photo',
       modalTitle: 'Profile Photo Studio',
-      modalLead: 'Crop & zoom your custom photo (256×256) or pick an illustrated Syndicate Portrait.',
+      modalLead: 'Crop & zoom your photo (256×256) or pick an illustrated portrait.',
       zoomLabel: 'Zoom',
-      cropHint: 'Drag on canvas to pan · Use slider to zoom (1.0× – 3.0×)',
+      cropHint: 'Drag canvas to pan · Slider to zoom (1.0× - 3.0×)',
       dropTitle: 'Drop an image here or choose a photo',
-      dropSub: 'PNG, JPEG, WebP or GIF · Auto-cropped to crisp 256×256 (< 250 KB)',
+      dropSub: 'PNG, JPEG, WebP or GIF · 256×256 (< 250 KB)',
       chooseFile: 'Choose Photo File',
-      presetsTitle: 'Or Choose an Illustrated Syndicate Portrait',
+      presetsTitle: 'Or Pick an Illustrated Portrait',
       saveBtn: 'Save Profile Photo',
       savingBtn: 'Saving...',
       removeBtn: 'Remove Photo',
       cancelBtn: 'Cancel',
-      statusReady: 'Select a photo or portrait preset, then click Save Profile Photo.',
-      statusSavedUpload: 'Custom profile photo saved and synced live!',
-      statusSavedPreset: 'Syndicate portrait saved and synced live!',
-      statusRemoved: 'Profile photo reset to default operative crest.',
-      statusNeedAuth: 'Start or sign in to a character first so your photo can be saved to the server.',
-      statusBadFile: 'Unsupported image file. Choose a PNG, JPEG, WebP, or GIF image.',
-      statusSaveFailed: 'Could not save profile photo. Please try another image.'
+      statusReady: 'Select a photo or portrait preset, then click Save.',
+      statusSavedUpload: 'Profile photo saved.',
+      statusSavedPreset: 'Portrait saved.',
+      statusRemoved: 'Profile photo reset to default crest.',
+      statusNeedAuth: 'Start or sign in to a character first to save your photo.',
+      statusBadFile: 'Unsupported image file. Choose PNG, JPEG, WebP, or GIF.',
+      statusSaveFailed: 'Could not save profile photo. Try another image.'
     },
     ar: {
       cameraAria: 'رفع صورة الملف الشخصي',
-      uploadPhoto: 'رفع صورة الشخصية',
+      uploadPhoto: 'الصورة',
       changePhoto: 'تغيير الصورة',
-      homeTitle: 'صورة العميل في النقابة',
-      homeSubCustom: 'صورة مخصصة نشطة في كافة شاشات مدينة زون',
-      homeSubPreset: 'بورتريه النقابة المرسوم نشط حالياً',
-      homeSubDefault: 'ارفع صورتك الخاصة أو اختر بورتريه مرسوماً للعميل',
-      omarOwnSub: 'تظهر في ملفك الشخصي وقائمة الفصيل ودليل اللاعبين',
-      omarOtherSub: 'صورة عميل موثقة في مدينة زون',
+      homeTitle: 'الصورة',
+      homeSubCustom: 'صورة مخصصة نشطة',
+      homeSubPreset: 'بورتريه نشط',
+      homeSubDefault: 'اختر صورة',
+      omarOwnSub: 'تظهر في ملفك وقائمة الفصيل ودليل اللاعبين',
+      omarOtherSub: 'عميل في مدينة زون',
       accountHeading: 'صورة الملف الشخصي للاعب',
-      accountDesc: 'ارفع صورة مربعة مخصصة (PNG أو JPEG أو WebP) أو اختر من 8 بورتريهات مرسومة للنقابة. تُحفظ مباشرة على الخادم.',
-      accountSignedOutDesc: 'سجّل الدخول أو ابدأ شخصية ضيف أولاً لرفع وحفظ صورة ملفك الشخصي.',
+      accountDesc: 'ارفع صورة مربعة (PNG أو JPEG أو WebP) أو اختر من 8 بورتريهات مرسومة.',
+      accountSignedOutDesc: 'سجّل الدخول أو ابدأ شخصية ضيف أولاً لحفظ صورة ملفك الشخصي.',
       accountOpenBtn: 'رفع / تغيير صورة الملف الشخصي',
       accountRemoveBtn: 'إزالة الصورة',
       modalTitle: 'استوديو صورة الملف الشخصي',
-      modalLead: 'اسحب وكبّر صورتك داخل إطار 256×256 أو اختر بورتريه النقابة المرسوم.',
+      modalLead: 'اسحب وكبّر صورتك داخل إطار 256×256 أو اختر بورتريه النقابة.',
       zoomLabel: 'تكبير',
-      cropHint: 'اسحب الصورة للتحريك · استخدم المؤشر للتكبير (1.0× – 3.0×)',
+      cropHint: 'اسحب الصورة للتحريك · المؤشر للتكبير (1.0× - 3.0×)',
       dropTitle: 'أفلت صورة هنا أو اختر ملف صورة',
-      dropSub: 'PNG أو JPEG أو WebP · قص تلقائي بدقة 256×256 (< 250 ك.ب)',
+      dropSub: 'PNG أو JPEG أو WebP · بدقة 256×256 (< 250 ك.ب)',
       chooseFile: 'اختيار ملف صورة',
-      presetsTitle: 'أو اختر بورتريه مرسوماً من النقابة',
+      presetsTitle: 'أو اختر بورتريه مرسوماً',
       saveBtn: 'حفظ صورة الملف الشخصي',
       savingBtn: 'جارٍ الحفظ...',
       removeBtn: 'إزالة الصورة',
       cancelBtn: 'إلغاء',
-      statusReady: 'اختر صورة من جهازك أو بورتريه جاهز ثم اضغط حفظ.',
-      statusSavedUpload: 'تم حفظ صورة الملف الشخصي ومزامنتها فوراً!',
-      statusSavedPreset: 'تم حفظ بورتريه النقابة ومزامنته فوراً!',
-      statusRemoved: 'تمت إعادة صورة الملف الشخصي إلى الشارة الافتراضية.',
+      statusReady: 'اختر صورة أو بورتريه جاهز ثم اضغط حفظ.',
+      statusSavedUpload: 'تم حفظ صورة الملف الشخصي.',
+      statusSavedPreset: 'تم حفظ البورتريه.',
+      statusRemoved: 'تمت استعادة الشارة الافتراضية.',
       statusNeedAuth: 'ابدأ جلسة ضيف أو سجّل الدخول أولاً لحفظ صورتك على الخادم.',
       statusBadFile: 'ملف غير مدعوم. اختر صورة بصيغة PNG أو JPEG أو WebP.',
       statusSaveFailed: 'تعذر حفظ الصورة. جرّب صورة أخرى.'
@@ -467,7 +467,11 @@
       data = null;
     }
     if (!resp || !resp.ok || !data || !data.ok) {
-      var err = new Error((data && data.error) ? String(data.error) : L().statusSaveFailed);
+      var rawAvErr = (data && data.error) ? String(data.error) : L().statusSaveFailed;
+      if (typeof window.ZoneLocalizeError === 'function' && data && data.error) {
+        rawAvErr = window.ZoneLocalizeError(rawAvErr);
+      }
+      var err = new Error(rawAvErr);
       err.status = resp ? resp.status : 0;
       throw err;
     }
@@ -634,32 +638,28 @@
     var homeBriefs = queryAllOutsideXdc('section.zone-home-brief, .zone-home-brief');
     for (var hbIdx = 0; hbIdx < homeBriefs.length; hbIdx++) {
       var homeBrief = homeBriefs[hbIdx];
+      var hostRow = homeBrief.querySelector('.zone-hideout-scene > div') || homeBrief;
       var briefWidget = homeBrief.querySelector('[data-zpa-mount="home-brief"]');
       if (!briefWidget) {
-        briefWidget = document.createElement('div');
+        briefWidget = document.createElement('button');
+        briefWidget.type = 'button';
         briefWidget.className = 'zpa-home-brief-widget';
         briefWidget.setAttribute('data-zpa-mount', 'home-brief');
+        briefWidget.setAttribute('data-zpa-open', '1');
         briefWidget.innerHTML =
-          '<div class="zpa-home-brief-lead">' +
-            '<div class="zpa-avatar-box" role="button" tabindex="0" data-zpa-open="1"></div>' +
-            '<div class="zpa-home-brief-copy">' +
-              '<span class="zpa-home-brief-title"></span>' +
-              '<span class="zpa-home-brief-sub"></span>' +
-            '</div>' +
-          '</div>' +
-          '<button type="button" class="zpa-upload-btn" data-zpa-open="1">' +
-            CAMERA_ICON_SVG +
-            '<span class="zpa-upload-btn-lbl"></span>' +
-          '</button>';
+          '<span class="zpa-avatar-box"></span>' +
+          '<span class="zpa-home-chip-lbl"></span>';
         briefWidget.addEventListener('click', function (ev) {
-          var trigger = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('[data-zpa-open="1"]') : null;
-          if (trigger) {
-            ev.preventDefault();
-            openModal();
-          }
+          ev.preventDefault();
+          openModal();
         });
-        homeBrief.appendChild(briefWidget);
+        hostRow.appendChild(briefWidget);
+      } else if (briefWidget.parentElement !== hostRow) {
+        hostRow.appendChild(briefWidget);
       }
+
+      briefWidget.title = copy.cameraAria;
+      briefWidget.setAttribute('aria-label', copy.cameraAria);
 
       var box = briefWidget.querySelector('.zpa-avatar-box');
       if (box) {
@@ -668,16 +668,10 @@
           box.setAttribute('data-zpa-rendered', desiredKey);
           box.innerHTML = src ? ('<img src="' + escapeAttr(src) + '" alt="">') : DEFAULT_CREST_SVG;
         }
-        box.title = copy.cameraAria;
       }
-      var titleEl = briefWidget.querySelector('.zpa-home-brief-title');
-      if (titleEl && titleEl.textContent !== copy.homeTitle) titleEl.textContent = copy.homeTitle;
-      var subEl = briefWidget.querySelector('.zpa-home-brief-sub');
-      var subText = store.hasCustomAvatar ? copy.homeSubCustom : (store.presetId ? copy.homeSubPreset : copy.homeSubDefault);
-      if (subEl && subEl.textContent !== subText) subEl.textContent = subText;
-      var btnLbl = briefWidget.querySelector('.zpa-upload-btn-lbl');
-      var ctaText = src ? copy.changePhoto : copy.uploadPhoto;
-      if (btnLbl && btnLbl.textContent !== ctaText) btnLbl.textContent = ctaText;
+      var chipLbl = briefWidget.querySelector('.zpa-home-chip-lbl');
+      var ctaText = copy.homeTitle;
+      if (chipLbl && chipLbl.textContent !== ctaText) chipLbl.textContent = ctaText;
     }
 
     var dossierContainers = queryAllOutsideXdc('.zone-dossier-actions');
@@ -1388,7 +1382,11 @@
       store.draftMode = 'none';
       return res;
     } catch (err) {
-      setModalStatus((err && err.message) ? err.message : copy.statusSaveFailed, 'error');
+      var avMsg = (err && err.message) ? err.message : copy.statusSaveFailed;
+      if (typeof window.ZoneLocalizeError === 'function' && err && err.message) {
+        avMsg = window.ZoneLocalizeError(avMsg);
+      }
+      setModalStatus(avMsg, 'error');
       return null;
     } finally {
       store.busy = false;
@@ -1445,7 +1443,11 @@
       return res;
     } catch (err) {
       if (store.modalOpen) {
-        setModalStatus((err && err.message) ? err.message : L().statusSaveFailed, 'error');
+        var rmMsg = (err && err.message) ? err.message : L().statusSaveFailed;
+        if (typeof window.ZoneLocalizeError === 'function' && err && err.message) {
+          rmMsg = window.ZoneLocalizeError(rmMsg);
+        }
+        setModalStatus(rmMsg, 'error');
       }
       throw err;
     } finally {

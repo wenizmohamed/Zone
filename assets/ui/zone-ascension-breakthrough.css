@@ -1,6 +1,6 @@
 /* ============================================================================
- * ZONE v152 — Restored Home Syndicate Arcade + Compact 2-Column Live 3D
- *             Underworld Command Deck, Luna Holo-Card & 6-Era Medallion Bar
+ * ZONE v152 - Restored Home Street Hustles + Compact 2-Column Live 3D
+ *             Underworld Command Deck, Fixer Card & 6-Era Medallion Bar
  * Aesthetic: Hand-Drawn Ink & Watercolor Sketchbook + Real-Time 3D Viewports
  * ============================================================================ */
 
@@ -440,16 +440,28 @@ html[data-theme="dark"] #zone-ascension-hub .zab-stage-overlay-badges .zab-pill,
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+#zone-ascension-hub .zab-avatar-icon-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
 }
 
 .zab-luna-line {
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   font-size: 12.5px;
-  line-height: 1.3;
+  line-height: 1.28;
   color: var(--zab-ink);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

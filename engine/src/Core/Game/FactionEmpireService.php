@@ -643,13 +643,21 @@ final class FactionEmpireService
                 $this->database->execute('UPDATE players SET cash = :cash WHERE id = :id', ['cash' => $newCash, 'id' => $playerId]);
                 $this->ledger->record($playerId, 'cash', -$cost, $newCash, 'loadout.buyTactical:' . $pieceId, $correlationId);
                 $progState['tacticalArmor'][$pieceId] = (int) ($progState['tacticalArmor'][$pieceId] ?? 0) + 1;
-                $this->saveProgressionRow($playerId, $progState, $progRow['version'] + 1);
+                $nextVersion = $progRow['version'] + 1;
+                $progState['version'] = $nextVersion;
+                $this->saveProgressionRow($playerId, $progState, $nextVersion);
+                if (getenv('ZONE_EPHEMERAL_VERCEL_SQLITE') === '1') {
+                    (new ProgressionService($this->database, $this->events))->emitLedgerCookieForPlayer($playerId, $progState);
+                }
 
                 return [
                     'action' => 'loadout.buyTacticalArmor',
                     'pieceId' => $pieceId,
                     'slot' => $spec['slot'],
                     'cashDelta' => -$cost,
+                    'equip' => $progState['equip'] ?? null,
+                    'armorEquip' => $progState['armorEquip'] ?? null,
+                    'version' => $nextVersion,
                     'correlationId' => $correlationId,
                 ];
             }
@@ -665,7 +673,12 @@ final class FactionEmpireService
                 $progState['tornCombat']['slot'] = strtolower(trim($slot)) === 'temporary' ? 'temp' : strtolower(trim($slot));
                 $resolved = LoadoutService::resolve($progState, $catalogItems);
             }
-            $this->saveProgressionRow($playerId, $progState, $progRow['version'] + 1);
+            $nextVersion = $progRow['version'] + 1;
+            $progState['version'] = $nextVersion;
+            $this->saveProgressionRow($playerId, $progState, $nextVersion);
+            if (getenv('ZONE_EPHEMERAL_VERCEL_SQLITE') === '1') {
+                (new ProgressionService($this->database, $this->events))->emitLedgerCookieForPlayer($playerId, $progState);
+            }
 
             $this->events->publish(new DomainEvent('LoadoutSlotChanged', [
                 'playerId' => $playerId,
@@ -680,6 +693,9 @@ final class FactionEmpireService
                 'action' => 'loadout.equipSlot',
                 'slot' => strtolower(trim($slot)),
                 'itemId' => $itemId,
+                'equip' => $progState['equip'] ?? null,
+                'armorEquip' => $progState['armorEquip'] ?? null,
+                'version' => $nextVersion,
                 'weaponMultiplier' => $resolved['weaponMultiplier'],
                 'armorReduction' => $resolved['armorReduction'],
                 'equippedSlotsCount' => $resolved['equippedSlotsCount'],

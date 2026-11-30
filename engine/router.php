@@ -399,6 +399,22 @@ try {
         unset($result['token']);
         json_response($result);
     }
+    if ($method === 'GET' && $path === '/api/v1/auth/session') {
+        if (!zone_sessions_enabled()) {
+            json_response(['authenticated' => true, 'playerId' => current_player_id(), 'mode' => 'local-development']);
+        }
+        $token = \Zone\Engine\Core\Security\RequestGuard::cookie($_SERVER, \Zone\Engine\Core\Security\BrowserSessions::COOKIE);
+        if ($token === '') {
+            json_response(['authenticated' => false, 'playerId' => null, 'mode' => 'anonymous']);
+        }
+        try {
+            $pid = $engine->browserSessions()->resolve($token);
+            json_response(['authenticated' => true, 'playerId' => $pid, 'mode' => 'persistent-browser']);
+        } catch (RuntimeException $error) {
+            if ($error->getMessage() !== 'Player session expired.') throw $error;
+            json_response(['authenticated' => false, 'playerId' => null, 'mode' => 'expired']);
+        }
+    }
     if ($method === 'POST' && $path === '/api/v1/auth/session') {
         \Zone\Engine\Core\Security\RequestGuard::assertSameOrigin($_SERVER, true, getenv('VERCEL') === '1');
         if (!zone_sessions_enabled()) json_response(['playerId' => current_player_id(), 'mode' => 'local-development']);
@@ -435,23 +451,51 @@ try {
             try {
                 if ($sessTok !== '') $acctSnap = $engine->playerAccounts()->status($sessTok);
             } catch (Throwable) {}
-            $gpPayload['_zoneBootBundle'] = [
-                '/api/v1/player' => ['player' => $engine->player($pid)],
-                '/api/v1/settings' => $engine->playerSettings($pid),
-                '/api/v1/game/bootstrap' => $engine->gameBootstrap(),
-                '/api/v1/city/map' => $engine->territoryMap($pid),
-                '/api/v1/ascension' => $engine->ascension($pid),
-                '/api/v1/player-rpg' => $engine->playerRpg($pid),
-                '/api/v1/story-campaign' => $engine->storyCampaign($pid),
-                '/api/v1/faction-chain' => $engine->factionChain($pid),
-                '/api/v1/foreign-market' => $engine->foreignMarket($pid),
-                '/api/v1/events-feed' => $engine->eventsFeed($pid, 40),
-                '/api/v1/daily/contract' => $engine->dailyContract($pid),
-                '/api/v1/achievements' => ['achievements' => $engine->achievements($pid)],
-                '/api/v1/notifications' => ['notifications' => $engine->notifications($pid)],
-                '/api/v1/social' => $engine->socialSnapshot($pid),
+            $safeSub = static function (callable $fn): ?array {
+                try {
+                    $res = $fn();
+                    return is_array($res) ? $res : null;
+                } catch (Throwable) {
+                    return null;
+                }
+            };
+            $bundle = [
+                '/api/v1/player' => ['player' => $gpPayload['player'] ?? $engine->player($pid)],
                 '/api/v1/auth/account' => $acctSnap,
+                '/api/v1/crimes' => ['crimes' => $engine->crimes()],
+                '/api/v1/cities' => ['cities' => $engine->cities()],
             ];
+            if (($_GET['__noboot'] ?? '') !== '1') {
+                $bundle['/api/v1/game/bootstrap'] = $engine->gameBootstrap();
+            }
+            $optionalBundleCalls = [
+                '/api/v1/settings' => static fn () => $engine->playerSettings($pid),
+                '/api/v1/city/map' => static fn () => $engine->territoryMap($pid),
+                '/api/v1/player-profile' => static fn () => $engine->playerProfile($pid, null, null),
+                '/api/v1/player-profile/avatar' => static fn () => $engine->playerAvatarState($pid, $pid),
+                '/api/v1/hospital/patients' => static fn () => $engine->hospitalPatients($pid),
+                '/api/v1/ascension' => static fn () => $engine->ascension($pid),
+                '/api/v1/player-rpg' => static fn () => $engine->playerRpg($pid),
+                '/api/v1/story-campaign' => static fn () => $engine->storyCampaign($pid),
+                '/api/v1/faction-chain' => static fn () => $engine->factionChain($pid),
+                '/api/v1/faction-empire' => static fn () => $engine->factionEmpire($pid),
+                '/api/v1/syndicate-economy' => static fn () => $engine->syndicateEconomy($pid),
+                '/api/v1/synergies' => static fn () => $engine->synergies($pid),
+                '/api/v1/companions' => static fn () => $engine->companions($pid),
+                '/api/v1/city-activities' => static fn () => $engine->cityActivities($pid),
+                '/api/v1/tactical?district=pier_4' => static fn () => $engine->tactical($pid, 'pier_4'),
+                '/api/v1/foreign-market' => static fn () => $engine->foreignMarket($pid),
+                '/api/v1/events-feed' => static fn () => $engine->eventsFeed($pid, 40),
+                '/api/v1/daily/contract' => static fn () => $engine->dailyContract($pid),
+                '/api/v1/achievements' => static fn () => ['achievements' => $engine->achievements($pid)],
+                '/api/v1/notifications' => static fn () => ['notifications' => $engine->notifications($pid)],
+                '/api/v1/social' => static fn () => $engine->socialSnapshot($pid),
+            ];
+            foreach ($optionalBundleCalls as $subKey => $fn) {
+                $val = $safeSub($fn);
+                if ($val !== null) $bundle[$subKey] = $val;
+            }
+            $gpPayload['_zoneBootBundle'] = $bundle;
         }
         json_response($gpPayload);
     }
@@ -699,6 +743,55 @@ try {
         $res = $engine->playSlots(\Zone\Engine\Core\Security\RequestGuard::positiveInt($body, 'bet'), $pid);
         $engine->syncEphemeralLedger($pid);
         json_response($res);
+    }
+    if ($method === 'GET' && $path === '/api/v1/casino/craps') {
+        $pid = current_player_id();
+        json_response([
+            'ok' => true,
+            'game' => 'craps',
+            'minBet' => 100,
+            'maxBet' => 5000000,
+            'betTypes' => ['pass_line', 'dont_pass', 'field', 'hardways'],
+            'player' => $engine->player($pid),
+        ]);
+    }
+    if ($method === 'GET' && $path === '/api/v1/items') {
+        $gp = $engine->gameplay(current_player_id());
+        json_response([
+            'ok' => true,
+            'items' => $gp['catalogs']['items'] ?? [],
+            'inventory' => $gp['state']['inv'] ?? [],
+            'loadout' => $gp['loadout'] ?? [],
+        ]);
+    }
+    if ($method === 'GET' && $path === '/api/v1/properties') {
+        $gp = $engine->gameplay(current_player_id());
+        json_response([
+            'ok' => true,
+            'properties' => $gp['safehouses'] ?? [],
+            'activeProperty' => $gp['state']['prop'] ?? 'shack',
+        ]);
+    }
+    if ($method === 'GET' && $path === '/api/v1/casino') {
+        $pid = current_player_id();
+        json_response([
+            'ok' => true,
+            'blackjack' => $engine->blackjackState($pid),
+            'roulette' => $engine->rouletteState($pid),
+            'slots' => $engine->slotsState($pid),
+            'highLow' => $engine->highLowState($pid),
+            'craps' => ['minBet' => 100, 'maxBet' => 5000000, 'betTypes' => ['pass_line', 'dont_pass', 'field', 'hardways']],
+        ]);
+    }
+    if ($method === 'GET' && $path === '/api/v1/factions') {
+        $map = $engine->territoryMap(current_player_id());
+        json_response([
+            'ok' => true,
+            'factions' => $map['factions'] ?? [],
+            'playerFactionId' => $map['playerFactionId'] ?? null,
+            'playerFactionRole' => $map['playerFactionRole'] ?? null,
+            'members' => $map['members'] ?? [],
+        ]);
     }
     if ($method === 'POST' && $path === '/api/v1/casino/craps') {
         $body = request_json();

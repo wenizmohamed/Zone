@@ -118,6 +118,12 @@ final class TornSystemsService
         '13' => ['key' => 'arson', 'name' => 'Arson', 'nerve' => 9, 'cash' => 30000, 'maxSkillCash' => 52000, 'xp' => 36, 'playerXp' => 115, 'reqLevel' => 14, 'reqCrimeXp' => 1600, 'enhancerId' => 'windproof_lighter', 'enhancer' => 'Windproof Lighter (#544)', 'loot' => 'xanax', 'diffBps' => 1800, 'penalty' => 'hosp'],
     ];
 
+    public const WHEEL_REQUIRED_LEVELS = [
+        'lame' => 1,
+        'mediocrity' => 3,
+        'awesomeness' => 5,
+    ];
+
     public const LEVEL_GATE_SPECS = [
         'dump' => ['requiredLevel' => 2, 'feature' => 'City Dump', 'featureAr' => 'مكب المدينة', 'route' => 'city'],
         'spinWheels' => ['requiredLevel' => 3, 'feature' => 'Daily Spin Wheels', 'featureAr' => 'عجلات الحظ اليومية', 'route' => 'casino'],

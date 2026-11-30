@@ -194,6 +194,8 @@
 
   var store = {
     busy: false,
+    poolOpen: false,
+    cardOpen: false,
     lastSyncAt: 0,
     serverData: null,
     deckSlots: [null, null, null],
@@ -214,7 +216,7 @@
   }
 
   function esc(val) {
-    return String(val == null ? '' : val).replace(/[&<>"']/g, function (c) {
+    return String(val == null ? '' : val).replace(/[\u2014\u2013]/g, '-').replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] || c;
     });
   }
@@ -390,20 +392,20 @@
     else if (synergies.dominantTier >= 2 && (equippedCount >= 2 || combos.length >= 1)) rarity = 'epic';
     else if (synergies.dominantTier >= 2 || equippedCount >= 3) rarity = 'rare';
 
-    var taglineEn = 'Street-tested Zone operative building tactical readiness across nine loadout slots.';
-    var taglineAr = 'عميل ميداني في مدينة زون يبني جاهزيته عبر تسع خانات عتاد.';
+    var taglineEn = 'Street-tested operative across nine gear slots.';
+    var taglineAr = 'عميل ميداني مجهز عبر تسع خانات عتاد.';
     if (arch && arch.id === 'ghost_operative') {
-      taglineEn = 'Silent pier infiltrator striking from blind spots before alarms can trigger.';
-      taglineAr = 'متسلل صامت يضرب من النقاط العمياء قبل انطلاق أي إنذار.';
+      taglineEn = 'Silent dock infiltrator striking from blind spots.';
+      taglineAr = 'متسلل صامت يضرب من النقاط العمياء.';
     } else if (arch && arch.id === 'iron_enforcer') {
-      taglineEn = 'Armored vanguard holding narrow alleys with reinforced Kevlar and heavy steel.';
-      taglineAr = 'طليعة مصفحة تحكم الأزقة بدرع الكيفلر والضربات الحاسمة.';
+      taglineEn = 'Armored vanguard holding alleys with heavy steel.';
+      taglineAr = 'طليعة مصفحة تحكم الأزقة بالحديد الثقيل.';
     } else if (arch && arch.id === 'cartel_sovereign') {
-      taglineEn = 'Syndicate broker turning street territory and bazaar margins into steady leverage.';
-      taglineAr = 'وسيط نقابي يحوّل السيطرة الميدانية وهوامش البازار إلى نفوذ دائم.';
+      taglineEn = 'Underworld broker turning bazaar cuts into leverage.';
+      taglineAr = 'وسيط يحوّل عوائد البازار إلى نفوذ.';
     } else if (arch && arch.id === 'chem_alchemist') {
-      taglineEn = 'Back-alley tactician calibrating trauma kits and stimulants for prolonged operations.';
-      taglineAr = 'خبير ميداني يضبط المنشطات وحقائب الإسعاف للعمليات الطويلة.';
+      taglineEn = 'Back-alley medic running clean boosters and trauma kits.';
+      taglineAr = 'مسعف ميداني يضبط المنشطات وحقائب الإسعاف.';
     }
 
     var clientSlots = getClientSlotsFromContext();
@@ -423,8 +425,8 @@
       role: arch ? arch.role : 'Operative',
       taglineEn: taglineEn,
       taglineAr: taglineAr,
-      loreEn: 'Level ' + level + ' operative synchronized with ' + (arch ? arch.nameEn : 'Unaligned Syndicate') + ' doctrine. Carries ' + equippedCount + ' active tactical perk cards (' + energyUsed + '/' + store.energyCap + ' Energy) and ' + combos.length + ' deck combos.',
-      loreAr: 'عميل من المستوى ' + level + ' متناغم مع عقيدة ' + (arch ? arch.nameAr : 'النقابة الحرة') + '. يحمل ' + equippedCount + ' بطاقات تكتيكية نشطة (' + energyUsed + '/' + store.energyCap + ' طاقة) و' + combos.length + ' تناغمات.',
+      loreEn: '',
+      loreAr: '',
       asset_ids: assets,
       stats: {
         level: level,
@@ -638,11 +640,11 @@
   /* ---------------- Renderers (EN + AR RTL) ---------------- */
   function renderSetMeterHtml(synergies, ar) {
     var html = '<div class="zls-block"><div class="zls-block-head">' +
-      '<h4 class="zls-block-title">' + esc(ar ? 'مقياس تناغم أطقم الـ9 خانات' : '9-Slot Syndicate Gear Set Synergy Meter') + '</h4>' +
+      '<h4 class="zls-block-title">' + esc(ar ? 'تناغم الأطقم' : 'Gear Set Bonuses') + '</h4>' +
       '<span class="zls-pill" data-tone="' + (synergies.dominantTier >= 4 ? 'gold' : (synergies.dominantTier >= 2 ? 'sage' : 'blue')) + '">' +
         (synergies.dominantTier >= 2
-          ? esc((ar ? 'طقم نشط: ' : 'Active: ') + (ar ? findArchetype(synergies.dominantArchetype).nameAr : findArchetype(synergies.dominantArchetype).nameEn) + ' (' + synergies.dominantTier + 'pc)')
-          : esc(ar ? 'جهّز قطعتين لتفعيل التناغم' : 'Equip 2pc or 4pc to activate')) +
+          ? esc((ar ? findArchetype(synergies.dominantArchetype).nameAr : findArchetype(synergies.dominantArchetype).nameEn) + ' (' + synergies.dominantTier + 'pc)')
+          : esc(ar ? '2pc / 4pc' : '2pc / 4pc')) +
       '</span></div><div class="zls-sets-grid">';
 
     for (var i = 0; i < synergies.sets.length; i++) {
@@ -692,7 +694,7 @@
         slotsHtml +=
           '<div class="zls-slot-box" data-zls-slot="' + s + '">' +
             '<div class="zls-slot-head"><span>' + esc(ar ? ('خانة ' + (s + 1)) : ('SLOT ' + (s + 1))) + '</span><span>0⚡</span></div>' +
-            '<div class="zls-slot-meta">' + esc(ar ? 'اختر بطاقة تكتيكية من المجموعة أدناه' : 'Select a tactical perk card below') + '</div>' +
+            '<div class="zls-slot-meta">' + esc(ar ? 'فارغة' : 'Empty') + '</div>' +
           '</div>';
       }
     }
@@ -723,31 +725,30 @@
           '</div>' +
           '<div class="zls-card-desc">' + esc(ar ? pc.summaryAr : pc.summaryEn) + '</div>' +
           (isEq
-            ? '<button type="button" class="zls-btn" data-tone="crimson" data-zls-act="unequip-card" data-card="' + esc(pc.id) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(ar ? 'مجهّزة (إزالة)' : 'Equipped (Remove)') + '</button>'
-            : '<button type="button" class="zls-btn" data-tone="sage" data-zls-act="equip-card" data-card="' + esc(pc.id) + '"' + (btnDisabled ? ' disabled' : '') + '>' + esc(wouldExceed ? (ar ? 'طاقة غير كافية' : 'Over Cap') : (ar ? 'تجهيز البطاقة' : 'Equip Card')) + '</button>') +
+            ? '<button type="button" class="zls-btn" data-tone="crimson" data-zls-act="unequip-card" data-card="' + esc(pc.id) + '"' + (store.busy ? ' disabled' : '') + '>' + esc(ar ? 'إزالة' : 'Remove') + '</button>'
+            : '<button type="button" class="zls-btn" data-tone="sage" data-zls-act="equip-card" data-card="' + esc(pc.id) + '"' + (btnDisabled ? ' disabled' : '') + '>' + esc(wouldExceed ? (ar ? 'فوق الحد' : 'Over Cap') : (ar ? 'تجهيز' : 'Equip')) + '</button>') +
         '</div>';
     }
     poolHtml += '</div>';
 
     return '<div class="zls-block">' +
       '<div class="zls-block-head">' +
-        '<h4 class="zls-block-title">' + esc(ar ? 'مجموعة البطاقات التكتيكية (٣ خانات)' : '3-Slot Roguelike Tactical Perk Deck') + '</h4>' +
+        '<h4 class="zls-block-title">' + esc(ar ? 'مجموعة البطاقات (3 خانات)' : '3-Slot Perk Deck') + '</h4>' +
         '<div class="zls-energy-bar"><span class="zls-energy-pips">' + ePips + '</span><span class="zls-pill" data-tone="gold"><bdi>' + used + '/' + store.energyCap + ' ⚡</bdi></span></div>' +
       '</div>' +
-      slotsHtml + combosHtml + poolHtml +
+      slotsHtml + combosHtml +
+      '<details class="zls-disclosure"' + (store.poolOpen ? ' open' : '') + ' data-zls-disc="pool">' +
+        '<summary class="zls-disc-sum">' + esc(ar ? 'تبديل البطاقات (6)' : 'Swap Perk Cards (6)') + '</summary>' +
+        poolHtml +
+      '</details>' +
     '</div>';
   }
 
   function renderCharacterCardHtml(card, ar) {
-    var assetsHtml = '';
-    var list = Array.isArray(card.asset_ids) ? card.asset_ids : [];
-    for (var i = 0; i < Math.min(8, list.length); i++) {
-      assetsHtml += '<span class="zls-asset-tag">' + esc(list[i]) + '</span>';
-    }
     return (
       '<div class="zls-block">' +
         '<div class="zls-block-head">' +
-          '<h4 class="zls-block-title">' + esc(ar ? 'بطاقة العميل المصوّرة' : 'Illustrated Operative Character Card') + '</h4>' +
+          '<h4 class="zls-block-title">' + esc(ar ? 'بطاقة العميل' : 'Operative Card') + '</h4>' +
           '<span class="zls-pill" data-tone="plum">' + esc(card.element + ' · ' + card.role) + '</span>' +
         '</div>' +
         '<div class="zls-op-card" data-zls-character-card="' + esc(card.id) + '">' +
@@ -761,8 +762,6 @@
               '<span class="zls-pill" data-tone="blue">Lv <bdi>' + Number((card.stats && card.stats.level) || 1) + '</bdi> · Set <bdi>' + Number((card.stats && card.stats.activeSetTier) || 0) + 'pc</bdi></span>' +
             '</div>' +
             '<p class="zls-op-tagline">' + esc(ar ? card.taglineAr : card.taglineEn) + '</p>' +
-            '<p class="zls-op-lore">' + esc(ar ? card.loreAr : card.loreEn) + '</p>' +
-            '<div class="zls-op-assets">' + assetsHtml + '</div>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -786,23 +785,28 @@
 
     var body = screen === 'dossier'
       ? (renderCharacterCardHtml(card, ar) + renderSetMeterHtml(synergies, ar) + renderDeckBuilderHtml(ar))
-      : (renderSetMeterHtml(synergies, ar) + renderDeckBuilderHtml(ar) + renderCharacterCardHtml(card, ar));
+      : (renderSetMeterHtml(synergies, ar) + renderDeckBuilderHtml(ar) +
+          '<details class="zls-disclosure"' + (store.cardOpen ? ' open' : '') + ' data-zls-disc="card">' +
+            '<summary class="zls-disc-sum">' + esc(ar ? 'بطاقة العميل' : 'Operative Card') + '</summary>' +
+            renderCharacterCardHtml(card, ar) +
+          '</details>');
 
     return (
-      '<div class="zls-head">' +
-        '<div class="zls-title-wrap">' +
-          '<span class="zls-crest-badge" aria-hidden="true">' + renderArchetypeSvg(card.element) + '</span>' +
-          '<div>' +
-            '<h3 class="zls-title">' + esc(ar ? 'تناغم الأطقم ومجموعة المزايا التكتيكية' : 'Set Synergies, Tactical Perk Deck & Operative Card') + '</h3>' +
-            '<p class="zls-sub">' + esc(ar ? 'مربوطة بخانات الورق الـ9 مع محرك العتاد ثلاثي الأبعاد' : 'Synced across your 9-slot Paperdoll Armory & 3-Card Perk Deck') + '</p>' +
+      '<details class="wakr-extra-fold" data-zls-disc="root"' + (store.rootOpen ? ' open' : '') + '>' +
+        '<summary class="zls-head">' +
+          '<div class="zls-title-wrap">' +
+            '<span class="zls-crest-badge" aria-hidden="true">' + renderArchetypeSvg(card.element) + '</span>' +
+            '<h3 class="zls-title">' + esc(ar ? 'تناغم الأطقم ومجموعة المزايا' : 'Gear Sets & Perk Deck') + '</h3>' +
           '</div>' +
+          '<div class="zls-pills">' +
+            '<span class="zls-pill" data-tone="gold"><bdi>' + used + '/' + store.energyCap + ' ⚡</bdi></span>' +
+            '<span class="zls-pill" data-tone="sage">' + esc(card.rarity.toUpperCase()) + '</span>' +
+          '</div>' +
+        '</summary>' +
+        '<div class="wakr-extra-fold-body">' +
+          body + fbHtml +
         '</div>' +
-        '<div class="zls-pills">' +
-          '<span class="zls-pill" data-tone="gold"><bdi>' + used + '/' + store.energyCap + ' ⚡</bdi></span>' +
-          '<span class="zls-pill" data-tone="sage">' + esc(card.rarity.toUpperCase()) + '</span>' +
-        '</div>' +
-      '</div>' +
-      body + fbHtml
+      '</details>'
     );
   }
 
@@ -818,6 +822,11 @@
   }
 
   function renderActiveScreenMount() {
+    if (!store || !store.userOpened) {
+      removeIfPresent('zls-items-panel');
+      removeIfPresent('zls-dossier-panel');
+      return;
+    }
     if (document.querySelector && document.querySelector('x-dc')) return;
     var main = document.getElementById('zone-main');
     if (!main) return;
@@ -874,9 +883,13 @@
     var act = target.getAttribute('data-zls-act');
     if (act === 'equip-card') {
       ev.preventDefault();
+      store.poolOpen = true;
       equipCard(target.getAttribute('data-card') || '');
     } else if (act === 'unequip-card') {
       ev.preventDefault();
+      if (typeof target.closest === 'function' && target.closest('[data-zls-disc="pool"]')) {
+        store.poolOpen = true;
+      }
       var slotAttr = target.getAttribute('data-slot');
       var cardAttr = target.getAttribute('data-card');
       unequipCard(slotAttr !== null && slotAttr !== '' ? Number(slotAttr) : (cardAttr || ''));
@@ -887,6 +900,15 @@
       emitPaperdollBridge('equip', 'equip_snap', { archetype: setId });
     }
   });
+
+  document.addEventListener('toggle', function (ev) {
+    var d = ev && ev.target;
+    if (!d || !d.getAttribute) return;
+    var dk = d.getAttribute('data-zls-disc');
+    if (dk === 'root') store.rootOpen = Boolean(d.open);
+    else if (dk === 'pool') store.poolOpen = Boolean(d.open);
+    else if (dk === 'card') store.cardOpen = Boolean(d.open);
+  }, true);
 
   var syncScheduled = false;
   function scheduleSync() {
@@ -905,6 +927,7 @@
   }
 
   function boot() {
+    if (!store || !store.userOpened) return;
     window.addEventListener('zone:render', scheduleSync);
     window.addEventListener('zone:ecs-3d-ready', scheduleSync);
 

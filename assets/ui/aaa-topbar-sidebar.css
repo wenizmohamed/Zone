@@ -227,21 +227,10 @@ html body #dc-root#dc-root .zone-app .zone-topbar .zone-brand > span:first-of-ty
   text-shadow: none !important;
 }
 
-/* Desktop Header Nav Links (.zone-header-links) */
+/* Desktop Header Nav Links (.zone-header-links) - Hidden to prevent duplicating the left Sidebar */
 html body .zone-topbar .zone-header-links,
 html body #dc-root#dc-root .zone-app .zone-header-links {
-  order: 2 !important;
-  display: flex !important;
-  align-items: center !important;
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  gap: 3px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  overflow-x: auto !important;
-  scrollbar-width: none !important;
+  display: none !important;
 }
 
 html body .zone-topbar .zone-header-links::-webkit-scrollbar,
@@ -534,6 +523,53 @@ html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > a:hover
   transform: translateY(-1px) !important;
 }
 
+/* Compact Icon-Only Theme Toggle & Hidden Regular-Player Admin Link + Subtle Connection Dot */
+html body .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"],
+html body .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator),
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"],
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) {
+  width: 36px !important;
+  min-width: 36px !important;
+  padding-inline: 0 !important;
+  font-size: 0 !important;
+  gap: 0 !important;
+}
+
+html body .zone-topbar .zone-header-actions > a:not([data-zaaa-admin-visible="1"]),
+html body .zone-topbar .zone-header-actions > a[hidden],
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > a:not([data-zaaa-admin-visible="1"]),
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > a[hidden],
+.zaaa-drawer-qlink[hidden] {
+  display: none !important;
+}
+
+.zaaa-drawer-quicklinks:has(.zaaa-drawer-admin[hidden]) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html body .zone-topbar .zone-header-actions #zfx-net-sync-pill,
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zfx-net-sync-pill {
+  order: -4 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 !important;
+  margin: 0 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  cursor: default !important;
+}
+
+html body .zone-topbar .zone-header-actions #zfx-net-sync-pill .zfx-net-txt,
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zfx-net-sync-pill .zfx-net-txt {
+  display: none !important;
+}
+
 /* Hand-Inked Sun & Crescent Moon Theme Indicator */
 html body .zone-topbar .zone-header-actions .zone-theme-indicator,
 html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions .zone-theme-indicator {
@@ -551,11 +587,24 @@ html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions .zone-the
 }
 
 .zaaa-theme-svg {
-  width: 17px;
-  height: 17px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.zaaa-theme-svg svg,
+[data-zaaa-theme-btn="1"] svg,
+.zone-theme-indicator svg {
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  min-height: 17px !important;
+  flex: 0 0 17px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 html:not([data-theme="light"]) .zaaa-sun-svg {
@@ -572,6 +621,17 @@ html[data-theme="light"] .zaaa-moon-svg {
 
 html[data-theme="light"] .zaaa-sun-svg {
   display: block !important;
+}
+
+.zaaa-admin-ico svg,
+.zaaa-chrono-ico svg,
+#zaaa-quick-jump-btn .zaaa-qj-ico svg,
+#zaaa-sidebar-quickbar .zaaa-rail-jump-ico svg,
+.zaaa-sidebar-filter-box .zaaa-sf-ico svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  opacity: 1 !important;
 }
 
 .zaaa-admin-ico {
@@ -965,22 +1025,22 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
 
 @media (max-width: 900px) {
   :root {
-    --zaaa-mob-rail-w: 86px;
-    --zaaa-mob-shell-gap: 6px;
-    --zaaa-mob-top-offset: 84px;
+    --zaaa-mob-rail-w: 76px;
+    --zaaa-mob-shell-gap: 5px;
+    --zaaa-mob-top-offset: 82px;
   }
 
   @media (max-width: 359px) {
     :root {
-      --zaaa-mob-rail-w: 72px;
+      --zaaa-mob-rail-w: 76px;
       --zaaa-mob-shell-gap: 4px;
     }
   }
 
   @media (min-width: 400px) and (max-width: 479px) {
     :root {
-      --zaaa-mob-rail-w: 96px;
-      --zaaa-mob-shell-gap: 7px;
+      --zaaa-mob-rail-w: 82px;
+      --zaaa-mob-shell-gap: 6px;
     }
   }
 
@@ -1125,11 +1185,22 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
   }
 
   #zaaa-mobile-rail-toggle .zaaa-rail-toggle-ico {
-    width: 17px;
-    height: 17px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #zaaa-mobile-rail-toggle .zaaa-rail-toggle-ico svg {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
   #zaaa-mobile-rail-toggle .zaaa-rail-toggle-lbl {
@@ -1279,9 +1350,11 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
      freeing 68px in the topbar so $Cash, 100/100 Energy & 45/45 Nerve never clip even at 320px! */
   @media (max-width: 479px) {
     html body .zone-topbar .zone-header-actions #zps-global-mute-btn,
-    html body .zone-topbar .zone-header-actions #zps-topbar-settings-btn,
+    html body .zone-topbar .zone-header-actions #zps-open-settings-btn,
+    html body .zone-topbar .zone-header-actions #zfx-net-sync-pill,
     html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zps-global-mute-btn,
-    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zps-topbar-settings-btn {
+    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zps-open-settings-btn,
+    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zfx-net-sync-pill {
       display: none !important;
     }
   }
@@ -1298,8 +1371,10 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
   }
 
   /* Theme toggle = compact icon button; Language button = auto width so "العربية" & "English" NEVER clip! */
-  html body .zone-topbar .zone-header-actions > button:first-of-type,
-  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:first-of-type {
+  html body .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"],
+  html body .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator),
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"],
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) {
     width: 32px !important;
     min-width: 32px !important;
     padding-inline: 0 !important;
@@ -1307,17 +1382,21 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
     gap: 0 !important;
   }
 
-  html body .zone-topbar .zone-header-actions > button:first-of-type .zone-theme-indicator,
-  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:first-of-type .zone-theme-indicator,
-  html body .zone-topbar .zone-header-actions > button:first-of-type .zaaa-theme-svg,
-  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:first-of-type .zaaa-theme-svg {
+  html body .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"] .zone-theme-indicator,
+  html body .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) .zone-theme-indicator,
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"] .zone-theme-indicator,
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) .zone-theme-indicator,
+  html body .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"] .zaaa-theme-svg,
+  html body .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) .zaaa-theme-svg,
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"] .zaaa-theme-svg,
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) .zaaa-theme-svg {
     width: 17px !important;
     height: 17px !important;
     flex: 0 0 17px !important;
   }
 
-  html body .zone-topbar .zone-header-actions > button:nth-of-type(2),
-  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:nth-of-type(2) {
+  html body .zone-topbar .zone-header-actions > button[data-zaaa-lang-btn="1"],
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-lang-btn="1"] {
     width: auto !important;
     min-width: 46px !important;
     padding-inline: 6px !important;
@@ -1375,16 +1454,18 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
       font-size: 9px !important;
     }
 
-    html body .zone-topbar .zone-header-actions > button:first-of-type,
-    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:first-of-type {
+    html body .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"],
+    html body .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator),
+    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"],
+    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:has(.zone-theme-indicator) {
       width: 28px !important;
       min-width: 28px !important;
       min-height: 32px !important;
       height: 32px !important;
     }
 
-    html body .zone-topbar .zone-header-actions > button:nth-of-type(2),
-    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:nth-of-type(2) {
+    html body .zone-topbar .zone-header-actions > button[data-zaaa-lang-btn="1"],
+    html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-lang-btn="1"] {
       min-width: 42px !important;
       min-height: 32px !important;
       height: 32px !important;
@@ -1573,26 +1654,47 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
       margin: 0 !important;
     }
 
-    /* Compact Settings & Audio Quick Button in Docked Rail */
+    /* Compact Stacked Settings Tile in Docked Rail (zero horizontal overflow in EN & AR) */
     html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn.zps-sidebar-btn,
     html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zps-sidebar-settings-btn.zps-sidebar-btn {
-      min-height: 28px !important;
-      padding: 2px 3px !important;
+      min-height: 38px !important;
+      padding: 4px 2px !important;
       margin-top: 1px !important;
+      flex-direction: column !important;
+      align-items: center !important;
       justify-content: center !important;
-      font-size: 9.8px !important;
+      text-align: center !important;
+      gap: 2px !important;
+      font-size: 9.2px !important;
+      overflow: hidden !important;
     }
 
     html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-main,
     html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-main {
-      gap: 3px !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      width: 100% !important;
+    }
+
+    html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-lbl,
+    html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-lbl {
+      display: block !important;
+      max-width: 100% !important;
+      font-size: 9.2px !important;
+      line-height: 1.1 !important;
+      white-space: nowrap !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      text-align: center !important;
     }
 
     html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-ico,
     html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-ico svg {
-      width: 12px !important;
-      height: 12px !important;
-      flex: 0 0 12px !important;
+      width: 14px !important;
+      height: 14px !important;
+      flex: 0 0 14px !important;
     }
 
     html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-kbd {
@@ -1601,9 +1703,10 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
 
     @media (max-width: 359px) {
       html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn.zps-sidebar-btn,
-      html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zps-sidebar-settings-btn.zps-sidebar-btn {
-        font-size: 8.8px !important;
-        padding: 2px 2px !important;
+      html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zps-sidebar-settings-btn.zps-sidebar-btn,
+      html:not(.zaaa-rail-open) body aside.zone-sidebar #zps-sidebar-settings-btn .zps-sidebar-btn-lbl {
+        font-size: 8.5px !important;
+        padding-inline: 1px !important;
       }
     }
 
@@ -1611,18 +1714,22 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
     html:not(.zaaa-rail-open) body aside.zone-sidebar #zone-area-navigation .zone-nav-group,
     html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zone-area-navigation .zone-nav-group {
       min-height: 17px !important;
-      padding: 2px 2px !important;
+      padding: 2px 1px !important;
       margin: 2px 0 1px !important;
       justify-content: center !important;
       text-align: center !important;
-      font-size: 8.8px !important;
+      font-size: 8.5px !important;
       line-height: 1.15 !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
     }
 
     html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zone-area-navigation .zone-nav-group *,
     html:not(.zaaa-rail-open) body #dc-root aside.zone-sidebar #zone-area-navigation .zone-nav-group * {
-      font-size: 8.8px !important;
+      font-size: 8.5px !important;
       text-align: center !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
     }
 
     /* All 20 Game Area Tiles: Stacked Vivid Icon + Full Readable Label + Corner Badge */
@@ -1631,7 +1738,7 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
     html:not(.zaaa-rail-open) body #dc-root aside.zone-sidebar #zone-area-navigation #zma-nav-awards-btn {
       position: relative !important;
       min-height: 44px !important;
-      padding: 4px 2px 4px !important;
+      padding: 4px 1px 4px !important;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
@@ -1644,12 +1751,15 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
     html:not(.zaaa-rail-open) body #dc-root aside.zone-sidebar #zone-area-navigation #zma-nav-awards-btn .zma-nav-awards-lbl {
       flex: 0 0 auto !important;
       width: 100% !important;
-      font-size: 10.5px !important;
+      font-size: 9.2px !important;
       font-weight: 800 !important;
+      letter-spacing: -0.015em !important;
       line-height: 1.12 !important;
       text-align: center !important;
       white-space: normal !important;
-      overflow-wrap: anywhere !important;
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      hyphens: none !important;
       display: -webkit-box !important;
       -webkit-line-clamp: 2 !important;
       -webkit-box-orient: vertical !important;
@@ -1660,7 +1770,7 @@ html:not([data-zaaa-hydrated="1"]) body #zone-fx-layer .zfx-delta-chip {
       html:not(.zaaa-rail-open) body aside.zone-sidebar #zone-area-navigation button[data-zone-screen] > span:not(.zone-nav-icon):not(.zab-nav-lock-pill),
       html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar #zone-area-navigation[data-znav] button[data-zone-screen] > span:not(.zone-nav-icon):not(.zab-nav-lock-pill),
       html:not(.zaaa-rail-open) body #dc-root aside.zone-sidebar #zone-area-navigation #zma-nav-awards-btn .zma-nav-awards-lbl {
-        font-size: 9.2px !important;
+        font-size: 8.4px !important;
       }
     }
 
@@ -2786,3 +2896,913 @@ html[dir="rtl"] #zaaa-thumb-assist .zaaa-assist-ico[data-rtl-flip="1"] {
     font-size: 12.5px !important;
   }
 }
+
+
+/* Nuke AI slop elements */
+[data-omar-adv-search], [data-omar-wiki], [data-omar-profile-modal], [data-omar-home-architecture],
+[data-syndicate-panel],
+[data-torn-hospital-blood], [data-torn-bazaar-shield], [data-torn-jail-tools],
+[data-torn-stock-blocks], [data-torn-island-staff], [data-torn-bank-cds],
+[data-torn-oc2-rackets], [data-torn-hitbox-loadout], [data-torn-v2-cooldowns],
+[data-torn-gym-spec], [data-torn-master-codex], [data-torn-edu-matrix],
+[data-torn-casino-games], [data-torn-honors-medals], [data-torn-city-smuggling],
+[data-torn-combat2-panel], [data-torn-company-specials], [data-torn-crimes2-panel],
+.zone-bulletin {
+    display: none !important;
+}
+
+
+/* 3D Gate CSS to ensure 2D hand-drawn art hides 3D models until clicked */
+.z3d-action-stage {
+    position: relative;
+}
+.zwc-3d-locked canvas {
+    display: none !important;
+}
+.zwc-handdrawn-3d-gate {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg);
+}
+.zwc-handdrawn-3d-gate .zwc-gate-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+.zwc-handdrawn-3d-gate .zwc-gate-scrim {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.zwc-gate-open-btn {
+    background: var(--btn);
+    color: var(--t1);
+    border: 1px solid var(--border3);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+.zwc-gate-open-btn:hover {
+    background: var(--btn-hover);
+}
+.zwc-3d-unlocked .zwc-handdrawn-3d-gate {
+    display: none !important;
+}
+
+
+/* Mobile performance overrides (NEVER apply content-visibility:auto to .zone-panel or Items/Casino collapse to 0px!) */
+.ztl-card, .zre-card {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+}
+html body #dc-root #zone-main,
+html body #dc-root #zone-main .zone-panel,
+html body #dc-root .zone-property-dossier {
+    content-visibility: visible !important;
+    contain-intrinsic-size: auto !important;
+    contain: none !important;
+}
+.zone-current-property {
+    contain: none !important;
+}
+
+
+/* === V181 OMAR SIMPLICITY, FULL-WIDTH MOBILE & REAL-ART CRAFT === */
+
+/* 1. Never show AI tutorial walls or unsolicited bloat overlays */
+#zwc-tutorial-card,
+#zvg-garage-hub,
+#zls-items-panel,
+#zls-dossier-panel,
+#zcp-properties-panel,
+#zcp-dossier-panel,
+#ztd-stealth-bar,
+#ztd-combat-deck,
+#zone-skills-matrix-root,
+#zone-world-encounters-root {
+  display: none !important;
+}
+
+/* 2. Crisp 2D Hand-Drawn Item Plate (Replaces Toy Red Low-Poly 3D Medkit!) */
+.zwc-item-2d-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 152px;
+  padding: 18px 14px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 35%, rgba(201, 154, 69, 0.14), rgba(16, 15, 13, 0.92));
+  border: 1.5px solid rgba(201, 154, 69, 0.32);
+}
+[data-theme="light"] .zwc-item-2d-plate {
+  background: radial-gradient(circle at 50% 35%, rgba(201, 154, 69, 0.16), rgba(246, 239, 224, 0.96));
+  border-color: rgba(30, 27, 24, 0.28);
+}
+.zwc-item-2d-emblem {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 154, 69, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.zwc-item-2d-emblem svg {
+  width: 46px;
+  height: 46px;
+}
+.zwc-item-2d-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 3. Clean Compact Pharmacy Row (Zero Giant Empty Dashed Boxes!) */
+.ztl-item-compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+.ztl-item-ico-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(201, 154, 69, 0.12);
+  border: 1px solid rgba(201, 154, 69, 0.32);
+  color: #e4c580;
+}
+
+/* 4. Clean Collapsible Simplicity Drawers for Secondary Systems */
+details.ztl-simple-fold {
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+details.ztl-simple-fold > summary.ztl-simple-fold-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 14px;
+  user-select: none;
+  min-height: 44px;
+}
+details.ztl-simple-fold > summary.ztl-simple-fold-summary::-webkit-details-marker {
+  display: none;
+}
+details.ztl-simple-fold > summary.ztl-simple-fold-summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.75;
+  margin-inline-start: auto;
+}
+details.ztl-simple-fold[open] > summary.ztl-simple-fold-summary::after {
+  content: "-";
+}
+details.ztl-simple-fold > .ztl-simple-fold-body {
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 5. FULL-WIDTH MOBILE LAYOUT + CRISP SINGLE-ROW BOTTOM DOCK + ZERO FLOATING OVERLAPS (<= 768px) */
+@media (max-width: 768px) {
+  /* Collapse permanent side rail so #zone-main gets 100% FULL 390px phone width! */
+  html:not(.zaaa-rail-open) body aside.zone-sidebar,
+  html:not(.zaaa-rail-open) body #dc-root#dc-root .zone-app aside.zone-sidebar {
+    display: none !important;
+  }
+
+  html body [data-zshell],
+  html body [data-zshell="1"],
+  html body #dc-root#dc-root .zone-app [data-zshell],
+  html body #dc-root#dc-root .zone-app [data-zshell="1"],
+  html body .zone-app,
+  html body #dc-root#dc-root .zone-app {
+    display: block !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+  }
+
+  html body [data-zshell="1"],
+  html body #dc-root#dc-root .zone-app [data-zshell="1"] {
+    padding-inline: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #zone-main,
+  html body #dc-root#dc-root #zone-main#zone-main,
+  html body #dc-root#dc-root .zone-app #zone-main#zone-main {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding-block-end: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Crisp single-row mobile bottom dock (handles 5 or 6 tabs cleanly in 1 row!) */
+  html body nav.zone-mobile-tabbar,
+  html body #zone-main#zone-main nav.zone-mobile-tabbar[data-zone-mobile-tabbar="1"],
+  html body #dc-root#dc-root #zone-main#zone-main nav.zone-mobile-tabbar[data-zone-mobile-tabbar="1"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: space-around !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 950 !important;
+    height: auto !important;
+    min-height: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 4px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    background: rgba(18, 16, 14, 0.97) !important;
+    border-top: 1.5px solid rgba(201, 154, 69, 0.38) !important;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-theme="light"] nav.zone-mobile-tabbar,
+  [data-theme="light"] #dc-root#dc-root #zone-main#zone-main nav.zone-mobile-tabbar[data-zone-mobile-tabbar="1"] {
+    background: rgba(250, 244, 230, 0.97) !important;
+    border-top-color: rgba(30, 27, 24, 0.25) !important;
+    box-shadow: 0 -4px 18px rgba(30, 27, 24, 0.14) !important;
+  }
+
+  nav.zone-mobile-tabbar button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-height: 46px !important;
+    padding: 4px 2px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--zaaa-text-muted, #b5ab98) !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide duplicate raw ASCII/Unicode geometric icon when SVG sketch icon is present */
+  nav.zone-mobile-tabbar button > span:first-child:not(.zaaa-mob-ico):not(.zone-nav-icon) {
+    display: none !important;
+  }
+
+  nav.zone-mobile-tabbar button[aria-current="page"],
+  nav.zone-mobile-tabbar button.is-active {
+    color: #f4ca5c !important;
+    background: rgba(201, 154, 69, 0.14) !important;
+  }
+
+  [data-theme="light"] nav.zone-mobile-tabbar button[aria-current="page"],
+  [data-theme="light"] nav.zone-mobile-tabbar button.is-active {
+    color: #8b5a14 !important;
+    background: rgba(139, 90, 20, 0.12) !important;
+  }
+
+  /* Kill overlapping floating buttons on mobile (never cover Buy buttons or filters!) */
+  #zaaa-assist-bar,
+  #zaaa-assist-top,
+  #zone-mayor-widget[data-zmw-open="0"] {
+    display: none !important;
+  }
+
+  /* Keep mobile secondary HUD strip scrollable & uncrushed inside 390px RTL/LTR */
+  html body #dc-root .zone-topbar #zone-torn-hud-strip,
+  html body #zone-torn-hud-strip {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #dc-root .zone-topbar #zone-torn-hud-strip .ztl-hud-inner,
+  html body #zone-torn-hud-strip .ztl-hud-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    padding: 0 6px !important;
+    min-height: 30px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #dc-root .zone-topbar #zone-torn-hud-strip .ztl-hud-inner::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #ztl-hud-status-group .ztl-hud-pill:not(#ztl-hud-flight-pill):not([data-tone="danger"]),
+  html body #dc-root #zone-torn-hud-strip #zre-hud-rank-pill,
+  html body #dc-root #zone-torn-hud-strip .ztl-hud-chip {
+    display: none !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #zaaa-strip-back-btn {
+    max-width: 108px !important;
+    flex: 0 1 108px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    padding: 2px 6px !important;
+    font-size: 10.5px !important;
+    min-height: 24px !important;
+    letter-spacing: 0 !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #ztl-hud-story-slot {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    overflow: visible !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #zre-hud-story-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    padding: 2px 7px !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #ztl-hud-right-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex: 0 0 auto !important;
+    margin-inline-start: auto !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #zcs-hud-chat-slot {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  html body #dc-root #zone-torn-hud-strip #ztl-hud-search-btn,
+  html body #dc-root #zone-torn-hud-strip #ztl-hud-events-btn,
+  html body #dc-root #zone-torn-hud-strip #zcs-hud-chat-btn {
+    padding: 2px 6px !important;
+    font-size: 10.5px !important;
+    gap: 3px !important;
+    min-height: 24px !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Compact Home layout on mobile (single-row fold + tight command deck) */
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] {
+    gap: 8px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-brief {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-hideout-scene {
+    min-height: 0 !important;
+    padding: 8px 10px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-resource-strip {
+    gap: 4px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-resource-strip button {
+    padding: 5px 7px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-quick-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-quick-actions button,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-quick-actions .zone-quick-action {
+    padding: 7px 9px !important;
+    min-height: 44px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-grid,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-activity,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-identity {
+    gap: 8px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-dossier,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-panel {
+    padding: 8px 10px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-character-stage,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .z3d-char-turntable-stage,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] #zone-char-3d {
+    min-height: 168px !important;
+    height: 168px !important;
+    margin: 4px 6px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-equipped-summary,
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-home-equipment {
+    margin: 4px 6px !important;
+    padding: 6px 8px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-loadout-stats {
+    gap: 4px !important;
+    padding: 2px 6px 6px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="home"] .zone-operations .zone-activity-details[open] {
+    max-height: 140px !important;
+    overflow-y: auto !important;
+  }
+
+  /* Properties on mobile: compact 1-row current-residence banner with visible 56x42 thumbnail */
+  html body #dc-root #zone-main#zone-main[data-zone-screen="properties"] .zone-current-property {
+    padding: 10px 12px !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="properties"] .zone-current-property .zone-property-art {
+    display: block !important;
+    flex: 0 0 56px !important;
+    width: 56px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    opacity: 1 !important;
+  }
+
+  /* Items filter tabs on 390px: wrap cleanly so last pill (منشّطات 0) never clips on left edge */
+  html body #dc-root #zone-main#zone-main[data-zone-screen="items"] [data-ztabs="1"],
+  html body #dc-root #zone-main#zone-main[data-zone-screen="items"] .zone-inventory-modes {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  html body #dc-root #zone-main#zone-main[data-zone-screen="items"] [data-ztabs="1"] > button {
+    flex: 0 0 auto !important;
+    padding: 5px 9px !important;
+    font-size: 11px !important;
+    border-radius: 6px !important;
+    border-bottom: 1px solid var(--border2) !important;
+  }
+
+  /* Compact Gym workspace on mobile so Gym stays <= 1,600px */
+  html body #dc-root #zone-main[data-zone-screen="gym"] .zone-gym-workspace {
+    gap: 8px !important;
+  }
+
+  html body #dc-root #zone-main[data-zone-screen="gym"] .zone-gym-session,
+  html body #dc-root #zone-main[data-zone-screen="gym"] .zone-gym-current {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+
+  html body #dc-root #zone-main[data-zone-screen="gym"] #zig-gym-canvas {
+    height: 144px !important;
+    max-height: 144px !important;
+  }
+}
+
+/* 6. Lock Quick Awards Star SVG (Zero Giant Star Bug!) */
+#zma-quick-awards-btn,
+html body #zone-main #zma-quick-awards-btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  max-width: fit-content !important;
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  white-space: nowrap !important;
+}
+#zma-quick-awards-btn svg,
+html body #zone-main #zma-quick-awards-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  min-height: 15px !important;
+  max-height: 15px !important;
+  flex: 0 0 15px !important;
+}
+
+/* 7. ULTIMA-GAME v2.0 UX SIMPLICITY, GYM DRAWER & ZERO EMPTY 3D STAGES */
+
+/* 7a. Hide technical deterministic-seed replay banner & Home ascension wall */
+#zrv-replay-viewer,
+.zrv-scope,
+.zrv-panel,
+.zrv-root,
+#zone-replay-viewer,
+[data-zrv-mounted],
+#zone-ascension-hub {
+  display: none !important;
+}
+
+/* Never mount Home Street Hustles arcade deck inside Casino */
+html body #dc-root #zone-main[data-zone-screen="casino"] #zig-home-arcade {
+  display: none !important;
+}
+
+/* 7b. Collapsible compact single-row Street Hustles drawer on Home (zero 115px empty box) */
+html body #dc-root #zone-main#zone-main #zig-home-arcade.zig-home-arcade-compact {
+  padding: 0 !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary {
+  display: block !important;
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  user-select: none !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary::-webkit-details-marker {
+  display: none !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary .zig-arcade-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  border-bottom: 0 !important;
+  border-radius: 10px !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold[open] .zig-home-fold-summary .zig-arcade-header {
+  border-radius: 10px 10px 0 0 !important;
+  border-bottom: 1.5px solid var(--zwc-crosshatch-border, rgba(212, 166, 86, 0.35)) !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary .zig-arcade-title-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary .zig-arcade-emblem {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary .zig-arcade-title {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary .zah-header-btn-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  flex: 0 0 auto !important;
+  gap: 4px !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-summary .zig-sound-btn {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 2px 6px !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-fold-chevron {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: var(--zaaa-gold, #d4a656) !important;
+  transition: transform 0.2s ease !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold[open] .zig-fold-chevron {
+  transform: rotate(180deg) !important;
+}
+
+html body #dc-root #zone-main#zone-main #zig-home-arcade .zig-home-fold-body {
+  padding: 10px 12px 12px !important;
+}
+
+/* 7c. Gym 30-tier membership ledger: compact scrollable drawer (8,425px -> <= 1,600px) */
+html body #dc-root #zone-main[data-zone-screen="gym"] .zone-membership-ledger,
+html body #dc-root #zone-main[data-zone-screen="gym"] .zone-gym-memberships {
+  max-height: 360px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 12px !important;
+  scrollbar-width: thin;
+}
+
+html body #dc-root #zone-main[data-zone-screen="gym"] .zone-membership-row {
+  padding: 8px 10px !important;
+  gap: 8px !important;
+}
+
+/* 7d. Zero empty black .z3d-action-stage boxes across all screens */
+html body #dc-root .z3d-action-stage:not(.z3d-char-turntable-stage):empty,
+html body #dc-root .z3d-action-stage.zwc-3d-locked:not(.z3d-char-turntable-stage):not(:has(.zwc-gate-art)),
+html body #dc-root .z3d-action-stage:not(.z3d-char-turntable-stage):not(.zwc-3d-unlocked):not(:has(.zwc-handdrawn-3d-gate)):not(:has(canvas)) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+
+
+/* === V184 LUXURY NOIR SURFACE & CLEAN MOBILE POLISH === */
+/* Clean obsidian cards with refined brass accent, zero fake AI plaid/scanline patterns */
+html:not([data-theme="light"]) body #dc-root #zone-main .zone-panel,
+html:not([data-theme="light"]) body #zone-main .zone-panel {
+  background: #171513 !important;
+  border: 1px solid rgba(201, 154, 69, 0.20) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+  border-radius: 10px !important;
+}
+
+html:not([data-theme="light"]) body #dc-root #zone-main .zone-panel-heading,
+html:not([data-theme="light"]) body #dc-root #zone-main [data-zhead],
+html:not([data-theme="light"]) body #dc-root #zone-main .zig-arcade-header {
+  background: linear-gradient(180deg, #221f1b 0%, #1a1714 100%) !important;
+  border-bottom: 1px solid rgba(201, 154, 69, 0.22) !important;
+}
+
+/* Fix duplicate audio toggle button inside Home quick-ops summary */
+#zig-home-arcade .zig-home-fold-summary .zah-audio-toggle + .zah-audio-toggle,
+#zig-home-arcade .zig-home-fold-summary .zig-sound-btn + .zig-sound-btn,
+#zig-home-arcade .zig-home-fold-summary button[aria-label*="Sound"] + button[aria-label*="Sound"],
+#zig-home-arcade .zig-home-fold-summary button[data-zah-mute] ~ button[data-zig-mute] {
+  display: none !important;
+}
+
+/* Clean mobile secondary HUD strip: hide truncated back-button text (bottom dock + menu handle nav cleanly) */
+@media (max-width: 768px) {
+  #zaaa-strip-back-btn {
+    display: none !important;
+  }
+  #zone-torn-hud-strip .ztl-hud-inner {
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding-inline: 8px !important;
+  }
+  /* Subtle refined header pills instead of clunky oversized AI boxes */
+  html body #zone-main .zone-page-heading button,
+  html body #zone-main #zma-quick-awards-btn {
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+    border-color: rgba(201, 154, 69, 0.28) !important;
+  }
+}
+
+/* Hide developer FPS / Draw-Call telemetry overlay from player HUD */
+.z3d-fps-badge, .z3d-perf-badge, .z3d-telemetry-pill, [data-z3d-fps], [data-z3d-telemetry], #zps-fps-pill, #zps-fps-pill[data-zps-visible="1"], .zps-fps-pill, #z3d-fps-hud, #z3d-perf-hud, .z3d-hud-fps { display: none !important; }
+
+/* === V185 LIVE PLAYTESTER P0/P1 FIXES === */
+/* 1. Kill floating "Top / أعلى" button overlapping Mayor Tariq, Casino wheels & Items cards */
+#zaaa-assist-top,
+.zaaa-assist-top {
+  display: none !important;
+}
+
+/* 2. Prevent 1280px topbar clipping of Chat/Awards pills & remove stray disconnected status dot */
+header.zone-topbar,
+.zone-topbar {
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+}
+header.zone-topbar .zaaa-topbar-right,
+header.zone-topbar .zone-topbar-actions {
+  flex-shrink: 1 !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+}
+header.zone-topbar #zcs-topbar-btn,
+header.zone-topbar #zma-quick-awards-btn {
+  padding-inline: 8px !important;
+  font-size: 12px !important;
+  white-space: nowrap !important;
+}
+
+/* 3. Fix High-Low card/delta overlap with bet buttons (dead-center LTR & RTL) */
+html body #zone-main .zone-playing-card-stage {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: auto !important;
+  min-width: 156px !important;
+  min-height: 184px !important;
+  padding: 20px 24px !important;
+  margin-bottom: 14px !important;
+  overflow: hidden !important;
+}
+html body #zone-main .zone-playing-card {
+  flex: none !important;
+  width: 71px !important;
+  height: 96px !important;
+  margin: 24px 18px !important;
+  transform: scale(1.5) !important;
+  transform-origin: center center !important;
+  border-radius: 5px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 4. Fix unreadable dark-on-dark 3D preview & muted disabled Pharmacy/Market buttons */
+html:not([data-theme="light"]) body #zone-main .zwc-edu-3d-btn,
+html:not([data-theme="light"]) body #zone-main .ztl-3d-inspect-btn,
+html:not([data-theme="light"]) body #zone-main [data-z3d-inspect] {
+  background: #231f1a !important;
+  color: #f3e8d2 !important;
+  border: 1px solid rgba(201, 154, 69, 0.48) !important;
+  opacity: 1 !important;
+}
+html body #zone-main button[data-variant="muted"],
+html body #zone-main button[data-ztl-act="use-pharm"]:disabled,
+html body #zone-main button[data-ztl-act="buy-item"]:disabled {
+  background: rgba(120, 113, 102, 0.18) !important;
+  color: rgba(214, 206, 194, 0.52) !important;
+  border-color: rgba(148, 138, 124, 0.25) !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+/* 5. Clean spacing on sidebar Rank row & hide redundant second username below #zone-operative-crest */
+#zre-sidebar-rank-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+}
+aside.zone-sidebar .zone-profile-body:has(#zone-operative-crest) > .zone-profile-name {
+  display: none !important;
+}
+
+/* 6. Hide developer GLB/OBJ download links in production player UI */
+button[data-download-glb],
+button[data-download-obj],
+a[download$=".glb"],
+a[download$=".obj"] {
+  display: none !important;
+}
+
+/* === V186 ULTIMA-GAME WAKR AL-AWGHAD NOIR SIMPLICITY & TACTILE GAME FEEL === */
+/* 1. Tactile press micro-juice across primary action buttons */
+html body #zone-main button:not(:disabled) {
+  transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+html body #zone-main button:not(:disabled):active {
+  transform: scale(0.965) !important;
+}
+
+/* 2. RTL currency & signed-number isolation (fixes reversed "2,500-$" -> "-$2,500") */
+html[dir="rtl"] #zone-main bdi,
+html[dir="rtl"] .zone-topbar bdi,
+html[dir="rtl"] .zone-sidebar bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* 3. Clean Wakr Al-Awghad scannable mobile hierarchy: prevent verbose AI prose walls */
+@media (max-width: 768px) {
+  html body #zone-main .zone-record-heading p,
+  html body #zone-main .zone-current-property p,
+  html body #zone-main .ztl-sub,
+  html body #zone-main .zre-sub {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    line-height: 1.45 !important;
+    font-size: 12px !important;
+  }
+  /* Crisp property cards on mobile with guaranteed visible artwork */
+  html body #dc-root #zone-main[data-zone-screen="properties"] .zone-property-dossier .zone-property-art {
+    display: block !important;
+    min-height: 92px !important;
+  }
+  html body #dc-root #zone-main[data-zone-screen="properties"] .zone-property-dossier .zone-property-art-panel {
+    display: block !important;
+    width: 100% !important;
+    min-height: 92px !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* 4. Guarantee property dossier artwork renders cleanly on desktop too */
+html body #dc-root #zone-main[data-zone-screen="properties"] .zone-property-dossier .zone-property-art-panel {
+  min-height: 112px !important;
+  background-color: #141210 !important;
+  border-radius: 8px !important;
+}
+
+

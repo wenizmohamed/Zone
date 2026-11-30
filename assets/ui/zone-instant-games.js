@@ -1,4 +1,4 @@
-/* ZONE v155 - Unified Sketchbook 60fps Demand-Driven Arcade Engine (80ms Input Buffer, Coyote Grace, Hit-Stop, Trauma^2 Shake, Combo Fever, Graze & 390px Touch Controls) */
+/* ZONE v155 - Unified Sketchbook Demand-Driven Street Hustles Engine (Input Buffer, Coyote Grace, Hit-Stop, Trauma^2 Shake, Combo Fever, Graze & 390px Touch Controls) */
 (function () {
   'use strict';
 
@@ -41,12 +41,12 @@
       stabilize: 'TRIM LEVEL',
       strikeBag: 'STRIKE BAG',
       crackVault: 'CRACK VAULT',
-      focusBuffer: '80ms FOCUS',
+      focusBuffer: 'LOCK TIMING',
       feverHit: 'FEVER HIT',
       hintDrift: 'Swipe lanes or tap thumb zones \u00B7 Hold Nitro',
       hintJet: 'Swipe Up/Down or tap Climb/Dive thumb zones',
-      hintGym: '80ms Buffer + 55ms Grace \u00B7 Tap Strike or Space',
-      hintHeist: '80ms Buffer + 55ms Grace \u00B7 Tap Crack or Space'
+      hintGym: 'Time the gold sweet-spot \u00B7 Tap Strike or Space',
+      hintHeist: 'Time the gold tumbler \u00B7 Tap Crack or Space'
     },
     ar: {
       overdrive: '\u0630\u0631\u0648\u0629 \u0627\u0644\u0623\u0648\u0641\u0631\u062F\u0631\u0627\u064A\u0641',
@@ -65,12 +65,12 @@
       stabilize: '\u062A\u0648\u0627\u0632\u0646 \u062C\u0648\u064A',
       strikeBag: '\u0633\u062F\u0651\u062F \u0627\u0644\u0644\u0643\u0645\u0629',
       crackVault: '\u0627\u0643\u0633\u0631 \u0627\u0644\u0642\u0641\u0644',
-      focusBuffer: '\u062A\u0631\u0643\u064A\u0632 80ms',
+      focusBuffer: '\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0648\u0642\u064A\u062A',
       feverHit: '\u0636\u0631\u0628\u0629 \u0627\u0644\u0630\u0631\u0648\u0629',
       hintDrift: '\u0627\u0633\u062D\u0628 \u0627\u0644\u0645\u0633\u0627\u0631\u0627\u062A \u0623\u0648 \u0627\u0644\u0645\u0633 \u0623\u0632\u0631\u0627\u0631 \u0627\u0644\u0625\u0628\u0647\u0627\u0645 \u00B7 \u0645\u0637\u0648\u0644\u0627\u064B \u0644\u0644\u0646\u064A\u062A\u0631\u0648',
       hintJet: '\u0627\u0633\u062D\u0628 \u0644\u0644\u0623\u0639\u0644\u0649/\u0627\u0644\u0623\u0633\u0641\u0644 \u0623\u0648 \u0627\u0644\u0645\u0633 \u0635\u0639\u0648\u062F/\u0647\u0628\u0648\u0637',
-      hintGym: '\u0627\u0633\u062A\u062C\u0627\u0628\u0629 \u0630\u0643\u064A\u0629 80ms \u00B7 \u0627\u0644\u0645\u0633 \u0644\u062A\u0633\u062F\u064A\u062F \u0627\u0644\u0644\u0643\u0645\u0629',
-      hintHeist: '\u0627\u0633\u062A\u062C\u0627\u0628\u0629 \u0630\u0643\u064A\u0629 80ms \u00B7 \u0627\u0644\u0645\u0633 \u0644\u0643\u0633\u0631 \u0627\u0644\u0642\u0641\u0644'
+      hintGym: '\u0627\u0636\u0628\u0637 \u0627\u0644\u062A\u0648\u0642\u064A\u062A \u00B7 \u0627\u0644\u0645\u0633 \u0644\u062A\u0633\u062F\u064A\u062F \u0627\u0644\u0644\u0643\u0645\u0629',
+      hintHeist: '\u0627\u0636\u0628\u0637 \u0627\u0644\u062A\u0648\u0642\u064A\u062A \u00B7 \u0627\u0644\u0645\u0633 \u0644\u0643\u0633\u0631 \u0627\u0644\u0642\u0641\u0644'
     }
   };
 
@@ -462,7 +462,7 @@
         '</linearGradient>' +
       '</defs>' +
       '<path d="M12 2.2L20.6 7.1V16.9L12 21.8L3.4 16.9V7.1L12 2.2Z" fill="url(#zig-grad-crest)" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>' +
-      '<path class="zig-emblem-play" d="M9.7 8.4L16.2 12L9.7 15.6V8.4Z" fill="#fcf8ee" stroke="#23201c" stroke-width="0.9" stroke-linejoin="round"/>' +
+      '<path class="zig-emblem-play" d="M9.7 8.4L16.2 12L9.7 15.6V8.4Z" fill="#f2f0ec" stroke="#0d0e12" stroke-width="0.9" stroke-linejoin="round"/>' +
     '</svg>';
 
   var SVG_SPEAKER_ON =
@@ -557,84 +557,84 @@
         '.zig-arcade-header .zig-arcade-title>span:first-child,.zig-arcade-header .zig-arcade-sub,.zig-world-flight-head,.zig-world-flight-head *:not(button):not(.zig-live-pill){color:#f7f1e3 !important;}',
         '.zig-live-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px !important;font-size:10.5px;font-weight:800;letter-spacing:0.02em;text-transform:none;background-color:#243b20 !important;background-image:none !important;border:1.4px solid rgba(196,240,175,0.72) !important;color:#e2f9d6 !important;line-height:1.3;box-shadow:1px 1.5px 0 rgba(0,0,0,0.45) !important;}',
         '.zig-live-pill::before{content:"";width:6px;height:6px;border-radius:50%;background-color:#9ef08a !important;flex:0 0 6px;}',
-        '.zig-arcade-emblem{display:inline-grid;place-items:center;width:38px !important;height:38px !important;border:1.5px solid var(--zwc-border-strong,#23201c) !important;border-radius:var(--zwc-sketch-radius-sm,12px) !important;background-color:var(--zwc-btn-bg,#ede4cf) !important;color:var(--zwc-ink,#1e1b18) !important;box-shadow:1.5px 1.5px 0 rgba(0,0,0,0.38) !important;}',
+        '.zig-arcade-emblem{display:inline-grid;place-items:center;width:38px !important;height:38px !important;border:1px solid var(--wakr-border-2,rgba(255,255,255,0.14)) !important;border-radius:var(--wakr-radius-md,8px) !important;background-color:var(--wakr-surface-2,#1a1d26) !important;color:var(--wakr-ink-1,#f2f0ec) !important;box-shadow:0 2px 8px rgba(0,0,0,0.32) !important;}',
         '.zig-emblem-svg{width:22px;height:22px;display:block;transition:transform 220ms cubic-bezier(0.22,1,0.36,1);}',
         '.zig-arcade-deck:hover .zig-emblem-svg{transform:scale(1.07) rotate(-4deg);}',
-        '.zig-sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--zwc-border-strong,#23201c) !important;border-radius:var(--zwc-sketch-radius-sm,10px) !important;background:var(--zwc-btn-bg,var(--zwc-surface-alt,#ede4cf)) !important;color:var(--zwc-ink,#1e1b18) !important;box-shadow:var(--zwc-shadow-sub,2px 2px 0 rgba(0,0,0,0.2)) !important;touch-action:manipulation;cursor:pointer;}',
-        '.zig-sound-btn:hover{background:var(--zwc-btn-hover,var(--zwc-surface,#e3d7bd)) !important;}',
+        '.zig-sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--wakr-border-2,rgba(255,255,255,0.14)) !important;border-radius:var(--wakr-radius-md,8px) !important;background:var(--wakr-surface-2,#1a1d26) !important;color:var(--wakr-ink-1,#f2f0ec) !important;box-shadow:0 2px 8px rgba(0,0,0,0.28) !important;touch-action:manipulation;cursor:pointer;}',
+        '.zig-sound-btn:hover{background:var(--wakr-surface-3,#222633) !important;}',
         '.zig-inline-svg{width:15px;height:15px;display:inline-block;flex:none;vertical-align:-2px;}',
         '.zig-sound-wave-1,.zig-sound-wave-2{transform-origin:12px 12px;transition:opacity 200ms ease,transform 200ms ease;}',
         '.zig-sound-btn:hover .zig-sound-wave-1{transform:scale(1.08);}',
         '.zig-sound-btn:hover .zig-sound-wave-2{transform:scale(1.12);}',
-        '.zig-jet-svg{width:16px;height:16px;color:var(--zwc-ink,#1e1b18);transition:transform 220ms cubic-bezier(0.22,1,0.36,1);}',
+        '.zig-jet-svg{width:16px;height:16px;color:var(--wakr-ink-1,#f2f0ec);transition:transform 220ms cubic-bezier(0.22,1,0.36,1);}',
         '#zig-world-flight-bar:hover .zig-jet-svg,.zig-city-chip:hover .zig-jet-svg{transform:translate(2px,-1px) rotate(-8deg);}',
         'html[dir="rtl"] #zig-world-flight-bar:hover .zig-jet-svg,html[dir="rtl"] .zig-city-chip:hover .zig-jet-svg{transform:translate(-2px,-1px) rotate(8deg);}',
-        '.zig-lock-svg{width:12.5px;height:12.5px;margin-inline-end:2px;color:var(--zwc-ink,#1e1b18);}',
-        '.zig-card-media{position:relative;aspect-ratio:16 / 10;min-height:110px;width:100%;overflow:hidden;background:var(--zwc-paper,var(--zwc-surface-alt,#f2ebdc));}',
+        '.zig-lock-svg{width:12.5px;height:12.5px;margin-inline-end:2px;color:var(--wakr-ink-2,#c4c7d0);}',
+        '.zig-card-media{position:relative;aspect-ratio:16 / 10;min-height:110px;width:100%;overflow:hidden;background:var(--wakr-surface-1,#14161d);}',
         '@media (max-width:640px){.zig-card-media{min-height:84px;aspect-ratio:auto;}.zig-card-badge{top:6px;inset-inline-start:6px;font-size:9px;padding:2px 7px;}}',
         '.zig-card-art{width:100%;height:100%;object-fit:cover;display:block;transition:transform 460ms cubic-bezier(0.22,1,0.36,1),filter 280ms ease;}',
         '.zig-game-card:hover .zig-card-art{transform:scale(1.05);}',
         '.zig-card-shader{position:absolute;inset:0;width:100% !important;height:100% !important;pointer-events:none;z-index:2;display:block;background:transparent !important;border:0 !important;}',
-        '.zig-card-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:3;background:var(--zwc-tag-bg,var(--zwc-surface,#f8f3e6));border:1.4px solid var(--zwc-border-strong,#23201c);color:var(--zwc-ink,#1e1b18);font-size:10px;font-weight:700;letter-spacing:0.01em;padding:3px 9px;border-radius:999px !important;line-height:1.25;box-shadow:var(--zwc-shadow-sub,1px 2px 0 rgba(0,0,0,0.2));}',
+        '.zig-card-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:3;background:var(--wakr-surface-1,rgba(20,22,29,0.94));border:1px solid var(--wakr-border-gold,rgba(212,166,86,0.42));color:var(--wakr-ink-1,#f2f0ec);font-size:10px;font-weight:700;letter-spacing:0.01em;padding:3px 9px;border-radius:999px !important;line-height:1.25;box-shadow:0 2px 8px rgba(0,0,0,0.36);}',
         '.zig-game-card{touch-action:manipulation;}',
         '.zig-game-card-cta{display:inline-flex;align-items:center;gap:6px;text-transform:none !important;letter-spacing:0.01em !important;}',
         '.zig-cta-chevron{width:13px;height:13px;flex:none;transition:transform 200ms cubic-bezier(0.22,1,0.36,1);}',
         '.zig-game-card:hover .zig-cta-chevron{transform:translateX(2px);}',
         'html[dir="rtl"] body #zone-main .zig-game-card-cta .zig-cta-chevron,html[dir="rtl"] .zig-cta-chevron,[dir="rtl"] .zig-cta-chevron{transform:scaleX(-1) !important;}',
         'html[dir="rtl"] body #zone-main .zig-game-card:hover .zig-game-card-cta .zig-cta-chevron,html[dir="rtl"] .zig-game-card:hover .zig-cta-chevron,[dir="rtl"] .zig-game-card:hover .zig-cta-chevron{transform:scaleX(-1) translateX(2px) !important;}',
-        '.zig-getaway-stage{background:var(--zwc-surface-alt,var(--zwc-paper-subcard,#fcf8ee)) !important;border:1.5px solid var(--zwc-border-strong,#23201c) !important;border-radius:var(--zwc-sketch-radius-sm,12px) !important;box-shadow:var(--zwc-shadow-sub) !important;padding:10px !important;margin-block-start:10px !important;color:var(--zwc-ink,#1e1b18) !important;}',
+        '.zig-getaway-stage{background:var(--wakr-surface-2,#1a1d26) !important;border:1px solid var(--wakr-border-1,rgba(255,255,255,0.10)) !important;border-radius:var(--wakr-radius-md,8px) !important;box-shadow:0 4px 16px rgba(0,0,0,0.36) !important;padding:10px !important;margin-block-start:10px !important;color:var(--wakr-ink-1,#f2f0ec) !important;}',
         '.zig-getaway-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block-end:8px;}',
-        '.zig-getaway-heading{display:inline-flex;align-items:center;gap:7px;color:var(--zwc-gold-ink,#9a6519);font-size:12.5px;font-weight:800;letter-spacing:0.01em;}',
+        '.zig-getaway-heading{display:inline-flex;align-items:center;gap:7px;color:var(--wakr-gold-hi,#f0c878);font-size:12.5px;font-weight:800;letter-spacing:0.01em;}',
         '.zig-stage-controls{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}',
-        '.zig-btn,.zig-btn-secondary{touch-action:manipulation;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding-inline:12px;padding-block:6px;border-radius:var(--zwc-sketch-radius-sm,10px) !important;border:1.5px solid var(--zwc-border-strong,#23201c) !important;font-weight:700;box-shadow:var(--zwc-shadow-sub) !important;}',
-        '.zig-btn{background:linear-gradient(180deg,#689448 0%,#496f30 100%) !important;color:var(--zwc-cream-ink,#fcf9f2) !important;}',
-        '.zig-btn-secondary{background:var(--zwc-btn-bg,var(--zwc-surface,#ede4cf)) !important;color:var(--zwc-ink,#1e1b18) !important;}',
-        /* Sketchbook World Flights Bar & Cards */
-        '#zig-world-flight-bar{background:var(--zwc-surface,var(--zwc-paper-elevated,#f8f3e6)) !important;background-image:var(--zwc-card-bg,none) !important;border:1.6px solid var(--zwc-border,var(--zwc-border-panel,#25221e)) !important;border-radius:var(--zwc-sketch-radius,16px) !important;box-shadow:var(--zwc-shadow-card) !important;padding:12px 14px !important;color:var(--zwc-ink,#1e1b18) !important;}',
+        '.zig-btn,.zig-btn-secondary{touch-action:manipulation;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding-inline:12px;padding-block:6px;border-radius:var(--wakr-radius-md,8px) !important;border:1px solid var(--wakr-border-2,rgba(255,255,255,0.14)) !important;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.32) !important;}',
+        '.zig-btn{background:linear-gradient(180deg,#e0b462 0%,#b88732 100%) !important;color:#110e08 !important;border-color:rgba(240,200,120,0.45) !important;}',
+        '.zig-btn-secondary{background:var(--wakr-surface-2,#1a1d26) !important;color:var(--wakr-ink-1,#f2f0ec) !important;}',
+        /* Wakr Noir World Flights Bar & Cards */
+        '#zig-world-flight-bar{background:var(--wakr-surface-1,#14161d) !important;border:1px solid var(--wakr-border-1,rgba(255,255,255,0.08)) !important;border-radius:var(--wakr-radius-lg,12px) !important;box-shadow:0 6px 20px rgba(0,0,0,0.36) !important;padding:10px 14px !important;color:var(--wakr-ink-1,#f2f0ec) !important;}',
         '.zig-world-flight-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block-end:10px;}',
         '.zig-world-flight-meta{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;}',
-        '.zig-world-flight-title{display:inline-flex;align-items:center;gap:8px;text-transform:none !important;letter-spacing:-0.01em !important;font-size:14px !important;font-weight:700 !important;color:var(--zwc-title-ink,var(--zwc-ink,#1e1b18)) !important;}',
-        '.zig-world-origin-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--zwc-well-bg,rgba(39,82,138,0.12));color:var(--zwc-blue-ink,#27528a);border:1px solid var(--zwc-border-sub,var(--zwc-border));}',
-        '.zig-world-lv-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--zwc-well-bg,rgba(34,30,25,0.08));color:var(--zwc-ink-soft,#3a342d);border:1px solid var(--zwc-border-sub,var(--zwc-border));}',
-        '#zig-world-flight-bar .zig-city-chip,.zig-flight-card{background:var(--zwc-surface-alt,var(--zwc-paper-subcard,#fcf8ee)) !important;border:1.5px solid var(--zwc-border-sub,var(--zwc-border,#28241f)) !important;border-radius:var(--zwc-sketch-radius-sm,11px) !important;color:var(--zwc-ink,#1e1b18) !important;box-shadow:var(--zwc-shadow-sub) !important;touch-action:manipulation;cursor:pointer;text-align:start;transition:transform 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease !important;}',
-        '#zig-world-flight-bar .zig-city-chip:hover{background:var(--zwc-paper-subcard-hover,var(--zwc-btn-hover,#f3ecda)) !important;transform:translateY(-1px);}',
-        '#zig-world-flight-bar .zig-city-chip.is-active{background:var(--zwc-row-active,var(--zwc-surface)) !important;border-color:var(--zwc-row-active-bar,var(--zwc-border-strong)) !important;}',
-        '.zig-city-chip-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;color:var(--zwc-ink,#1e1b18);}',
-        '.zig-city-chip-sub{font-size:11.5px;color:var(--zwc-ink-soft,#3a342d);margin-block-start:2px;}',
-        '.zig-here-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--zwc-green-ink,#4f7736);border:1px solid var(--zwc-border-strong,#23201c);}',
-        '.zig-chip-status{display:inline-flex;align-items:center;gap:3px;color:var(--zwc-gold-ink,#9a6519);font-weight:700;}',
-        /* Sketchbook Street Brawl HUD (#zig-brawl-hud) */
-        '#zig-brawl-hud,.zig-brawl-banner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:10px 14px;margin-block-end:10px;background:var(--zwc-surface-alt,var(--zwc-paper-subcard,#fcf8ee)) !important;border:1.6px solid var(--zwc-border-strong,#23201c) !important;border-radius:var(--zwc-sketch-radius-sm,12px) !important;box-shadow:var(--zwc-shadow-sub) !important;color:var(--zwc-ink,#1e1b18) !important;box-sizing:border-box;}',
+        '.zig-world-flight-title{display:inline-flex;align-items:center;gap:8px;text-transform:none !important;letter-spacing:-0.01em !important;font-size:14px !important;font-weight:700 !important;color:var(--wakr-ink-1,#f2f0ec) !important;}',
+        '.zig-world-origin-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(91,155,213,0.14);color:var(--wakr-steel-blue,#5b9bd5);border:1px solid rgba(91,155,213,0.28);}',
+        '.zig-world-lv-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--wakr-surface-2,#1a1d26);color:var(--wakr-ink-2,#c4c7d0);border:1px solid var(--wakr-border-1,rgba(255,255,255,0.10));}',
+        '#zig-world-flight-bar .zig-city-chip,.zig-flight-card{background:var(--wakr-surface-2,#1a1d26) !important;border:1px solid var(--wakr-border-1,rgba(255,255,255,0.10)) !important;border-radius:var(--wakr-radius-md,8px) !important;color:var(--wakr-ink-1,#f2f0ec) !important;box-shadow:0 2px 8px rgba(0,0,0,0.28) !important;touch-action:manipulation;cursor:pointer;text-align:start;transition:transform 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease !important;}',
+        '#zig-world-flight-bar .zig-city-chip:hover{background:var(--wakr-surface-3,#222633) !important;transform:translateY(-1px);}',
+        '#zig-world-flight-bar .zig-city-chip.is-active{background:var(--wakr-surface-3,#222633) !important;border-color:var(--wakr-border-gold,rgba(212,166,86,0.45)) !important;}',
+        '.zig-city-chip-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;color:var(--wakr-ink-1,#f2f0ec);}',
+        '.zig-city-chip-sub{font-size:11.5px;color:var(--wakr-ink-3,#858b9a);margin-block-start:2px;}',
+        '.zig-here-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wakr-emerald,#2fb373);border:1px solid rgba(255,255,255,0.24);}',
+        '.zig-chip-status{display:inline-flex;align-items:center;gap:3px;color:var(--wakr-gold-hi,#f0c878);font-weight:700;}',
+        /* Wakr Noir Street Brawl HUD (#zig-brawl-hud) */
+        '#zig-brawl-hud,.zig-brawl-banner{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:10px 14px;margin-block-end:10px;background:var(--wakr-surface-2,#1a1d26) !important;border:1px solid var(--wakr-border-1,rgba(255,255,255,0.10)) !important;border-radius:var(--wakr-radius-md,8px) !important;box-shadow:0 4px 14px rgba(0,0,0,0.32) !important;color:var(--wakr-ink-1,#f2f0ec) !important;box-sizing:border-box;}',
         '.zig-brawl-side{min-width:0;display:flex;flex-direction:column;gap:5px;}',
-        '.zig-brawl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:800;color:var(--zwc-ink,#1e1b18);}',
-        '.zig-brawl-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--zwc-ink,#1e1b18);}',
-        '.zig-brawl-you-pct{color:var(--zwc-green-ink,#27582e);font-weight:800;}',
-        '.zig-brawl-opp-pct{color:var(--zwc-bad-ink,#a93522);font-weight:800;}',
+        '.zig-brawl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:800;color:var(--wakr-ink-1,#f2f0ec);}',
+        '.zig-brawl-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--wakr-ink-1,#f2f0ec);}',
+        '.zig-brawl-you-pct{color:var(--wakr-emerald-hi,#5ee09e);font-weight:800;}',
+        '.zig-brawl-opp-pct{color:var(--wakr-crimson-hi,#ff6b72);font-weight:800;}',
         '.zig-brawl-center{text-align:center;flex:none;padding-inline:4px;}',
-        '.zig-brawl-vs{font-size:13.5px;font-weight:900;color:var(--zwc-gold-ink,#9a6519);line-height:1.1;}',
-        '.zig-brawl-status{font-size:10.5px;font-weight:700;color:var(--zwc-ink-soft,#3a342d);margin-block-start:2px;}',
-        '.zig-brawl-bar{height:9px;border-radius:999px;overflow:hidden;background:var(--zwc-track-bg,rgba(34,30,25,0.14));border:1px solid var(--zwc-track-border,var(--zwc-border-sub));}',
-        '.zig-brawl-fill-you{height:100%;background:linear-gradient(90deg,#3b6ea5 0%,#5c8e3e 100%);transition:width 240ms ease;}',
-        '.zig-brawl-fill-opp{height:100%;background:linear-gradient(90deg,#b8452d 0%,#d99a38 100%);transition:width 240ms ease;}',
-        /* Sketchbook Floating Reward Pill */
-        '.zig-float-pop{position:fixed;z-index:9999;transform:translate(-50%,0);pointer-events:none;padding:4px 11px;border-radius:999px;background:var(--zwc-surface,var(--zwc-paper-elevated,#f8f3e6));border:1.5px solid var(--zwc-border-strong,#23201c);box-shadow:var(--zwc-shadow-sub);font-family:var(--zwc-font-hand,system-ui,sans-serif);font-size:13.5px;font-weight:800;color:var(--zwc-green-ink,#1b5428);animation:zigFloatUp 1.25s cubic-bezier(0.22,1,0.36,1) forwards;}',
-        '.zig-float-pop[data-tone="gold"]{color:var(--zwc-gold-ink,#663f06);}',
+        '.zig-brawl-vs{font-size:13.5px;font-weight:900;color:var(--wakr-gold-hi,#f0c878);line-height:1.1;}',
+        '.zig-brawl-status{font-size:10.5px;font-weight:700;color:var(--wakr-ink-3,#858b9a);margin-block-start:2px;}',
+        '.zig-brawl-bar{height:9px;border-radius:999px;overflow:hidden;background:var(--wakr-bg-deep,#090a0d);border:1px solid var(--wakr-border-1,rgba(255,255,255,0.08));}',
+        '.zig-brawl-fill-you{height:100%;background:linear-gradient(90deg,#3b6ea5 0%,#2fb373 100%);transition:width 240ms ease;}',
+        '.zig-brawl-fill-opp{height:100%;background:linear-gradient(90deg,#c9333b 0%,#d4a656 100%);transition:width 240ms ease;}',
+        /* Obsidian Floating Reward Pill */
+        '.zig-float-pop{position:fixed;z-index:9999;transform:translate(-50%,0);pointer-events:none;padding:4px 11px;border-radius:999px;background:rgba(20,22,29,0.96);border:1px solid rgba(212,166,86,0.45);box-shadow:0 6px 18px rgba(0,0,0,0.52);font-family:var(--wakr-font-ui,"Rubik","Noto Sans Arabic",system-ui,sans-serif);font-size:13.5px;font-weight:800;color:var(--wakr-emerald-hi,#5ee09e);animation:zigFloatUp 1.25s cubic-bezier(0.22,1,0.36,1) forwards;}',
+        '.zig-float-pop[data-tone="gold"]{color:var(--wakr-gold-hi,#f0c878);}',
         'html[data-zone-reduced-motion="true"] .zig-float-pop{animation:none !important;opacity:1;}',
         '@keyframes zigFloatUp{0%{opacity:0;transform:translate(-50%,6px) scale(0.94);}18%{opacity:1;transform:translate(-50%,-4px) scale(1);}100%{opacity:0;transform:translate(-50%,-34px) scale(0.98);}}',
         /* Fluid Canvas & 390px Ergonomic Touch Controls (touch-action: none on active game canvases!) */
-        '.zig-gym-wrap,.zig-heist-wrap,.zig-casino-canvas-box,.zig-getaway-canvas-wrap{width:100% !important;max-width:100% !important;min-width:0 !important;overflow:hidden !important;box-sizing:border-box !important;background:var(--zwc-surface-alt,var(--zwc-paper-subcard,#fcf8ee));border:1.5px solid var(--zwc-border-strong,#23201c);border-radius:var(--zwc-sketch-radius-sm,10px);}',
-        '.zig-3d-stage-viewport{display:block;width:100%;height:208px;min-height:208px;border-bottom:1.5px solid var(--zwc-border-strong,#23201c);background:#12100e;overflow:hidden;cursor:pointer;position:relative;}',
-        '.zig-arcade-3d-stage{display:block;width:100%;height:176px;min-height:176px;border-radius:10px;border:1.5px solid var(--zwc-border-strong,#23201c);margin-block-end:8px;background:#12100e;overflow:hidden;position:relative;}',
+        '.zig-gym-wrap,.zig-heist-wrap,.zig-casino-canvas-box,.zig-getaway-canvas-wrap{width:100% !important;max-width:100% !important;min-width:0 !important;overflow:hidden !important;box-sizing:border-box !important;background:var(--wakr-surface-2,#1a1d26);border:1px solid var(--wakr-border-1,rgba(255,255,255,0.10));border-radius:var(--wakr-radius-md,8px);}',
+        '.zig-3d-stage-viewport{display:block;width:100%;height:208px;min-height:208px;border-bottom:1px solid var(--wakr-border-1,rgba(255,255,255,0.10));background:#0d0e12;overflow:hidden;cursor:pointer;position:relative;}',
+        '.zig-arcade-3d-stage{display:block;width:100%;height:176px;min-height:176px;border-radius:10px;border:1px solid var(--wakr-border-1,rgba(255,255,255,0.10));margin-block-end:8px;background:#0d0e12;overflow:hidden;position:relative;}',
         '#zig-gym-canvas,#zig-heist-canvas,#zig-getaway-canvas{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;touch-action:none !important;cursor:pointer;user-select:none;-webkit-user-select:none;}',
         '#zig-roulette-canvas,#zig-slots-canvas{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box !important;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;}',
         '.zig-touch-deck{display:none;flex-direction:column;gap:6px;margin-block-start:8px;width:100%;max-width:100%;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;}',
         '.zig-touch-deck[data-zig-force-touch="1"]{display:flex;}',
         '@media (max-width:640px),(pointer:coarse){.zig-touch-deck{display:flex;}}',
         '.zig-touch-zones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:6px;direction:ltr;width:100%;box-sizing:border-box;}',
-        '.zig-touch-btn{min-height:46px !important;padding:6px 8px !important;border-radius:var(--zwc-sketch-radius-sm,10px) !important;border:1.5px solid var(--zwc-border-strong,#23201c) !important;background:var(--zwc-btn-bg,var(--zwc-surface,#ede4cf)) !important;color:var(--zwc-ink,#1e1b18) !important;font-size:11.5px;font-weight:800;line-height:1.15;display:inline-flex;align-items:center;justify-content:center;text-align:center;box-shadow:var(--zwc-shadow-sub) !important;touch-action:none !important;cursor:pointer;user-select:none;-webkit-user-select:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
-        '.zig-touch-btn[data-zig-touch="action"]{background:linear-gradient(180deg,#d99a38 0%,#a86f1a 100%) !important;color:#1e1b18 !important;border-color:#23201c !important;}',
+        '.zig-touch-btn{min-height:46px !important;padding:6px 8px !important;border-radius:var(--wakr-radius-md,8px) !important;border:1px solid var(--wakr-border-2,rgba(255,255,255,0.14)) !important;background:var(--wakr-surface-2,#1a1d26) !important;color:var(--wakr-ink-1,#f2f0ec) !important;font-size:11.5px;font-weight:800;line-height:1.15;display:inline-flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.30) !important;touch-action:none !important;cursor:pointer;user-select:none;-webkit-user-select:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+        '.zig-touch-btn[data-zig-touch="action"]{background:linear-gradient(180deg,#e0b462 0%,#b88732 100%) !important;color:#110e08 !important;border-color:rgba(240,200,120,0.45) !important;}',
         '.zig-touch-btn.is-pressed,.zig-touch-btn:active{transform:translateY(1px) scale(0.98);filter:brightness(0.95);}',
-        '.zig-touch-hint{font-size:10.5px;font-weight:700;color:var(--zwc-ink-soft,#3a342d);text-align:center;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+        '.zig-touch-hint{font-size:10.5px;font-weight:700;color:var(--wakr-ink-3,#858b9a);text-align:center;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
         '@media (max-width:900px){.zig-btn,.zig-btn-secondary,.zig-sound-btn,#zig-world-flight-bar .zig-city-chip,.zig-flight-card{min-height:44px !important;touch-action:manipulation !important;}}',
         'html[lang="ar"] .zig-arcade-deck *,html[dir="rtl"] .zig-arcade-deck *,[dir="rtl"] .zig-arcade-deck *,html[lang="ar"] .zig-world-flight-bar *,html[dir="rtl"] .zig-world-flight-bar *,[dir="rtl"] .zig-world-flight-bar *,html[dir="rtl"] #zig-brawl-hud *{letter-spacing:0 !important;}'
       ].join('');
@@ -667,142 +667,168 @@
 
   function fontStack(weight, px) {
     if (isAr()) {
-      return weight + ' ' + px + 'px "Noto Sans Arabic","Rubik","Cairo",system-ui,sans-serif';
+      return weight + ' ' + px + 'px "Noto Sans Arabic","Cairo","Rubik",system-ui,sans-serif';
     }
-    return weight + ' ' + px + 'px "Patrick Hand","Rubik",system-ui,sans-serif';
+    return weight + ' ' + px + 'px "Rubik","Inter",system-ui,sans-serif';
   }
 
-  /* Dynamic 4-Way Sketchbook Canvas Palette (Light Cream Paper + Sepia Ink vs Dark Charcoal Paper + Chalk Ink) */
+  /* Glyph-safe Canvas2D fitted text (NEVER uses ctx.fillText(..., maxWidth) horizontal glyph squishing!) */
+  function drawFittedText(ctx, text, x, y, maxW, basePx, minPx, weight) {
+    var str = String(text == null ? '' : text);
+    if (!str) return;
+    var wLimit = Math.max(40, Number(maxW) || 240);
+    var sz = Math.max(8, Math.round(Number(basePx) || 11));
+    var lo = Math.max(8, Math.round(Number(minPx) || 9));
+    var wt = weight || 800;
+    try { ctx.direction = isAr() ? 'rtl' : 'ltr'; } catch (_) {}
+    ctx.font = fontStack(wt, sz);
+    while (sz > lo && ctx.measureText(str).width > wLimit) {
+      sz -= 1;
+      ctx.font = fontStack(wt, sz);
+    }
+    if (ctx.measureText(str).width > wLimit) {
+      var ell = '...';
+      var ellW = ctx.measureText(ell).width;
+      var cut = str;
+      while (cut.length > 1 && ctx.measureText(cut).width + ellW > wLimit) {
+        cut = cut.slice(0, -1);
+      }
+      str = cut.trim() + ell;
+    }
+    ctx.fillText(str, x, y);
+  }
+
+  /* Dynamic Obsidian Mafia-Noir (Dark) vs Crisp Editorial Stone (Light) Canvas Palette */
   function getSketchPalette() {
     if (isLight()) {
       return {
         light: true,
-        paper: '#f2ebdc',
-        surface: '#f8f3e6',
-        subcard: '#fcf8ee',
-        well: '#e6dcc8',
-        ink: '#1e1b18',
-        inkSoft: '#3a342d',
-        inkMuted: '#594f43',
-        border: '#25221e',
-        borderSub: 'rgba(37, 34, 30, 0.30)',
-        hudBg: 'rgba(248, 243, 230, 0.94)',
-        hudStroke: '#23201c',
-        overlayBg: 'rgba(242, 235, 220, 0.92)',
-        sage: '#4f7736',
-        sageBright: '#27582e',
-        gold: '#9a6519',
-        goldFill: '#d99a38',
-        crimson: '#a93522',
-        blue: '#27528a',
-        shoulderTop: '#e8dec9',
-        shoulderBot: '#ddd1b8',
-        bldgFill: '#efe6d2',
-        bldgStroke: 'rgba(37, 34, 30, 0.28)',
-        bldgWinA: 'rgba(196, 132, 37, 0.32)',
-        bldgWinB: 'rgba(79, 119, 54, 0.26)',
-        roadEdge: '#cbbda1',
-        roadMid: '#d8ccb2',
-        roadCenter: '#e2d7bf',
-        laneDash: 'rgba(30, 27, 24, 0.36)',
-        policeBody: '#2b2620',
-        policeRoof: '#fcf8ee',
-        policeTrim: '#594f43',
-        cashFill: '#3b6b35',
-        cashStroke: '#1e1b18',
-        cashText: '#fcf8ee',
-        artAlpha: 0.34,
-        vaultCenter: 'rgba(248, 243, 230, 0.56)',
-        vaultOuter: 'rgba(235, 226, 206, 0.92)',
-        vaultFallback: '#e6dcc8',
-        bezelRing: 'rgba(154, 101, 25, 0.36)',
-        tickMajor: 'rgba(154, 101, 25, 0.80)',
-        tickMinor: 'rgba(37, 34, 30, 0.28)',
-        needle: '#1e1b18',
-        hubFill: '#f8f3e6',
-        rainStroke: 'rgba(39, 82, 138, 0.20)',
-        gymFallbackTop: '#e8dec9',
-        gymScrimTop: 'rgba(242, 235, 220, 0.16)',
-        gymScrimMid: 'rgba(242, 235, 220, 0.12)',
-        gymScrimLow: 'rgba(242, 235, 220, 0.78)',
-        gymScrimBot: 'rgba(242, 235, 220, 0.95)',
-        wheelRim: '#4a2b1d',
-        blackPocket: '#2b2620',
-        redPocket: '#a93522',
-        greenPocket: '#3b6b35',
-        centerCap: '#f8f3e6',
-        centerText: '#1e1b18',
-        ballFill: '#fcf8ee',
-        ballStroke: '#23201c',
-        cabFill: '#e8dec9',
-        reelEdge: '#d9ccb2',
-        reelCenter: '#fcf8ee',
-        leverStroke: '#594f43'
+        paper: '#f3f4f7',
+        surface: '#ffffff',
+        subcard: '#f7f8fa',
+        well: '#e6e9f0',
+        ink: '#111318',
+        inkSoft: '#3d4352',
+        inkMuted: '#646b7d',
+        border: 'rgba(15, 23, 42, 0.16)',
+        borderSub: 'rgba(15, 23, 42, 0.10)',
+        hudBg: 'rgba(255, 255, 255, 0.94)',
+        hudStroke: 'rgba(15, 23, 42, 0.18)',
+        overlayBg: 'rgba(243, 244, 247, 0.92)',
+        sage: '#228b57',
+        sageBright: '#166b41',
+        gold: '#8c6216',
+        goldFill: '#c99634',
+        crimson: '#b4232c',
+        blue: '#2563a8',
+        shoulderTop: '#e7eaf0',
+        shoulderBot: '#dce0e8',
+        bldgFill: '#eef0f5',
+        bldgStroke: 'rgba(15, 23, 42, 0.18)',
+        bldgWinA: 'rgba(196, 132, 37, 0.28)',
+        bldgWinB: 'rgba(47, 179, 115, 0.24)',
+        roadEdge: '#cbd1dc',
+        roadMid: '#d8dde6',
+        roadCenter: '#e2e6ee',
+        laneDash: 'rgba(17, 19, 24, 0.30)',
+        policeBody: '#1e2430',
+        policeRoof: '#ffffff',
+        policeTrim: '#5c6475',
+        cashFill: '#228b57',
+        cashStroke: '#111318',
+        cashText: '#ffffff',
+        artAlpha: 0.32,
+        vaultCenter: 'rgba(255, 255, 255, 0.56)',
+        vaultOuter: 'rgba(235, 238, 245, 0.92)',
+        vaultFallback: '#e6e9f0',
+        bezelRing: 'rgba(140, 98, 22, 0.34)',
+        tickMajor: 'rgba(140, 98, 22, 0.80)',
+        tickMinor: 'rgba(15, 23, 42, 0.22)',
+        needle: '#111318',
+        hubFill: '#ffffff',
+        rainStroke: 'rgba(37, 99, 168, 0.18)',
+        gymFallbackTop: '#e6e9f0',
+        gymScrimTop: 'rgba(243, 244, 247, 0.16)',
+        gymScrimMid: 'rgba(243, 244, 247, 0.12)',
+        gymScrimLow: 'rgba(243, 244, 247, 0.78)',
+        gymScrimBot: 'rgba(243, 244, 247, 0.95)',
+        wheelRim: '#3a2419',
+        blackPocket: '#1a1d26',
+        redPocket: '#b4232c',
+        greenPocket: '#228b57',
+        centerCap: '#ffffff',
+        centerText: '#111318',
+        ballFill: '#ffffff',
+        ballStroke: '#111318',
+        cabFill: '#e6e9f0',
+        reelEdge: '#d8dde6',
+        reelCenter: '#ffffff',
+        leverStroke: '#5c6475'
       };
     }
     return {
       light: false,
-      paper: '#141210',
-      surface: '#1e1b17',
-      subcard: '#25211c',
-      well: '#171411',
-      ink: '#f3ecdc',
-      inkSoft: '#d8ccb6',
-      inkMuted: '#aca08a',
-      border: 'rgba(242, 234, 217, 0.44)',
-      borderSub: 'rgba(242, 234, 217, 0.26)',
-      hudBg: 'rgba(30, 27, 23, 0.92)',
-      hudStroke: 'rgba(242, 234, 217, 0.44)',
-      overlayBg: 'rgba(20, 18, 16, 0.88)',
-      sage: '#6d9949',
-      sageBright: '#92d17e',
-      gold: '#f0c465',
-      goldFill: '#ebb858',
-      crimson: '#ef7d68',
-      blue: '#8ab8e8',
-      shoulderTop: '#181512',
-      shoulderBot: '#12100d',
-      bldgFill: '#211d18',
-      bldgStroke: 'rgba(242, 234, 217, 0.18)',
-      bldgWinA: 'rgba(240, 196, 101, 0.28)',
-      bldgWinB: 'rgba(146, 209, 126, 0.22)',
-      roadEdge: '#1c1915',
-      roadMid: '#25211c',
-      roadCenter: '#2e2922',
-      laneDash: 'rgba(243, 236, 220, 0.30)',
-      policeBody: '#1a1714',
-      policeRoof: '#e8dec9',
-      policeTrim: '#aca08a',
-      cashFill: '#274723',
-      cashStroke: '#92d17e',
-      cashText: '#f3ecdc',
-      artAlpha: 0.32,
-      vaultCenter: 'rgba(37, 33, 28, 0.44)',
-      vaultOuter: 'rgba(20, 18, 16, 0.90)',
-      vaultFallback: '#25211c',
-      bezelRing: 'rgba(240, 196, 101, 0.34)',
-      tickMajor: 'rgba(240, 196, 101, 0.72)',
-      tickMinor: 'rgba(216, 204, 182, 0.28)',
-      needle: '#f3ecdc',
-      hubFill: '#1e1b17',
-      rainStroke: 'rgba(216, 204, 182, 0.16)',
-      gymFallbackTop: '#2e2922',
-      gymScrimTop: 'rgba(20, 18, 16, 0.22)',
-      gymScrimMid: 'rgba(20, 18, 16, 0.16)',
-      gymScrimLow: 'rgba(20, 18, 16, 0.78)',
-      gymScrimBot: 'rgba(20, 18, 16, 0.94)',
-      wheelRim: '#3a2218',
-      blackPocket: '#1e1b17',
-      redPocket: '#a93522',
-      greenPocket: '#3b6b35',
-      centerCap: '#191613',
-      centerText: '#f3ecdc',
-      ballFill: '#fcf8ee',
-      ballStroke: '#141210',
-      cabFill: '#1b1814',
-      reelEdge: '#221e1a',
-      reelCenter: '#f8f3e6',
-      leverStroke: '#aca08a'
+      paper: '#14161d',
+      surface: '#14161d',
+      subcard: '#1a1d26',
+      well: '#0d0e12',
+      ink: '#f2f0ec',
+      inkSoft: '#c4c7d0',
+      inkMuted: '#858b9a',
+      border: 'rgba(255, 255, 255, 0.14)',
+      borderSub: 'rgba(255, 255, 255, 0.08)',
+      hudBg: 'rgba(20, 22, 29, 0.94)',
+      hudStroke: 'rgba(212, 166, 86, 0.36)',
+      overlayBg: 'rgba(13, 14, 18, 0.90)',
+      sage: '#2fb373',
+      sageBright: '#5ee09e',
+      gold: '#f0c878',
+      goldFill: '#d4a656',
+      crimson: '#ff6b72',
+      blue: '#5b9bd5',
+      shoulderTop: '#14161d',
+      shoulderBot: '#0d0e12',
+      bldgFill: '#1a1d26',
+      bldgStroke: 'rgba(255, 255, 255, 0.10)',
+      bldgWinA: 'rgba(212, 166, 86, 0.28)',
+      bldgWinB: 'rgba(94, 224, 158, 0.22)',
+      roadEdge: '#12141b',
+      roadMid: '#1a1d26',
+      roadCenter: '#222633',
+      laneDash: 'rgba(242, 240, 236, 0.26)',
+      policeBody: '#14161d',
+      policeRoof: '#dce2ee',
+      policeTrim: '#858b9a',
+      cashFill: '#1f6e49',
+      cashStroke: '#5ee09e',
+      cashText: '#f2f0ec',
+      artAlpha: 0.30,
+      vaultCenter: 'rgba(26, 29, 38, 0.46)',
+      vaultOuter: 'rgba(13, 14, 18, 0.92)',
+      vaultFallback: '#1a1d26',
+      bezelRing: 'rgba(212, 166, 86, 0.36)',
+      tickMajor: 'rgba(240, 200, 120, 0.78)',
+      tickMinor: 'rgba(196, 199, 208, 0.24)',
+      needle: '#f2f0ec',
+      hubFill: '#14161d',
+      rainStroke: 'rgba(196, 199, 208, 0.14)',
+      gymFallbackTop: '#1a1d26',
+      gymScrimTop: 'rgba(13, 14, 18, 0.22)',
+      gymScrimMid: 'rgba(13, 14, 18, 0.16)',
+      gymScrimLow: 'rgba(13, 14, 18, 0.78)',
+      gymScrimBot: 'rgba(13, 14, 18, 0.94)',
+      wheelRim: '#2e1d16',
+      blackPocket: '#14161d',
+      redPocket: '#c9333b',
+      greenPocket: '#2fb373',
+      centerCap: '#14161d',
+      centerText: '#f2f0ec',
+      ballFill: '#f2f0ec',
+      ballStroke: '#0d0e12',
+      cabFill: '#14161d',
+      reelEdge: '#1a1d26',
+      reelCenter: '#222633',
+      leverStroke: '#858b9a'
     };
   }
 
@@ -814,8 +840,7 @@
 
   preloadKeyArt();
 
-  /* ---------------- WebAudio Procedural Arcade Synth + ZoneAudioHaptics Bridge ---------------- */
-  var audioCtx = null;
+  /* ---------------- Unified Single-AudioContext Bridge (Delegates to window.ZoneAudioHaptics) ---------------- */
   var soundEnabled = true;
   try {
     soundEnabled = localStorage.getItem('zig_muted') !== '1' && localStorage.getItem('zone_sfx_muted') !== '1';
@@ -846,98 +871,61 @@
     } catch (_) {}
     if (!soundEnabled) return null;
     try {
-      if (!audioCtx) {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
+      if (window.ZoneAudioHaptics && typeof window.ZoneAudioHaptics.unlockFromGesture === 'function') {
+        window.ZoneAudioHaptics.unlockFromGesture();
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    } catch (_) {
-      return null;
-    }
+    } catch (_) {}
+    return window.ZoneAudioHaptics || null;
   }
 
-  function tone(freq, dur, type, vol, slideTo, delay) {
-    var ctx = ensureAudio();
-    if (!ctx) return;
+  function playDelegatedCue(cueId, opts) {
+    if (!soundEnabled) return;
     try {
-      var t0 = ctx.currentTime + (delay || 0);
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = type || 'triangle';
-      osc.frequency.setValueAtTime(freq, t0);
-      if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(vol || 0.08, t0 + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur + 0.02);
+      if (window.ZoneAudioHaptics && typeof window.ZoneAudioHaptics.playCue === 'function') {
+        window.ZoneAudioHaptics.playCue(cueId, opts || {});
+      } else if (window.ZoneAudioHaptics && typeof window.ZoneAudioHaptics.play === 'function') {
+        window.ZoneAudioHaptics.play(cueId, opts || {});
+      }
     } catch (_) {}
   }
 
   var sfx = {
-    lockClick: function () { tone(920, 0.045, 'square', 0.045, 520, 0); },
-    breachWin: function () {
-      tone(523.25, 0.09, 'triangle', 0.09, 659.25, 0);
-      tone(659.25, 0.11, 'triangle', 0.09, 783.99, 0.07);
-      tone(1046.5, 0.22, 'sine', 0.11, 1318.5, 0.14);
-    },
-    sirenBuzz: function () {
-      tone(220, 0.16, 'sawtooth', 0.06, 155, 0);
-      tone(185, 0.18, 'sawtooth', 0.05, 130, 0.12);
-    },
-    wheelTick: function () { tone(1280, 0.028, 'triangle', 0.03, 780, 0); },
-    reelClunk: function () { tone(190, 0.08, 'square', 0.07, 72, 0); },
-    jackpot: function () {
-      [523, 659, 784, 1046, 1318].forEach(function (f, i) {
-        tone(f, 0.16, 'triangle', 0.09, f * 1.04, i * 0.065);
-      });
-    },
-    punch: function (heavy) {
-      tone(heavy ? 135 : 98, 0.14, 'sine', heavy ? 0.15 : 0.1, 36, 0);
-      if (heavy) tone(620, 0.09, 'triangle', 0.06, 980, 0.03);
-    },
-    pickup: function () {
-      tone(740, 0.07, 'sine', 0.08, 1180, 0);
-      tone(1180, 0.12, 'sine', 0.08, 1480, 0.06);
-    },
-    graze: function () {
-      tone(980, 0.055, 'triangle', 0.07, 1560, 0);
-    },
-    fever: function (tier) {
-      var base = tier >= 3 ? 659.25 : (tier === 2 ? 587.33 : 523.25);
-      tone(base, 0.08, 'triangle', 0.08, base * 1.25, 0);
-      tone(base * 1.5, 0.13, 'sine', 0.09, base * 1.8, 0.05);
-    },
-    crash: function () {
-      tone(150, 0.24, 'sawtooth', 0.09, 42, 0);
-    }
+    lockClick: function () { playDelegatedCue('vault_tumbler_tick'); },
+    breachWin: function () { playDelegatedCue('vault_latch_open'); },
+    sirenBuzz: function () { playDelegatedCue('crime_tension_sting'); },
+    wheelTick: function (vel01) { playDelegatedCue('casino_wheel_tick', { velocity01: vel01 }); },
+    reelClunk: function () { playDelegatedCue('casino_wheel_tick', { velocity01: 0.25 }); },
+    jackpot: function () { playDelegatedCue('jackpot_fanfare'); },
+    punch: function (heavy) { playDelegatedCue('heavy_bag_impact', { crit: Boolean(heavy) }); },
+    pickup: function () { playDelegatedCue('cash_register'); },
+    graze: function () { playDelegatedCue('ui_click'); },
+    fever: function (tier) { playDelegatedCue(tier >= 3 ? 'jackpot_fanfare' : 'cash_register'); },
+    crash: function () { playDelegatedCue('step_fail'); }
   };
 
-  /* ---------------- Sizing Helper (Zero Overflow Safe, Mobile 104x92 Card Ready) ---------------- */
+  /* ---------------- DPR-Locked Sizing Helper with Explicit CSS Height & Zero Stretch ---------------- */
   function syncCanvas(canvas, cssHeight) {
     if (!canvas) return null;
     var isPreview = Boolean(canvas.hasAttribute && canvas.hasAttribute('data-zig-preview'));
-    var cw = canvas.clientWidth || (canvas.parentElement && canvas.parentElement.clientWidth) || 0;
-    var ch = canvas.clientHeight || (canvas.parentElement && canvas.parentElement.clientHeight) || 0;
-    var rect = canvas.getBoundingClientRect();
-    var rawW = cw > 0 ? cw : (rect.width || (isPreview ? 104 : 280));
-    var minW = isPreview ? 72 : 150;
-    var w = Math.max(minW, Math.round(rawW));
-    var h = cssHeight || Math.max(isPreview ? 68 : 80, Math.round(ch || rect.height || (isPreview ? 92 : 160)));
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var pw = Math.round(w * dpr);
-    var ph = Math.round(h * dpr);
-    if (canvas.width !== pw || canvas.height !== ph) {
-      canvas.width = pw;
-      canvas.height = ph;
+    var parent = canvas.parentElement;
+    var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { width: 0, height: 0 };
+    var rawW = Math.round(rect.width || canvas.clientWidth || (parent ? parent.clientWidth : 0));
+    if (rawW < 40) return null; // Defer draw until layout is non-zero; ResizeObserver will fire cleanly
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var h = Math.round(cssHeight || Math.max(isPreview ? 68 : 80, rect.height || canvas.clientHeight || (isPreview ? 92 : 160)));
+    if (!isPreview && canvas.style && canvas.style.height !== h + 'px') {
+      canvas.style.height = h + 'px';
+    }
+    var targetW = Math.round(rawW * dpr);
+    var targetH = Math.round(h * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
     var ctx = canvas.getContext('2d');
     if (!ctx) return null;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx: ctx, w: w, h: h };
+    return { ctx: ctx, w: rawW, h: h, dpr: dpr };
   }
 
   function spawnFloatingReward(text, toneKey) {
@@ -1219,14 +1207,11 @@
     if (btn) btn.click();
   }
 
-  function renderSoundBtnInner(ar) {
-    var label = soundEnabled
-      ? (ar ? 'الصوت: مفعل' : 'SFX: ON')
-      : (ar ? 'الصوت: صامت' : 'SFX: OFF');
-    return (soundEnabled ? SVG_SPEAKER_ON : SVG_SPEAKER_OFF) + '<span>' + label + '</span>';
+  function renderSoundBtnInner() {
+    return soundEnabled ? SVG_SPEAKER_ON : SVG_SPEAKER_OFF;
   }
 
-  /* ---------------- 1. HOME & CASINO: Poster Arcade Deck + 4 Playable 60fps Instant Games ---------------- */
+  /* ---------------- 1. HOME & CASINO: Street Hustles Deck + 4 Playable Instant Hustles ---------------- */
   function emitArcadeBridge(gameKind, cue, comboCount, extra) {
     var combo = Math.max(1, Math.floor(Number(comboCount) || 1));
     var fever = getFeverTier(combo, isAr());
@@ -1319,31 +1304,31 @@
     if (headSpan) {
       if (mode === 'heist') {
         headSpan.textContent = ar
-          ? 'اختراق خزنة الأزقة: المس داخل القوس الذهبي أو اضغط المسافة لكسر القفل'
-          : 'Alley Heist · Safe-Crack: Tap inside the Gold Arc or press Space to breach';
+          ? 'خزنة الزقاق: المس داخل القوس الذهبي لكسر القفل'
+          : 'Alley Safe: Tap inside the gold arc or press Space';
       } else if (mode === 'gym') {
         headSpan.textContent = ar
-          ? 'كيس الملاكمة التفاعلي: المس في منتصف عداد الذروة لتسديد ضربة قاضية'
-          : 'Heavy Bag · Overdrive: Strike inside the Gold Sweet-Spot to chain combos';
+          ? 'كيس الملاكمة: اضرب في المنتصف لتسديد لكمات قاضية'
+          : 'Heavy Bag: Hit the center sweet-spot to chain combos';
       } else if (mode === 'jet') {
         headSpan.textContent = ar
-          ? 'طائرة التهريب الليلية: المس للأعلى/الأسفل لمراوغة الرادار والتقاط الشحنات'
-          : 'Smuggler Jet · Radar Run: Tap altitude or Up/Down Arrows to dodge radar & grab drops';
+          ? 'طائرة التهريب: راوغ الرادار والتقط صناديق الشحنة'
+          : 'Smuggler Run: Dodge radar sweeps and snag drop crates';
       } else {
         headSpan.textContent = ar
-          ? 'سباق شوارع النيترو: المس المسارات أو استخدم الأسهم للمراوغة وجمع الحقائب'
-          : 'Street Drift · Nitro Getaway: Tap Lanes or Arrows to dodge cruisers & grab loot';
+          ? 'هروب الشوارع: بدّل المسارات لمراوغة دوريات المرفأ'
+          : 'Getaway Run: Shift lanes to outrun harbor patrol';
       }
     }
     if (routeBtn) {
       if (mode === 'heist') {
-        routeBtn.textContent = ar ? 'لوحة الجرائم 3D ←' : 'Open Crimes 3D →';
+        routeBtn.textContent = ar ? 'قسم الجرائم ←' : 'Street Crimes →';
       } else if (mode === 'gym') {
-        routeBtn.textContent = ar ? 'صالة الحديد 3D ←' : 'Open Gym 3D →';
+        routeBtn.textContent = ar ? 'صالة الحديد ←' : 'Open Gym →';
       } else if (mode === 'jet') {
-        routeBtn.textContent = ar ? 'الرحلات والكازينو ←' : 'Open Casino / Flights →';
+        routeBtn.textContent = ar ? 'الكازينو والرحلات ←' : 'Casino & Flights →';
       } else {
-        routeBtn.textContent = ar ? 'تصريف الغنيمة (عملية شارع)' : 'Fence Loot (Run Street Op)';
+        routeBtn.textContent = ar ? 'تصريف الغنيمة' : 'Fence Loot';
       }
     }
     updateTouchDeckLabels(mode);
@@ -1405,21 +1390,12 @@
     }
 
     updateArcadeStageBar(mode);
+    var fold = document.getElementById('zig-home-fold');
+    if (fold && !fold.open) fold.open = true;
     var stage = document.getElementById('zig-getaway-stage');
     if (stage) {
       stage.hidden = false;
       stage.setAttribute('data-arcade-mode', mode);
-      var arc3d = document.getElementById('zig-arcade-3d-stage');
-      if (arc3d) {
-        var nextStageKind = mode === 'heist' ? 'heist-breach' : (mode === 'gym' ? 'gym-ironpit' : 'city-wheels-race');
-        arc3d.setAttribute('data-z3d-stage', nextStageKind);
-        if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
-          try { window.ZoneEcs3D.scan(stage); } catch (_) {}
-        }
-        if (window.ZoneEcs3D && typeof window.ZoneEcs3D.triggerStageAction === 'function') {
-          try { window.ZoneEcs3D.triggerStageAction(nextStageKind, mode === 'heist' ? 'crack' : (mode === 'gym' ? 'punch' : 'spin'), { mode: mode }); } catch (_) {}
-        }
-      }
       if (typeof stage.scrollIntoView === 'function') {
         try { stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
       }
@@ -1434,7 +1410,7 @@
     ensureMotionStyles();
     var main = document.getElementById('zone-main');
     var scr = main ? (main.getAttribute('data-zone-screen') || '') : '';
-    if (!main || (scr !== 'home' && scr !== 'casino')) {
+    if (!main || scr !== 'home') {
       state.hoveredPreviewId = null;
       state.getaway.open = false;
       state.getaway.running = false;
@@ -1443,18 +1419,13 @@
       if (stale) stale.remove();
       return;
     }
-    var anchor = scr === 'home'
-      ? (main.querySelector('.zone-home-brief') || main.querySelector('.zone-page-heading'))
-      : (main.querySelector('[data-zone-casino-pit="1"]') || main.querySelector('.zone-content-split') || main.querySelector('.zone-page-heading'));
+    var anchor = main.querySelector('.zone-home-brief') || main.querySelector('.zone-page-heading');
     if (!anchor) return;
     var ar = isAr();
     var langKey = ar ? 'ar' : 'en';
     var existing = document.getElementById('zig-home-arcade');
     if (existing && existing.getAttribute('data-lang') === langKey && existing.getAttribute('data-mounted-screen') === scr && existing.parentElement === main) {
-      /* On Home, guarantee #zig-home-arcade stays #1 right after .zone-home-brief and BEFORE #zone-ascension-hub & #zone-char-3d */
-      if (scr === 'home') {
-        ensureHomeArcadePlacement(main, existing);
-      }
+      ensureHomeArcadePlacement(main, existing);
       return;
     }
     if (existing) existing.remove();
@@ -1462,7 +1433,7 @@
 
     var sec = document.createElement('section');
     sec.id = 'zig-home-arcade';
-    sec.className = 'zig-arcade-deck zig-home-arcade';
+    sec.className = 'zig-arcade-deck zig-home-arcade zig-home-arcade-compact';
     sec.setAttribute('data-lang', langKey);
     sec.setAttribute('data-mounted-screen', scr);
 
@@ -1470,117 +1441,158 @@
       {
         id: 'gym',
         art: '/assets/ui/watercolor-art/arcade-heavybag.webp',
-        alt: ar ? 'كيس الملاكمة التفاعلي' : 'Heavy Bag · Overdrive',
-        badge: ar ? '60 إطاراً · قوة' : '60fps Reflex',
-        name: ar ? 'كيس الملاكمة التفاعلي' : 'Heavy Bag',
-        desc: ar ? 'سدّد اللكمة في النقطة الذهبية لمضاعفة زخم التدريب الفوري.' : 'Strike the gold sweet-spot meter to chain overdrive bag combos.',
-        cta: ar ? 'العب فوراً' : 'Play Heavy Bag'
+        alt: ar ? 'كيس الملاكمة' : 'Heavy Bag',
+        badge: ar ? 'صالة الحديد' : 'Iron Pit',
+        name: ar ? 'كيس الملاكمة' : 'Heavy Bag',
+        desc: ar ? 'سدّد لكمات ثقيلة متتالية' : 'Work the heavy bag',
+        cta: ar ? 'ابدأ' : 'Hit Bag'
       },
       {
         id: 'heist',
         art: '/assets/ui/watercolor-art/arcade-heist.webp',
-        alt: ar ? 'اختراق خزنة الأزقة' : 'Alley Heist · Safe-Crack',
-        badge: ar ? 'توقيت دقيق' : 'Precision Lock',
-        name: ar ? 'اختراق خزنة الأزقة' : 'Alley Heist',
-        desc: ar ? 'اضرب القفل النحاسي في القوس الذهبي لاختراق الخزائن المصفحة.' : 'Crack rotating brass tumblers inside the gold arc for instant loot.',
-        cta: ar ? 'اخترق الخزنة' : 'Crack Vault'
+        alt: ar ? 'خزنة الزقاق' : 'Alley Safe',
+        badge: ar ? 'زقاق خلفي' : 'Back Alley',
+        name: ar ? 'خزنة الزقاق' : 'Alley Safe',
+        desc: ar ? 'اكسر خزنة الزقاق الخلفي' : 'Crack the back-alley safe',
+        cta: ar ? 'افتح' : 'Crack It'
       },
       {
         id: 'getaway',
         art: '/assets/ui/watercolor-art/arcade-getaway.webp',
-        alt: ar ? 'سباق شوارع النيترو' : 'Street Drift · Getaway',
-        badge: ar ? 'جولة فورية' : 'Instant Drift',
-        name: ar ? 'سباق شوارع النيترو' : 'Street Drift',
-        desc: ar ? 'راوغ دوريات المطاردة واجمع حقائب الغنائم بسرعة 160 ميلاً.' : 'Thread pursuit cruisers across 4 lanes and grab cash drops at 160 MPH.',
-        cta: ar ? 'ابدأ المطاردة' : 'Launch Drift'
+        alt: ar ? 'هروب الشوارع' : 'Getaway Run',
+        badge: ar ? 'مطاردة المرفأ' : 'Hot Pursuit',
+        name: ar ? 'هروب الشوارع' : 'Getaway Run',
+        desc: ar ? 'افلت من دوريات المرفأ' : 'Outrun harbor patrol',
+        cta: ar ? 'انطلق' : 'Drive'
       },
       {
         id: 'casino',
         art: '/assets/ui/watercolor-art/arcade-casino.webp',
-        alt: ar ? 'طائرة التهريب الليلية' : 'Smuggler Jet · Radar Run',
-        badge: ar ? 'ممر جوي سري' : 'Air Corridor',
-        name: ar ? 'طائرة التهريب الليلية' : 'Smuggler Jet',
-        desc: ar ? 'حلّق تحت الرادار، التقط صناديق المهربات وادخل صالون الكازينو.' : 'Fly low under radar rings, snag air-drop crates & hit the VIP salon.',
-        cta: ar ? 'إقلاع فوري' : 'Fly Smuggler Jet'
+        alt: ar ? 'طائرة التهريب' : 'Smuggler Run',
+        badge: ar ? 'إنزال ليلي' : 'Night Drop',
+        name: ar ? 'طائرة التهريب' : 'Smuggler Run',
+        desc: ar ? 'إنزال شحنات على علو منخفض' : 'Low-altitude drop run',
+        cta: ar ? 'إقلاع' : 'Fly Run'
       }
     ];
 
+    var sndTip = soundEnabled
+      ? (ar ? 'كتم المؤثرات الصوتية' : 'Mute sound effects')
+      : (ar ? 'تشغيل المؤثرات الصوتية' : 'Enable sound effects');
+
     sec.innerHTML =
-      '<div class="zig-arcade-header">' +
-        '<div class="zig-arcade-title-wrap">' +
-          '<div class="zig-arcade-emblem">' + SVG_ARCADE_CREST + '</div>' +
-          '<div>' +
-            '<h2 class="zig-arcade-title">' +
-              '<span>' + (ar ? 'أركيد النقابة' : 'Syndicate Arcade') + '</span>' +
-              '<span class="zig-live-pill">' + (ar ? 'مباشر · 60fps' : 'Live · 60fps') + '</span>' +
-            '</h2>' +
-            '<p class="zig-arcade-sub">' +
-              (ar
-                ? '4 ألعاب فورية قابلة للعب مباشرة هنا ومتصلة بمقرك ثلاثي الأبعاد'
-                : '4 instant 60fps games playable right here — synced live with your 3D Safehouse') +
-            '</p>' +
+      '<details class="zig-home-fold" id="zig-home-fold"' + (state.getaway.open ? ' open' : '') + '>' +
+        '<summary class="zig-home-fold-summary">' +
+          '<div class="zig-arcade-header">' +
+            '<div class="zig-arcade-title-wrap">' +
+              '<div class="zig-arcade-emblem">' + SVG_ARCADE_CREST + '</div>' +
+              '<h2 class="zig-arcade-title">' +
+                '<span>' + (ar ? 'عمليات سريعة' : 'Street Hustles') + '</span>' +
+                '<span class="zig-live-pill">' + (ar ? '4 مهام فورية' : '4 Quick Ops') + '</span>' +
+              '</h2>' +
+            '</div>' +
+            '<div class="zah-header-btn-group">' +
+              '<button type="button" class="zig-sound-btn" id="zig-sound-toggle" aria-label="' + sndTip + '" title="' + sndTip + '" data-zig-muted="' + (soundEnabled ? '0' : '1') + '" data-zig-sfx="' + (soundEnabled ? 'on' : 'off') + '">' +
+                renderSoundBtnInner() +
+              '</button>' +
+              '<span class="zig-fold-chevron" aria-hidden="true">▾</span>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<button type="button" class="zig-sound-btn" id="zig-sound-toggle" data-zig-muted="' + (soundEnabled ? '0' : '1') + '" data-zig-sfx="' + (soundEnabled ? 'on' : 'off') + '">' +
-          renderSoundBtnInner(ar) +
-        '</button>' +
-      '</div>' +
-      '<div class="zig-arcade-grid">' +
-        cards.map(function (c) {
-          return (
-            '<button type="button" class="zig-game-card" data-zig-launch="' + c.id + '">' +
-              '<div class="zig-card-media">' +
-                '<img class="zig-card-art" src="' + c.art + '" alt="' + c.alt + '" loading="eager" decoding="async">' +
-                '<canvas class="zig-card-shader" data-zig-preview="' + c.id + '"></canvas>' +
-                '<span class="zig-card-badge">' + c.badge + '</span>' +
+        '</summary>' +
+        '<div class="zig-home-fold-body">' +
+          '<div class="zig-arcade-grid">' +
+            cards.map(function (c) {
+              return (
+                '<button type="button" class="zig-game-card" data-zig-launch="' + c.id + '">' +
+                  '<div class="zig-card-media">' +
+                    '<img class="zig-card-art" src="' + c.art + '" alt="' + c.alt + '" loading="eager" decoding="async">' +
+                    '<canvas class="zig-card-shader" data-zig-preview="' + c.id + '"></canvas>' +
+                    '<span class="zig-card-badge">' + c.badge + '</span>' +
+                  '</div>' +
+                  '<div class="zig-game-card-body">' +
+                    '<strong class="zig-game-card-name">' + c.name + '</strong>' +
+                    '<span class="zig-game-card-desc">' + c.desc + '</span>' +
+                    '<span class="zig-game-card-cta"><span>' + c.cta + '</span>' + SVG_CTA_CHEVRON + '</span>' +
+                  '</div>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+          '<div class="zig-getaway-stage" id="zig-getaway-stage" data-arcade-mode="' + state.arcadeMode + '"' + (state.getaway.open ? '' : ' hidden') + '>' +
+            '<div class="zig-getaway-bar">' +
+              '<div class="zig-getaway-heading">' +
+                SVG_WHEEL_STEER +
+                '<span id="zig-stage-heading-text">' +
+                  (ar ? 'هروب الشوارع: بدّل المسارات لمراوغة دوريات المرفأ' : 'Getaway Run: Shift lanes to outrun harbor patrol') +
+                '</span>' +
               '</div>' +
-              '<div class="zig-game-card-body">' +
-                '<strong class="zig-game-card-name">' + c.name + '</strong>' +
-                '<span class="zig-game-card-desc">' + c.desc + '</span>' +
-                '<span class="zig-game-card-cta"><span>' + c.cta + '</span>' + SVG_CTA_CHEVRON + '</span>' +
+              '<div class="zig-stage-controls">' +
+                '<button type="button" class="zig-btn" id="zig-getaway-restart">' + (ar ? 'جولة جديدة' : 'New Run') + '</button>' +
+                '<button type="button" class="zig-btn-secondary" id="zig-getaway-fence">' + (ar ? 'تصريف الغنيمة' : 'Fence Loot') + '</button>' +
+                '<button type="button" class="zig-btn-secondary" id="zig-getaway-close">' + (ar ? 'إغلاق' : 'Close') + '</button>' +
               '</div>' +
-            '</button>'
-          );
-        }).join('') +
-      '</div>' +
-      '<div class="zig-getaway-stage" id="zig-getaway-stage" data-arcade-mode="' + state.arcadeMode + '"' + (state.getaway.open ? '' : ' hidden') + '>' +
-        '<div class="zig-getaway-bar">' +
-          '<div class="zig-getaway-heading">' +
-            SVG_WHEEL_STEER +
-            '<span id="zig-stage-heading-text">' +
-              (ar ? 'سباق شوارع النيترو: المس المسارات أو استخدم الأسهم للمراوغة' : 'Street Drift · Nitro Getaway: Tap Lanes or Arrows to Dodge') +
-            '</span>' +
-          '</div>' +
-          '<div class="zig-stage-controls">' +
-            '<button type="button" class="zig-btn" id="zig-getaway-restart">' + (ar ? 'جولة جديدة' : 'New Run') + '</button>' +
-            '<button type="button" class="zig-btn-secondary" id="zig-getaway-fence">' + (ar ? 'تصريف الغنيمة (عملية شارع)' : 'Fence Loot (Run Street Op)') + '</button>' +
-            '<button type="button" class="zig-btn-secondary" id="zig-getaway-close">' + (ar ? 'إغلاق' : 'Close') + '</button>' +
+            '</div>' +
+            '<div class="zig-getaway-canvas-wrap"><canvas id="zig-getaway-canvas" aria-label="' + (ar ? 'منصة عمليات الشارع السريعة' : 'Street Hustles Stage') + '"></canvas></div>' +
+            '<div class="zig-touch-deck" id="zig-touch-controls" data-arcade-mode="' + state.arcadeMode + '"' + (isCompactMobile() ? ' data-zig-force-touch="1"' : '') + ' role="group" aria-label="' + (ar ? 'أزرار التحكم باللمس' : 'Touch Controls') + '">' +
+              '<div class="zig-touch-zones">' +
+                '<button type="button" class="zig-touch-btn" data-zig-touch="left">' + (ar ? ARCADE_I18N.ar.steerLeft : ARCADE_I18N.en.steerLeft) + '</button>' +
+                '<button type="button" class="zig-touch-btn" data-zig-touch="action">' + (ar ? ARCADE_I18N.ar.nitroBoost : ARCADE_I18N.en.nitroBoost) + '</button>' +
+                '<button type="button" class="zig-touch-btn" data-zig-touch="right">' + (ar ? ARCADE_I18N.ar.steerRight : ARCADE_I18N.en.steerRight) + '</button>' +
+              '</div>' +
+              '<div class="zig-touch-hint" id="zig-touch-hint">' + (ar ? ARCADE_I18N.ar.hintDrift : ARCADE_I18N.en.hintDrift) + '</div>' +
+            '</div>' +
           '</div>' +
         '</div>' +
-        '<div id="zig-arcade-3d-stage" class="z3d-action-stage zig-arcade-3d-stage" data-z3d-stage="' + (state.arcadeMode === 'heist' ? 'heist-breach' : (state.arcadeMode === 'gym' ? 'gym-ironpit' : 'city-wheels-race')) + '"></div>' +
-        '<div class="zig-getaway-canvas-wrap"><canvas id="zig-getaway-canvas" aria-label="' + (ar ? 'منصة ألعاب أركيد النقابة التفاعلية' : 'Syndicate Arcade Interactive Stage') + '"></canvas></div>' +
-        '<div class="zig-touch-deck" id="zig-touch-controls" data-arcade-mode="' + state.arcadeMode + '"' + (isCompactMobile() ? ' data-zig-force-touch="1"' : '') + ' role="group" aria-label="' + (ar ? 'أزرار التحكم باللمس' : 'Arcade Touch Controls') + '">' +
-          '<div class="zig-touch-zones">' +
-            '<button type="button" class="zig-touch-btn" data-zig-touch="left">' + (ar ? ARCADE_I18N.ar.steerLeft : ARCADE_I18N.en.steerLeft) + '</button>' +
-            '<button type="button" class="zig-touch-btn" data-zig-touch="action">' + (ar ? ARCADE_I18N.ar.nitroBoost : ARCADE_I18N.en.nitroBoost) + '</button>' +
-            '<button type="button" class="zig-touch-btn" data-zig-touch="right">' + (ar ? ARCADE_I18N.ar.steerRight : ARCADE_I18N.en.steerRight) + '</button>' +
-          '</div>' +
-          '<div class="zig-touch-hint" id="zig-touch-hint">' + (ar ? ARCADE_I18N.ar.hintDrift : ARCADE_I18N.en.hintDrift) + '</div>' +
-        '</div>' +
-      '</div>';
+      '</details>';
 
     anchor.insertAdjacentElement('afterend', sec);
-    if (scr === 'home') ensureHomeArcadePlacement(main, sec);
+    ensureHomeArcadePlacement(main, sec);
     updateArcadeStageBar(state.arcadeMode);
+
+    var foldEl = sec.querySelector('#zig-home-fold');
+    if (foldEl) {
+      foldEl.addEventListener('toggle', function () {
+        if (foldEl.open) {
+          paintIdleVisibleCanvases();
+        }
+      });
+    }
+
+    var btnGroup = sec.querySelector('.zah-header-btn-group');
+    var syncMusicBtnTip = function () {
+      if (!btnGroup || !btnGroup.querySelector) return;
+      var mBtn = btnGroup.querySelector('#zah-music-toggle, .zah-music-btn');
+      if (!mBtn) return;
+      var isOn = mBtn.getAttribute('data-zah-music') === 'on';
+      var mTip = isOn
+        ? (isAr() ? 'كتم الموسيقى' : 'Mute music')
+        : (isAr() ? 'تشغيل الموسيقى' : 'Play music');
+      if (mBtn.getAttribute('aria-label') !== mTip) mBtn.setAttribute('aria-label', mTip);
+      if (mBtn.getAttribute('title') !== mTip) mBtn.setAttribute('title', mTip);
+    };
+    syncMusicBtnTip();
+    if (btnGroup && typeof MutationObserver === 'function') {
+      var grpObs = new MutationObserver(syncMusicBtnTip);
+      grpObs.observe(btnGroup, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-zah-music'] });
+    }
 
     var sndBtn = sec.querySelector('#zig-sound-toggle');
     if (sndBtn) {
-      sndBtn.addEventListener('click', function () {
+      sndBtn.addEventListener('click', function (ev) {
+        if (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
         setSoundEnabled(!soundEnabled);
         sndBtn.setAttribute('data-zig-muted', soundEnabled ? '0' : '1');
         sndBtn.setAttribute('data-zig-sfx', soundEnabled ? 'on' : 'off');
+        var nextTip = soundEnabled
+          ? (isAr() ? 'كتم المؤثرات الصوتية' : 'Mute sound effects')
+          : (isAr() ? 'تشغيل المؤثرات الصوتية' : 'Enable sound effects');
+        sndBtn.setAttribute('aria-label', nextTip);
+        sndBtn.setAttribute('title', nextTip);
         if (soundEnabled) sfx.pickup();
-        sndBtn.innerHTML = renderSoundBtnInner(isAr());
+        sndBtn.innerHTML = renderSoundBtnInner();
       });
     }
 
@@ -2002,18 +2014,8 @@
     var wrap = document.createElement('div');
     wrap.className = 'zig-heist-wrap';
     wrap.innerHTML =
-      '<div class="z3d-action-stage zig-3d-stage-viewport" data-z3d-stage="heist-breach" data-zig-heist-3d="1" aria-label="' + (ar ? 'خزنة الاختراق ثلاثية الأبعاد' : '3D Planetary Vault Breach Stage') + '"></div>' +
       '<canvas id="zig-heist-canvas" aria-label="' + label + '"></canvas>';
     scene.appendChild(wrap);
-    if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
-      try { window.ZoneEcs3D.scan(wrap); } catch (_) {}
-    }
-    var stageBox = wrap.querySelector('[data-zig-heist-3d="1"]');
-    if (stageBox) {
-      stageBox.addEventListener('click', function () {
-        requestHeistAction('pointer');
-      });
-    }
     var c = wrap.querySelector('canvas');
     observeInteractiveCanvas(c);
     c.addEventListener('pointerdown', function (e) {
@@ -2133,21 +2135,11 @@
     var wrap = document.createElement('div');
     wrap.className = 'zig-gym-wrap';
     wrap.innerHTML =
-      '<div class="z3d-action-stage zig-3d-stage-viewport" data-z3d-stage="gym-ironpit" data-zig-gym-3d="1" aria-label="' + (ar ? 'صالة الحديد ثلاثية الأبعاد' : '3D Iron-Pit Gym Training Stage') + '"></div>' +
-      '<canvas id="zig-gym-canvas" aria-label="' + label + '"></canvas>';
+      '<canvas id="zig-gym-canvas" style="height:116px" aria-label="' + label + '"></canvas>';
     if (trainBtn) {
       trainBtn.insertAdjacentElement('beforebegin', wrap);
     } else {
       sessionBox.appendChild(wrap);
-    }
-    if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
-      try { window.ZoneEcs3D.scan(wrap); } catch (_) {}
-    }
-    var gym3dBox = wrap.querySelector('[data-zig-gym-3d="1"]');
-    if (gym3dBox) {
-      gym3dBox.addEventListener('click', function () {
-        requestGymAction('pointer');
-      });
     }
     var c = wrap.querySelector('canvas');
     observeInteractiveCanvas(c);
@@ -2165,7 +2157,7 @@
   };
   var activeFrenchBet = '';
   var lastRouletteSelection = { betType: 'red', number: null };
-  var numberGridOpen = true;
+  var numberGridOpen = false;
 
   function setViewportLivePill(id, text, tone) {
     var el = document.getElementById(id);
@@ -2246,7 +2238,7 @@
       var ev = window.ZoneCasinoTables.computeBlackjackEV(pVals, dUpVal, Boolean(bj.canDouble));
       optAct = ev.optimalAction || 'stand';
       var bestPct = Math.round(Number(ev[optAct + 'EV'] || 0) * 1000) / 10;
-      var bestTxt = optAct === 'hit' ? (ar ? 'سحب (HIT)' : 'HIT') : (optAct === 'double' ? (ar ? 'مضاعفة (DOUBLE)' : 'DOUBLE') : (ar ? 'وقوف (STAND)' : 'STAND'));
+      var bestTxt = optAct === 'hit' ? (ar ? 'سحب' : 'HIT') : (optAct === 'double' ? (ar ? 'مضاعفة' : 'DOUBLE') : (ar ? 'وقوف' : 'STAND'));
       hud.innerHTML =
         '<div class="zct-inline-ev-row">' +
           '<span class="zct-inline-ev-kicker">' + (ar ? '★ مستشار الاحتمالات الفوري:' : '★ Live Optimal EV:') + '</span>' +
@@ -2260,7 +2252,7 @@
       hud.innerHTML =
         '<div class="zct-inline-ev-row">' +
           '<span class="zct-inline-ev-kicker">' + (ar ? '★ مستشار البلاك جاك ٣:٢' : '★ S17 Shoe Advisor') + '</span>' +
-          '<span class="zct-inline-ev-idle">' + (ar ? 'اضغط «توزيع» لتفعيل حساب EV الحي' : 'Press Deal for live Hit / Stand / Double EV') + '</span>' +
+          '<span class="zct-inline-ev-idle">' + (ar ? 'اضغط «توزيع» لتفعيل حساب الاحتمالات الحي' : 'Press Deal for live Hit / Stand / Double EV') + '</span>' +
         '</div>';
     }
 
@@ -2524,7 +2516,7 @@
       staleCasinoStage.parentElement.removeChild(staleCasinoStage);
     }
 
-    /* 1. 3D Blackjack Shoe & Croupier Stage + Live Tactical EV Advisor */
+    /* 1. Compact Blackjack Bar + Live Tactical EV Advisor (Zero empty 3D stage boxes) */
     var bjTable = main.querySelector('[data-casino-table="blackjack"]');
     if (bjTable) {
       if (!bjTable.querySelector('[data-zig-bj-3d="1"]')) {
@@ -2533,10 +2525,8 @@
         bjBox.className = 'zig-casino-canvas-box zct-live-3d-wrap';
         bjBox.setAttribute('data-zig-bj-3d', '1');
         bjBox.innerHTML =
-          '<div class="z3d-action-stage zct-inline-3d-stage" data-z3d-stage="casino-royale" data-z3d-submode="blackjack" aria-label="' + bjLabel + '"></div>' +
-          '<div class="zct-viewport-live-pill" id="zct-bj-live-pill" data-tone="gold">' + (ar ? '♠ انقر الطاولة للتوزيع · اسحب للدوران ٣٦٠°' : '♠ Click 3D Felt to Deal · Drag to Orbit') + '</div>' +
           '<div class="zct-inline-3d-bar">' +
-            '<span class="zct-inline-3d-badge">' + (ar ? '♠ طاولة حذاء ٥٢ ورقة ٣D' : '♠ 3D Monte-Carlo Card Shoe') + '</span>' +
+            '<span class="zct-inline-3d-badge" id="zct-bj-live-pill" data-tone="gold">' + (ar ? '♠ طاولة ٥٢ ورقة' : '♠ 52-Card Monte-Carlo Shoe') + '</span>' +
             '<button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="alcohol" data-z3d-cat="booster" data-z3d-title="' + bjLabel + '">' + (ar ? 'فحص ٣٦٠°' : '360° 3D Orbit') + '</button>' +
           '</div>';
         if (bjHeader) bjHeader.insertAdjacentElement('afterend', bjBox);
@@ -2545,7 +2535,7 @@
       syncInlineBlackjackEvHud(bjTable);
     }
 
-    /* 2. 37-Pocket 3D Monte-Carlo Roulette Stage + French Call Bets + Full 0-36 Interactive Felt Grid */
+    /* 2. Compact Monte-Carlo Roulette Bar + French Call Bets + Collapsible 0-36 Felt Grid */
     var rTable = main.querySelector('[data-casino-table="roulette"]');
     if (rTable) {
       if (!rTable.querySelector('[data-zig-roulette-3d="1"]')) {
@@ -2554,10 +2544,8 @@
         rBox.className = 'zig-casino-canvas-box zct-live-3d-wrap';
         rBox.setAttribute('data-zig-roulette-3d', '1');
         rBox.innerHTML =
-          '<div class="z3d-action-stage zct-inline-3d-stage" data-z3d-stage="casino-royale" data-z3d-submode="roulette" aria-label="' + rouletteLabel + '"></div>' +
-          '<div class="zct-viewport-live-pill" id="zct-roulette-live-pill" data-tone="gold">' + (ar ? '★ انقر العجلة للتدوير · اسحب للدوران ٣٦٠°' : '★ Click 3D Wheel to Spin · Drag to Orbit') + '</div>' +
           '<div class="zct-inline-3d-bar">' +
-            '<span class="zct-inline-3d-badge">' + (ar ? '★ روليت مونت كارلو ٣D · ٣٧ خانة' : '★ 37-Pocket 3D Monte-Carlo Wheel') + '</span>' +
+            '<span class="zct-inline-3d-badge" id="zct-roulette-live-pill" data-tone="gold">' + (ar ? '★ روليت مونت كارلو · ٣٧ خانة' : '★ 37-Pocket Monte-Carlo Wheel') + '</span>' +
             '<button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="roulette_wheel" data-z3d-cat="casino" data-z3d-title="' + rouletteLabel + '">' + (ar ? 'فحص ٣٦٠°' : '360° 3D Orbit') + '</button>' +
           '</div>';
         if (rHeader) rHeader.insertAdjacentElement('afterend', rBox);
@@ -2626,7 +2614,7 @@
       }
     }
 
-    /* 3. 3D Mechanical Jackpot Slot Machine Stage (with visible 3-Symbol Readout Strip!) */
+    /* 3. Compact Mechanical Jackpot Slot Machine Bar */
     var sTable = main.querySelector('[data-casino-table="slots"]');
     if (sTable) {
       sTable.classList.remove('zig-slots-mounted');
@@ -2636,10 +2624,8 @@
         sBox.className = 'zig-casino-canvas-box zct-live-3d-wrap';
         sBox.setAttribute('data-zig-slots-3d', '1');
         sBox.innerHTML =
-          '<div class="z3d-action-stage zct-inline-3d-stage" data-z3d-stage="casino-royale" data-z3d-submode="slots" aria-label="' + slotsLabel + '"></div>' +
-          '<div class="zct-viewport-live-pill" id="zct-slots-live-pill" data-tone="gold">' + (ar ? '♦ انقر الذراع الياقوتي للسحب · اسحب للدوران' : '♦ Click Ruby Lever to Spin · Drag to Orbit') + '</div>' +
           '<div class="zct-inline-3d-bar">' +
-            '<span class="zct-inline-3d-badge">' + (ar ? '♦ ماكينة الجائزة الكبرى ٣D' : '♦ 3D Mechanical Jackpot Reels') + '</span>' +
+            '<span class="zct-inline-3d-badge" id="zct-slots-live-pill" data-tone="gold">' + (ar ? '♦ ماكينة الجائزة الكبرى' : '♦ Mechanical Jackpot Reels') + '</span>' +
             '<button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="slot_machine" data-z3d-cat="casino" data-z3d-title="' + slotsLabel + '">' + (ar ? 'فحص ٣٦٠°' : '360° 3D Orbit') + '</button>' +
           '</div>';
         if (jackpotBanner) jackpotBanner.insertAdjacentElement('afterend', sBox);
@@ -2740,7 +2726,7 @@
     var interactiveFocus = e.target && e.target.closest ? Boolean(e.target.closest('button, a, [role="button"]')) : false;
     state.lastDevice = 'keyboard';
 
-    if ((scr === 'home' || scr === 'casino') && state.getaway.open) {
+    if (scr === 'home' && state.getaway.open) {
       var mode = state.arcadeMode || 'getaway';
       if (mode === 'getaway') {
         if (!state.getaway.running || state.getaway.gameOver) {
@@ -3014,9 +3000,9 @@
     ctx.lineWidth = 1.4;
     ctx.fillRect(bx, y, bw, bh);
     ctx.strokeRect(bx, y, bw, bh);
-    ctx.fillStyle = fever.tier >= 2 ? '#1e1b18' : pal.sageBright;
+    ctx.fillStyle = fever.tier >= 2 ? '#110e08' : pal.sageBright;
     ctx.textAlign = 'center';
-    ctx.fillText(txt, bx + bw * 0.5, y + 13.5, bw - 6);
+    drawFittedText(ctx, txt, bx + bw * 0.5, y + 13.5, bw - 6, 10.5, 8, 900);
     ctx.restore();
   }
 
@@ -3338,10 +3324,10 @@
     ctx.fillStyle = 'rgba(248, 243, 230, 0.34)';
     ctx.fillRect(-8, -8, 16, 4.5);
 
-    ctx.fillStyle = '#f8f3e6';
+    ctx.fillStyle = pal.ink;
     ctx.fillRect(-11, -20, 6, 3);
     ctx.fillRect(5, -20, 6, 3);
-    ctx.fillStyle = '#b83d28';
+    ctx.fillStyle = '#c9333b';
     ctx.fillRect(-11, 17, 22, 3);
     ctx.restore();
 
@@ -3371,14 +3357,14 @@
       ctx.lineWidth = 1.25;
       ctx.strokeRect(8, 8, w - 16, 34);
 
-      ctx.font = fontStack(800, 10.5);
       ctx.textAlign = ar ? 'right' : 'left';
       ctx.fillStyle = pal.gold;
       var scoreTxt = (ar ? 'النقاط: ' : 'SCORE: ') + gw.score + ' · ' + (ar ? 'حقائب: ' : 'BAGS: ') + gw.bags + ' (' + getFeverTier(gw.combo, ar).label + ')';
-      ctx.fillText(scoreTxt, ar ? (w - 14) : 14, 22, Math.max(120, w - 108));
+      drawFittedText(ctx, scoreTxt, ar ? (w - 14) : 14, 22, Math.max(120, w - 108), 10.5, 8.5, 800);
 
       ctx.textAlign = ar ? 'left' : 'right';
       ctx.fillStyle = pal.ink;
+      ctx.font = fontStack(800, 10.5);
       ctx.fillText(mph + (ar ? ' كم/س' : ' MPH'), ar ? 14 : (w - 14), 22);
 
       ctx.fillStyle = pal.well;
@@ -3394,10 +3380,9 @@
       ctx.strokeRect(10, 10, 174, 52);
       ctx.textAlign = ar ? 'right' : 'left';
       ctx.fillStyle = pal.gold;
-      ctx.font = fontStack(800, 11);
-      ctx.fillText((ar ? 'النقاط: ' : 'SCORE: ') + gw.score, ar ? 176 : 18, 28, 158);
+      drawFittedText(ctx, (ar ? 'النقاط: ' : 'SCORE: ') + gw.score, ar ? 176 : 18, 28, 158, 11, 9, 800);
       ctx.fillStyle = pal.sageBright;
-      ctx.fillText((ar ? 'حقائب: ' : 'LOOT BAGS: ') + gw.bags + '  (' + getFeverTier(gw.combo, ar).label + ')', ar ? 176 : 18, 46, 158);
+      drawFittedText(ctx, (ar ? 'حقائب: ' : 'LOOT BAGS: ') + gw.bags + '  (' + getFeverTier(gw.combo, ar).label + ')', ar ? 176 : 18, 46, 158, 11, 9, 800);
 
       ctx.fillStyle = pal.hudBg;
       ctx.fillRect(w - 146, 10, 136, 52);
@@ -3652,10 +3637,9 @@
     ctx.lineWidth = 1.3;
     ctx.strokeRect(10, 8, Math.min(256, w - 20), 28);
     ctx.fillStyle = pal.gold;
-    ctx.font = fontStack(800, 11);
     ctx.textAlign = ar ? 'right' : 'left';
     var jetHudX = ar ? (10 + Math.min(256, w - 20) - 8) : 18;
-    ctx.fillText((ar ? 'الشحنات: ' : 'AIR DROPS: ') + jt.crates + ' · ' + jt.score + ' (' + getFeverTier(jt.combo, ar).label + ')', jetHudX, 26, Math.min(240, w - 34));
+    drawFittedText(ctx, (ar ? 'الشحنات: ' : 'AIR DROPS: ') + jt.crates + ' · ' + jt.score + ' (' + getFeverTier(jt.combo, ar).label + ')', jetHudX, 26, Math.min(240, w - 34), 11, 8.5, 800);
     drawFeverHudBadge(ctx, w - 76, 12, jt.combo, ar, pal);
 
     if (jt.gameOver || !jt.running) {
@@ -3699,7 +3683,7 @@
     if (!cv) return;
     var compact = isCompactMobile();
     var isHudBar = !cvOverride;
-    var s = syncCanvas(cv, isHudBar ? (compact ? 84 : 92) : (compact ? 150 : 212));
+    var s = syncCanvas(cv, isHudBar ? (compact ? 124 : 142) : (compact ? 176 : 224));
     if (!s) return;
     var ctx = s.ctx, w = s.w, h = s.h;
     var hs = state.heist;
@@ -3755,8 +3739,8 @@
       ctx.stroke();
     });
 
-    /* Vault Dial Geometry (Responsive Mobile Portrait Sizing) */
-    var cx = w * 0.5, cy = h * 0.52, radius = Math.min(compact ? 48 : 68, h * 0.32);
+    /* Vault Dial Geometry (Strictly Circular Across All Aspect Ratios) */
+    var cx = w * 0.5, cy = h * 0.52, radius = Math.max(24, Math.min(w * 0.14, h * 0.34));
 
     /* Outer brass bezel */
     ctx.strokeStyle = pal.bezelRing;
@@ -3833,49 +3817,48 @@
 
     drawFeverHudBadge(ctx, w * 0.5, 24, hs.streak, ar, pal);
 
-    /* Selected Crime Title + Vector Reticle (RTL-Aware & Mobile-Safe) */
+    /* Selected Crime Title + Vector Reticle (RTL-Aware & Glyph-Safe Fitted Text) */
     var sel = window.__zoneLastView && window.__zoneLastView.crimeDesk && window.__zoneLastView.crimeDesk.selected;
     var targetName = sel ? sel.name : (ar ? 'خزنة الهدف' : 'TARGET VAULT');
+    var sideColW = w > 380 ? Math.max(96, Math.floor((w - radius * 2.5) * 0.5 - 24)) : Math.max(120, w - 42);
     if (ar) {
       drawVectorReticle(ctx, w - 18, 16, 5.2, pal.gold, pal.sage);
       ctx.textAlign = 'right';
       ctx.fillStyle = pal.gold;
-      ctx.font = fontStack(800, 11);
-      ctx.fillText('الهدف: ' + targetName, w - 30, 20, w > 380 ? Math.max(90, w * 0.52) : Math.max(120, w - 42));
+      drawFittedText(ctx, 'الهدف: ' + targetName, w - 30, 20, sideColW, 11.5, 9, 800);
       if (w > 380) {
         ctx.textAlign = 'left';
         ctx.fillStyle = pal.inkSoft;
-        ctx.font = fontStack(700, 10.5);
-        ctx.fillText(compact ? 'المس القوس الذهبي' : 'المس أو [Space] في القوس الذهبي', 12, 20, w * 0.42);
+        drawFittedText(ctx, compact ? 'المس القوس الذهبي' : 'المس أو [Space] في القوس الذهبي', 12, 20, sideColW, 10.5, 8.5, 700);
       }
     } else {
       drawVectorReticle(ctx, 18, 16, 5.2, pal.gold, pal.sage);
       ctx.textAlign = 'left';
       ctx.fillStyle = pal.gold;
-      ctx.font = fontStack(800, 11);
-      ctx.fillText('TARGET: ' + targetName, 30, 20, w > 380 ? Math.max(90, w * 0.52) : Math.max(120, w - 42));
+      drawFittedText(ctx, 'TARGET: ' + targetName, 30, 20, sideColW, 11.5, 9, 800);
       if (w > 380) {
         ctx.textAlign = 'right';
         ctx.fillStyle = pal.inkSoft;
-        ctx.font = fontStack(700, 10.5);
-        ctx.fillText(compact ? 'TAP GOLD ARC' : 'CLICK OR [SPACE] IN GOLD ARC', w - 12, 20, w * 0.42);
+        drawFittedText(ctx, compact ? 'TAP GOLD ARC' : 'CLICK OR [SPACE] IN GOLD ARC', w - 12, 20, sideColW, 10.5, 8.5, 700);
       }
     }
 
     if (now < hs.bannerUntil && hs.banner) {
       ctx.textAlign = 'center';
       ctx.fillStyle = toneColorFromPalette(hs.bannerTone || 'gold', pal);
-      ctx.font = fontStack(800, compact ? 11.5 : 12.5);
-      ctx.fillText(hs.banner, cx, h - 8, Math.max(140, w - 24));
+      drawFittedText(ctx, hs.banner, cx, h - 9, Math.max(140, w - 24), compact ? 11.5 : 12.5, 9, 800);
     } else {
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.inkSoft;
-      ctx.font = fontStack(700, compact ? 11 : 11.5);
-      ctx.fillText(
+      drawFittedText(
+        ctx,
         ar ? 'المس داخل القوس الذهبي لفتح الخزنة' : 'Tap inside the golden arc to breach vault',
         cx,
-        h - 8,
-        Math.max(140, w - 24)
+        h - 9,
+        Math.max(140, w - 24),
+        compact ? 11 : 11.5,
+        9,
+        700
       );
     }
   }
@@ -3885,7 +3868,7 @@
     if (!cv) return;
     var compact = isCompactMobile();
     var isHudBar = !cvOverride;
-    var s = syncCanvas(cv, isHudBar ? (compact ? 72 : 78) : (compact ? 132 : 184));
+    var s = syncCanvas(cv, isHudBar ? 116 : (compact ? 148 : 184));
     if (!s) return;
     var ctx = s.ctx, w = s.w, h = s.h;
     var gm = state.gym;
@@ -4005,20 +3988,23 @@
     ctx.fillStyle = pal.needle;
     ctx.fillRect(curX - 2, barY - 2.5, 4, 17);
 
-    /* Concise Clamped Prompt (Never Overflows Narrow Mobile Column) */
+    /* Concise Clamped Prompt (Glyph-Safe Fitted Text, Never Overflows Narrow Mobile Column) */
     var maxTxtW = Math.max(110, w - 20);
     ctx.textAlign = 'center';
-    ctx.font = fontStack(800, compact ? 10.5 : 11.5);
     if (now < gm.bannerUntil && gm.banner) {
       ctx.fillStyle = toneColorFromPalette(gm.bannerTone || 'good', pal);
-      ctx.fillText(gm.banner, w * 0.5, h - 6, maxTxtW);
+      drawFittedText(ctx, gm.banner, w * 0.5, h - 7, maxTxtW, compact ? 10.5 : 11.5, 8.5, 800);
     } else {
       ctx.fillStyle = pal.ink;
-      ctx.fillText(
+      drawFittedText(
+        ctx,
         ar ? 'المس عند المنطقة الذهبية' : 'Tap when needle hits gold zone',
         w * 0.5,
-        h - 6,
-        maxTxtW
+        h - 7,
+        maxTxtW,
+        compact ? 10.5 : 11.5,
+        8.5,
+        800
       );
     }
   }
@@ -4172,7 +4158,7 @@
       ctx.moveTo(-9, -6); ctx.lineTo(9, -6); ctx.lineTo(12, 6); ctx.lineTo(-12, 6);
       ctx.closePath();
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fcf8ee';
+      ctx.fillStyle = 'rgba(242, 240, 236, 0.85)';
       ctx.fillRect(-6, -3, 12, 3);
     } else if (sym.kind === 'spade') {
       ctx.fillStyle = '#3b6b35';
@@ -4348,7 +4334,7 @@
     { id: 'dubai', code: 'DXB', minLevel: 3, fare: 2400, en: 'Dubai', ar: 'دبي', subEn: 'Sky-Vaults · Lv.3', subAr: 'خزائن المارينا · مستوى 3' },
     { id: 'istanbul', code: 'IST', minLevel: 6, fare: 3500, en: 'Istanbul', ar: 'إسطنبول', subEn: 'Bosphorus Hub · Lv.6', subAr: 'مضيق البسفور · مستوى 6' },
     { id: 'tokyo', code: 'TYO', minLevel: 10, fare: 6800, en: 'Neo-Tokyo', ar: 'نيو طوكيو', subEn: 'Cyber District · Lv.10', subAr: 'حي شيبويا · مستوى 10' },
-    { id: 'montecarlo', code: 'MCO', minLevel: 15, fare: 12500, en: 'Monte Carlo', ar: 'مونت كارلو', subEn: 'Sovereign Salon · Lv.15', subAr: 'صالون النخبة · مستوى 15' }
+    { id: 'montecarlo', code: 'MCO', minLevel: 15, fare: 12500, en: 'Monte Carlo', ar: 'مونت كارلو', subEn: 'VIP Tables · Lv.15', subAr: 'طاولات النخبة · مستوى 15' }
   ];
 
   function getStoredWorldCity() {
@@ -4375,9 +4361,9 @@
 
     var bar = document.getElementById('zig-world-flight-bar');
     if (!bar) {
-      bar = document.createElement('section');
+      bar = document.createElement('details');
       bar.id = 'zig-world-flight-bar';
-      bar.className = 'zig-world-flight-bar';
+      bar.className = 'zig-world-flight-bar wakr-extra-fold';
       workspace.parentElement.insertBefore(bar, workspace);
     } else if (bar.parentElement !== workspace.parentElement) {
       workspace.parentElement.insertBefore(bar, workspace);
@@ -4388,14 +4374,17 @@
     var curObj = WORLD_FLIGHT_CITIES.find(function (c) { return c.id === activeCityId; }) || WORLD_FLIGHT_CITIES[0];
 
     bar.innerHTML =
-      '<div class="zig-world-flight-top">' +
-        '<div class="zig-world-flight-title">' +
+      '<summary class="wakr-extra-fold-sum">' +
+        '<span class="zig-world-flight-title">' +
           SVG_PLANE +
           '<span>' + (ar ? 'الرحلات العالمية' : 'World Flights') + '</span>' +
           '<span class="zig-world-origin-pill">' + (ar ? curObj.ar : curObj.en) + '</span>' +
-        '</div>' +
+        '</span>' +
+        '<span class="zig-world-lv-pill">' + (ar ? 'مستوى ' : 'Lv.') + lv + '</span>' +
+      '</summary>' +
+      '<div class="wakr-extra-fold-body">' +
+      '<div class="zig-world-flight-top">' +
         '<div class="zig-world-flight-meta">' +
-          '<span class="zig-world-lv-pill">' + (ar ? 'مستوى ' : 'Lv.') + lv + '</span>' +
           '<button type="button" class="zig-btn" id="zigOpenRadarBtn">' + (ar ? 'رادار الرحلات' : 'Flight Radar') + '</button>' +
         '</div>' +
       '</div>' +
@@ -4418,6 +4407,7 @@
             '</button>'
           );
         }).join('') +
+      '</div>' +
       '</div>';
 
     function openWorldRadarIn3D() {
@@ -4561,10 +4551,49 @@
     return canvasIo;
   }
 
+  var canvasResizeObserver = null;
+  var observedWraps = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+  function ensureCanvasResizeObserver() {
+    if (canvasResizeObserver || typeof ResizeObserver !== 'function') return canvasResizeObserver;
+    try {
+      canvasResizeObserver = new ResizeObserver(function (entries) {
+        var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        for (var i = 0; i < entries.length; i++) {
+          var el = entries[i].target;
+          if (!el || !el.isConnected) continue;
+          if (el.classList && el.classList.contains('zig-heist-wrap')) {
+            renderCrimesGame(0, now);
+          } else if (el.classList && el.classList.contains('zig-gym-wrap')) {
+            renderGymGame(0, now);
+          } else if (el.classList && el.classList.contains('zig-getaway-canvas-wrap')) {
+            if (state.getaway.open) renderActiveArcadeStage(0, now);
+          } else if (el.classList && el.classList.contains('zig-casino-canvas-box')) {
+            renderRouletteCanvas(0, now);
+            renderSlotsCanvas(0, now);
+          }
+        }
+      });
+    } catch (_) {
+      canvasResizeObserver = null;
+    }
+    return canvasResizeObserver;
+  }
+
   function observeInteractiveCanvas(cv) {
     if (!cv || !cv.id) return;
     if (!Object.prototype.hasOwnProperty.call(state.canvasVisibility, cv.id)) {
       state.canvasVisibility[cv.id] = !cv.closest('[hidden]');
+    }
+    var wrap = cv.parentElement;
+    if (wrap && (!observedWraps || !observedWraps.has(wrap))) {
+      var ro = ensureCanvasResizeObserver();
+      if (ro) {
+        try {
+          ro.observe(wrap);
+          if (observedWraps) observedWraps.add(wrap);
+        } catch (_) {}
+      }
     }
     if (observedCanvases && observedCanvases.has(cv)) return;
     if (observedCanvases) observedCanvases.add(cv);
@@ -4601,10 +4630,6 @@
     } else if (scr === 'gym') {
       if (document.getElementById('zig-gym-canvas')) renderGymGame(0, now);
     } else if (scr === 'casino') {
-      renderStaticHomePreviews();
-      if (state.getaway.open && document.getElementById('zig-getaway-canvas')) {
-        renderActiveArcadeStage(0, now);
-      }
       if (document.getElementById('zig-roulette-canvas')) renderRouletteCanvas(0, now);
       if (document.getElementById('zig-slots-canvas')) renderSlotsCanvas(0, now);
     }
@@ -4627,8 +4652,6 @@
       return isCanvasVisible('zig-gym-canvas') || state.juice.isActive(nowMs);
     }
     if (scr === 'casino') {
-      if (state.hoveredPreviewId) return true;
-      if (state.getaway.open && isCanvasVisible('zig-getaway-canvas')) return true;
       return isCanvasVisible('zig-roulette-canvas') || isCanvasVisible('zig-slots-canvas');
     }
     return false;
@@ -4659,8 +4682,6 @@
     } else if (scr === 'gym') {
       renderGymGame(dt, now, null, realDt);
     } else if (scr === 'casino') {
-      if (state.hoveredPreviewId) renderHoveredHomePreview(realDt, now);
-      if (state.getaway.open && isCanvasVisible('zig-getaway-canvas')) renderActiveArcadeStage(dt, now, realDt);
       if (isCanvasVisible('zig-roulette-canvas')) renderRouletteCanvas(realDt, now);
       if (isCanvasVisible('zig-slots-canvas')) renderSlotsCanvas(realDt, now);
     }
@@ -4796,6 +4817,28 @@
     }
   }
 
+  var eagerImgTimer = null;
+
+  function ensureActiveImagesLoaded() {
+    var main = document.getElementById('zone-main');
+    if (!main || !main.querySelectorAll) return;
+    var imgs = main.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (!img) continue;
+      if (img.getAttribute('loading') === 'lazy' || img.loading === 'lazy') {
+        img.loading = 'eager';
+        img.setAttribute('loading', 'eager');
+      }
+      var rawSrc = img.getAttribute('src') || '';
+      if (rawSrc && img.complete && img.naturalWidth === 0 && !img.getAttribute('data-zig-img-retried')) {
+        img.setAttribute('data-zig-img-retried', '1');
+        var retryUrl = rawSrc.indexOf('?') === -1 ? (rawSrc + '?v=eager') : (rawSrc + '&v=eager');
+        img.src = retryUrl;
+      }
+    }
+  }
+
   function syncMounts() {
     ensureMotionStyles();
     if (document.querySelector('x-dc')) return;
@@ -4808,6 +4851,13 @@
     mountAttackBanner();
     mountCityWorldFlightBar();
     syncHallOfFame();
+    ensureActiveImagesLoaded();
+    if (!eagerImgTimer) {
+      eagerImgTimer = setTimeout(function () {
+        eagerImgTimer = null;
+        ensureActiveImagesLoaded();
+      }, 220);
+    }
     ensureLoopRunning();
 
     /* Detect cash reward deltas for arcade floating popups + Live 3D/Audio Bridge (ignore initial boot hydration 0 -> $2,500) */

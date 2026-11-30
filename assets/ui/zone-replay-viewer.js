@@ -423,8 +423,8 @@
   var CURATED_SPECS = [
     {
       episodeId: 'ep_razor_vance_duel',
-      titleEn: 'Malik "Razor" Vance — Perfect Counter Chain',
-      titleAr: 'مبارزة مالك «الموس» فانس — سلسلة الرد التكتيكي',
+      titleEn: 'Malik "Razor" Vance - Perfect Counter Chain',
+      titleAr: 'مبارزة مالك «الموس» فانس - سلسلة الرد التكتيكي',
       seed: 0x159C8B22,
       screen: 'attack',
       district: 'pier_4',
@@ -441,15 +441,15 @@
     },
     {
       episodeId: 'ep_pier4_ghost_vault',
-      titleEn: 'Pier 4 Docks — Ghost Blind-Spot Vault Breach',
-      titleAr: 'أرصفة الميناء ٤ — اختراق الخزنة الصامت في النقطة العمياء',
+      titleEn: 'Pier 4 Docks - Ghost Blind-Spot Vault Breach',
+      titleAr: 'أرصفة الميناء ٤ - اختراق الخزنة الصامت في النقطة العمياء',
       seed: 0x159A4F10,
       screen: 'crimes',
       district: 'pier_4',
       totalTicks: 20,
       curated: true,
       commands: [
-        { tick: 2, type: 'heist.scan', actor: 'operative', action: 'pulse', stage: 'heist-breach', cue: 'ui_nav', labelEn: 'Acoustic Cone Sweep Sync (58°)', labelAr: 'مزامنة مخروط الرؤية والضوضاء (58°)', payload: { approach: 'stealth', district: 'pier_4' } },
+        { tick: 2, type: 'heist.scan', actor: 'operative', action: 'pulse', stage: 'heist-breach', cue: 'ui_nav', labelEn: 'Patrol Cone Check (58°)', labelAr: 'فحص مخروط الرؤية والضوضاء (58°)', payload: { approach: 'stealth', district: 'pier_4' } },
         { tick: 6, type: 'heist.breach', actor: 'operative', action: 'crack', stage: 'heist-breach', cue: 'vault_tumbler', labelEn: 'Blind-Spot Window Entry (+24%)', labelAr: 'دخول النقطة العمياء الخضراء (+24%)', payload: { approach: 'stealth', inBlindSpot: true } },
         { tick: 11, type: 'heist.lock', actor: 'operative', action: 'crack', stage: 'heist-breach', cue: 'vault_tumbler', labelEn: 'Tumbler Pin #3 Disengaged', labelAr: 'فكّ القفل التكتيكي الثالث بنجاح', payload: { approach: 'stealth', pin: 3 } },
         { tick: 15, type: 'heist.breach', actor: 'operative', action: 'stealth_breach', stage: 'heist-breach', cue: 'cash_payout', labelEn: 'Silent Vault Core Cracked', labelAr: 'فتح قلب الخزنة بصمت تام', payload: { approach: 'stealth', cleanBreach: true } },
@@ -458,8 +458,8 @@
     },
     {
       episodeId: 'ep_downtown_syndicate_heist',
-      titleEn: 'Downtown Vaults — Dual-Charge Syndicate Heist',
-      titleAr: 'خزائن وسط المدينة — اقتحام النقابة المزدوج',
+      titleEn: 'Downtown Vaults - Dual-Charge Syndicate Heist',
+      titleAr: 'خزائن وسط المدينة - اقتحام النقابة المزدوج',
       seed: 0x159F3D99,
       screen: 'crimes',
       district: 'downtown',
@@ -487,7 +487,7 @@
     playing: false,
     speed: 1,
     timerId: 0,
-    drawerOpen: true,
+    drawerOpen: false,
     autoReplay: true,
     muted: false,
     lastVerification: verifyEpisodeDeterminism(initialEpisodes[0]),
@@ -523,7 +523,7 @@
   }
 
   function esc(val) {
-    return String(val == null ? '' : val).replace(/[&<>"']/g, function (c) {
+    return String(val == null ? '' : val).replace(/[\u2014\u2013]/g, '-').replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] || c;
     });
   }
@@ -892,13 +892,12 @@
 
     var verifyTone = ver.verified ? 'sage' : 'crimson';
     var verifyText = ver.verified
-      ? (ar ? ('بذرة حتمية موثقة ' + ep.seedHex) : ('VERIFIED SEED ' + ep.seedHex))
-      : (ar ? ('تباين عند النبضة ' + ver.firstDivergentTick) : ('DIVERGENCE @ T' + ver.firstDivergentTick));
+      ? (ar ? ('بذرة حتمية موثقة ' + ep.seedHex) : ('Verified ' + ep.seedHex))
+      : (ar ? ('تباين عند النبضة ' + ver.firstDivergentTick) : ('Divergence @ T' + ver.firstDivergentTick));
 
-    var recTone = store.recording.active ? 'crimson' : 'blue';
-    var recBadge = store.recording.active
-      ? (ar ? ('تسجيل حي ● (' + store.recording.commands.length + ')') : ('REC ● (' + store.recording.commands.length + ')'))
-      : (ar ? 'مسجل الأوامر جاهز' : 'CMD LOG READY');
+    var recPillHtml = store.recording.active
+      ? '<span class="zrv-pill" data-tone="crimson"><bdi>' + esc(ar ? ('تسجيل ● (' + store.recording.commands.length + ')') : ('REC ● (' + store.recording.commands.length + ')')) + '</bdi></span>'
+      : '';
 
     var epButtonsHtml = '';
     for (var i = 0; i < store.episodes.length; i++) {
@@ -968,20 +967,14 @@
         '<div class="zrv-brand">' +
           '<span class="zrv-icon-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><line x1="21" y1="4" x2="21" y2="20"/></svg></span>' +
           '<div class="zrv-title-col">' +
-            '<h3 class="zrv-title">' + esc(ar ? 'إعادة العرض التكتيكي ٣D ومسجل الأوامر الحتمي' : 'Tactical 3D Replay & Deterministic Command Recorder') + '</h3>' +
-            '<p class="zrv-subtitle">' +
-              esc(ar ? 'خطوة منطقية ثابتة ' : 'Fixed Logical Step ') +
-              '<bdi>100ms</bdi> · ' +
-              esc(ar ? 'تجزئة الحالة ' : 'State Hash ') +
-              '<bdi data-zrv-current-hash="1">' + esc(snap.stateHash) + '</bdi>' +
-            '</p>' +
+            '<h3 class="zrv-title">' + esc(ar ? 'إعادة العرض التكتيكي ٣D' : 'Tactical 3D Replay') + '</h3>' +
           '</div>' +
         '</div>' +
         '<div class="zrv-badges">' +
           '<span class="zrv-pill" data-zrv-verified-badge="1" data-tone="' + verifyTone + '"><span class="zrv-dot"></span><bdi>' + esc(verifyText) + '</bdi></span>' +
-          '<span class="zrv-pill" data-tone="' + recTone + '"><bdi>' + esc(recBadge) + '</bdi></span>' +
+          recPillHtml +
           '<button type="button" class="zrv-drawer-btn" data-zrv-act="toggle-drawer" aria-expanded="' + (store.drawerOpen ? 'true' : 'false') + '">' +
-            esc(store.drawerOpen ? (ar ? 'طيّ ▲' : 'Hide ▲') : (ar ? 'عرض ▼' : 'Expand ▼')) +
+            esc(store.drawerOpen ? (ar ? 'طيّ ▲' : 'Hide ▲') : (ar ? 'عرض ▼' : 'Replay ▼')) +
           '</button>' +
         '</div>' +
       '</div>' +
@@ -995,13 +988,13 @@
               esc(store.playing ? (ar ? '⏸ إيقاف مؤقت' : '⏸ Pause') : (ar ? '▶ تشغيل الإعادة' : '▶ Play Replay')) +
             '</button>' +
             '<button type="button" class="zrv-ctrl-btn" data-zrv-act="step-back"' + (store.currentTick <= 0 ? ' disabled' : '') + '>' +
-              esc(ar ? '⏮ -1 نبضة' : '⏮ -1 Tick') +
+              esc(ar ? '⏮ -1' : '⏮ -1') +
             '</button>' +
             '<button type="button" class="zrv-ctrl-btn" data-zrv-act="step-forward"' + (store.currentTick >= ep.totalTicks ? ' disabled' : '') + '>' +
-              esc(ar ? '⏭ +1 نبضة' : '⏭ +1 Tick') +
+              esc(ar ? '⏭ +1' : '⏭ +1') +
             '</button>' +
             '<button type="button" class="zrv-ctrl-btn" data-zrv-act="restart">' +
-              esc(ar ? '↺ البداية' : '↺ T0') +
+              esc(ar ? '↺ 0' : '↺ 0') +
             '</button>' +
           '</div>' +
           '<div class="zrv-speed-group" role="group" aria-label="' + esc(ar ? 'سرعة التشغيل' : 'Playback Speed') + '">' +
@@ -1010,8 +1003,8 @@
         '</div>' +
         '<div class="zrv-scrubber-wrap">' +
           '<div class="zrv-scrubber-top">' +
-            '<span>' + esc(ar ? 'النبضة المنطقية' : 'Logical Tick') + ': <bdi data-zrv-tick-readout="1">' + store.currentTick + ' / ' + ep.totalTicks + '</bdi> (<bdi>' + (store.currentTick * LOGICAL_TICK_MS) + 'ms</bdi>)</span>' +
-            '<span>' + esc(ar ? 'الحدث الحالي: ' : 'Active Event: ') + '<strong>' + esc(ar ? snap.lastLabelAr : snap.lastLabelEn) + '</strong></span>' +
+            '<span><bdi data-zrv-tick-readout="1">' + store.currentTick + ' / ' + ep.totalTicks + '</bdi> · <bdi data-zrv-current-hash="1">' + esc(snap.stateHash) + '</bdi></span>' +
+            '<strong>' + esc(ar ? snap.lastLabelAr : snap.lastLabelEn) + '</strong>' +
           '</div>' +
           '<input type="range" class="zrv-scrubber" data-zrv-scrubber="1" min="0" max="' + ep.totalTicks + '" step="1" value="' + store.currentTick + '" aria-label="' + esc(ar ? 'شريط تمرير الإعادة' : 'Replay Timeline Scrubber') + '"/>' +
           '<div class="zrv-pip-track">' +
@@ -1033,7 +1026,7 @@
             '<span class="zrv-stat-val"><bdi>' + esc(metric3Val) + '</bdi></span>' +
           '</div>' +
           '<div class="zrv-stat-box">' +
-            '<span class="zrv-stat-label">' + esc(ar ? 'التجزئة النهائية' : 'Final State Hash') + '</span>' +
+            '<span class="zrv-stat-label">' + esc(ar ? 'البصمة' : 'Hash') + '</span>' +
             '<span class="zrv-stat-val"><bdi data-zrv-final-hash="1">' + esc(ep.finalHash) + '</bdi></span>' +
           '</div>' +
         '</div>' +
@@ -1043,18 +1036,15 @@
         '<div class="zrv-footer">' +
           '<div class="zrv-footer-btns">' +
             '<button type="button" class="zrv-ctrl-btn" data-zrv-act="toggle-record">' +
-              esc(store.recording.active ? (ar ? '⏹ حفظ التسجيل الحتمي' : '⏹ Save Recorded Episode') : (ar ? '⏺ تسجيل جولة جديدة' : '⏺ Record Live Bout')) +
+              esc(store.recording.active ? (ar ? '⏹ حفظ الجولة' : '⏹ Save Bout') : (ar ? '⏺ تسجيل جولة' : '⏺ Record Bout')) +
             '</button>' +
             '<button type="button" class="zrv-ctrl-btn" data-zrv-act="verify-seed">' +
-              esc(ar ? '✔ فحص التطابق الحتمي' : '✔ Re-Verify Seed Hash') +
+              esc(ar ? '✔ فحص التطابق' : '✔ Verify') +
             '</button>' +
             '<button type="button" class="zrv-ctrl-btn" data-zrv-act="export-seed">' +
-              esc(ar ? '↗ مشاركة / تصدير البذرة' : '↗ Export / Replay Seed Share') +
+              esc(ar ? '↗ مشاركة' : '↗ Share') +
             '</button>' +
           '</div>' +
-          '<span class="zrv-subtitle">' +
-            esc(ar ? 'المولد: Mulberry32/SplitMix32 معزول' : 'PRNG: Isolated Mulberry32/SplitMix32') +
-          '</span>' +
         '</div>' +
         shareHtml +
       '</div>'
@@ -1091,40 +1081,15 @@
     if (!main) return false;
 
     var screen = getActiveScreen();
-    if (!ALLOWED_SCREENS[screen]) {
-      stopPlaybackTimer();
-      removeIfPresent('zrv-replay-viewer');
-      return false;
+    if (ALLOWED_SCREENS[screen]) {
+      syncDefaultEpisodeForScreen(screen);
     }
 
-    syncDefaultEpisodeForScreen(screen);
-
-    var viewer = document.getElementById('zrv-replay-viewer');
-    if (!viewer) {
-      viewer = document.createElement('section');
-      viewer.id = 'zrv-replay-viewer';
-      viewer.className = 'zrv-scope';
-    }
-    viewer.setAttribute('data-zrv-screen', screen);
-
-    var anchor = screen === 'crimes'
-      ? (document.getElementById('ztd-stealth-bar') || main.querySelector('[data-z3d-stage="heist-breach"]'))
-      : (document.getElementById('ztd-combat-deck') || main.querySelector('[data-z3d-stage="combat-arena"]') || document.getElementById('ztl-attack-3d-stage'));
-
-    if (anchor && anchor.parentElement) {
-      if (anchor.nextElementSibling !== viewer) {
-        anchor.insertAdjacentElement('afterend', viewer);
-      }
-    } else if (!viewer.parentElement) {
-      main.appendChild(viewer);
-    }
-
-    var nextHtml = renderViewerHtml();
-    if (viewer.__zrvLastHtml !== nextHtml || !viewer.firstElementChild) {
-      viewer.__zrvLastHtml = nextHtml;
-      viewer.innerHTML = nextHtml;
-    }
-    return true;
+    /* Keep deterministic replay engine and public ZoneReplayViewer API intact,
+     * while keeping gameplay screens (Crimes & Attack) free of technical seed replay banners. */
+    stopPlaybackTimer();
+    removeIfPresent('zrv-replay-viewer');
+    return false;
   }
 
   /* ------------------------------------------------------------------------
@@ -1260,6 +1225,7 @@
   }
 
   function boot() {
+    if (!store || !store.userOpened) return;
     bindEvents();
     renderActiveScreenMount();
   }

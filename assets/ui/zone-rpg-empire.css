@@ -1005,8 +1005,59 @@ html body #zone-rpg-route-section[data-zre-route="home"] {
 }
 
 /* --------------------------------------------------------------------------
- * 9. ZONE v152 — 100% 3D ITEM SHOWCASES, PAPERDOLL ARMORY & 3D ACTION STAGES
+ * 9. ZONE v152 - 100% 3D ITEM SHOWCASES, PAPERDOLL ARMORY & 3D ACTION STAGES
  * -------------------------------------------------------------------------- */
+.zre-route-sub:empty {
+  display: none;
+}
+
+.zre-disclosure {
+  border-radius: var(--zre-radius-sm);
+  border: 1.5px solid var(--zre-border);
+  background: var(--zre-surface-alt);
+  box-shadow: var(--zre-shadow-sub);
+  padding: 9px 11px;
+}
+
+.zre-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--zre-font-brush);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--zre-title-ink);
+  min-height: 28px;
+}
+
+.zre-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.zre-disclosure > summary::after {
+  content: "+";
+  font-family: var(--zre-font-ui);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--zre-gold);
+}
+
+.zre-disclosure[open] > summary::after {
+  content: "-";
+}
+
+.zre-disclosure-body {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--zre-border);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 .zre-3d-stage,
 .zre-paperdoll-stage {
   width: 100%;

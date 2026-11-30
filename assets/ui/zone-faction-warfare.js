@@ -81,6 +81,8 @@
     serverClockOffsetSec: 0,
     offlineMode: false,
     busy: false,
+    rootOpen: false,
+    lobbyOpen: false,
     lastSyncAt: 0,
     districts: makeInitialDistricts(),
     eloStandings: [
@@ -122,7 +124,7 @@
   }
 
   function esc(val) {
-    return String(val == null ? '' : val).replace(/[&<>"']/g, function (c) {
+    return String(val == null ? '' : val).replace(/[\u2014\u2013]/g, '-').replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] || c;
     });
   }
@@ -326,7 +328,7 @@
       store.feedback = {
         tone: 'gold',
         en: 'Matched vs ' + opp.nameEn + ' (ELO Gap ' + store.activeMatch.eloGap + ', Win +' + sim.deltaA + ')',
-        ar: 'تمت المطابقة ضد ' + opp.nameAr + ' (فارق ELO ' + store.activeMatch.eloGap + ')'
+        ar: 'تمت المطابقة ضد ' + opp.nameAr + ' (فارق التصنيف ' + store.activeMatch.eloGap + ')'
       };
       emitCue('ui_nav', { action: 'matchmake' });
       renderMount();
@@ -475,6 +477,14 @@
       }
     }
 
+    var distShortAr = {
+      north: 'الشمال',
+      west: 'الغرب',
+      center: 'الوسط',
+      fin: 'المالي',
+      red: 'النيون',
+      res: 'السكني'
+    };
     var nodesHtml = '';
     for (var k = 0; k < store.districts.length; k++) {
       var dist = store.districts[k];
@@ -487,7 +497,7 @@
         var ang = (Math.PI / 3) * p - (Math.PI / 6);
         pts.push(Math.round(cx + r * Math.cos(ang)) + ',' + Math.round(cy + r * Math.sin(ang)));
       }
-      var label = dist.id.toUpperCase();
+      var label = ar ? (distShortAr[dist.id] || dist.nameAr || dist.id) : dist.id.toUpperCase();
       nodesHtml +=
         '<g class="zfw-hex-node" role="button" tabindex="0" data-zfw-act="select-district" data-district="' + esc(dist.id) + '" aria-label="' + esc(ar ? dist.nameAr : dist.nameEn) + '">' +
           '<polygon points="' + pts.join(' ') + '" fill="' + esc(dist.ownerColor || '#78d628') + '" fill-opacity="' + (selected ? '0.38' : '0.20') + '" stroke="' + (selected ? '#f4cf78' : 'currentColor') + '" stroke-width="' + (selected ? '2.8' : '1.6') + '"/>' +
@@ -543,13 +553,21 @@
     }
     ctrlHtml += '</div>';
 
+    var mmrBandAr = {
+      Contender: 'منافس',
+      Champion: 'بطل',
+      Elite: 'نخبة',
+      Sovereign: 'سيادي',
+      Challenger: 'متحدٍّ'
+    };
     var eloHtml = '<div class="zfw-elo-strip">';
     for (var ei = 0; ei < store.eloStandings.length; ei++) {
       var er = store.eloStandings[ei];
+      var bandLbl = ar ? (mmrBandAr[er.mmrBand] || er.mmrBandAr || er.mmrBand || 'منافس') : er.mmrBand;
       eloHtml +=
         '<div class="zfw-elo-card">' +
           '<strong>' + esc(ar ? er.nameAr : er.nameEn) + '</strong>' +
-          '<span>ELO <bdi>' + er.eloRating + '</bdi> · ' + esc(er.mmrBand) + '</span>' +
+          '<span>' + (ar ? 'التصنيف ' : 'ELO ') + '<bdi>' + er.eloRating + '</bdi> · ' + esc(bandLbl) + '</span>' +
         '</div>';
     }
     eloHtml += '</div>';
@@ -563,7 +581,7 @@
         '<div class="zfw-slot-card' + (occupant ? ' is-filled' : '') + '">' +
           '<strong>' + esc(ar ? sl.ar : sl.en) + '</strong>' +
           (occupant
-            ? '<span>' + esc(occupant.username) + ' <bdi>Lv.' + (occupant.level || 1) + '</bdi></span>'
+            ? '<span>' + esc(occupant.username) + ' <bdi>' + (ar ? 'م.' : 'Lv.') + (occupant.level || 1) + '</bdi></span>'
             : '<button type="button" class="zfw-btn" data-zfw-act="join-slot" data-slot="' + esc(sl.id) + '"' + (!lobby || store.busy ? ' disabled' : '') + '>' + esc(ar ? 'انضم للمقعد' : 'Take Slot') + '</button>') +
         '</div>';
     }
@@ -577,64 +595,68 @@
       ? '<div class="zfw-feedback" role="status" data-tone="' + esc(store.feedback.tone) + '">' + esc(ar ? store.feedback.ar : store.feedback.en) + '</div>'
       : '';
 
+    var isRootOpen = Boolean(store.rootOpen || store.activeLobby || store.activeMatch);
+
     return (
-      '<div class="zfw-head">' +
-        '<div class="zfw-title-wrap">' +
-          '<span class="zfw-crest" aria-hidden="true">' +
-            '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#d99332"/></svg>' +
-          '</span>' +
-          '<div>' +
-            '<h3 class="zfw-title">' + esc(ar ? 'شبكة حرب الأحياء الستة ومطابقة الغارات' : '6-District Territory War Network & Raid Lobby') + '</h3>' +
-            '<p class="zfw-sub">' + esc(ar ? 'مزامنة دلتا حية · تعويض التأخير ±350ms · تصنيف ELO K=32' : 'Live Delta Sync · ±350ms Lag-Compensated Chain · ELO K=32 Matchmaker') + '</p>' +
+      '<details class="wakr-extra-fold zfw-root-fold ztl-simple-fold zfw-disclosure"' + (isRootOpen ? ' open' : '') + ' data-zfw-disc="warfare-root">' +
+        '<summary class="zfw-head zfw-disc-sum ztl-simple-fold-summary">' +
+          '<div class="zfw-title-wrap">' +
+            '<span class="zfw-crest" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#d99332"/></svg>' +
+            '</span>' +
+            '<h3 class="zfw-title">' + esc(ar ? 'خريطة نفوذ الأحياء وفرقة الغارة' : 'District Turf Map & Raid Squad') + '</h3>' +
           '</div>' +
-        '</div>' +
-        '<div class="zfw-badges">' +
-          '<span class="zfw-pill" data-tone="gold">Seq <bdi>#' + store.snapshotSeq + '</bdi>' + (store.deltaCompressed ? ' Δ' : '') + '</span>' +
-          '<span class="zfw-pill" data-tone="' + (store.offlineMode ? 'crimson' : 'sage') + '">' + esc(store.offlineMode ? (ar ? 'معاينة محلية' : 'Preview Sync') : (ar ? 'متصل بالسيرفر' : 'Server Live')) + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="zfw-chain-strip">' +
-        '<div class="zfw-chain-top">' +
-          '<span>' + esc(ar ? 'سلسلة الحرب المتزامنة' : 'Synced War Chain') + ': <bdi>x' + store.chainSummary.count + '</bdi> · <bdi>×' + store.chainSummary.multiplier + '</bdi></span>' +
-          '<span class="zfw-pill" data-tone="' + (chainRem > 0 ? 'sage' : 'gold') + '">⏱ <bdi>' + fmtClock(chainRem) + '</bdi> · ±350ms</span>' +
-        '</div>' +
-        '<div class="zfw-chain-track"><div class="zfw-chain-fill" style="width:' + chainPct + '%"></div></div>' +
-      '</div>' +
-      '<div class="zfw-war-grid">' +
-        '<div class="zfw-map-box">' +
-          renderWargameSvgHtml(ar) +
-          distTabsHtml +
-        '</div>' +
-        '<div class="zfw-inspector-box">' +
-          '<div class="zfw-insp-head">' +
-            '<h4 class="zfw-insp-name">' + esc(ar ? dist.nameAr : dist.nameEn) + '</h4>' +
-            '<span class="zfw-pill" data-tone="gold">' + esc(ar ? 'درع: ' : 'Shield: ') + '<bdi>' + dist.fortifyShield + '%</bdi></span>' +
+          '<div class="zfw-badges">' +
+            '<span class="zfw-pill" data-tone="gold">' + esc(ar ? '6 أحياء' : '6 Districts') + '</span>' +
           '</div>' +
-          '<p class="zfw-insp-perk">' + esc(ar ? dist.ownerNameAr : dist.ownerNameEn) + ' · ' + esc(ar ? dist.perkAr : dist.perkEn) + '</p>' +
-          ctrlHtml +
-          '<div class="zfw-action-row">' +
-            '<button type="button" class="zfw-btn" data-variant="danger" data-zfw-act="assault"' + (store.busy || assCd > 0 ? ' disabled' : '') + '>' +
-              esc(assCd > 0 ? ((ar ? 'هجوم (' : 'Assault (') + assCd + 's)') : (ar ? 'هجوم القطاع (15E)' : 'Assault Sector (15E)')) +
-            '</button>' +
-            '<button type="button" class="zfw-btn" data-variant="sage" data-zfw-act="fortify"' + (store.busy || fortCd > 0 ? ' disabled' : '') + '>' +
-              esc(fortCd > 0 ? ((ar ? 'تحصين (' : 'Fortify (') + fortCd + 's)') : (ar ? 'تحصين القطاع (10E)' : 'Fortify Sector (10E)')) +
-            '</button>' +
+        '</summary>' +
+        '<div class="wakr-extra-fold-body zfw-disc-body ztl-simple-fold-body">' +
+          '<div class="zfw-chain-strip">' +
+            '<div class="zfw-chain-top">' +
+              '<span>' + esc(ar ? 'سلسلة الحرب النشطة' : 'Active War Chain') + ': <bdi>x' + store.chainSummary.count + '</bdi> · <bdi>×' + store.chainSummary.multiplier + '</bdi></span>' +
+              '<span class="zfw-pill" data-tone="' + (chainRem > 0 ? 'sage' : 'gold') + '">⏱ <bdi>' + fmtClock(chainRem) + '</bdi></span>' +
+            '</div>' +
+            '<div class="zfw-chain-track"><div class="zfw-chain-fill" style="width:' + chainPct + '%"></div></div>' +
           '</div>' +
+          '<div class="zfw-war-grid">' +
+            '<div class="zfw-map-box">' +
+              renderWargameSvgHtml(ar) +
+              distTabsHtml +
+            '</div>' +
+            '<div class="zfw-inspector-box">' +
+              '<div class="zfw-insp-head">' +
+                '<h4 class="zfw-insp-name">' + esc(ar ? dist.nameAr : dist.nameEn) + '</h4>' +
+                '<span class="zfw-pill" data-tone="gold">' + esc(ar ? 'درع ' : 'Shield ') + '<bdi>' + dist.fortifyShield + '%</bdi></span>' +
+              '</div>' +
+              '<p class="zfw-insp-perk">' + esc(ar ? dist.ownerNameAr : dist.ownerNameEn) + ' · ' + esc(ar ? dist.perkAr : dist.perkEn) + '</p>' +
+              ctrlHtml +
+              '<div class="zfw-action-row">' +
+                '<button type="button" class="zfw-btn" data-variant="danger" data-zfw-act="assault"' + (store.busy || assCd > 0 ? ' disabled' : '') + '>' +
+                  esc(assCd > 0 ? ((ar ? 'هجوم (' : 'Assault (') + assCd + (ar ? 'ث)' : 's)')) : (ar ? 'هجوم القطاع (15 طاقة)' : 'Assault Sector (15E)')) +
+                '</button>' +
+                '<button type="button" class="zfw-btn" data-variant="sage" data-zfw-act="fortify"' + (store.busy || fortCd > 0 ? ' disabled' : '') + '>' +
+                  esc(fortCd > 0 ? ((ar ? 'تحصين (' : 'Fortify (') + fortCd + (ar ? 'ث)' : 's)')) : (ar ? 'تحصين القطاع (10 طاقة)' : 'Fortify Sector (10E)')) +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<details class="zfw-lobby-box zfw-disclosure"' + ((store.lobbyOpen || store.activeLobby || store.activeMatch) ? ' open' : '') + ' data-zfw-disc="lobby">' +
+            '<summary class="zfw-lobby-head zfw-disc-sum">' +
+              '<span class="zfw-insp-name">' + esc(ar ? 'فرقة الغارة وتصنيف الفصائل' : 'Raid Squad & Standings') + '</span>' +
+              '<span class="zfw-badges">' + matchBanner + '</span>' +
+            '</summary>' +
+            '<div class="zfw-disc-body">' +
+              eloHtml +
+              slotsHtml +
+              '<div class="zfw-action-row">' +
+                '<button type="button" class="zfw-btn" data-variant="gold" data-zfw-act="matchmake"' + (store.busy ? ' disabled' : '') + '>' + esc(ar ? 'بحث عن خصم' : 'Find Rival Match') + '</button>' +
+                '<button type="button" class="zfw-btn" data-variant="sage" data-zfw-act="create-lobby"' + (store.busy ? ' disabled' : '') + '>' + esc(ar ? 'فتح غارة 3 مقاعد' : 'Open 3-Slot Raid') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</details>' +
+          fbHtml +
         '</div>' +
-      '</div>' +
-      '<div class="zfw-lobby-box">' +
-        '<div class="zfw-lobby-head">' +
-          '<h4 class="zfw-insp-name">' + esc(ar ? 'لوبي الغارة (3 مقاعد) وتصنيف ELO' : 'ELO Matchmaking & 3-Slot Raid Lobby') + '</h4>' +
-          '<div class="zfw-badges">' + matchBanner + '</div>' +
-        '</div>' +
-        eloHtml +
-        slotsHtml +
-        '<div class="zfw-action-row">' +
-          '<button type="button" class="zfw-btn" data-variant="gold" data-zfw-act="matchmake"' + (store.busy ? ' disabled' : '') + '>' + esc(ar ? 'مطابقة ELO عادلة' : 'Find Fair ELO Match') + '</button>' +
-          '<button type="button" class="zfw-btn" data-variant="sage" data-zfw-act="create-lobby"' + (store.busy ? ' disabled' : '') + '>' + esc(ar ? 'فتح غارة 3 مقاعد' : 'Create 3-Slot Raid Lobby') + '</button>' +
-        '</div>' +
-      '</div>' +
-      fbHtml
+      '</details>'
     );
   }
 
@@ -693,16 +715,30 @@
     } else if (act === 'fortify') {
       postWarAction('fortify_sector', { district: store.selectedDistrict });
     } else if (act === 'matchmake') {
+      store.lobbyOpen = true;
       postWarAction('matchmake', { district: store.selectedDistrict });
     } else if (act === 'create-lobby') {
+      store.lobbyOpen = true;
       postWarAction('create_raid_lobby', { district: store.selectedDistrict, slot: 'vanguard' });
     } else if (act === 'join-slot') {
+      store.lobbyOpen = true;
       postWarAction('join_raid_lobby', {
         lobbyId: store.activeLobby ? store.activeLobby.lobbyId : '',
         slot: btn.getAttribute('data-slot') || ''
       });
     }
   });
+
+  document.addEventListener('toggle', function (ev) {
+    var d = ev && ev.target;
+    if (!d || !d.getAttribute) return;
+    var disc = d.getAttribute('data-zfw-disc');
+    if (disc === 'lobby') {
+      store.lobbyOpen = Boolean(d.open);
+    } else if (disc === 'warfare-root') {
+      store.rootOpen = Boolean(d.open);
+    }
+  }, true);
 
   var syncQueued = false;
   function scheduleSync() {

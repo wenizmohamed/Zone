@@ -27,173 +27,147 @@
    *    emerald-bullion, ruby-clearcoat & brushed-platinum vector crests.
    *    Zero cartoon crayon blobs, zero stick-person icons.
    * ------------------------------------------------------------------------ */
-  var SOVEREIGN_GRADS =
-    '<defs>' +
-      '<linearGradient id="zsv-gold" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0%" stop-color="#fef08a"/>' +
-        '<stop offset="48%" stop-color="#f3c969"/>' +
-        '<stop offset="100%" stop-color="#a16207"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="zsv-emerald" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0%" stop-color="#6ee7b7"/>' +
-        '<stop offset="50%" stop-color="#10b981"/>' +
-        '<stop offset="100%" stop-color="#065f46"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="zsv-ruby" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0%" stop-color="#fda4af"/>' +
-        '<stop offset="50%" stop-color="#f43f5e"/>' +
-        '<stop offset="100%" stop-color="#881337"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="zsv-cyan" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0%" stop-color="#a5f3fc"/>' +
-        '<stop offset="50%" stop-color="#38bdf8"/>' +
-        '<stop offset="100%" stop-color="#0369a1"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="zsv-steel" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0%" stop-color="#f8fafc"/>' +
-        '<stop offset="52%" stop-color="#cbd5e1"/>' +
-        '<stop offset="100%" stop-color="#475569"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="zsv-plate" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">' +
-        '<stop offset="0%" stop-color="#262320"/>' +
-        '<stop offset="100%" stop-color="#12100e"/>' +
-      '</linearGradient>' +
-    '</defs>';
+  var C_GOLD = 'var(--zaaa-life, #f3c969)';
+  var C_EMERALD = 'var(--zaaa-cash, #34d399)';
+  var C_RUBY = 'var(--zaaa-nerve, #fb7185)';
+  var C_CYAN = 'var(--zaaa-city, #38bdf8)';
+  var C_STEEL = 'var(--zaaa-text-2, #cbd5e1)';
+  var C_PLATE = 'var(--zaaa-bg-elevated, #1e1b17)';
 
-  var PLATE_HEX = '<polygon points="12,1.8 20.8,6.6 20.8,17.4 12,22.2 3.2,17.4 3.2,6.6" fill="url(#zsv-plate)" stroke="url(#zsv-gold)" stroke-width="1.15" stroke-opacity="0.72"/>';
+  var PLATE_HEX = '<polygon points="12,1.8 20.8,6.6 20.8,17.4 12,22.2 3.2,17.4 3.2,6.6" fill="' + C_PLATE + '" stroke="' + C_GOLD + '" stroke-width="1.15" stroke-opacity="0.72"/>';
 
   var SKETCH_ICONS = {
     home: {
-      wash: PLATE_HEX + '<path d="M6.2 11.2L12 6.2L17.8 11.2V17.6H13.8V13.4H10.2V17.6H6.2V11.2Z" fill="url(#zsv-gold)" fill-opacity="0.26"/>',
-      ink: '<path d="M5.2 11.4L12 5.6L18.8 11.4M6.8 10.6V17.6H17.2V10.6M10.4 17.6V13.4H13.6V17.6" stroke="url(#zsv-gold)" stroke-width="1.55"/>'
+      wash: PLATE_HEX + '<path d="M6.2 11.2L12 6.2L17.8 11.2V17.6H13.8V13.4H10.2V17.6H6.2V11.2Z" fill="' + C_GOLD + '" fill-opacity="0.26"/>',
+      ink: '<path d="M5.2 11.4L12 5.6L18.8 11.4M6.8 10.6V17.6H17.2V10.6M10.4 17.6V13.4H13.6V17.6" stroke="' + C_GOLD + '" stroke-width="1.55"/>'
     },
     items: {
-      wash: PLATE_HEX + '<polygon points="12,5.4 18,8.6 18,15.4 12,18.6 6,15.4 6,8.6" fill="url(#zsv-gold)" fill-opacity="0.24"/>',
-      ink: '<polygon points="12,5.4 18,8.6 18,15.4 12,18.6 6,15.4 6,8.6" stroke="url(#zsv-gold)" stroke-width="1.45"/><path d="M6,8.6L12,11.8L18,8.6M12,11.8V18.6" stroke="url(#zsv-steel)" stroke-width="1.35"/>'
+      wash: PLATE_HEX + '<polygon points="12,5.4 18,8.6 18,15.4 12,18.6 6,15.4 6,8.6" fill="' + C_GOLD + '" fill-opacity="0.24"/>',
+      ink: '<polygon points="12,5.4 18,8.6 18,15.4 12,18.6 6,15.4 6,8.6" stroke="' + C_GOLD + '" stroke-width="1.45"/><path d="M6,8.6L12,11.8L18,8.6M12,11.8V18.6" stroke="' + C_STEEL + '" stroke-width="1.35"/>'
     },
     city: {
-      wash: PLATE_HEX + '<path d="M6.2 17.4V9.6L10 7.8V17.4H6.2ZM10 17.4V5.8L14.4 7.4V17.4H10ZM14.4 17.4V10.8L17.8 12V17.4H14.4Z" fill="url(#zsv-cyan)" fill-opacity="0.28"/>',
-      ink: '<path d="M5.4 17.4H18.6M6.4 17.4V9.6L10 7.8V17.4M10 5.8L14.4 7.4V17.4M14.4 10.8L17.8 12V17.4M12 9.4H12.4M12 12.2H12.4" stroke="url(#zsv-cyan)" stroke-width="1.45"/>'
+      wash: PLATE_HEX + '<path d="M6.2 17.4V9.6L10 7.8V17.4H6.2ZM10 17.4V5.8L14.4 7.4V17.4H10ZM14.4 17.4V10.8L17.8 12V17.4H14.4Z" fill="' + C_CYAN + '" fill-opacity="0.28"/>',
+      ink: '<path d="M5.4 17.4H18.6M6.4 17.4V9.6L10 7.8V17.4M10 5.8L14.4 7.4V17.4M14.4 10.8L17.8 12V17.4M12 9.4H12.4M12 12.2H12.4" stroke="' + C_CYAN + '" stroke-width="1.45"/>'
     },
     jobs: {
-      wash: PLATE_HEX + '<rect x="6" y="8.4" width="12" height="8.8" rx="1.4" fill="url(#zsv-gold)" fill-opacity="0.22"/>',
-      ink: '<rect x="6" y="8.4" width="12" height="8.8" rx="1.4" stroke="url(#zsv-gold)" stroke-width="1.45"/><path d="M9.4 8.4V6.8C9.4 6.1 9.9 5.6 10.6 5.6H13.4C14.1 5.6 14.6 6.1 14.6 6.8V8.4M6 12.4H18M11.2 12.4H12.8" stroke="url(#zsv-steel)" stroke-width="1.35"/>'
+      wash: PLATE_HEX + '<rect x="6" y="8.4" width="12" height="8.8" rx="1.4" fill="' + C_GOLD + '" fill-opacity="0.22"/>',
+      ink: '<rect x="6" y="8.4" width="12" height="8.8" rx="1.4" stroke="' + C_GOLD + '" stroke-width="1.45"/><path d="M9.4 8.4V6.8C9.4 6.1 9.9 5.6 10.6 5.6H13.4C14.1 5.6 14.6 6.1 14.6 6.8V8.4M6 12.4H18M11.2 12.4H12.8" stroke="' + C_STEEL + '" stroke-width="1.35"/>'
     },
     gym: {
-      wash: PLATE_HEX + '<rect x="6" y="8.2" width="2.6" height="7.6" rx="0.8" fill="url(#zsv-emerald)"/><rect x="15.4" y="8.2" width="2.6" height="7.6" rx="0.8" fill="url(#zsv-emerald)"/>',
-      ink: '<path d="M4.6 12H19.4M6.2 8.2H8.6V15.8H6.2V8.2ZM15.4 8.2H17.8V15.8H15.4V8.2Z" stroke="url(#zsv-emerald)" stroke-width="1.45"/>'
+      wash: PLATE_HEX + '<rect x="6" y="8.2" width="2.6" height="7.6" rx="0.8" fill="' + C_EMERALD + '"/><rect x="15.4" y="8.2" width="2.6" height="7.6" rx="0.8" fill="' + C_EMERALD + '"/>',
+      ink: '<path d="M4.6 12H19.4M6.2 8.2H8.6V15.8H6.2V8.2ZM15.4 8.2H17.8V15.8H15.4V8.2Z" stroke="' + C_EMERALD + '" stroke-width="1.45"/>'
     },
     properties: {
-      wash: PLATE_HEX + '<path d="M6.6 17.4V6.4L13.2 4.8V17.4H6.6ZM13.2 10.2L17.4 11.4V17.4H13.2V10.2Z" fill="url(#zsv-emerald)" fill-opacity="0.25"/>',
-      ink: '<path d="M5.6 17.4H18.4M6.8 17.4V6.4L13.2 5V17.4M13.2 10.2L17.4 11.4V17.4M9.4 8.8H11M9.4 11.8H11M9.4 14.6H11" stroke="url(#zsv-gold)" stroke-width="1.45"/>'
+      wash: PLATE_HEX + '<path d="M6.6 17.4V6.4L13.2 4.8V17.4H6.6ZM13.2 10.2L17.4 11.4V17.4H13.2V10.2Z" fill="' + C_EMERALD + '" fill-opacity="0.25"/>',
+      ink: '<path d="M5.6 17.4H18.4M6.8 17.4V6.4L13.2 5V17.4M13.2 10.2L17.4 11.4V17.4M9.4 8.8H11M9.4 11.8H11M9.4 14.6H11" stroke="' + C_GOLD + '" stroke-width="1.45"/>'
     },
     education: {
-      wash: PLATE_HEX + '<circle cx="12" cy="11.6" r="4.8" fill="url(#zsv-cyan)" fill-opacity="0.22"/>',
-      ink: '<circle cx="12" cy="11.6" r="4.8" stroke="url(#zsv-gold)" stroke-width="1.4"/><ellipse cx="12" cy="11.6" rx="2.2" ry="4.8" stroke="url(#zsv-cyan)" stroke-width="1.25"/><path d="M7.2 11.6H16.8M9.2 17.6H14.8M12 16.4V17.6" stroke="url(#zsv-gold)" stroke-width="1.4"/>'
+      wash: PLATE_HEX + '<circle cx="12" cy="11.6" r="4.8" fill="' + C_CYAN + '" fill-opacity="0.22"/>',
+      ink: '<circle cx="12" cy="11.6" r="4.8" stroke="' + C_GOLD + '" stroke-width="1.4"/><ellipse cx="12" cy="11.6" rx="2.2" ry="4.8" stroke="' + C_CYAN + '" stroke-width="1.25"/><path d="M7.2 11.6H16.8M9.2 17.6H14.8M12 16.4V17.6" stroke="' + C_GOLD + '" stroke-width="1.4"/>'
     },
     crimes: {
-      wash: PLATE_HEX + '<circle cx="12" cy="12" r="5.4" fill="url(#zsv-ruby)" fill-opacity="0.24"/>',
-      ink: '<circle cx="12" cy="12" r="5.4" stroke="url(#zsv-ruby)" stroke-width="1.45"/><circle cx="12" cy="12" r="1.8" fill="url(#zsv-gold)"/><path d="M12 4.8V7.4M12 16.6V19.2M4.8 12H7.4M16.6 12H19.2" stroke="url(#zsv-gold)" stroke-width="1.4"/>'
+      wash: PLATE_HEX + '<circle cx="12" cy="12" r="5.4" fill="' + C_RUBY + '" fill-opacity="0.24"/>',
+      ink: '<circle cx="12" cy="12" r="5.4" stroke="' + C_RUBY + '" stroke-width="1.45"/><circle cx="12" cy="12" r="1.8" fill="' + C_GOLD + '"/><path d="M12 4.8V7.4M12 16.6V19.2M4.8 12H7.4M16.6 12H19.2" stroke="' + C_GOLD + '" stroke-width="1.4"/>'
     },
     missions: {
-      wash: PLATE_HEX + '<rect x="6.8" y="5.8" width="10.4" height="12.4" rx="1.4" fill="url(#zsv-gold)" fill-opacity="0.22"/>',
-      ink: '<rect x="6.8" y="5.8" width="10.4" height="12.4" rx="1.4" stroke="url(#zsv-gold)" stroke-width="1.45"/><path d="M9.4 11.8L11.2 13.6L14.8 9.8M9.4 15.4H14.6" stroke="url(#zsv-emerald)" stroke-width="1.5"/>'
+      wash: PLATE_HEX + '<rect x="6.8" y="5.8" width="10.4" height="12.4" rx="1.4" fill="' + C_GOLD + '" fill-opacity="0.22"/>',
+      ink: '<rect x="6.8" y="5.8" width="10.4" height="12.4" rx="1.4" stroke="' + C_GOLD + '" stroke-width="1.45"/><path d="M9.4 11.8L11.2 13.6L14.8 9.8M9.4 15.4H14.6" stroke="' + C_EMERALD + '" stroke-width="1.5"/>'
     },
     newspaper: {
-      wash: PLATE_HEX + '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.4" fill="url(#zsv-steel)" fill-opacity="0.2"/>',
-      ink: '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.4" stroke="url(#zsv-gold)" stroke-width="1.4"/><path d="M8.6 9.4H15.4M8.6 12.2H15.4M8.6 15H12.6" stroke="url(#zsv-steel)" stroke-width="1.4"/>'
+      wash: PLATE_HEX + '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.4" fill="' + C_STEEL + '" fill-opacity="0.2"/>',
+      ink: '<rect x="6.2" y="6.2" width="11.6" height="11.6" rx="1.4" stroke="' + C_GOLD + '" stroke-width="1.4"/><path d="M8.6 9.4H15.4M8.6 12.2H15.4M8.6 15H12.6" stroke="' + C_STEEL + '" stroke-width="1.4"/>'
     },
     jail: {
-      wash: PLATE_HEX + '<rect x="6.4" y="6.2" width="11.2" height="11.6" rx="1.2" fill="url(#zsv-steel)" fill-opacity="0.18"/>',
-      ink: '<rect x="6.4" y="6.2" width="11.2" height="11.6" rx="1.2" stroke="url(#zsv-steel)" stroke-width="1.4"/><path d="M9.6 6.2V17.8M12 6.2V17.8M14.4 6.2V17.8M6.4 11.8H17.6" stroke="url(#zsv-gold)" stroke-width="1.35"/>'
+      wash: PLATE_HEX + '<rect x="6.4" y="6.2" width="11.2" height="11.6" rx="1.2" fill="' + C_STEEL + '" fill-opacity="0.18"/>',
+      ink: '<rect x="6.4" y="6.2" width="11.2" height="11.6" rx="1.2" stroke="' + C_STEEL + '" stroke-width="1.4"/><path d="M9.6 6.2V17.8M12 6.2V17.8M14.4 6.2V17.8M6.4 11.8H17.6" stroke="' + C_GOLD + '" stroke-width="1.35"/>'
     },
     hospital: {
-      wash: PLATE_HEX + '<polygon points="12,5.4 17.6,8.2 17.6,13.6 12,18.4 6.4,13.6 6.4,8.2" fill="url(#zsv-ruby)" fill-opacity="0.24"/>',
-      ink: '<polygon points="12,5.4 17.6,8.2 17.6,13.6 12,18.4 6.4,13.6 6.4,8.2" stroke="url(#zsv-emerald)" stroke-width="1.4"/><path d="M12 8.8V14.8M9 11.8H15" stroke="url(#zsv-ruby)" stroke-width="1.85"/>'
+      wash: PLATE_HEX + '<polygon points="12,5.4 17.6,8.2 17.6,13.6 12,18.4 6.4,13.6 6.4,8.2" fill="' + C_RUBY + '" fill-opacity="0.24"/>',
+      ink: '<polygon points="12,5.4 17.6,8.2 17.6,13.6 12,18.4 6.4,13.6 6.4,8.2" stroke="' + C_EMERALD + '" stroke-width="1.4"/><path d="M12 8.8V14.8M9 11.8H15" stroke="' + C_RUBY + '" stroke-width="1.85"/>'
     },
     casino: {
-      wash: PLATE_HEX + '<circle cx="12" cy="12" r="5.6" fill="url(#zsv-ruby)" fill-opacity="0.28"/>',
-      ink: '<circle cx="12" cy="12" r="5.6" stroke="url(#zsv-gold)" stroke-width="1.45"/><polygon points="12,8.4 15.2,12 12,15.6 8.8,12" fill="url(#zsv-gold)"/>'
+      wash: PLATE_HEX + '<circle cx="12" cy="12" r="5.6" fill="' + C_RUBY + '" fill-opacity="0.28"/>',
+      ink: '<circle cx="12" cy="12" r="5.6" stroke="' + C_GOLD + '" stroke-width="1.45"/><polygon points="12,8.4 15.2,12 12,15.6 8.8,12" fill="' + C_GOLD + '"/>'
     },
     hof: {
-      wash: PLATE_HEX + '<path d="M8 6.2H16V10.2C16 12.6 14.2 14.4 12 14.4C9.8 14.4 8 12.6 8 10.2V6.2Z" fill="url(#zsv-gold)" fill-opacity="0.32"/>',
-      ink: '<path d="M8 6.2H16V10.2C16 12.6 14.2 14.4 12 14.4C9.8 14.4 8 12.6 8 10.2V6.2ZM12 14.4V17.4M9.2 17.6H14.8" stroke="url(#zsv-gold)" stroke-width="1.5"/>'
+      wash: PLATE_HEX + '<path d="M8 6.2H16V10.2C16 12.6 14.2 14.4 12 14.4C9.8 14.4 8 12.6 8 10.2V6.2Z" fill="' + C_GOLD + '" fill-opacity="0.32"/>',
+      ink: '<path d="M8 6.2H16V10.2C16 12.6 14.2 14.4 12 14.4C9.8 14.4 8 12.6 8 10.2V6.2ZM12 14.4V17.4M9.2 17.6H14.8" stroke="' + C_GOLD + '" stroke-width="1.5"/>'
     },
     faction: {
-      wash: PLATE_HEX + '<path d="M12 5.2L17.6 7.6V12.2C17.6 15.6 15.2 18 12 19.2C8.8 18 6.4 15.6 6.4 12.2V7.6L12 5.2Z" fill="url(#zsv-gold)" fill-opacity="0.24"/>',
-      ink: '<path d="M12 5.2L17.6 7.6V12.2C17.6 15.6 15.2 18 12 19.2C8.8 18 6.4 15.6 6.4 12.2V7.6L12 5.2ZM9.4 13.6L10.2 10L12 11.8L13.8 10L14.6 13.6H9.4Z" stroke="url(#zsv-gold)" stroke-width="1.45"/>'
+      wash: PLATE_HEX + '<path d="M12 5.2L17.6 7.6V12.2C17.6 15.6 15.2 18 12 19.2C8.8 18 6.4 15.6 6.4 12.2V7.6L12 5.2Z" fill="' + C_GOLD + '" fill-opacity="0.24"/>',
+      ink: '<path d="M12 5.2L17.6 7.6V12.2C17.6 15.6 15.2 18 12 19.2C8.8 18 6.4 15.6 6.4 12.2V7.6L12 5.2ZM9.4 13.6L10.2 10L12 11.8L13.8 10L14.6 13.6H9.4Z" stroke="' + C_GOLD + '" stroke-width="1.45"/>'
     },
     elimination: {
-      wash: PLATE_HEX + '<circle cx="12" cy="12" r="5.4" fill="url(#zsv-ruby)" fill-opacity="0.26"/>',
-      ink: '<circle cx="12" cy="12" r="5.4" stroke="url(#zsv-ruby)" stroke-width="1.45"/><path d="M9.2 9.2L14.8 14.8M14.8 9.2L9.2 14.8" stroke="url(#zsv-gold)" stroke-width="1.55"/>'
+      wash: PLATE_HEX + '<circle cx="12" cy="12" r="5.4" fill="' + C_RUBY + '" fill-opacity="0.26"/>',
+      ink: '<circle cx="12" cy="12" r="5.4" stroke="' + C_RUBY + '" stroke-width="1.45"/><path d="M9.2 9.2L14.8 14.8M14.8 9.2L9.2 14.8" stroke="' + C_GOLD + '" stroke-width="1.55"/>'
     },
     bank: {
-      wash: PLATE_HEX + '<path d="M5.6 9.8L12 5.8L18.4 9.8H5.6Z" fill="url(#zsv-gold)" fill-opacity="0.32"/>',
-      ink: '<path d="M5.6 9.8L12 5.8L18.4 9.8H5.6ZM7.6 9.8V16.2M10.6 9.8V16.2M13.4 9.8V16.2M16.4 9.8V16.2M5.8 16.4H18.2" stroke="url(#zsv-emerald)" stroke-width="1.45"/>'
+      wash: PLATE_HEX + '<path d="M5.6 9.8L12 5.8L18.4 9.8H5.6Z" fill="' + C_GOLD + '" fill-opacity="0.32"/>',
+      ink: '<path d="M5.6 9.8L12 5.8L18.4 9.8H5.6ZM7.6 9.8V16.2M10.6 9.8V16.2M13.4 9.8V16.2M16.4 9.8V16.2M5.8 16.4H18.2" stroke="' + C_EMERALD + '" stroke-width="1.45"/>'
     },
     market: {
-      wash: PLATE_HEX + '<path d="M6.4 9.6L7.8 6.2H16.2L17.6 9.6V17.2H6.4V9.6Z" fill="url(#zsv-gold)" fill-opacity="0.22"/>',
-      ink: '<path d="M6.4 9.6L7.8 6.2H16.2L17.6 9.6M6.8 9.6V17.2H17.2V9.6M10.4 17.2V13.4H13.6V17.2" stroke="url(#zsv-gold)" stroke-width="1.45"/>'
+      wash: PLATE_HEX + '<path d="M6.4 9.6L7.8 6.2H16.2L17.6 9.6V17.2H6.4V9.6Z" fill="' + C_GOLD + '" fill-opacity="0.22"/>',
+      ink: '<path d="M6.4 9.6L7.8 6.2H16.2L17.6 9.6M6.8 9.6V17.2H17.2V9.6M10.4 17.2V13.4H13.6V17.2" stroke="' + C_GOLD + '" stroke-width="1.45"/>'
     },
     attack: {
-      wash: PLATE_HEX + '<polygon points="12,5.2 18.8,12 12,18.8 5.2,12" fill="url(#zsv-ruby)" fill-opacity="0.26"/>',
-      ink: '<path d="M7.2 16.8L16.8 7.2M13.6 7.2H16.8V10.4M16.8 16.8L7.2 7.2M10.4 7.2H7.2V10.4" stroke="url(#zsv-gold)" stroke-width="1.5"/>'
+      wash: PLATE_HEX + '<polygon points="12,5.2 18.8,12 12,18.8 5.2,12" fill="' + C_RUBY + '" fill-opacity="0.26"/>',
+      ink: '<path d="M7.2 16.8L16.8 7.2M13.6 7.2H16.8V10.4M16.8 16.8L7.2 7.2M10.4 7.2H7.2V10.4" stroke="' + C_GOLD + '" stroke-width="1.5"/>'
     },
     cash: {
-      wash: '<rect x="2.6" y="6" width="18.8" height="12" rx="2" fill="url(#zsv-plate)" stroke="url(#zsv-emerald)" stroke-width="1.35"/>',
-      ink: '<circle cx="12" cy="12" r="2.8" fill="url(#zsv-emerald)"/><path d="M5.8 9.2H6.4M17.6 14.8H18.2" stroke="url(#zsv-gold)" stroke-width="1.5"/>'
+      wash: '<rect x="2.6" y="6" width="18.8" height="12" rx="2" fill="' + C_PLATE + '" stroke="' + C_EMERALD + '" stroke-width="1.35"/>',
+      ink: '<circle cx="12" cy="12" r="2.8" fill="' + C_EMERALD + '"/><path d="M5.8 9.2H6.4M17.6 14.8H18.2" stroke="' + C_GOLD + '" stroke-width="1.5"/>'
     },
     energy: {
-      wash: '<polygon points="13.2,2.6 5.8,12.8 11.4,12.8 10.6,21.4 18.2,11.2 12.6,11.2" fill="url(#zsv-emerald)"/>',
-      ink: '<polygon points="13.2,2.6 5.8,12.8 11.4,12.8 10.6,21.4 18.2,11.2 12.6,11.2" stroke="#ecfdf5" stroke-width="0.9"/>'
+      wash: '<polygon points="13.2,2.6 5.8,12.8 11.4,12.8 10.6,21.4 18.2,11.2 12.6,11.2" fill="' + C_EMERALD + '"/>',
+      ink: '<polygon points="13.2,2.6 5.8,12.8 11.4,12.8 10.6,21.4 18.2,11.2 12.6,11.2" stroke="' + C_GOLD + '" stroke-width="0.9"/>'
     },
     nerve: {
-      wash: '<path d="M12 3.2C15.6 6.8 18 9.8 18 13.6C18 17.2 15.3 20 12 20C8.7 20 6 17.2 6 13.6C6 10.6 7.8 8 9.8 5.8L10.8 9L12 3.2Z" fill="url(#zsv-ruby)"/>',
-      ink: '<circle cx="12" cy="14.6" r="2.1" fill="url(#zsv-gold)"/>'
+      wash: '<path d="M12 3.2C15.6 6.8 18 9.8 18 13.6C18 17.2 15.3 20 12 20C8.7 20 6 17.2 6 13.6C6 10.6 7.8 8 9.8 5.8L10.8 9L12 3.2Z" fill="' + C_RUBY + '"/>',
+      ink: '<circle cx="12" cy="14.6" r="2.1" fill="' + C_GOLD + '"/>'
     },
     life: {
-      wash: '<path d="M12 19.6C7 16 4 12.6 4 9.2C4 6.6 6 4.8 8.4 4.8C10 4.8 11.3 5.6 12 6.8C12.7 5.6 14 4.8 15.6 4.8C18 4.8 20 6.6 20 9.2C20 12.6 17 16 12 19.6Z" fill="url(#zsv-ruby)"/>',
-      ink: '<path d="M8.2 11.8H10.4L11.4 9.8L12.6 13.8L13.6 11.8H15.8" stroke="#fff1f2" stroke-width="1.35"/>'
+      wash: '<path d="M12 19.6C7 16 4 12.6 4 9.2C4 6.6 6 4.8 8.4 4.8C10 4.8 11.3 5.6 12 6.8C12.7 5.6 14 4.8 15.6 4.8C18 4.8 20 6.6 20 9.2C20 12.6 17 16 12 19.6Z" fill="' + C_RUBY + '"/>',
+      ink: '<path d="M8.2 11.8H10.4L11.4 9.8L12.6 13.8L13.6 11.8H15.8" stroke="' + C_STEEL + '" stroke-width="1.35"/>'
     },
     account: {
-      wash: PLATE_HEX + '<circle cx="12" cy="9.2" r="2.9" fill="url(#zsv-gold)"/><path d="M6.8 17.4C7.8 14.4 9.6 13.2 12 13.2C14.4 13.2 16.2 14.4 17.2 17.4H6.8Z" fill="url(#zsv-steel)" fill-opacity="0.45"/>',
-      ink: '<circle cx="12" cy="9.2" r="2.9" stroke="url(#zsv-gold)" stroke-width="1.2"/><path d="M6.8 17.4C7.8 14.4 9.6 13.2 12 13.2C14.4 13.2 16.2 14.4 17.2 17.4" stroke="url(#zsv-gold)" stroke-width="1.35"/>'
+      wash: PLATE_HEX + '<circle cx="12" cy="9.2" r="2.9" fill="' + C_GOLD + '"/><path d="M6.8 17.4C7.8 14.4 9.6 13.2 12 13.2C14.4 13.2 16.2 14.4 17.2 17.4H6.8Z" fill="' + C_STEEL + '" fill-opacity="0.45"/>',
+      ink: '<circle cx="12" cy="9.2" r="2.9" stroke="' + C_GOLD + '" stroke-width="1.2"/><path d="M6.8 17.4C7.8 14.4 9.6 13.2 12 13.2C14.4 13.2 16.2 14.4 17.2 17.4" stroke="' + C_GOLD + '" stroke-width="1.35"/>'
     },
     admin: {
-      wash: PLATE_HEX + '<rect x="6.4" y="6.8" width="11.2" height="10.4" rx="1.4" fill="url(#zsv-cyan)" fill-opacity="0.18"/>',
-      ink: '<path d="M7.6 9.8H16.4M7.6 14.2H16.4" stroke="url(#zsv-steel)" stroke-width="1.4"/><circle cx="10.2" cy="9.8" r="1.6" fill="url(#zsv-gold)"/><circle cx="13.8" cy="14.2" r="1.6" fill="url(#zsv-emerald)"/>'
+      wash: PLATE_HEX + '<rect x="6.4" y="6.8" width="11.2" height="10.4" rx="1.4" fill="' + C_CYAN + '" fill-opacity="0.18"/>',
+      ink: '<path d="M7.6 9.8H16.4M7.6 14.2H16.4" stroke="' + C_STEEL + '" stroke-width="1.4"/><circle cx="10.2" cy="9.8" r="1.6" fill="' + C_GOLD + '"/><circle cx="13.8" cy="14.2" r="1.6" fill="' + C_EMERALD + '"/>'
     },
     menu: {
       wash: PLATE_HEX,
-      ink: '<path d="M7.2 8.6H16.8M7.2 12H16.8M7.2 15.4H16.8" stroke="url(#zsv-gold)" stroke-width="1.6"/>'
+      ink: '<path d="M7.2 8.6H16.8M7.2 12H16.8M7.2 15.4H16.8" stroke="' + C_GOLD + '" stroke-width="1.75"/>'
     },
     close: {
       wash: '',
-      ink: '<path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5" stroke="url(#zsv-gold)" stroke-width="1.8"/>'
+      ink: '<path d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5" stroke="' + C_GOLD + '" stroke-width="1.85"/>'
     },
     chrono: {
       wash: PLATE_HEX,
-      ink: '<circle cx="12" cy="12.4" r="5.4" stroke="url(#zsv-cyan)" stroke-width="1.4"/><path d="M12 9.4V12.4L14.2 13.8" stroke="url(#zsv-gold)" stroke-width="1.5"/>'
+      ink: '<circle cx="12" cy="12.4" r="5.4" stroke="' + C_CYAN + '" stroke-width="1.4"/><path d="M12 9.4V12.4L14.2 13.8" stroke="' + C_GOLD + '" stroke-width="1.5"/>'
     },
     search: {
-      wash: PLATE_HEX + '<circle cx="11" cy="11" r="4.3" fill="url(#zsv-gold)" fill-opacity="0.22"/>',
-      ink: '<circle cx="11" cy="11" r="4.3" stroke="url(#zsv-gold)" stroke-width="1.55"/><path d="M14.2 14.2L17.8 17.8" stroke="url(#zsv-cyan)" stroke-width="1.75"/>'
+      wash: PLATE_HEX + '<circle cx="11" cy="11" r="4.3" fill="' + C_GOLD + '" fill-opacity="0.22"/>',
+      ink: '<circle cx="11" cy="11" r="4.3" stroke="' + C_GOLD + '" stroke-width="1.55"/><path d="M14.2 14.2L17.8 17.8" stroke="' + C_CYAN + '" stroke-width="1.75"/>'
     },
     bolt: {
-      wash: PLATE_HEX + '<polygon points="13,5.2 7.6,12.6 11.6,12.6 10.8,18.8 16.4,11.4 12.4,11.4" fill="url(#zsv-gold)" fill-opacity="0.34"/>',
-      ink: '<polygon points="13,5.2 7.6,12.6 11.6,12.6 10.8,18.8 16.4,11.4 12.4,11.4" stroke="url(#zsv-gold)" stroke-width="1.4"/>'
+      wash: PLATE_HEX + '<polygon points="13,5.2 7.6,12.6 11.6,12.6 10.8,18.8 16.4,11.4 12.4,11.4" fill="' + C_GOLD + '" fill-opacity="0.34"/>',
+      ink: '<polygon points="13,5.2 7.6,12.6 11.6,12.6 10.8,18.8 16.4,11.4 12.4,11.4" stroke="' + C_GOLD + '" stroke-width="1.4"/>'
     },
     star: {
       wash: '',
-      ink: '<polygon points="12,3.4 14.6,8.8 20.5,9.6 16.2,13.8 17.3,19.7 12,16.9 6.7,19.7 7.8,13.8 3.5,9.6 9.4,8.8" fill="url(#zsv-gold)" fill-opacity="0.28" stroke="url(#zsv-gold)" stroke-width="1.5"/>'
+      ink: '<polygon points="12,3.4 14.6,8.8 20.5,9.6 16.2,13.8 17.3,19.7 12,16.9 6.7,19.7 7.8,13.8 3.5,9.6 9.4,8.8" fill="' + C_GOLD + '" fill-opacity="0.28" stroke="' + C_GOLD + '" stroke-width="1.5"/>'
     },
     back: {
       wash: '',
-      ink: '<path d="M15.2 6.2L9.2 12L15.2 17.8M9.6 12H18.4" stroke="url(#zsv-gold)" stroke-width="1.85"/>'
+      ink: '<path d="M15.2 6.2L9.2 12L15.2 17.8M9.6 12H18.4" stroke="' + C_GOLD + '" stroke-width="1.85"/>'
     },
     up: {
       wash: '',
-      ink: '<path d="M6.4 14.2L12 8.4L17.6 14.2M12 8.8V18.2" stroke="url(#zsv-gold)" stroke-width="1.85"/>'
+      ink: '<path d="M6.4 14.2L12 8.4L17.6 14.2M12 8.8V18.2" stroke="' + C_GOLD + '" stroke-width="1.85"/>'
     }
   };
 
@@ -202,10 +176,9 @@
     var spec = SKETCH_ICONS[key];
     var cls = 'zaaa-vivid-svg zaaa-duotone-svg zwc-sketch-ico' + (extraClass ? ' ' + extraClass : '');
     return (
-      '<svg class="' + cls + '" data-zwc-ink="' + key + '" data-zwc-color="v168" viewBox="0 0 24 24" fill="none" ' +
+      '<svg class="' + cls + '" data-zwc-ink="' + key + '" data-zwc-color="v168" width="18" height="18" viewBox="0 0 24 24" fill="none" ' +
       'stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" ' +
       'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        SOVEREIGN_GRADS +
         (spec.wash || '') +
         spec.ink +
       '</svg>'
@@ -214,24 +187,21 @@
 
   /* Precision Metallic Crescent & Solar Theme Icons */
   var THEME_SVGS =
-    '<svg class="zaaa-vivid-svg zwc-sketch-ico zaaa-moon-svg" data-zwc-color="v168" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      SOVEREIGN_GRADS +
-      '<path d="M19.4 13.8A7.4 7.4 0 1 1 10.2 4.6A5.8 5.8 0 0 0 19.4 13.8Z" fill="url(#zsv-gold)" stroke="url(#zsv-gold)"/>' +
+    '<svg class="zaaa-vivid-svg zwc-sketch-ico zaaa-moon-svg" data-zwc-color="v168" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M19.4 13.8A7.4 7.4 0 1 1 10.2 4.6A5.8 5.8 0 0 0 19.4 13.8Z" fill="' + C_GOLD + '" fill-opacity="0.32" stroke="' + C_GOLD + '" stroke-width="1.65"/>' +
     '</svg>' +
-    '<svg class="zaaa-vivid-svg zwc-sketch-ico zaaa-sun-svg" data-zwc-color="v168" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      SOVEREIGN_GRADS +
-      '<circle cx="12" cy="12" r="4.4" fill="url(#zsv-gold)" stroke="url(#zsv-gold)"/>' +
-      '<path d="M12 3V5.2M12 18.8V21M5.6 5.6L7.2 7.2M16.8 16.8L18.4 18.4M3 12H5.2M18.8 12H21M5.6 18.4L7.2 16.8M16.8 7.2L18.4 5.6" stroke="url(#zsv-gold)"/>' +
+    '<svg class="zaaa-vivid-svg zwc-sketch-ico zaaa-sun-svg" data-zwc-color="v168" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4.4" fill="' + C_GOLD + '" fill-opacity="0.32" stroke="' + C_GOLD + '" stroke-width="1.65"/>' +
+      '<path d="M12 3V5.2M12 18.8V21M5.6 5.6L7.2 7.2M16.8 16.8L18.4 18.4M3 12H5.2M18.8 12H21M5.6 18.4L7.2 16.8M16.8 7.2L18.4 5.6" stroke="' + C_GOLD + '" stroke-width="1.65"/>' +
     '</svg>';
 
   /* Sovereign Tactical Operative Crest (#zone-operative-crest) */
   var OPERATIVE_AVATAR_SVG =
-    '<svg class="zaaa-vivid-svg zaaa-duotone-svg zwc-sketch-ico" data-zwc-color="v168" viewBox="0 0 36 36" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      SOVEREIGN_GRADS +
-      '<polygon points="18,2 32,9.5 32,26.5 18,34 4,26.5 4,9.5" fill="url(#zsv-plate)" stroke="url(#zsv-gold)" stroke-width="1.5"/>' +
-      '<path d="M18 7.6L23.2 11.4V16.8C23.2 19.8 20.9 22 18 22C15.1 22 12.8 19.8 12.8 16.8V11.4L18 7.6Z" fill="url(#zsv-steel)" fill-opacity="0.35" stroke="url(#zsv-gold)" stroke-width="1.35"/>' +
-      '<rect x="14.2" y="13.2" width="7.6" height="2.4" rx="1" fill="url(#zsv-cyan)"/>' +
-      '<path d="M8.6 28.4C10.2 24.2 13.6 22.4 18 22.4C22.4 22.4 25.8 24.2 27.4 28.4" fill="url(#zsv-gold)" fill-opacity="0.22" stroke="url(#zsv-gold)" stroke-width="1.45"/>' +
+    '<svg class="zaaa-vivid-svg zaaa-duotone-svg zwc-sketch-ico" data-zwc-color="v168" width="28" height="28" viewBox="0 0 36 36" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<polygon points="18,2 32,9.5 32,26.5 18,34 4,26.5 4,9.5" fill="' + C_PLATE + '" stroke="' + C_GOLD + '" stroke-width="1.5"/>' +
+      '<path d="M18 7.6L23.2 11.4V16.8C23.2 19.8 20.9 22 18 22C15.1 22 12.8 19.8 12.8 16.8V11.4L18 7.6Z" fill="' + C_STEEL + '" fill-opacity="0.35" stroke="' + C_GOLD + '" stroke-width="1.35"/>' +
+      '<rect x="14.2" y="13.2" width="7.6" height="2.4" rx="1" fill="' + C_CYAN + '"/>' +
+      '<path d="M8.6 28.4C10.2 24.2 13.6 22.4 18 22.4C22.4 22.4 25.8 24.2 27.4 28.4" fill="' + C_GOLD + '" fill-opacity="0.22" stroke="' + C_GOLD + '" stroke-width="1.45"/>' +
     '</svg>';
 
   var CITY_CATALOG = {
@@ -264,6 +234,7 @@
     nerveFigEl: null,
     lifeTrackEl: null,
     lifeFigEl: null,
+    cashPillEl: null,
     cashValEl: null,
     energyPillEl: null,
     energyValEl: null,
@@ -674,6 +645,7 @@
     var lifePill = hud.querySelector('[data-hud="life"]');
     var cityPill = hud.querySelector('[data-hud="city"]');
 
+    hudCache.cashPillEl = cashPill;
     hudCache.cashValEl = cashPill ? cashPill.querySelector('.zaaa-hud-val') : null;
     hudCache.energyPillEl = energyPill;
     hudCache.energyValEl = energyPill ? energyPill.querySelector('.zaaa-hud-val') : null;
@@ -696,20 +668,39 @@
     if (cityPill) cityPill.title = ar ? 'الموقع الحالي - خريطة المدينة' : 'Active Sector - City Map';
   }
 
+  function triggerHudPop(el) {
+    if (!el || !el.classList) return;
+    try {
+      var html = document.documentElement;
+      if (html && (html.getAttribute('data-zone-reduced-motion') === '1' || html.getAttribute('data-zone-reduced-motion') === 'true')) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    } catch (_) {}
+    el.classList.remove('wakr-hud-pop');
+    void el.offsetWidth;
+    el.classList.add('wakr-hud-pop');
+    el.addEventListener('animationend', function onEnd() {
+      el.classList.remove('wakr-hud-pop');
+    }, { once: true });
+  }
+
   function applyCachedHudValues() {
     if (!hudCache.hudEl) return;
 
     var cashStr = readCashFromCachedNode(hudCache.cashSrcEl);
     if (cashStr !== hudCache.lastCash) {
+      var hadCash = hudCache.lastCash !== '';
       hudCache.lastCash = cashStr;
       setTextIfChanged(hudCache.cashValEl, cashStr);
+      if (hadCash) triggerHudPop(hudCache.cashPillEl);
     }
 
     var energy = readBarFromCachedNodes('energy', 100, hudCache.energyTrackEl, hudCache.energyFigEl);
     var energyStr = energy.cur + '/' + energy.max;
     if (energyStr !== hudCache.lastEnergy) {
+      var hadEnergy = hudCache.lastEnergy !== '';
       hudCache.lastEnergy = energyStr;
       setTextIfChanged(hudCache.energyValEl, energyStr);
+      if (hadEnergy) triggerHudPop(hudCache.energyPillEl);
     }
     if (energy.pct !== hudCache.lastEnergyPct && hudCache.energyPillEl) {
       hudCache.lastEnergyPct = energy.pct;
@@ -720,8 +711,10 @@
     var nerve = readBarFromCachedNodes('nerve', 15, hudCache.nerveTrackEl, hudCache.nerveFigEl);
     var nerveStr = nerve.cur + '/' + nerve.max;
     if (nerveStr !== hudCache.lastNerve) {
+      var hadNerve = hudCache.lastNerve !== '';
       hudCache.lastNerve = nerveStr;
       setTextIfChanged(hudCache.nerveValEl, nerveStr);
+      if (hadNerve) triggerHudPop(hudCache.nervePillEl);
     }
     if (nerve.pct !== hudCache.lastNervePct && hudCache.nervePillEl) {
       hudCache.lastNervePct = nerve.pct;
@@ -732,8 +725,10 @@
     var life = readBarFromCachedNodes('life', 100, hudCache.lifeTrackEl, hudCache.lifeFigEl);
     var lifeStr = life.cur + '/' + life.max;
     if (lifeStr !== hudCache.lastLife) {
+      var hadLife = hudCache.lastLife !== '';
       hudCache.lastLife = lifeStr;
       setTextIfChanged(hudCache.lifeValEl, lifeStr);
+      if (hadLife) triggerHudPop(hudCache.lifePillEl);
     }
     if (life.pct !== hudCache.lastLifePct && hudCache.lifePillEl) {
       hudCache.lastLifePct = life.pct;
@@ -762,6 +757,29 @@
   /* ------------------------------------------------------------------------
    * 4. HEADER ACTIONS (.zone-header-actions) - Clock, Sun/Moon, Admin Studio
    * ------------------------------------------------------------------------ */
+  function isAdminOrOwnerSession() {
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('admin') === '1' || sp.get('zone-preview') === '1') return true;
+    } catch (_) {}
+    try {
+      if (window.zoneOwnerPlaytest && typeof window.zoneOwnerPlaytest.active === 'function' && window.zoneOwnerPlaytest.active()) {
+        return true;
+      }
+      if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('zone.ownerPlaytest.session')) {
+        return true;
+      }
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('zone.admin.authenticated') === '1') {
+        return true;
+      }
+      var g = window.__zoneGame;
+      if (g && g.p && (g.p.isAdmin === true || g.p.role === 'admin' || g.p.role === 'owner')) {
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   function syncHeaderActions() {
     var actions = document.querySelector('.zone-topbar .zone-header-actions');
     if (!actions) return;
@@ -785,8 +803,12 @@
       ind.appendChild(themeWrap);
     }
 
-    var themeBtn = actions.querySelector(':scope > button:first-of-type');
+    var themeBtn = (ind && typeof ind.closest === 'function' ? ind.closest('button') : null) ||
+      actions.querySelector('button[data-zaaa-theme-btn="1"]');
     if (themeBtn) {
+      if (themeBtn.getAttribute('data-zaaa-theme-btn') !== '1') {
+        themeBtn.setAttribute('data-zaaa-theme-btn', '1');
+      }
       var isLight = document.documentElement.getAttribute('data-theme') === 'light';
       var themeAria = ar
         ? (isLight ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح')
@@ -797,13 +819,51 @@
       themeBtn.title = themeAria;
     }
 
+    var actionBtns = actions.querySelectorAll(':scope > button');
+    for (var bIdx = 0; bIdx < actionBtns.length; bIdx++) {
+      var candBtn = actionBtns[bIdx];
+      if (
+        candBtn !== themeBtn &&
+        candBtn.id !== 'zaaa-quick-jump-btn' &&
+        candBtn.id !== 'zas-topbar-search-btn' &&
+        !candBtn.classList.contains('zps-topbar-btn')
+      ) {
+        if (candBtn.getAttribute('data-zaaa-lang-btn') !== '1') {
+          candBtn.setAttribute('data-zaaa-lang-btn', '1');
+        }
+      }
+    }
+
     var adminLink = actions.querySelector(':scope > a');
-    if (adminLink && !adminLink.querySelector('.zaaa-admin-ico')) {
-      var adminWrap = document.createElement('span');
-      adminWrap.className = 'zaaa-admin-ico';
-      adminWrap.setAttribute('aria-hidden', 'true');
-      adminWrap.innerHTML = renderSketchIcon('admin');
-      adminLink.appendChild(adminWrap);
+    if (adminLink) {
+      if (!adminLink.querySelector('.zaaa-admin-ico')) {
+        var adminWrap = document.createElement('span');
+        adminWrap.className = 'zaaa-admin-ico';
+        adminWrap.setAttribute('aria-hidden', 'true');
+        adminWrap.innerHTML = renderSketchIcon('admin');
+        adminLink.appendChild(adminWrap);
+      }
+      if (isAdminOrOwnerSession()) {
+        adminLink.removeAttribute('hidden');
+        adminLink.setAttribute('data-zaaa-admin-visible', '1');
+      } else {
+        adminLink.setAttribute('hidden', '');
+        adminLink.removeAttribute('data-zaaa-admin-visible');
+      }
+    }
+
+    var netPill = document.getElementById('zfx-net-sync-pill');
+    if (netPill) {
+      var syncMode = netPill.getAttribute('data-zfx-sync') || 'synced';
+      var cleanNetTip = syncMode === 'offline'
+        ? (ar ? 'غير متصل بالشبكة' : 'Connection offline')
+        : (syncMode === 'saving'
+            ? (ar ? 'جارٍ حفظ التقدم...' : 'Saving progress...')
+            : (ar ? 'متصل بمدينة زون' : 'Connected to Zone City'));
+      if (netPill.getAttribute('title') !== cleanNetTip) {
+        netPill.setAttribute('title', cleanNetTip);
+        netPill.setAttribute('aria-label', cleanNetTip);
+      }
     }
 
     var qjBtn = document.getElementById('zaaa-quick-jump-btn');
@@ -818,16 +878,15 @@
       qjBtn.className = 'zaaa-quick-jump-btn';
       qjBtn.innerHTML =
         '<span class="zaaa-qj-ico" aria-hidden="true">' + renderSketchIcon('search') + '</span>' +
-        '<span class="zaaa-qj-lbl">Jump</span>' +
-        '<kbd class="zaaa-qj-kbd">Ctrl+K</kbd>';
+        '<span class="zaaa-qj-lbl">Search</span>';
       qjBtn.addEventListener('click', function (ev) {
         ev.preventDefault();
         openQuickSwitcher();
       });
       actions.appendChild(qjBtn);
     }
-    var qjLabel = ar ? 'انتقال سريع' : 'Quick Jump';
-    var qjAria = ar ? 'البحث والانتقال السريع بين كل الأقسام (Ctrl+K)' : 'Quick Jump & Search all 19 areas (Ctrl+K)';
+    var qjLabel = ar ? 'بحث' : 'Search';
+    var qjAria = ar ? 'البحث والانتقال السريع (Ctrl+K)' : 'Quick Search & Jump (Ctrl+K)';
     setTextIfChanged(qjBtn.querySelector('.zaaa-qj-lbl'), qjLabel);
     if (qjBtn.getAttribute('aria-label') !== qjAria) {
       qjBtn.setAttribute('aria-label', qjAria);
@@ -1088,6 +1147,11 @@
       var liveAdm = document.querySelector('.zone-topbar .zone-header-actions > a[href]');
       admLink.setAttribute('href', (liveAdm && liveAdm.getAttribute('href')) || ('/admin' + langParam));
       setTextIfChanged(admLink.querySelector('.zaaa-drawer-qlink-lbl'), ar ? 'الإدارة' : 'Admin');
+      if (isAdminOrOwnerSession()) {
+        admLink.removeAttribute('hidden');
+      } else {
+        admLink.setAttribute('hidden', '');
+      }
     }
   }
 
@@ -1928,11 +1992,12 @@
     var prevScr = getPreviousScreen();
     var showBack = Boolean(activeScr && activeScr !== 'home' && prevScr);
 
-    /* 1. Mount #zaaa-strip-back-btn inside #zone-torn-hud-strip (100% outside <x-dc> fiber, zero overlap!) */
+    /* 1. Mount #zaaa-strip-back-btn inside #ztl-hud-inner (single-row inline, 100% outside <x-dc> fiber!) */
     var hudStrip = document.getElementById('zone-torn-hud-strip');
+    var hudTarget = document.getElementById('ztl-hud-inner') || hudStrip;
     var backBtn = document.getElementById('zaaa-strip-back-btn');
-    if (hudStrip) {
-      if (backBtn && backBtn.parentElement !== hudStrip) {
+    if (hudTarget) {
+      if (backBtn && backBtn.parentElement !== hudTarget) {
         if (backBtn.parentElement) backBtn.parentElement.removeChild(backBtn);
         backBtn = null;
       }
@@ -1950,7 +2015,7 @@
           var prev = getPreviousScreen() || 'home';
           navigateToScreen(prev);
         });
-        hudStrip.insertBefore(backBtn, hudStrip.firstChild);
+        hudTarget.insertBefore(backBtn, hudTarget.firstChild);
       }
       if (showBack) {
         var prevMeta = DISTRICT_BY_ID[prevScr] || DISTRICT_BY_ID.home;

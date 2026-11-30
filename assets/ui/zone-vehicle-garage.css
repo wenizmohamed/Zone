@@ -732,6 +732,17 @@ html[data-zone-reduced-motion="true"] .zvg-bar-fill {
   animation: none !important;
 }
 
+/* Collapsible Chop-Shop Sliders & Smuggling Leg Breakdown */
+.zvg-fold:not(.is-open) {
+  display: none;
+}
+
+.zvg-fold-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  opacity: 0.92;
+}
+
 /* 390px Compact Mobile Breakpoint (Strict 0px Overflow) */
 @media (max-width: 780px) {
   .zvg-layout {

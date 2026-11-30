@@ -19,6 +19,45 @@
   window.__zoneWatercolorSketchbookLoaded = true;
 
   var THEME_STORAGE_KEY = 'zone.sketch.theme';
+  var THEME_V187_MIGRATED_KEY = 'zone.theme.v187.migrated';
+  var _webglSupportCached = null;
+
+  function hasWebglSupport() {
+    if (_webglSupportCached !== null) return _webglSupportCached;
+    try {
+      var cv = document.createElement('canvas');
+      var gl = cv && (cv.getContext('webgl2') || cv.getContext('webgl') || cv.getContext('experimental-webgl'));
+      _webglSupportCached = Boolean(gl);
+      if (gl && typeof gl.getExtension === 'function') {
+        var lose = gl.getExtension('WEBGL_lose_context');
+        if (lose && typeof lose.loseContext === 'function') lose.loseContext();
+      }
+    } catch (_) {
+      _webglSupportCached = false;
+    }
+    return _webglSupportCached;
+  }
+
+  function migrateV187DarkDefault() {
+    try {
+      if (window.localStorage.getItem(THEME_V187_MIGRATED_KEY) === '1') return;
+      window.localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+      var rawSave = window.localStorage.getItem('zone.v2.save');
+      if (rawSave) {
+        var parsed = JSON.parse(rawSave);
+        if (parsed && typeof parsed === 'object' && parsed.theme === 'light') {
+          parsed.theme = 'dark';
+          window.localStorage.setItem('zone.v2.save', JSON.stringify(parsed));
+        }
+      }
+      if (document.documentElement) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      window.localStorage.setItem(THEME_V187_MIGRATED_KEY, '1');
+    } catch (_) {}
+  }
+
+  migrateV187DarkDefault();
 
   function isAr() {
     var d = document.documentElement;
@@ -26,6 +65,7 @@
   }
 
   function safeGetStoredTheme() {
+    migrateV187DarkDefault();
     try {
       var explicit = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (explicit === 'light' || explicit === 'dark') return explicit;
@@ -255,15 +295,68 @@
 
   function resolveProperty3DSpec(titleText, idxFallback) {
     var s = String(titleText || '').toLowerCase();
+    if (/island|citadel|atoll|جزير/.test(s)) return 'prop_island';
+    if (/compound|fortress|bastion|cartel\s*estate|مجمع|قلع/.test(s)) return 'prop_compound';
     if (/island|جزير/.test(s)) return 'prop_island';
-    if (/villa|فيلا|beach/.test(s)) return 'prop_villa';
-    if (/semi|duplex|نصف|مزدوج/.test(s)) return 'prop_semi';
-    if (/detached|\bhouse\b|manor|منزل مستقل/.test(s)) return 'prop_house';
-    if (/apart|\bapt\b|loft|شقة/.test(s)) return 'prop_apt';
-    if (/trailer|caravan|مقطور/.test(s)) return 'prop_trailer';
-    if (/shack|كوخ/.test(s)) return 'prop_shack';
-    var order = ['prop_shack', 'prop_trailer', 'prop_apt', 'prop_semi', 'prop_house', 'prop_villa', 'prop_island'];
-    return order[idxFallback % order.length] || 'prop_shack';
+    if (/penthouse|skyline|high-rise|tower\s*suite|بنتهاوس|ناطحة|علوي/.test(s)) return 'prop_penthouse';
+    if (/villa|palazzo|coastal|beach|فيلا|ساحلي/.test(s)) return 'prop_villa';
+    if (/safehouse|safe[\s_-]*house|hideout|bunker|stronghold|مخبأ|وكر|ملجأ/.test(s)) return 'prop_safehouse';
+    if (/semi|duplex|نصف|مزدوج|شبه|متلاصق/.test(s)) return 'prop_semi';
+    if (/detached|\bhouse\b|prop_house|manor|townhouse|منزل مستقل|بيت/.test(s)) return 'prop_house';
+    if (/apart|\bapt\b|loft|flat|condo|شقة/.test(s)) return 'prop_apt';
+    if (/trailer|caravan|mobile|مقطور|كرفان/.test(s)) return 'prop_trailer';
+    if (/shack|hut|shanty|كوخ/.test(s)) return 'prop_shack';
+    var order = [
+      'prop_shack',
+      'prop_trailer',
+      'prop_apt',
+      'prop_semi',
+      'prop_house',
+      'prop_villa',
+      'prop_island'
+    ];
+    if (typeof idxFallback === 'number' && idxFallback >= 0) {
+      return order[idxFallback % order.length] || 'prop_shack';
+    }
+    return 'prop_shack';
+  }
+
+  function mapPropSpecToSafehouseRoomTier(propSpec) {
+    var map = {
+      prop_shack: 'shack',
+      prop_trailer: 'trailer',
+      prop_apt: 'apt',
+      prop_semi: 'semi',
+      prop_safehouse: 'house',
+      prop_house: 'house',
+      prop_penthouse: 'villa',
+      prop_villa: 'villa',
+      prop_compound: 'island',
+      prop_island: 'island'
+    };
+    return map[propSpec] || 'shack';
+  }
+
+  var PROPERTY_PAINTED_ART_MAP = {
+    prop_shack: '/art/p_shack.jpg',
+    prop_trailer: '/art/p_trailer.jpg',
+    prop_apt: '/art/p_apt.jpg',
+    prop_semi: '/art/p_semi.jpg',
+    prop_safehouse: '/assets/ui/watercolor-art/city-panorama.webp',
+    prop_house: '/art/p_house.jpg',
+    prop_penthouse: '/assets/ui/watercolor-art/arcade-casino.webp',
+    prop_villa: '/art/p_villa.jpg',
+    prop_compound: '/assets/ui/motion-art/hero-syndicate-turf.webp',
+    prop_island: '/art/p_island.jpg'
+  };
+
+  function resolvePropertyPaintedArtUrl(propSpec) {
+    var key = String(propSpec || 'prop_shack');
+    return PROPERTY_PAINTED_ART_MAP[key] || PROPERTY_PAINTED_ART_MAP.prop_shack;
+  }
+
+  function buildPropertySketchArtDataUri(propSpec) {
+    return resolvePropertyPaintedArtUrl(propSpec);
   }
 
   function resolveRecordSpec(titleText) {
@@ -326,16 +419,16 @@
     if (navBtn) navBtn.click();
   }
 
-  /* 0. Keep watercolor-sketchbook.css after runtime-injected <style> tags (debounced, zero thrash) */
+  /* 0. Keep wakr-noir-ux.css (terminal master layer) after runtime-injected <style> & stylesheet tags */
   var headOrderRaf = false;
   function ensureStylesheetLast() {
     var head = document.head;
     if (!head) return;
-    var link = head.querySelector('link[href*="watercolor-sketchbook.css"]');
+    var link = head.querySelector('link[href*="wakr-noir-ux.css"]') || head.querySelector('link[href*="watercolor-sketchbook.css"]');
     if (!link) return;
     var sibling = link.nextElementSibling;
     while (sibling) {
-      if (sibling.tagName === 'STYLE') {
+      if (sibling.tagName === 'STYLE' || (sibling.tagName === 'LINK' && sibling.rel === 'stylesheet')) {
         head.appendChild(link);
         break;
       }
@@ -581,6 +674,9 @@
   };
 
   function syncTutorialBanner() {
+    var staleCard = document.getElementById('zwc-tutorial-card');
+    if (staleCard) staleCard.remove();
+    return;
     var main = document.getElementById('zone-main');
     if (!main) return;
     var heading = main.querySelector('.zone-page-heading');
@@ -751,9 +847,10 @@
       }
     }
 
-    /* Items Inspector Live Interactive 3D PBR Stage for ALL Non-Weapon Items (Zero "Category artwork" Fallbacks!) */
+    /* Items Inspector: Keep native 3D / artwork visible when WebGL is available; only show 2D plate if WebGL unavailable */
     var itemInspector = document.querySelector('#zone-main[data-zone-screen="items"] .zone-item-inspector');
     var mountedInspector3d = false;
+    var webglOk = hasWebglSupport();
     if (itemInspector) {
       var itemStage = itemInspector.querySelector('.zone-item-stage');
       var hasWeaponIframe = Boolean(itemStage && itemStage.querySelector('iframe#zone-item-3d'));
@@ -762,7 +859,7 @@
       var selTypeTxt = headingSpans[headingSpans.length - 1] ? headingSpans[headingSpans.length - 1].textContent : '';
       var existingStage3d = itemStage ? itemStage.querySelector('.zwc-item-stage-3d') : null;
 
-      if (itemStage && !hasWeaponIframe) {
+      if (itemStage && !hasWeaponIframe && !webglOk) {
         var cSpec = resolveCatalog3DSpec(selNameTxt, selTypeTxt);
         itemInspector.setAttribute('data-zwc-has-3d-stage', '1');
         var nativeFallbackDiv = itemStage.querySelector(':scope > div:not(.zwc-item-stage-3d)');
@@ -774,115 +871,222 @@
           existingStage3d = document.createElement('div');
           existingStage3d.className = 'zwc-item-stage-3d';
           existingStage3d.setAttribute('data-sig', stageSig);
+          var itemIcoKey = resolveItemIconKey(selNameTxt, selTypeTxt);
+          var itemIcoSvg = SKETCH_ITEM_ICONS[itemIcoKey] || SKETCH_ITEM_ICONS.medkit || SKETCH_ITEM_ICONS.command;
           existingStage3d.innerHTML =
-            '<div class="z3d-item-slot zwc-inspector-3d-slot" data-z3d-item="' + cSpec.id + '" data-z3d-cat="' + cSpec.cat + '" data-z3d-rarity="legendary"></div>' +
-            '<div class="zwc-inspector-3d-bar">' +
-              '<span class="zwc-inspector-3d-tag">' + (isAr() ? 'نموذج 3D تفاعلي · اسحب للدوران' : 'LIVE 3D PBR MODEL · DRAG TO ORBIT') + '</span>' +
-              '<button type="button" class="zwc-edu-3d-btn" data-zwc-inspect-3d="' + cSpec.id + '" data-zwc-cat="' + cSpec.cat + '" data-zwc-label="' + selNameTxt.replace(/"/g, '') + '">' +
-                (isAr() ? 'استوديو 360°' : '360° Orbit Studio') +
-              '</button>' +
+            '<div class="zwc-item-2d-plate">' +
+              '<div class="zwc-item-2d-emblem" aria-hidden="true">' + itemIcoSvg + '</div>' +
             '</div>';
           itemStage.appendChild(existingStage3d);
           mountedInspector3d = true;
         }
       } else if (itemInspector) {
         itemInspector.removeAttribute('data-zwc-has-3d-stage');
-        if (existingStage3d) existingStage3d.style.display = 'none';
+        var restoredNative = itemStage ? itemStage.querySelector(':scope > div:not(.zwc-item-stage-3d)') : null;
+        if (restoredNative && restoredNative.style.display === 'none') restoredNative.style.display = '';
+        if (existingStage3d) existingStage3d.remove();
       }
     }
 
-    /* Education & Jobs: Preserve Original Hand-Painted Artwork in .zone-record-art + Clean Click-to-Inspect 3D Button */
-    var staleInlineHeroes = document.querySelectorAll('#zwc-edu-3d-hero, #zwc-hof-3d-hero, #zwc-press-3d-hero, .zwc-edu-3d-wrap, .zwc-prop-3d-overlay, .zwc-crime-3d-showcase, .zwc-elim-3d-stage');
+    /* Clean stale inline hero overlays and any legacy .zwc-edu-3d-btn triggers on Education & Jobs */
+    var staleInlineHeroes = document.querySelectorAll('#zwc-edu-3d-hero, #zwc-hof-3d-hero, #zwc-press-3d-hero, .zwc-edu-3d-wrap, .zwc-prop-3d-overlay, .zwc-crime-3d-showcase, .zwc-elim-3d-stage, .zwc-inspect-3d-trigger');
     for (var shIdx = 0; shIdx < staleInlineHeroes.length; shIdx++) {
       staleInlineHeroes[shIdx].remove();
-    }
-
-    var eduOrJobRows = document.querySelectorAll(
-      '#zone-main[data-zone-screen="education"] article.zone-course-row, #zone-main[data-zone-screen="jobs"] article.zone-employment-row, #zone-main[data-zone-screen="job"] article.zone-employment-row'
-    );
-    for (var ri = 0; ri < eduOrJobRows.length; ri++) {
-      var interactiveRow = eduOrJobRows[ri];
-      var rTitleEl = interactiveRow.querySelector('h2, h3');
-      var rTitleTxt = rTitleEl ? rTitleEl.textContent : '';
-      var rSpec = resolveRecordSpec(rTitleTxt);
-      var actionCol = interactiveRow.querySelector('.zone-record-action');
-      if (actionCol && !actionCol.querySelector('.zwc-inspect-3d-trigger')) {
-        var trigBtn = document.createElement('button');
-        trigBtn.type = 'button';
-        trigBtn.className = 'zwc-edu-3d-btn zwc-inspect-3d-trigger';
-        trigBtn.setAttribute('data-zwc-inspect-3d', rSpec.item3d);
-        trigBtn.setAttribute('data-zwc-label', rTitleTxt.replace(/"/g, ''));
-        trigBtn.textContent = isAr() ? 'معاينة 3D' : 'Inspect 3D';
-        actionCol.appendChild(trigBtn);
-      }
     }
 
     if (mountedInspector3d && window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
       window.ZoneEcs3D.scan(document.getElementById('zone-main') || document);
     }
 
-    /* Properties Screen: Cold-Mount Safehouse Handshake Fix (Cards Keep Original Hand-Drawn Art; Click "Preview 3D house" Opens 3D!) */
-    var shFrame = document.getElementById('zone-safehouse-frame');
-    if (shFrame && !shFrame.__zwcSafehouseBound) {
-      shFrame.__zwcSafehouseBound = true;
-      var flushSafehousePacket = function () {
-        var g = window.__zoneGame;
-        if (g && typeof g.pushSafehouse === 'function') {
-          g._safehouseSig = '';
-          g.pushSafehouse();
+    /* Properties Screen: Preserve native 1:1 4x2 atlas slicing (no brittle /p_shack.jpg/ overwrite) & delegate safehouse sync to g.pushSafehouse() */
+    var propScreenActive = Boolean(document.querySelector('#zone-main[data-zone-screen="properties"]'));
+    if (!propScreenActive && window.__zwcPreviewedProperty) {
+      window.__zwcPreviewedProperty = null;
+    }
+
+    var currentPropPanel = document.querySelector('#zone-main .zone-current-property');
+    if (currentPropPanel) {
+      var curH2 = currentPropPanel.querySelector('h2');
+      var curTitle = curH2 ? curH2.textContent.trim() : '';
+      var curSpec = (window.__zwcPreviewedProperty && window.__zwcPreviewedProperty.spec)
+        ? window.__zwcPreviewedProperty.spec
+        : resolveProperty3DSpec(curTitle, -1);
+      currentPropPanel.setAttribute('data-zwc-prop-spec', curSpec);
+    }
+
+    var propCards = document.querySelectorAll('#zone-main article.zone-property-dossier');
+    for (var pci = 0; pci < propCards.length; pci++) {
+      var pCard = propCards[pci];
+      var pH3 = pCard.querySelector('h3');
+      var pTitle = pH3 ? pH3.textContent.trim() : '';
+      var pSpec = resolveProperty3DSpec(pTitle, pci);
+      pCard.setAttribute('data-zwc-prop-spec', pSpec);
+      pCard.setAttribute('data-zwc-prop-title', pTitle);
+      if (window.__zwcPreviewedProperty && window.__zwcPreviewedProperty.spec === pSpec) {
+        pCard.setAttribute('data-zwc-previewing', '1');
+      } else {
+        pCard.removeAttribute('data-zwc-previewing');
+      }
+    }
+
+    var pushDirectSafehouseFrame = function (shFrameEl) {
+      if (!shFrameEl || !shFrameEl.contentWindow) return;
+      var g = window.__zoneGame;
+      var targetSpec = (window.__zwcPreviewedProperty && window.__zwcPreviewedProperty.spec) || '';
+      var targetTitle = (window.__zwcPreviewedProperty && window.__zwcPreviewedProperty.title) || '';
+      if (!targetSpec && g && g.state && g.state.safehouseId) {
+        targetSpec = resolveProperty3DSpec(g.state.safehouseId, -1);
+        targetTitle = String(g.state.safehouseId);
+      }
+      if (g && typeof g.pushSafehouse === 'function') {
+        g._safehouseSig = '';
+        try { g.pushSafehouse(); } catch (_) {}
+      }
+      if (targetSpec) {
+        shFrameEl.setAttribute('data-zwc-synced-spec', targetSpec);
+        var shToolbarStrong = document.querySelector('.zone-safehouse-toolbar strong');
+        if (shToolbarStrong && targetTitle) {
+          shToolbarStrong.textContent = (isAr() ? 'داخل المخبأ · ' : 'Inside the safehouse · ') + targetTitle;
         }
-      };
-      shFrame.addEventListener('load', function () {
-        flushSafehousePacket();
-        setTimeout(flushSafehousePacket, 180);
-      });
-      setTimeout(flushSafehousePacket, 220);
+      }
+    };
+
+    var shFrame = document.getElementById('zone-safehouse-frame');
+    if (shFrame) {
+      var desiredSpec = (window.__zwcPreviewedProperty && window.__zwcPreviewedProperty.spec)
+        || (window.__zoneGame && window.__zoneGame.state && window.__zoneGame.state.safehouseId
+          ? resolveProperty3DSpec(window.__zoneGame.state.safehouseId, -1)
+          : '');
+      if (!shFrame.__zwcSafehouseBound) {
+        shFrame.__zwcSafehouseBound = true;
+        shFrame.addEventListener('load', function () {
+          pushDirectSafehouseFrame(shFrame);
+          setTimeout(function () { pushDirectSafehouseFrame(shFrame); }, 160);
+          setTimeout(function () { pushDirectSafehouseFrame(shFrame); }, 420);
+        });
+      }
+      if (desiredSpec && shFrame.getAttribute('data-zwc-synced-spec') !== desiredSpec) {
+        pushDirectSafehouseFrame(shFrame);
+        setTimeout(function () { pushDirectSafehouseFrame(shFrame); }, 140);
+        setTimeout(function () { pushDirectSafehouseFrame(shFrame); }, 360);
+      }
     }
     if (!window.__zwcSafehouseMsgBound) {
       window.__zwcSafehouseMsgBound = true;
       window.addEventListener('message', function (ev) {
         if (ev && ev.data && ev.data.type === 'zone:safehouse-ready') {
-          var g = window.__zoneGame;
-          if (g && typeof g.pushSafehouse === 'function') {
-            g._safehouseSig = '';
-            g.pushSafehouse();
-          }
+          var liveFrame = document.getElementById('zone-safehouse-frame');
+          if (liveFrame) pushDirectSafehouseFrame(liveFrame);
         }
       });
     }
 
     /* Hand-Drawn Ink & Watercolor Scene Cover Over Inline .z3d-action-stage Banners -> Click Opens 3D! */
+    var syncStageLockClasses = function (stageNode, unlocked) {
+      if (!stageNode || !stageNode.classList) return;
+      if (unlocked) {
+        stageNode.classList.remove('zwc-3d-locked');
+        stageNode.classList.add('zwc-3d-unlocked');
+        if (stageNode.parentElement && stageNode.parentElement.classList) {
+          stageNode.parentElement.classList.remove('zwc-stage-host-locked');
+          stageNode.parentElement.classList.add('zwc-stage-host-unlocked');
+        }
+      } else {
+        stageNode.classList.add('zwc-3d-locked');
+        stageNode.classList.remove('zwc-3d-unlocked');
+        if (stageNode.parentElement && stageNode.parentElement.classList) {
+          stageNode.parentElement.classList.add('zwc-stage-host-locked');
+          stageNode.parentElement.classList.remove('zwc-stage-host-unlocked');
+        }
+      }
+    };
+
+    var resolveStageActivePropertySpec = function (stageNode) {
+      if (propScreenActive && window.__zwcPreviewedProperty && window.__zwcPreviewedProperty.spec) {
+        return window.__zwcPreviewedProperty.spec;
+      }
+      var g = window.__zoneGame;
+      if (propScreenActive && g && g.state && g.state.safehouseId) {
+        return resolveProperty3DSpec(g.state.safehouseId, -1);
+      }
+      var pillEl = stageNode.parentElement ? stageNode.parentElement.querySelector('.zab-stage-pill') : null;
+      if (pillEl && pillEl.textContent) {
+        var fromPill = resolveProperty3DSpec(pillEl.textContent, -1);
+        if (fromPill !== 'prop_shack' || /shack|كوخ/i.test(pillEl.textContent)) return fromPill;
+      }
+      if (g && g.p && g.p.prop) {
+        var fromPlayerProp = resolveProperty3DSpec(g.p.prop, -1);
+        if (fromPlayerProp !== 'prop_shack' || /shack|كوخ/i.test(String(g.p.prop))) return fromPlayerProp;
+      }
+      var eraAttr = Number(stageNode.getAttribute('data-z3d-era') || 0);
+      if (eraAttr >= 1) {
+        var eraSpecs = ['prop_shack', 'prop_apt', 'prop_safehouse', 'prop_villa', 'prop_penthouse', 'prop_compound'];
+        return eraSpecs[Math.min(6, eraAttr) - 1] || 'prop_shack';
+      }
+      return 'prop_shack';
+    };
+
     var STAGE_COVERS = {
-      'safehouse-empire': { art: '/assets/ui/watercolor-art/city-panorama.webp', en: 'Enter 3D Syndicate Compound', ar: 'ادخل المجمع ثلاثي الأبعاد' },
-      'heist-breach': { art: '/assets/ui/watercolor-art/arcade-heist.webp', en: 'Open 3D Vault Breach View', ar: 'افتح مشهد اقتحام الخزنة 3D' },
-      'gym-ironpit': { art: '/assets/ui/watercolor-art/arcade-heavybag.webp', en: 'Open 3D Ironworks Pit', ar: 'افتح صالة الحديد 3D' },
-      'combat-arena': { art: '/assets/ui/motion-art/hero-syndicate-turf.webp', en: 'Open 3D Tactical Arena', ar: 'افتح ساحة القتال 3D' },
-      'city-wheels-race': { art: '/assets/ui/watercolor-art/arcade-getaway.webp', en: 'Open 3D Street Circuit', ar: 'افتح حلبة الشارع 3D' },
-      'casino-royale': { art: '/assets/ui/watercolor-art/arcade-casino.webp', en: 'Enter 3D Monte-Carlo Table', ar: 'ادخل طاولة الكازينو 3D' },
-      'paperdoll-armory': { art: '/assets/ui/watercolor-art/arcade-heist.webp', en: 'Open 3D Loadout Armory', ar: 'افتح خزانة العتاد 3D' }
+      'safehouse-empire': { art: '/assets/ui/watercolor-art/city-panorama.webp', en: 'Enter 3D Safehouse', ar: 'ادخل المخبأ 3D' },
+      'heist-breach': { art: '/assets/ui/watercolor-art/arcade-heist.webp', en: 'Inspect in 3D', ar: 'معاينة الخزنة 3D' },
+      'gym-ironpit': { art: '/assets/ui/watercolor-art/arcade-heavybag.webp', en: 'Open 3D Gym', ar: 'افتح الصالة 3D' },
+      'combat-arena': { art: '/assets/ui/motion-art/hero-syndicate-turf.webp', en: 'Open 3D Arena', ar: 'افتح الحلبة 3D' },
+      'city-wheels-race': { art: '/assets/ui/watercolor-art/arcade-getaway.webp', en: 'Open 3D Track', ar: 'افتح المسار 3D' },
+      'casino-royale': { art: '/assets/ui/watercolor-art/arcade-casino.webp', en: 'Open 3D Table', ar: 'افتح الطاولة 3D' },
+      'paperdoll-armory': { art: '/assets/ui/watercolor-art/arcade-heist.webp', en: 'Inspect in 3D', ar: 'معاينة العتاد 3D' }
     };
     var inlineStages = document.querySelectorAll('#zone-main .z3d-action-stage:not(.z3d-char-turntable-stage)');
     var coverLang = isAr() ? 'ar' : 'en';
+    var autoUnlockStages = false;
     for (var isi = 0; isi < inlineStages.length; isi++) {
       var stEl = inlineStages[isi];
-      if (stEl.getAttribute('data-zwc-3d-unlocked') === '1') continue;
       var stKind = stEl.getAttribute('data-z3d-stage') || 'safehouse-empire';
+      var stSub = stEl.getAttribute('data-z3d-submode') || '';
+      var stagePropSpec = '';
+      if (stKind === 'safehouse-empire' && stSub !== 'academy' && stSub !== 'medbay') {
+        stagePropSpec = resolveStageActivePropertySpec(stEl);
+        if (stEl.getAttribute('data-z3d-property') !== stagePropSpec) {
+          stEl.setAttribute('data-z3d-property', stagePropSpec);
+          if (stEl.getAttribute('data-zwc-3d-unlocked') === '1' && window.ZoneEcs3D && typeof window.ZoneEcs3D.updateStageState === 'function') {
+            window.ZoneEcs3D.updateStageState('safehouse-empire', { propertyId: stagePropSpec });
+          }
+        }
+      }
+      if (webglOk || stEl.getAttribute('data-zwc-3d-unlocked') === '1') {
+        if (stEl.getAttribute('data-zwc-3d-unlocked') !== '1') {
+          stEl.setAttribute('data-zwc-3d-unlocked', '1');
+          autoUnlockStages = true;
+        }
+        syncStageLockClasses(stEl, true);
+        var staleGate = stEl.querySelector('.zwc-handdrawn-3d-gate');
+        if (staleGate) staleGate.remove();
+        continue;
+      }
+      syncStageLockClasses(stEl, false);
       var covSpec = STAGE_COVERS[stKind] || STAGE_COVERS['safehouse-empire'];
+      var coverArtSrc = stagePropSpec ? buildPropertySketchArtDataUri(stagePropSpec) : covSpec.art;
+      var coverBtnText = (stSub === 'academy' || stSub === 'medbay')
+        ? (coverLang === 'ar' ? 'معاينة 3D' : 'Inspect in 3D')
+        : (coverLang === 'ar' ? covSpec.ar : covSpec.en);
       var existingCov = stEl.querySelector('.zwc-handdrawn-3d-gate');
-      if (!existingCov || existingCov.getAttribute('data-lang') !== coverLang) {
+      if (!existingCov || existingCov.getAttribute('data-lang') !== coverLang || existingCov.getAttribute('data-prop-spec') !== stagePropSpec) {
         if (existingCov) existingCov.remove();
         existingCov = document.createElement('div');
         existingCov.className = 'zwc-handdrawn-3d-gate';
         existingCov.setAttribute('data-lang', coverLang);
+        existingCov.setAttribute('data-prop-spec', stagePropSpec);
         existingCov.innerHTML =
-          '<img class="zwc-gate-art" src="' + covSpec.art + '" alt="" loading="lazy" decoding="async">' +
+          '<img class="zwc-gate-art" src="' + coverArtSrc + '" alt="" loading="lazy" decoding="async">' +
           '<div class="zwc-gate-scrim">' +
             '<button type="button" class="zwc-gate-open-btn" data-zwc-unlock-stage="1">' +
-              '<span>' + (coverLang === 'ar' ? covSpec.ar : covSpec.en) + '</span>' +
+              '<span>' + coverBtnText + '</span>' +
             '</button>' +
           '</div>';
         stEl.appendChild(existingCov);
       }
+    }
+    if (autoUnlockStages && window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
+      window.ZoneEcs3D.scan(document.getElementById('zone-main') || document);
     }
 
     /* Hall of Fame & Elimination Offline Showcase Rows (Pure Clean Table Rows, Zero Cartoon 3D Banners) */
@@ -914,6 +1118,12 @@
           var hostStage = gateBtn.closest('.z3d-action-stage');
           if (hostStage) {
             hostStage.setAttribute('data-zwc-3d-unlocked', '1');
+            hostStage.classList.remove('zwc-3d-locked');
+            hostStage.classList.add('zwc-3d-unlocked');
+            if (hostStage.parentElement && hostStage.parentElement.classList) {
+              hostStage.parentElement.classList.remove('zwc-stage-host-locked');
+              hostStage.parentElement.classList.add('zwc-stage-host-unlocked');
+            }
             var gate = hostStage.querySelector('.zwc-handdrawn-3d-gate');
             if (gate) gate.remove();
             if (window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
@@ -922,6 +1132,30 @@
           }
           return;
         }
+        /* Properties Screen: Clicking "Preview 3D house" / "Enter safehouse" OR clicking property artwork updates 2D & 3D preview distinctly! */
+        var propPreviewClick = ev.target && ev.target.closest
+          ? ev.target.closest('article.zone-property-dossier .zone-enter-house, article.zone-property-dossier .zone-property-art')
+          : null;
+        if (propPreviewClick) {
+          var dossierCard = propPreviewClick.closest('article.zone-property-dossier');
+          if (dossierCard) {
+            var pSpecAttr = dossierCard.getAttribute('data-zwc-prop-spec') || resolveProperty3DSpec((dossierCard.querySelector('h3') || {}).textContent || '', -1);
+            var pTitleAttr = dossierCard.getAttribute('data-zwc-prop-title') || ((dossierCard.querySelector('h3') || {}).textContent || pSpecAttr).trim();
+            window.__zwcPreviewedProperty = { spec: pSpecAttr, title: pTitleAttr };
+            var allPropStages = document.querySelectorAll('#zone-main [data-z3d-stage="safehouse-empire"]');
+            for (var psi = 0; psi < allPropStages.length; psi++) {
+              allPropStages[psi].setAttribute('data-z3d-property', pSpecAttr);
+            }
+            if (window.ZoneEcs3D && typeof window.ZoneEcs3D.updateStageState === 'function') {
+              window.ZoneEcs3D.updateStageState('safehouse-empire', { propertyId: pSpecAttr });
+            }
+            if (propPreviewClick.classList && propPreviewClick.classList.contains('zone-property-art') && window.ZoneEcs3D && typeof window.ZoneEcs3D.inspectItem === 'function') {
+              window.ZoneEcs3D.inspectItem(pSpecAttr, { category: 'property', rarity: 'legendary', title: pTitleAttr });
+            }
+            setTimeout(syncSketchIconsAndArt, 30);
+            setTimeout(syncSketchIconsAndArt, 220);
+          }
+        }
         /* Auto-unlock only the clicked Casino card's 3D stage (not all 3 simultaneously!) */
         var casinoAct = ev.target && ev.target.closest ? ev.target.closest('[data-roulette-bet], [data-slots-spin], [data-casino-table] button, [data-zct-act]') : null;
         if (casinoAct) {
@@ -929,6 +1163,12 @@
           var casStages = cardHost ? cardHost.querySelectorAll('.z3d-action-stage') : [];
           for (var cs = 0; cs < casStages.length; cs++) {
             casStages[cs].setAttribute('data-zwc-3d-unlocked', '1');
+            casStages[cs].classList.remove('zwc-3d-locked');
+            casStages[cs].classList.add('zwc-3d-unlocked');
+            if (casStages[cs].parentElement && casStages[cs].parentElement.classList) {
+              casStages[cs].parentElement.classList.remove('zwc-stage-host-locked');
+              casStages[cs].parentElement.classList.add('zwc-stage-host-unlocked');
+            }
             var cg = casStages[cs].querySelector('.zwc-handdrawn-3d-gate');
             if (cg) cg.remove();
           }

@@ -46,8 +46,29 @@ final class GameplayCatalog
             ? "manifest_json->'content'->'gameplayCatalog'"
             : "json_extract(manifest_json, '$.content.gameplayCatalog')";
         $row = $this->database->fetchOne("SELECT {$projection} AS catalog_json FROM content_releases WHERE active = 1 LIMIT 1");
-        if ($row === null || $row['catalog_json'] === null || $row['catalog_json'] === 'null') return $this->foundation();
-        return json_decode((string) $row['catalog_json'], true, 64, JSON_THROW_ON_ERROR);
+        $catalog = ($row === null || $row['catalog_json'] === null || $row['catalog_json'] === 'null')
+            ? $this->foundation()
+            : json_decode((string) $row['catalog_json'], true, 64, JSON_THROW_ON_ERROR);
+        return PHP_SAPI === 'cli' ? $catalog : self::sanitizeProductionCatalog($catalog);
+    }
+
+    private static function sanitizeProductionCatalog(array $catalog): array
+    {
+        $isFixture = static fn (string $id): bool => preg_match('/^(omar[-_]?(beta[-_]?)?blade|debug[-_].*)$/i', $id) === 1;
+        if (isset($catalog['items']) && is_array($catalog['items'])) {
+            foreach (array_keys($catalog['items']) as $itemKey) {
+                if (is_string($itemKey) && $isFixture($itemKey)) {
+                    unset($catalog['items'][$itemKey]);
+                }
+            }
+        }
+        if (isset($catalog['market']) && is_array($catalog['market'])) {
+            $catalog['market'] = array_values(array_filter(
+                $catalog['market'],
+                static fn (mixed $row): bool => !(is_array($row) && is_string($row['item'] ?? null) && $isFixture($row['item'])),
+            ));
+        }
+        return $catalog;
     }
 
     public function draft(): array

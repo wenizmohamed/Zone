@@ -18,12 +18,10 @@
   ];
 
   var SIDEBAR_NAV_LOCKS = {
-    casino: { level: 3, featureEn: 'Casino & Daily Wheels', featureAr: 'الكازينو وعجلات الحظ' },
-    market: { level: 5, featureEn: 'Personal Bazaars & Trades', featureAr: 'البازار والتبادل الآمن' },
-    jobs: { level: 7, featureEn: 'Fixer & Company Contracts', featureAr: 'عقود الوكلاء والوظائف' },
-    bank: { level: 10, featureEn: 'Bank CDs & Vaults', featureAr: 'شهادات البنك والخزائن' },
-    faction: { level: 12, featureEn: 'Faction HQ & Respect Tree', featureAr: 'مقر العائلة وشجرة الاحترام' },
-    elimination: { level: 15, featureEn: 'Global Flights & Syndicate Wars', featureAr: 'الرحلات الدولية وحروب النخبة' }
+    casino: { level: 3, subUnlock: true, featureEn: 'High-Stakes Spin Wheels', featureAr: 'عجلات الحظ المتقدمة' },
+    market: { level: 5, subUnlock: true, featureEn: 'Personal Bazaars & Trades', featureAr: 'البازار والتبادل الآمن' },
+    bank: { level: 10, subUnlock: true, featureEn: 'Bank CDs & Vaults', featureAr: 'شهادات البنك والخزائن' },
+    elimination: { level: 15, subUnlock: false, featureEn: 'Global Flights & Syndicate Wars', featureAr: 'الرحلات الدولية وحروب النخبة' }
   };
 
   var LEVEL_UNLOCK_MILESTONES = [
@@ -125,8 +123,12 @@
     return Boolean(g && g.state && g.state.lang === 'ar');
   }
 
+  function cleanText(val) {
+    return String(val == null ? '' : val).replace(/[\u2014\u2013]/g, ' - ');
+  }
+
   function esc(val) {
-    return String(val == null ? '' : val).replace(/[&<>"']/g, function (ch) {
+    return cleanText(val).replace(/[&<>"']/g, function (ch) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] || ch;
     });
   }
@@ -261,13 +263,18 @@
       var existing = btn.querySelector ? btn.querySelector('.zab-nav-lock-pill') : null;
       if (rule && lv < rule.level) {
         var label = ar ? ('م ' + rule.level) : ('Lv ' + rule.level);
-        var tip = ar
-          ? ('يفتح عند المستوى ' + rule.level + ': ' + rule.featureAr)
-          : ('Unlocks at Level ' + rule.level + ': ' + rule.featureEn);
+        var tip = rule.subUnlock
+          ? (ar
+              ? ('متاح الآن · مزايا إضافية تفتح عند المستوى ' + rule.level + ': ' + rule.featureAr)
+              : ('Playable now · Bonus features unlock at Level ' + rule.level + ': ' + rule.featureEn))
+          : (ar
+              ? ('يفتح عند المستوى ' + rule.level + ': ' + rule.featureAr)
+              : ('Unlocks at Level ' + rule.level + ': ' + rule.featureEn));
         if (!existing) {
           existing = document.createElement('span');
           existing.className = 'zab-nav-lock-pill';
           existing.setAttribute('data-zab-lock-level', String(rule.level));
+          if (rule.subUnlock) existing.setAttribute('data-zab-subunlock', '1');
           btn.appendChild(existing);
         }
         if (existing.textContent !== label) existing.textContent = label;
@@ -505,7 +512,7 @@
 
     var city = (pObj && pObj.city) || (gp && gp.city) || (ar ? 'مدينة زون' : 'Zone City');
 
-    /* 1. Topbar HUD & Sidebar Resource Bars — ONLY overwrite bars when pObj has positive max_energy */
+    /* 1. Topbar HUD & Sidebar Resource Bars - ONLY overwrite bars when pObj has positive max_energy */
     var hud = document.getElementById('zone-topbar-hud');
     if (hud && hud.querySelector) {
       if (hasCashField) {
@@ -639,7 +646,110 @@
     }
   }
 
-  /* ---------------- Snapshot Normalization & Resilient Offline Fallback (eraProgressPct: 0) ---------------- */
+  /* ---------------- Snapshot Normalization & Human Mafia Fixer Copy Filter ---------------- */
+  var DIRECTIVE_FIXER_COPY = {
+    1: { en: 'Pick your street background', ar: 'اختر خلفيتك في الشارع' },
+    2: { en: 'Pull your first street score', ar: 'نفّذ أول عملية شارع' },
+    3: { en: 'Put in work at the Gym', ar: 'أنجز تمريناً في صالة الحديد' },
+    4: { en: 'Hit Level 2 & search the Dump', ar: 'بلوغ المستوى 2 وتفتيش المكب' },
+    5: { en: 'Hire a Dockside Lookout', ar: 'جنّد مراقب الأرصفة' },
+    6: { en: 'Hit Level 3 & spin a Wheel', ar: 'بلوغ المستوى 3 وتدوير العجلة' },
+    7: { en: 'Track 100% rival intel', ar: 'اجمع 100% معلومات عن الخصم' },
+    8: { en: 'Raid your rival safehouse', ar: 'اقتحم مخبأ خصمك' },
+    9: { en: 'Hit Level 5 & trade on Market', ar: 'بلوغ المستوى 5 والتداول بالسوق' },
+    10: { en: 'Hit Level 10 & lock Bank cash', ar: 'بلوغ المستوى 10 وإيداع الخزنة' },
+    11: { en: 'Hit Level 12 & join a Faction', ar: 'بلوغ المستوى 12 والانضمام لعائلة' },
+    12: { en: 'Hit Level 15 & fly abroad', ar: 'بلوغ المستوى 15 والسفر للخارج' }
+  };
+
+  var ROUTE_FIXER_LABELS = {
+    home: { en: 'Safehouse', ar: 'المخبأ' },
+    crimes: { en: 'Crimes', ar: 'الجرائم' },
+    gym: { en: 'Gym', ar: 'النادي' },
+    city: { en: 'City', ar: 'المدينة' },
+    market: { en: 'Market', ar: 'السوق' },
+    bank: { en: 'Bank', ar: 'البنك' },
+    faction: { en: 'Faction', ar: 'العائلة' },
+    casino: { en: 'Casino', ar: 'الكازينو' }
+  };
+
+  function humanizeDirective(rawDir, fbDir) {
+    var d = Object.assign({}, fbDir || {}, rawDir || {});
+    var idx = Math.max(1, Math.min(12, Number(d.directiveIndex || d.index || 1)));
+    var mapped = DIRECTIVE_FIXER_COPY[idx];
+    d.directiveIndex = idx;
+    d.titleEn = mapped ? mapped.en : cleanText(d.titleEn || 'Finish your current street job');
+    d.titleAr = mapped ? mapped.ar : cleanText(d.titleAr || 'أنجز مهمتك الحالية في الشارع');
+    d.descEn = cleanText(d.descEn || '');
+    d.descAr = cleanText(d.descAr || '');
+    return d;
+  }
+
+  function humanizeLunaOracle(rawLuna, originChosen, nextUnlock, nemesis, activeDir) {
+    var mood = String((rawLuna && rawLuna.mood) || (!originChosen ? 'awakening' : 'tactical_focus'));
+    var nemNameEn = cleanText((nemesis && nemesis.nameEn) || 'Viktor Kael');
+    var nemNameAr = cleanText((nemesis && nemesis.nameAr) || 'فيكتور كايل');
+    var xpLeft = Math.max(1, Number((nextUnlock && nextUnlock.xpRemaining) || 50));
+    var gateLv = Math.max(2, Number((nextUnlock && nextUnlock.level) || 2));
+    var rKey = String((activeDir && activeDir.targetRoute) || 'crimes');
+    var rPair = ROUTE_FIXER_LABELS[rKey] || { en: 'the street', ar: 'الشارع' };
+    var dirIdx = Math.max(1, Number((activeDir && activeDir.directiveIndex) || 1));
+
+    var lineEn = '';
+    var lineAr = '';
+    if (!originChosen || mood === 'awakening') {
+      lineEn = 'Pick your crew background below to grab your starter piece and cash.';
+      lineAr = 'اختر خلفيتك الميدانية بالأسفل لاستلام سلاحك وسيولتك الأولى.';
+    } else if (mood === 'hospital_triage') {
+      lineEn = 'Pop a First Aid Kit from Items to get back on the block fast.';
+      lineAr = 'استخدم حقيبة إسعاف أولي للعودة إلى الشارع فوراً.';
+    } else if (mood === 'jail_extraction') {
+      lineEn = 'Lay low until lockup clears, then stick to clean high-skill jobs.';
+      lineAr = 'انتظر انتهاء التوقيف ثم ركّز على الجرائم المتقنة.';
+    } else if (mood === 'nemesis_exposed' || Number((nemesis && nemesis.intel) || 0) >= 100) {
+      lineEn = nemNameEn + ' is wide open: spend 15 Energy to raid his spot and wipe his cut.';
+      lineAr = 'مخبأ ' + nemNameAr + ' مكشوف: اهجم بـ 15 طاقة لانتزاع المكافأة وإلغاء الإتاوة.';
+    } else if (mood === 'directive_ready' || Boolean(activeDir && activeDir.claimable)) {
+      lineEn = 'Clean work on Job #' + dirIdx + ': grab your drop below for the next lead.';
+      lineAr = 'شغل نظيف في المهمة #' + dirIdx + ': استلم حصتك بالأسفل للمهمة التالية.';
+    } else if (mood === 'level_imminent') {
+      lineEn = 'Only ' + xpLeft + ' XP left to hit Level ' + gateLv + ' and open new turf.';
+      lineAr = 'يفصلك ' + xpLeft + ' خبرة فقط عن المستوى ' + gateLv + ' وفتح مناطق جديدة.';
+    } else if (mood === 'high_energy') {
+      lineEn = 'Your Energy is stacked: put in sets at the Gym or sweep rival tracks.';
+      lineAr = 'طاقتك مرتفعة: استثمرها في صالة الحديد أو تتبّع أثر خصمك.';
+    } else {
+      lineEn = 'Head to ' + rPair.en + ' to knock out Job #' + dirIdx + ' and stack cash.';
+      lineAr = 'توجّه إلى ' + rPair.ar + ' لإنجاز المهمة #' + dirIdx + ' ومضاعفة رصيدك.';
+    }
+
+    return Object.assign({}, rawLuna || {}, {
+      persona: 'Luna · Pier 4 Fixer',
+      personaAr: 'لونا · وسيطة الرصيف 4',
+      channel: 'PIER-4 WIRE',
+      mood: mood,
+      transmissionEn: lineEn,
+      transmissionAr: lineAr,
+      messageEn: lineEn,
+      messageAr: lineAr,
+      lineEn: lineEn,
+      lineAr: lineAr
+    });
+  }
+
+  function humanizeNemesis(rawNem, fbNem) {
+    var n = Object.assign({}, fbNem || {}, rawNem || {});
+    n.nameEn = cleanText(n.nameEn);
+    n.nameAr = cleanText(n.nameAr);
+    n.titleEn = cleanText(n.titleEn);
+    n.titleAr = cleanText(n.titleAr);
+    n.scarEn = cleanText(n.scarEn);
+    n.scarAr = cleanText(n.scarAr);
+    n.lastMemoryEn = cleanText(n.lastMemoryEn);
+    n.lastMemoryAr = cleanText(n.lastMemoryAr);
+    return n;
+  }
+
   function buildFallbackSnapshot() {
     var g = window.__zoneGame;
     var gp = (g && g.p) ? g.p : {};
@@ -689,24 +799,25 @@
         allGatesUnlocked: lv >= 25
       },
       lunaOracle: {
-        persona: 'Luna · Syndicate Architect',
-        personaAr: 'لونا · مهندسة النقابة المشفرة',
-        channel: 'ENCRYPTED // PIER-4-OMEGA',
-        transmissionEn: 'Rain on Pier 4, operative. Pick your 3D starter origin below — I will wire your loadout and Directive #1.',
-        transmissionAr: 'المطر يغمر الرصيف الرابع أيها العميل. اختر أصلك ثلاثي الأبعاد بالأسفل لاستلام عتادك والتوجيه #1 فوراً.'
+        persona: 'Luna · Pier 4 Fixer',
+        personaAr: 'لونا · وسيطة الرصيف 4',
+        channel: 'PIER-4 WIRE',
+        mood: 'awakening',
+        transmissionEn: 'Pick your crew background below to grab your starter piece and cash.',
+        transmissionAr: 'اختر خلفيتك الميدانية بالأسفل لاستلام سلاحك وسيولتك الأولى.'
       },
       activeDirective: {
         directiveIndex: 1,
-        titleEn: 'Awaken Your Underworld Origin',
-        titleAr: 'أيقظ أصلك في العالم السفلي',
-        descEn: 'Select one of the 4 Underworld Origins on Pier 4 to receive your starter kit.',
-        descAr: 'اختر أحد الأصول الإجرامية الأربعة على الرصيف الرابع لاستلام عتادك الأولي.',
+        titleEn: 'Pick your street background',
+        titleAr: 'اختر خلفيتك في الشارع',
+        descEn: 'Choose one of the 4 crew backgrounds on Pier 4 for starter cash and gear.',
+        descAr: 'اختر إحدى الخلفيات الأربع على الرصيف الرابع لاستلام سلاحك وسيولتك.',
         targetRoute: 'home',
         completed: false,
         claimable: false,
         progressPct: 0,
-        progressLabelEn: 'Select 3D Origin',
-        progressLabelAr: 'اختر أصلك',
+        progressLabelEn: 'Pick background',
+        progressLabelAr: 'اختر خلفيتك',
         rewards: { cash: 1500, xp: 50, sp: 1, merits: 1 }
       },
       nemesis: {
@@ -720,8 +831,8 @@
         heatTaxPct: 4,
         heatCleared: false,
         intel: 25,
-        lastMemoryEn: 'My lookouts own every wet alley on Pier 4 — pay the cut or bleed for it.',
-        lastMemoryAr: 'رجالي يسيطرون على كل زقاق في الرصيف الرابع — ادفع الإتاوة أو واجه المصير.',
+        lastMemoryEn: 'My lookouts own Pier 4: pay the cut or bleed for it.',
+        lastMemoryAr: 'رجالي يسيطرون على الرصيف الرابع: ادفع الإتاوة أو واجه المصير.',
         gatherIntelEnergyCost: 5,
         confrontEnergyCost: 15,
         nextBountyCash: 8000,
@@ -766,9 +877,18 @@
       ? root.crew
       : fb.crew;
 
+    var originChosen = Boolean(root.originChosen);
+    var nextUnlock = root.nextUnlock || fb.nextUnlock;
+    var nemesis = humanizeNemesis(root.nemesis, fb.nemesis);
+    var activeDir = humanizeDirective(
+      root.activeDirective || (root.lunaOracle && root.lunaOracle.activeDirective),
+      fb.activeDirective
+    );
+    var lunaOracle = humanizeLunaOracle(root.lunaOracle, originChosen, nextUnlock, nemesis, activeDir);
+
     return {
       player: root.player || raw.player || null,
-      originChosen: Boolean(root.originChosen),
+      originChosen: originChosen,
       originId: root.originId || root.origin || null,
       activeOrigin: root.activeOrigin || null,
       origins: Array.isArray(root.origins) && root.origins.length ? root.origins : fb.origins,
@@ -779,12 +899,12 @@
       safehouseStage: root.safehouseStage || { eraIndex: eraIdx, en: curEra.safehouseEn, ar: curEra.safehouseAr },
       eras: eras,
       activeTitle: root.activeTitle || null,
-      nextUnlock: root.nextUnlock || fb.nextUnlock,
-      lunaOracle: root.lunaOracle || fb.lunaOracle,
-      activeDirective: root.activeDirective || (root.lunaOracle && root.lunaOracle.activeDirective) || fb.activeDirective,
+      nextUnlock: nextUnlock,
+      lunaOracle: lunaOracle,
+      activeDirective: activeDir,
       directivesCompletedCount: Number((root.lunaOracle && root.lunaOracle.directivesCompletedCount) || 0),
       directivesTotalCount: Number((root.lunaOracle && root.lunaOracle.directivesTotalCount) || 12),
-      nemesis: root.nemesis || fb.nemesis,
+      nemesis: nemesis,
       crew: crewObj,
       passiveBonuses: root.passiveBonuses || {}
     };
@@ -792,7 +912,7 @@
 
   function setFeedback(text, isErr) {
     if (state.feedbackTimer) clearTimeout(state.feedbackTimer);
-    state.feedback = { text: String(text || ''), isErr: Boolean(isErr) };
+    state.feedback = { text: cleanText(text), isErr: Boolean(isErr) };
     renderHub();
     state.feedbackTimer = setTimeout(function () {
       state.feedback = null;
@@ -909,6 +1029,9 @@
         var errMsg = (data && (data.error && (data.error.message || data.error))) ||
           (data && data.message) ||
           (ar ? 'تعذر تنفيذ العملية حالياً.' : 'Action could not be completed.');
+        if (typeof window.ZoneLocalizeError === 'function') {
+          errMsg = window.ZoneLocalizeError(errMsg, ar ? 'ar' : 'en');
+        }
         setFeedback(errMsg, true);
         return null;
       }
@@ -938,7 +1061,11 @@
       } catch (_) {}
       return data;
     } catch (err) {
-      setFeedback(err && err.message ? err.message : (ar ? 'خطأ في الاتصال بالخادم.' : 'Network error reaching syndicate relay.'), true);
+      var netErr = (err && err.message) ? err.message : (ar ? 'خطأ في الاتصال بالخادم.' : 'Network error reaching syndicate relay.');
+      if (typeof window.ZoneLocalizeError === 'function') {
+        netErr = window.ZoneLocalizeError(netErr, ar ? 'ar' : 'en');
+      }
+      setFeedback(netErr, true);
       return null;
     } finally {
       state.busyAction = '';
@@ -949,35 +1076,35 @@
 
   function buildActionSuccessCopy(action, r, ar) {
     if (action === 'origin.select') {
-      var oname = ar ? (r.originNameAr || 'الأصل المختار') : (r.originNameEn || 'Selected Origin');
+      var oname = ar ? (r.originNameAr || 'الخلفية المختارة') : (r.originNameEn || 'Selected Background');
       return ar
-        ? ('تم تفعيل الأصل: ' + oname + ' · +' + fmtMoney(r.cashAwarded || 0) + ' وفتح التوجيه #1!')
-        : ('Origin Awakened: ' + oname + ' · +' + fmtMoney(r.cashAwarded || 0) + ' & Directive #1 live!');
+        ? ('تم تفعيل الخلفية: ' + oname + ' · +' + fmtMoney(r.cashAwarded || 0) + ' وفتح المهمة #1!')
+        : ('Kit claimed: ' + oname + ' · +' + fmtMoney(r.cashAwarded || 0) + ' & Job #1 live!');
     }
     if (action === 'era.claimBreakthrough') {
       return ar
-        ? ('تم استلام اختراق العصر! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + (r.spAwarded || 2) + ' مهارة · +' + (r.meritsAwarded || 2) + ' ميرت')
-        : ('Era Breakthrough Claimed! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + (r.spAwarded || 2) + ' SP · +' + (r.meritsAwarded || 2) + ' Merits');
+        ? ('تم استلام مكافأة العصر! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + (r.spAwarded || 2) + ' مهارة · +' + (r.meritsAwarded || 2) + ' ميرت')
+        : ('Era Payout Claimed! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + (r.spAwarded || 2) + ' SP · +' + (r.meritsAwarded || 2) + ' Merits');
     }
     if (action === 'nemesis.gatherIntel') {
       return ar
         ? ('تم تتبّع أثر الخصم: المعلومات الآن ' + (r.intelAfter != null ? r.intelAfter : 100) + '%!')
-        : ('Nemesis tracks swept: Intel at ' + (r.intelAfter != null ? r.intelAfter : 100) + '%!');
+        : ('Rival tracks swept: Intel at ' + (r.intelAfter != null ? r.intelAfter : 100) + '%!');
     }
     if (action === 'nemesis.confront') {
       if (r.victory) {
         return ar
-          ? ('انتصار ساحق على العدو اللدود! غنيمة +' + fmtMoney(r.bountyCash || r.cashAwarded || 0) + ' وإلغاء الإتاوة لمدة 12 ساعة!')
-          : ('Nemesis Crushed! Bounty +' + fmtMoney(r.bountyCash || r.cashAwarded || 0) + ' & Heat Tax wiped for 12h!');
+          ? ('سقط الخصم! غنيمة +' + fmtMoney(r.bountyCash || r.cashAwarded || 0) + ' وإلغاء الإتاوة لمدة 12 ساعة!')
+          : ('Rival Crushed! Bounty +' + fmtMoney(r.bountyCash || r.cashAwarded || 0) + ' & turf cut wiped for 12h!');
       }
       return ar
-        ? 'انتهت المواجهة بإصابتك (5 دقائق مستشفى) — بقيت المعلومات عند 60% للثأر سريعاً!'
-        : 'Showdown lost (5m Hospital) — Intel held at 60% so you can strike back after training!';
+        ? 'خسرت الاشتباك (5 دقائق مستشفى). بقيت المعلومات عند 60% للثأر بعد التدريب.'
+        : 'Raid lost (5m Hospital). Intel stays at 60% so you can hit back after training.';
     }
     if (action === 'crew.recruit') {
       return ar
         ? ('تم تجنيد ' + (r.nameAr || 'عضو الطاقم') + ' (الرتبة 1)!')
-        : ('Recruited ' + (r.nameEn || 'Crew Specialist') + ' (Rank 1)!');
+        : ('Hired ' + (r.nameEn || 'Crew Specialist') + ' (Rank 1)!');
     }
     if (action === 'crew.upgrade') {
       return ar
@@ -986,15 +1113,15 @@
     }
     if (action === 'crew.collectTribute') {
       return ar
-        ? ('تم تحصيل إتاوة الطاقم: +' + fmtMoney(r.cashAwarded || r.tributeCollected || 0) + '!')
-        : ('Collected Street Crew Tribute: +' + fmtMoney(r.cashAwarded || r.tributeCollected || 0) + '!');
+        ? ('تم تحصيل عائد الطاقم: +' + fmtMoney(r.cashAwarded || r.tributeCollected || 0) + '!')
+        : ('Collected Crew Cut: +' + fmtMoney(r.cashAwarded || r.tributeCollected || 0) + '!');
     }
     if (action === 'luna.claimDirective') {
       return ar
-        ? ('لونا: تم استلام مكافأة التوجيه! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + fmtInt(r.xpAwarded || 0) + ' خبرة')
-        : ('Luna Directive Claimed! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + fmtInt(r.xpAwarded || 0) + ' XP');
+        ? ('تم استلام مكافأة المهمة! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + fmtInt(r.xpAwarded || 0) + ' خبرة')
+        : ('Job Drop Claimed! +' + fmtMoney(r.cashAwarded || 0) + ' · +' + fmtInt(r.xpAwarded || 0) + ' XP');
     }
-    return ar ? 'تم التحديث بنجاح.' : 'Syndicate state updated.';
+    return ar ? 'تم التحديث.' : 'Updated.';
   }
 
   function navigateToRoute(route) {
@@ -1068,8 +1195,8 @@
         '<div class="zab-origin-luna-greet">' +
           '<div class="zab-luna-avatar">' + renderLunaPortraitSvg() + '</div>' +
           '<div style="min-width:0;flex:1">' +
-            '<span class="zab-eyebrow">' + (ar ? 'اليقظة في الدقيقة صفر · الرصيف الرابع' : 'MINUTE-0 AWAKENING · PIER 4 DOCKS') + '</span>' +
-            '<h2 class="zab-title">' + (ar ? 'اختر أصلك ثلاثي الأبعاد في العالم السفلي' : 'Choose Your 3D Underworld Origin') + '</h2>' +
+            '<span class="zab-eyebrow">' + (ar ? 'وصول الرصيف الرابع' : 'PIER 4 ARRIVAL') + '</span>' +
+            '<h2 class="zab-title">' + (ar ? 'اختر خلفيتك في الشارع' : 'Pick Your Street Background') + '</h2>' +
             '<p class="zab-sub">' + esc(ar ? (snap.lunaOracle && snap.lunaOracle.transmissionAr) : (snap.lunaOracle && snap.lunaOracle.transmissionEn)) + '</p>' +
           '</div>' +
         '</div>' +
@@ -1097,7 +1224,7 @@
               '</div>' +
               '<div class="zab-pill zab-pill-ochre" style="white-space:normal">' + esc(perksRaw) + '</div>' +
               '<button type="button" class="zab-btn zab-btn-primary" data-zab-action="origin.select" data-zab-origin-id="' + esc(o.id) + '"' + (state.busyAction ? ' disabled' : '') + '>' +
-                (ar ? ('اختر ' + esc(name)) : ('Awaken as ' + esc(name))) +
+                (ar ? ('ابدأ كـ ' + esc(name)) : ('Start as ' + esc(name))) +
               '</button>' +
             '</article>'
           );
@@ -1182,9 +1309,9 @@
       stageActionStripHtml =
         '<div class="zab-action-strip" data-zab-section="origin-awakening">' +
           '<div class="zab-origin-strip-head">' +
-            '<label class="zab-mini-lbl" for="zab-callsign-input">' + (ar ? 'الاسم الحركي:' : 'Callsign:') + '</label>' +
+            '<label class="zab-mini-lbl" for="zab-callsign-input">' + (ar ? 'الاسم:' : 'Name:') + '</label>' +
             '<input id="zab-callsign-input" type="text" maxlength="24" class="zab-callsign-input zab-callsign-compact" data-zab-callsign="1" value="' + esc(state.callsignDraft) + '" placeholder="' + (ar ? 'GhostPier4' : 'GhostPier4') + '">' +
-            '<button type="button" class="zab-btn zab-btn-xs zab-btn-ochre" data-zab-open-modal="1">' + (ar ? 'التفاصيل' : 'Full Dossier') + '</button>' +
+            '<button type="button" class="zab-btn zab-btn-xs zab-btn-ochre" data-zab-open-modal="1">' + (ar ? 'مقارنة' : 'Compare') + '</button>' +
           '</div>' +
           '<div class="zab-origin-tiles-4">' +
             origins.map(function (o) {
@@ -1195,12 +1322,12 @@
                 '<article class="zab-origin-tile" data-zab-origin-card="' + esc(o.id) + '">' +
                   '<div class="zab-origin-tile-top">' +
                     '<div class="z3d-item-slot zab-origin-3d-slot" data-z3d-item="' + esc(spec.item) + '" data-z3d-cat="' + esc(spec.cat) + '"></div>' +
-                    '<button type="button" class="zab-3d-inspect-mini" data-z3d-inspect="' + esc(spec.item) + '" data-z3d-cat="' + esc(spec.cat) + '" data-z3d-title="' + esc(name) + '">3D</button>' +
+                    '<button type="button" class="zab-3d-inspect-mini" data-z3d-inspect="' + esc(spec.item) + '" data-z3d-cat="' + esc(spec.cat) + '" data-z3d-title="' + esc(name) + '">' + (ar ? 'معاينة' : 'View') + '</button>' +
                   '</div>' +
                   '<strong class="zab-origin-tile-name">' + esc(name) + '</strong>' +
                   '<span class="zab-origin-tile-chip">' + esc(chipTxt) + '</span>' +
                   '<button type="button" class="zab-btn zab-btn-xs zab-btn-primary" data-zab-action="origin.select" data-zab-origin-id="' + esc(o.id) + '"' + (state.busyAction ? ' disabled' : '') + '>' +
-                    (ar ? 'تفعيل' : 'Awaken') +
+                    (ar ? 'ابدأ' : 'Pick') +
                   '</button>' +
                 '</article>'
               );
@@ -1214,28 +1341,28 @@
             '<div class="zab-hud-pill-top">' +
               '<strong class="zab-hud-pill-title">' + esc(nemName) + '</strong>' +
               (nem.heatCleared || nemTax <= 0
-                ? '<span class="zab-pill zab-pill-sage">' + (ar ? 'إتاوة 0%' : 'Tax 0%') + '</span>'
+                ? '<span class="zab-pill zab-pill-sage">' + (ar ? 'إتاوة 0%' : 'Cut 0%') + '</span>'
                 : '<span class="zab-pill zab-pill-crimson" data-zab-heat-tax="1">-' + nemTax + '%</span>') +
               '<span class="zab-pill">' + (ar ? 'رصد ' : 'Intel ') + '<bdi data-zab-nemesis-intel="1">' + nemIntel + '%</bdi></span>' +
             '</div>' +
             '<div class="zab-bar-track zab-bar-xs"><div class="zab-bar-fill zab-bar-fill-crimson" style="width:' + nemIntel + '%"></div></div>' +
             '<div class="zab-hud-pill-btns">' +
               '<button type="button" class="zab-btn zab-btn-xs" data-zab-action="nemesis.gatherIntel"' + ((state.busyAction || nemIntel >= 100) ? ' disabled' : '') + '>' +
-                (ar ? ('تتبّع ' + intelCostE + 'ط') : ('Track ' + intelCostE + 'E')) +
+                (ar ? ('تتبّع ' + intelCostE + 'ط') : ('Scout ' + intelCostE + 'E')) +
               '</button>' +
               '<button type="button" class="zab-btn zab-btn-xs zab-btn-crimson" data-zab-action="nemesis.confront"' + ((state.busyAction || nemIntel < 100) ? ' disabled' : '') + '>' +
-                (ar ? ('غارة 3D ' + confrontCostE + 'ط') : ('3D Raid ' + confrontCostE + 'E')) +
+                (ar ? ('اقتحام ' + confrontCostE + 'ط') : ('Raid ' + confrontCostE + 'E')) +
               '</button>' +
             '</div>' +
           '</div>' +
           '<div class="zab-hud-pill-box zab-hud-crew" data-zab-section="street-crew">' +
             '<div class="zab-hud-pill-top">' +
-              '<strong class="zab-hud-pill-title">' + (ar ? 'طاقم الشارع' : 'Street Crew') + '</strong>' +
-              '<span class="zab-pill zab-pill-ochre"><bdi>+' + fmtMoney(hourlyRate) + '/hr</bdi></span>' +
+              '<strong class="zab-hud-pill-title">' + (ar ? 'الطاقم' : 'Crew') + '</strong>' +
+              '<span class="zab-pill zab-pill-ochre"><bdi>+' + fmtMoney(hourlyRate) + (ar ? '/س' : '/hr') + '</bdi></span>' +
             '</div>' +
             '<div class="zab-hud-pill-btns">' +
               '<button type="button" class="zab-btn zab-btn-xs zab-btn-ochre" data-zab-action="crew.collect"' + ((state.busyAction || !crew.canCollectTribute || pendingTribute <= 0) ? ' disabled' : '') + '>' +
-                (ar ? ('تحصيل (' + fmtMoney(pendingTribute) + ')') : ('Collect (' + fmtMoney(pendingTribute) + ')')) +
+                (ar ? ('تحصيل (<bdi>' + fmtMoney(pendingTribute) + '</bdi>)') : ('Collect (<bdi>' + fmtMoney(pendingTribute) + '</bdi>)')) +
               '</button>' +
               '<button type="button" class="zab-btn zab-btn-xs zab-btn-primary" data-zab-crew-quick="1" data-zab-action="' + nextCrew.action + '" data-zab-slot-id="' + esc(nextCrew.slotId) + '"' + (nextCrew.disabled ? ' disabled' : '') + '>' +
                 esc(nextCrew.label) +
@@ -1247,20 +1374,22 @@
 
     var shLabel = ar ? (curEra.safehouseAr || curEra.safehouseEn) : (curEra.safehouseEn || curEra.safehouseAr);
 
-    /* Column 1 (60%): Live 3D Safehouse Empire Viewport + Docked Interactive Strip */
+    /* Column 1 (60%): Live Safehouse Viewport + Docked Interactive Strip */
     var colStageHtml =
       '<div class="zab-card zab-col-stage">' +
         '<div class="zab-stage-frame" data-zab-safehouse="1">' +
           '<div class="zab-3d-viewport z3d-action-stage" data-z3d-stage="safehouse-empire" data-z3d-era="' + eraIdx + '" data-z3d-origin="' + esc(snap.originId || 'none') + '" data-z3d-origin-chosen="' + (snap.originChosen ? '1' : '0') + '" style="height:176px;min-height:176px;max-height:176px"></div>' +
           '<div class="zab-stage-overlay-badges">' +
             '<span class="zab-pill zab-stage-pill">' + (ar ? ('العصر ' + (curEra.roman || eraIdx) + ' · ') : ('Era ' + (curEra.roman || eraIdx) + ' · ')) + esc(shLabel) + '</span>' +
-            '<span class="zab-pill zab-stage-pill">' + (ar ? 'مقر ثلاثي الأبعاد · اسحب للدوران' : '3D Safehouse · Drag to Orbit') + '</span>' +
+            '<span class="zab-pill zab-stage-pill">' + (ar ? 'اسحب للدوران' : 'Drag to Orbit') + '</span>' +
           '</div>' +
         '</div>' +
         stageActionStripHtml +
       '</div>';
 
-    /* Column 2 (40%): Luna Holo-Card + 6-Era Medallion Bar + Collapsed Crew/Era Drawer */
+    var avatarTip = ar ? 'تغيير صورة الملف الشخصي' : 'Change portrait';
+
+    /* Column 2 (40%): Luna Fixer Card + Compact Era Strip + Progressive Disclosure Drawer */
     var colHoloHtml =
       '<div class="zab-card zab-card-luna zab-col-holo">' +
         '<div class="zab-holo-luna-top" data-zab-section="luna-comms">' +
@@ -1268,11 +1397,10 @@
           '<div style="min-width:0;flex:1">' +
             '<div class="zab-luna-badge-row">' +
               '<span class="zab-eyebrow" style="color:var(--zab-luna)">' +
-                esc(ar ? (luna.personaAr || 'لونا · مهندسة النقابة') : (luna.persona || 'Luna · Syndicate Architect')) + ' ❤️' +
+                esc(ar ? (luna.personaAr || 'لونا · وسيطة الرصيف 4') : (luna.persona || 'Luna · Pier 4 Fixer')) + ' ❤️' +
               '</span>' +
-              '<button type="button" class="zab-btn zab-btn-xs" data-zab-upload-avatar="1">' +
-                '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-inline-end:4px"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>' +
-                (ar ? 'صورة الملف' : 'Upload Avatar') +
+              '<button type="button" class="zab-btn zab-btn-xs zab-avatar-icon-btn" data-zab-upload-avatar="1" title="' + avatarTip + '" aria-label="' + avatarTip + '">' +
+                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>' +
               '</button>' +
             '</div>' +
             '<p class="zab-luna-line" data-zab-luna-line="1">' +
@@ -1283,18 +1411,18 @@
 
         '<div class="zab-directive-compact" data-zab-directive="' + dirIdx + '">' +
           '<div class="zab-meter-top">' +
-            '<span class="zab-directive-title">' + (ar ? ('التوجيه #' + dirIdx + '/12: ') : ('Directive #' + dirIdx + '/12: ')) + esc(dirTitle) + '</span>' +
+            '<span class="zab-directive-title">' + (ar ? ('مهمة #' + dirIdx + ': ') : ('Job #' + dirIdx + ': ')) + esc(dirTitle) + '</span>' +
             '<bdi class="zab-pill zab-pill-ochre">+' + fmtMoney(dirCash) + '</bdi>' +
           '</div>' +
           '<div class="zab-bar-track zab-bar-xs"><div class="zab-bar-fill" style="width:' + dirPct + '%"></div></div>' +
           '<div class="zab-directive-btns">' +
             (dir.claimable
               ? '<button type="button" class="zab-btn zab-btn-xs zab-btn-ochre" data-zab-action="luna.claimDirective" data-zab-directive-index="' + dirIdx + '"' + (state.busyAction ? ' disabled' : '') + '>' +
-                  (ar ? 'استلم المكافأة' : 'Claim Reward') +
+                  (ar ? 'استلم الحصة' : 'Claim Drop') +
                 '</button>'
               : '') +
             '<button type="button" class="zab-btn zab-btn-xs zab-btn-primary" data-zab-go-route="' + esc(dir.targetRoute || 'crimes') + '">' +
-              '<span>' + (ar ? 'انطلق للتنفيذ' : 'Go Execute') + '</span>' +
+              '<span>' + (ar ? 'تحرّك' : 'Move Out') + '</span>' +
               '<span class="zab-rtl-flip">→</span>' +
             '</button>' +
           '</div>' +
@@ -1307,9 +1435,9 @@
               var cls = 'zab-era-crest' + (idx === eraIdx ? ' is-current' : (e.unlocked ? ' is-reached' : ''));
               var eName = ar ? (e.nameAr || e.nameEn) : (e.nameEn || e.nameAr);
               return (
-                '<div class="' + cls + '" data-zab-era-step="' + idx + '" title="' + esc(eName + ' (Lv ' + e.minLevel + '+)') + '">' +
+                '<div class="' + cls + '" data-zab-era-step="' + idx + '" title="' + esc(eName + ' (' + (ar ? 'م ' : 'Lv ') + e.minLevel + '+)') + '">' +
                   '<span class="zab-era-crest-roman">' + esc(e.roman || idx) + (e.claimed ? '✓' : '') + '</span>' +
-                  '<small class="zab-era-crest-lv">Lv' + e.minLevel + '</small>' +
+                  '<small class="zab-era-crest-lv">' + (ar ? ('م ' + e.minLevel) : ('Lv' + e.minLevel)) + '</small>' +
                 '</div>'
               );
             }).join('') +
@@ -1318,22 +1446,22 @@
             '<div class="zab-meter-top" style="font-size:11.5px">' +
               '<span>' +
                 (nu.allGatesUnlocked
-                  ? (ar ? 'جميع الأنظمة مفتوحة' : 'All Systems Unlocked')
-                  : (ar ? ('الفتح التالي م ' + nuTargetLv + ': ' + esc(nuFeature)) : ('Next Unlock Lv ' + nuTargetLv + ': ' + esc(nuFeature)))) +
+                  ? (ar ? 'كل المناطق مفتوحة' : 'All Turf Open')
+                  : (ar ? ('الفتح م ' + nuTargetLv + ': ' + esc(nuFeature)) : ('Lv ' + nuTargetLv + ': ' + esc(nuFeature)))) +
               '</span>' +
               '<bdi>' + eraPct + '%</bdi>' +
             '</div>' +
             '<div class="zab-bar-track zab-bar-xs"><div class="zab-bar-fill zab-bar-fill-ochre" style="width:' + Math.max(eraPct, nuPct) + '%"></div></div>' +
             (claimableEra
               ? '<button type="button" class="zab-btn zab-btn-xs zab-btn-ochre" style="margin-top:4px;width:100%" data-zab-action="era.claimBreakthrough" data-zab-era-index="' + Number(claimableEra.eraIndex || eraIdx) + '"' + (state.busyAction ? ' disabled' : '') + '>' +
-                  (ar ? ('استلم اختراق العصر (+' + fmtMoney(claimableEra.cashReward || 5000) + ')') : ('Claim Era Breakthrough (+' + fmtMoney(claimableEra.cashReward || 5000) + ')')) +
+                  (ar ? ('استلم مكافأة العصر (+' + fmtMoney(claimableEra.cashReward || 5000) + ')') : ('Claim Era Bonus (+' + fmtMoney(claimableEra.cashReward || 5000) + ')')) +
                 '</button>'
               : '') +
           '</div>' +
         '</div>' +
 
         '<details class="zab-dossier-drawer"' + (state.dossierOpen ? ' open' : '') + '>' +
-          '<summary>' + (ar ? 'طاقم الشارع وسجل العصور الـ6 الكامل' : 'Crew Roster & Full 6-Era Dossier') + '</summary>' +
+          '<summary>' + (ar ? 'الطاقم وسجل العصور' : 'Crew & Era Roster') + '</summary>' +
           '<div class="zab-dossier-drawer-body">' +
             '<div class="zab-drawer-crew-list">' +
               crewSlots.map(function (slot) {
@@ -1535,71 +1663,16 @@
     var main = document.getElementById('zone-main');
     if (!main) return;
 
-    var scr = main.getAttribute('data-zone-screen') || 'home';
     scrubContradictoryFactionCard(main);
-
-    var existing = document.getElementById('zone-ascension-hub');
-    if (scr !== 'home') {
-      if (existing) existing.remove();
-      return;
-    }
-
     if (!state.snap) {
       state.snap = buildFallbackSnapshot();
     }
 
-    var arcadeEl = document.getElementById('zig-home-arcade');
-    var briefEl = main.querySelector ? main.querySelector('.zone-home-brief') : null;
-    var anchorAfter = (arcadeEl && arcadeEl.parentElement === main) ? arcadeEl : briefEl;
-
-    if (!existing) {
-      existing = document.createElement('section');
-      existing.id = 'zone-ascension-hub';
-      existing.setAttribute('data-zab-ready', '1');
-      if (anchorAfter && typeof anchorAfter.insertAdjacentElement === 'function') {
-        anchorAfter.insertAdjacentElement('afterend', existing);
-      } else {
-        main.appendChild(existing);
-      }
-      bindContainerDelegation(existing);
-    } else if (existing.parentElement !== main) {
-      if (anchorAfter && typeof anchorAfter.insertAdjacentElement === 'function') {
-        anchorAfter.insertAdjacentElement('afterend', existing);
-      } else {
-        main.appendChild(existing);
-      }
-    } else if (arcadeEl && arcadeEl.parentElement === main && arcadeEl.nextElementSibling !== existing && typeof arcadeEl.insertAdjacentElement === 'function') {
-      arcadeEl.insertAdjacentElement('afterend', existing);
-    }
-
-    var activeEl = document.activeElement;
-    if (activeEl && activeEl.getAttribute && activeEl.getAttribute('data-zab-callsign') === '1') {
-      return;
-    }
-
-    /* Preserve live WebGL stage node across DOM updates so 3D camera shake & animations never blink */
-    var prevViewport = existing.querySelector ? existing.querySelector('.zab-3d-viewport[data-z3d-stage="safehouse-empire"]') : null;
-    var keepLiveCanvas = Boolean(prevViewport && prevViewport.querySelector && prevViewport.querySelector('canvas'));
-
-    existing.setAttribute('data-lang', isAr() ? 'ar' : 'en');
-    existing.innerHTML = buildHubHtml(state.snap);
-
-    if (keepLiveCanvas && existing.querySelector) {
-      var nextViewport = existing.querySelector('.zab-3d-viewport[data-z3d-stage="safehouse-empire"]');
-      if (nextViewport && typeof nextViewport.replaceWith === 'function') {
-        prevViewport.setAttribute('data-z3d-era', nextViewport.getAttribute('data-z3d-era') || '1');
-        prevViewport.setAttribute('data-z3d-origin', nextViewport.getAttribute('data-z3d-origin') || 'none');
-        prevViewport.setAttribute('data-z3d-origin-chosen', nextViewport.getAttribute('data-z3d-origin-chosen') || '0');
-        nextViewport.replaceWith(prevViewport);
-      }
-    }
-
-    if (window.ZoneEcs3D) {
-      try {
-        if (typeof window.ZoneEcs3D.scan === 'function') window.ZoneEcs3D.scan(existing);
-        if (typeof window.ZoneEcs3D.updateStageState === 'function') window.ZoneEcs3D.updateStageState('safehouse-empire', state.snap);
-      } catch (_) {}
-    }
+    /* Do not auto-mount the 900px #zone-ascension-hub block (and its safehouse-empire stage)
+     * onto Home so Home remains a crisp, focused command hub. HUD sync, sidebar lock badges,
+     * origin modal, and window.ZoneAscension public API remain fully active. */
+    var existing = document.getElementById('zone-ascension-hub');
+    if (existing) existing.remove();
   }
 
   function onRouteOrDomSync() {

@@ -33,10 +33,10 @@
       stage: 1,
       roman: 'I',
       code: 'prototype_pup',
-      nameEn: 'Stage I: Prototype/Pup',
-      nameAr: 'المرحلة ١: نموذج أولي / جرو',
-      shortEn: 'Stage I · Prototype',
-      shortAr: 'المرحلة ١ · أولي',
+      nameEn: 'Rank I · Pup',
+      nameAr: 'رتبة ١ · مبتدئ',
+      shortEn: 'Rank I',
+      shortAr: 'رتبة ١',
       minXp: 0,
       nextXp: 100,
       scaleMultiplier: 1.00
@@ -45,10 +45,10 @@
       stage: 2,
       roman: 'II',
       code: 'street_scout',
-      nameEn: 'Stage II: Street Scout',
-      nameAr: 'المرحلة ٢: كشّاف الشوارع',
-      shortEn: 'Stage II · Street Scout',
-      shortAr: 'المرحلة ٢ · كشّاف',
+      nameEn: 'Rank II · Runner',
+      nameAr: 'رتبة ٢ · كشّاف',
+      shortEn: 'Rank II',
+      shortAr: 'رتبة ٢',
       minXp: 100,
       nextXp: 300,
       scaleMultiplier: 1.18
@@ -57,10 +57,10 @@
       stage: 3,
       roman: 'III',
       code: 'tactical_vanguard',
-      nameEn: 'Stage III: Tactical Vanguard',
-      nameAr: 'المرحلة ٣: طليعة تكتيكية',
-      shortEn: 'Stage III · Vanguard',
-      shortAr: 'المرحلة ٣ · طليعة',
+      nameEn: 'Rank III · Enforcer',
+      nameAr: 'رتبة ٣ · منفّذ',
+      shortEn: 'Rank III',
+      shortAr: 'رتبة ٣',
       minXp: 300,
       nextXp: 600,
       scaleMultiplier: 1.35
@@ -69,10 +69,10 @@
       stage: 4,
       roman: 'IV',
       code: 'sovereign_apex',
-      nameEn: 'Stage IV: Sovereign Apex',
-      nameAr: 'المرحلة ٤: الذروة السيادية',
-      shortEn: 'Stage IV · Sovereign Apex',
-      shortAr: 'المرحلة ٤ · الذروة',
+      nameEn: 'Rank IV · Alpha',
+      nameAr: 'رتبة ٤ · زعيم',
+      shortEn: 'Rank IV',
+      shortAr: 'رتبة ٤',
       minXp: 600,
       nextXp: null,
       scaleMultiplier: 1.52
@@ -82,77 +82,77 @@
   var COMPANION_UNITS = [
     {
       id: 'recon_drone',
-      nameEn: 'Aegis-IX Recon Drone',
-      nameAr: 'درون الاستطلاع إيجيس-٩',
-      defaultCallsign: 'AEGIS-09',
+      nameEn: 'Night-Eye Recon Drone',
+      nameAr: 'درون المراقبة الليلي',
+      defaultCallsign: 'NIGHT-EYE',
       tone: 'sage',
-      specialtyEn: '+Stealth & Vision-Cone Blind-Spot',
-      specialtyAr: '+التخفي وتوسيع النقطة العمياء لمخروط الرؤية',
+      specialtyEn: '+Stealth & Alley Lookout',
+      specialtyAr: '+تخفٍ ومراقبة الأزقة',
       stageBonuses: {
         1: { stealthPct: 8, visionBlindSpotDeg: 10, noiseReductionDb: 3 },
         2: { stealthPct: 13, visionBlindSpotDeg: 16, noiseReductionDb: 5 },
         3: { stealthPct: 19, visionBlindSpotDeg: 23, noiseReductionDb: 8 },
         4: { stealthPct: 26, visionBlindSpotDeg: 32, noiseReductionDb: 12 }
       },
-      lootEn: 'Encrypted Sector Telemetry',
-      lootAr: 'قياسات قطاع مشفّرة',
+      lootEn: 'Patrol Drop Stash',
+      lootAr: 'غنيمة استطلاع',
       primaryColor: '#5c8e3e',
       accentColor: '#a6f292'
     },
     {
       id: 'armored_k9',
-      nameEn: 'Cerberus-K9 Cyber Hound',
-      nameAr: 'الكلب المصفّح سيربيروس-K9',
-      defaultCallsign: 'K9-VANGUARD',
+      nameEn: 'Cerberus Guard Hound',
+      nameAr: 'كلب الحراسة سيربيروس',
+      defaultCallsign: 'CERBERUS',
       tone: 'crimson',
-      specialtyEn: '+Combat Damage & Counter-Bleed',
-      specialtyAr: '+ضرر الاشتباك ونزيف الرد المرتد',
+      specialtyEn: '+Combat Bite & Bleed',
+      specialtyAr: '+ضرر الاشتباك والنزيف',
       stageBonuses: {
         1: { combatDamagePct: 7, counterBleedPct: 6, armorMitigationPct: 4 },
         2: { combatDamagePct: 12, counterBleedPct: 10, armorMitigationPct: 7 },
         3: { combatDamagePct: 18, counterBleedPct: 15, armorMitigationPct: 11 },
         4: { combatDamagePct: 25, counterBleedPct: 22, armorMitigationPct: 16 }
       },
-      lootEn: 'Confiscated Enforcer Cache',
-      lootAr: 'مخبأ عتاد منفّذين مصادَر',
+      lootEn: 'Shakedown Cash Envelope',
+      lootAr: 'مظروف نقد مصادَر',
       primaryColor: '#c44933',
       accentColor: '#ff9c8a'
     },
     {
       id: 'smuggler_falcon',
-      nameEn: 'Horus-V Smuggler Falcon',
-      nameAr: 'صقر التهريب حورس-٥',
-      defaultCallsign: 'HORUS-V',
+      nameEn: 'Harbor Messenger Falcon',
+      nameAr: 'صقر الميناء المهرّب',
+      defaultCallsign: 'HARBOR-V',
       tone: 'gold',
-      specialtyEn: '+Travel Speed & Contraband Capacity',
-      specialtyAr: '+سرعة التنقل وسعة المهربات',
+      specialtyEn: '+Travel Speed & Stash',
+      specialtyAr: '+سرعة السفر وسعة التهريب',
       stageBonuses: {
         1: { travelSpeedPct: 8, contrabandCapacity: 2, evasionPct: 5 },
         2: { travelSpeedPct: 13, contrabandCapacity: 4, evasionPct: 9 },
         3: { travelSpeedPct: 19, contrabandCapacity: 7, evasionPct: 13 },
         4: { travelSpeedPct: 27, contrabandCapacity: 11, evasionPct: 19 }
       },
-      lootEn: 'Sealed Contraband Airdrop Pod',
-      lootAr: 'كبسولة إنزال مهربات مختومة',
+      lootEn: 'Sealed Dock Parcel',
+      lootAr: 'طرد ميناء مختوم',
       primaryColor: '#d99a38',
       accentColor: '#f4cf78'
     },
     {
       id: 'cyber_raven',
-      nameEn: 'Morrigan-X Cyber-Raven',
-      nameAr: 'الغراب السيبراني مورغان-X',
-      defaultCallsign: 'MORRIGAN-X',
+      nameEn: 'Black-Ledger Raven',
+      nameAr: 'غراب السوق السوداء',
+      defaultCallsign: 'CORVUS-X',
       tone: 'blue',
-      specialtyEn: '+Bazaar Fee Reduction & Vault Hack',
-      specialtyAr: '+خفض عمولة البازار واختراق الخزائن',
+      specialtyEn: '+Market Cut & Vault Entry',
+      specialtyAr: '+خصم السوق وفتح الخزائن',
       stageBonuses: {
         1: { bazaarFeeReductionPct: 6, vaultHackPct: 8, mugYieldPct: 5 },
         2: { bazaarFeeReductionPct: 10, vaultHackPct: 13, mugYieldPct: 9 },
         3: { bazaarFeeReductionPct: 15, vaultHackPct: 19, mugYieldPct: 14 },
         4: { bazaarFeeReductionPct: 22, vaultHackPct: 27, mugYieldPct: 20 }
       },
-      lootEn: 'Siphoned Bazaar Brokerage Ledger',
-      lootAr: 'دفتر وساطة بازار مسحوب',
+      lootEn: 'Broker Skim Ledger',
+      lootAr: 'دفتر عمولات مسحوب',
       primaryColor: '#4f85c9',
       accentColor: '#93c5fd'
     }
@@ -169,7 +169,7 @@
         callsign: u.defaultCallsign,
         stage: 1,
         level: 1,
-        guardianTitle: 'Spark',
+        guardianTitle: 'Recruit',
         evolutionXp: 0,
         bond: 45,
         readiness: 90,
@@ -261,13 +261,13 @@
       var maxLvl = st.stage === 1 ? 10 : (st.stage === 2 ? 24 : 39);
       level = baseLvl + Math.min(maxLvl - baseLvl, Math.floor((into / span) * (maxLvl - baseLvl + 1)));
     }
-    var title = 'Spark';
-    if (level >= 45) title = 'Transcendent';
-    else if (level >= 35) title = 'Oracle';
-    else if (level >= 25) title = 'Collaborator';
-    else if (level >= 15) title = 'Guide';
-    else if (level >= 10) title = 'Companion';
-    else if (level >= 5) title = 'Apprentice';
+    var title = 'Recruit';
+    if (level >= 45) title = 'Boss';
+    else if (level >= 35) title = 'Capo';
+    else if (level >= 25) title = 'Enforcer';
+    else if (level >= 15) title = 'Tracker';
+    else if (level >= 10) title = 'Lookout';
+    else if (level >= 5) title = 'Runner';
 
     return {
       stage: st.stage,
@@ -498,10 +498,7 @@
       }
     }
 
-    // 3. HUD Stage & Callsign Watermark inside Turntable
-    ctx.fillStyle = spec.accentColor;
-    ctx.font = 'bold 10px "Rubik", system-ui, sans-serif';
-    ctx.fillText('STAGE ' + stInfo.roman + ' · ' + (unitState.callsign || spec.defaultCallsign), 10, 16);
+    // Clean canvas frame (debug STAGE watermark stripped)
     ctx.restore();
 
     store.turntable.framesRendered += 1;
@@ -581,7 +578,7 @@
           callsign: String(r.callsign || findUnitSpec(r.unitId).defaultCallsign),
           stage: Number(r.stage || 1),
           level: Number(r.level || 1),
-          guardianTitle: String(r.guardianTitle || 'Spark'),
+          guardianTitle: String(r.guardianTitle && r.guardianTitle !== 'Spark' ? r.guardianTitle : 'Recruit'),
           evolutionXp: Number(r.evolutionXp || 0),
           bond: Number(r.bond != null ? r.bond : 45),
           readiness: Number(r.readiness != null ? r.readiness : 90),
@@ -674,8 +671,8 @@
       store.activeUnitId = uid;
       store.feedback = {
         tone: 'sage',
-        en: spec.nameEn + ' (' + u.callsign + ') commissioned and set active.',
-        ar: 'تم اعتماد «' + spec.nameAr + '» (' + u.callsign + ') وتعيينه كمرافق نشط.'
+        en: spec.nameEn + ' (' + u.callsign + ') assigned as active unit.',
+        ar: 'تم تعيين «' + spec.nameAr + '» (' + u.callsign + ') كمرافق نشط.'
       };
       emitCompanionBridge('adopt_companion', 'equip_snap', { unitId: uid });
       return { ok: true, preview: true, activeUnitId: uid, unit: u };
@@ -696,8 +693,8 @@
       store.activeUnitId = uid;
       store.feedback = {
         tone: 'sage',
-        en: 'Active Syndicate companion switched to ' + spec.nameEn + ' (' + spec.specialtyEn + ').',
-        ar: 'تم تبديل المرافق النشط إلى «' + spec.nameAr + '» (' + spec.specialtyAr + ').'
+        en: spec.nameEn + ' on watch (' + spec.specialtyEn + ').',
+        ar: 'تم تفعيل «' + spec.nameAr + '» (' + spec.specialtyAr + ').'
       };
       emitCompanionBridge('switch_active', 'equip_snap', { unitId: uid });
       return { ok: true, preview: true, activeUnitId: uid, unit: u };
@@ -724,8 +721,8 @@
       if (evolved) store.telemetry.stageEvolutions += 1;
       store.feedback = {
         tone: evolved ? 'gold' : 'sage',
-        en: spec.nameEn + ' calibrated: Bond ' + u.bond + '%, Readiness ' + u.readiness + '% (+20 XP).' + (evolved ? (' Evolved to ' + stInfo.nameEn + '!') : ''),
-        ar: 'تمت معايرة «' + spec.nameAr + '»: الترابط ' + u.bond + '%، الجاهزية ' + u.readiness + '% (+20 XP).' + (evolved ? (' تطوّر إلى «' + stInfo.nameAr + '»!') : '')
+        en: spec.nameEn + ' fed: Loyalty ' + u.bond + '%, Stamina ' + u.readiness + '% (+20 XP).' + (evolved ? (' Promoted to ' + stInfo.nameEn + '!') : ''),
+        ar: 'تم إطعام «' + spec.nameAr + '»: الولاء ' + u.bond + '%، النشاط ' + u.readiness + '% (+20 XP).' + (evolved ? (' ترقّى إلى «' + stInfo.nameAr + '»!') : '')
       };
       emitCompanionBridge('feed_maintain', evolved ? 'era_breakthrough' : 'equip_snap', { unitId: uid, bond: u.bond, readiness: u.readiness, stage: u.stage });
       return { ok: true, preview: true, evolved: evolved, unit: u };
@@ -753,8 +750,8 @@
       if (evolved) store.telemetry.stageEvolutions += 1;
       store.feedback = {
         tone: evolved ? 'gold' : 'sage',
-        en: spec.nameEn + ' completed Tactical Drill (-' + TRAIN_ENERGY_COST + 'E, +' + xpGain + ' Evolution XP).' + (evolved ? (' Evolved to ' + stInfo.nameEn + '!') : ''),
-        ar: 'أكمل «' + spec.nameAr + '» التدريب التكتيكي (-' + TRAIN_ENERGY_COST + ' طاقة، +' + xpGain + ' XP).' + (evolved ? (' تطوّر إلى «' + stInfo.nameAr + '»!') : '')
+        en: spec.nameEn + ' trained (-' + TRAIN_ENERGY_COST + 'E, +' + xpGain + ' XP).' + (evolved ? (' Promoted to ' + stInfo.nameEn + '!') : ''),
+        ar: 'تدرّب «' + spec.nameAr + '» (-' + TRAIN_ENERGY_COST + ' طاقة، +' + xpGain + ' XP).' + (evolved ? (' ترقّى إلى «' + stInfo.nameAr + '»!') : '')
       };
       emitCompanionBridge('train_drill', evolved ? 'era_breakthrough' : 'xp_gain', { unitId: uid, xpGain: xpGain, stage: u.stage, evolved: evolved });
       return { ok: true, preview: true, xpGain: xpGain, evolved: evolved, unit: u };
@@ -879,31 +876,31 @@
     var barsHtml =
       '<div class="zcp-bars-stack">' +
         '<div class="zcp-bar-row" data-zcp-bar="bond">' +
-          '<div class="zcp-bar-label"><span>' + esc(ar ? 'الترابط العصبي (Bond)' : 'Neural Bond') + '</span><bdi>' + activeState.bond + '%</bdi></div>' +
+          '<div class="zcp-bar-label"><span>' + esc(ar ? 'الولاء' : 'Loyalty') + '</span><bdi>' + activeState.bond + '%</bdi></div>' +
           '<div class="zcp-bar-track"><div class="zcp-bar-fill" data-tone="sage" style="width:' + Math.min(100, Math.max(0, activeState.bond)) + '%"></div></div>' +
         '</div>' +
         '<div class="zcp-bar-row" data-zcp-bar="readiness">' +
-          '<div class="zcp-bar-label"><span>' + esc(ar ? 'الجاهزية الميدانية (Readiness)' : 'Combat Readiness') + '</span><bdi>' + activeState.readiness + '%</bdi></div>' +
+          '<div class="zcp-bar-label"><span>' + esc(ar ? 'النشاط' : 'Stamina') + '</span><bdi>' + activeState.readiness + '%</bdi></div>' +
           '<div class="zcp-bar-track"><div class="zcp-bar-fill" data-tone="gold" style="width:' + Math.min(100, Math.max(0, activeState.readiness)) + '%"></div></div>' +
         '</div>' +
         '<div class="zcp-bar-row" data-zcp-bar="evolution">' +
-          '<div class="zcp-bar-label"><span>' + esc(ar ? 'تطور المرحلة (Evolution XP)' : 'Stage Evolution XP') + '</span><bdi>' + esc(xpLabelRight) + '</bdi></div>' +
+          '<div class="zcp-bar-label"><span>' + esc(ar ? 'خبرة الرتبة' : 'Rank XP') + '</span><bdi>' + esc(xpLabelRight) + '</bdi></div>' +
           '<div class="zcp-bar-track"><div class="zcp-bar-fill" data-tone="blue" style="width:' + stInfo.progressPct + '%"></div></div>' +
         '</div>' +
       '</div>';
 
-    // 4. Action Buttons: Feed/Calibrate, Train Drill (5E), Dispatch Patrol
+    // 4. Action Buttons: Feed, Train (5E), Send Patrol
     var patrolBtnLabel = cooldownRem > 0
       ? (ar ? ('دورية (' + cooldownRem + 'ث)') : ('Patrol (' + cooldownRem + 's)'))
-      : (ar ? 'إرسال دورية' : 'Dispatch Patrol');
+      : (ar ? 'إرسال دورية' : 'Send Patrol');
 
     var actionsHtml =
       '<div class="zcp-actions-row">' +
         '<button type="button" class="zcp-btn" data-tone="sage" data-zcp-act="feed-maintain" data-unit="' + esc(activeSpec.id) + '"' + (store.busy ? ' disabled' : '') + '>' +
-          esc(ar ? 'إطعام / معايرة' : 'Feed/Calibrate') +
+          esc(ar ? 'إطعام' : 'Feed') +
         '</button>' +
         '<button type="button" class="zcp-btn" data-tone="gold" data-zcp-act="train-drill" data-unit="' + esc(activeSpec.id) + '"' + (store.busy ? ' disabled' : '') + '>' +
-          esc(ar ? 'تدريب ميداني (5⚡)' : 'Train Drill (5E)') +
+          esc(ar ? 'تدريب (5⚡)' : 'Train (5E)') +
         '</button>' +
         '<button type="button" class="zcp-btn" data-tone="blue" data-zcp-act="patrol-dispatch" data-unit="' + esc(activeSpec.id) + '"' + (store.busy || cooldownRem > 0 ? ' disabled' : '') + '>' +
           esc(patrolBtnLabel) +
@@ -915,19 +912,21 @@
       : '';
 
     return (
-      '<div class="zcp-head">' +
-        '<div class="zcp-title-wrap">' +
-          '<span class="zcp-crest-badge" aria-hidden="true">' + renderUnitCrestSvg(activeSpec.tone) + '</span>' +
-          '<div>' +
-            '<h3 class="zcp-title">' + esc(ar ? 'نظام المرافق السيبراني والدرون ثلاثي الأبعاد (٤ مراحل)' : '4-Stage Evolving 3D Syndicate Companion & Cyber-Drone') + '</h3>' +
-            '<p class="zcp-sub">' + esc(ar ? activeSpec.specialtyAr : activeSpec.specialtyEn) + '</p>' +
+      '<details class="wakr-extra-fold" data-zcp-disc="root"' + (store.rootOpen ? ' open' : '') + '>' +
+        '<summary class="zcp-head">' +
+          '<div class="zcp-title-wrap">' +
+            '<span class="zcp-crest-badge" aria-hidden="true">' + renderUnitCrestSvg(activeSpec.tone) + '</span>' +
+            '<div>' +
+              '<h3 class="zcp-title">' + esc(ar ? 'وحدات الحراسة والاستطلاع' : 'Kennel & Lookout Units') + '</h3>' +
+              '<p class="zcp-sub">' + esc(ar ? activeSpec.specialtyAr : activeSpec.specialtyEn) + '</p>' +
+            '</div>' +
           '</div>' +
-        '</div>' +
-        '<div class="zcp-pills">' +
-          '<span class="zcp-pill" data-tone="gold">' + esc(ar ? stInfo.nameAr : stInfo.nameEn) + '</span>' +
-          '<span class="zcp-pill" data-tone="plum"><bdi>Lv ' + stInfo.level + ' · ' + esc(stInfo.guardianTitle) + '</bdi></span>' +
-        '</div>' +
-      '</div>' +
+          '<div class="zcp-pills">' +
+            '<span class="zcp-pill" data-tone="gold">' + esc(ar ? stInfo.nameAr : stInfo.nameEn) + '</span>' +
+            '<span class="zcp-pill" data-tone="plum"><bdi>Lv ' + stInfo.level + ' · ' + esc(stInfo.guardianTitle) + '</bdi></span>' +
+          '</div>' +
+        '</summary>' +
+        '<div class="wakr-extra-fold-body">' +
       rosterHtml +
       '<div class="zcp-workbench">' +
         '<div class="zcp-turntable-card">' +
@@ -937,7 +936,7 @@
           '<div class="zcp-turntable-caption">' +
             '<span><bdi>' + esc(activeState.callsign) + '</bdi></span>' +
             '<button type="button" class="zcp-btn" data-tone="gold" data-z3d-inspect="' + esc(activeSpec.id) + '" data-z3d-cat="companion" data-z3d-title="' + esc(ar ? activeSpec.nameAr : activeSpec.nameEn) + '" style="margin-inline-start:8px;padding:3px 8px;font-size:10px">' +
-              esc(ar ? 'معاينة 3D بزاوية ٣٦٠°' : '360° 3D Orbit') +
+              esc(ar ? 'معاينة 3D' : 'Inspect in 3D') +
             '</button>' +
           '</div>' +
         '</div>' +
@@ -948,7 +947,9 @@
           actionsHtml +
         '</div>' +
       '</div>' +
-      fbHtml
+      fbHtml +
+        '</div>' +
+      '</details>'
     );
   }
 
@@ -971,6 +972,11 @@
   }
 
   function renderActiveScreenMount() {
+    if (!store || !store.userOpened) {
+      removeIfPresent('zcp-dossier-panel');
+      removeIfPresent('zcp-properties-panel');
+      return false;
+    }
     var doc = getDoc();
     if (!doc) return false;
     if (doc.querySelector && doc.querySelector('x-dc')) return false;
@@ -1097,6 +1103,13 @@
     doc.addEventListener('pointerup', function () {
       store.turntable.dragging = false;
     });
+
+    doc.addEventListener('toggle', function (ev) {
+      var d = ev && ev.target;
+      if (d && d.getAttribute && d.getAttribute('data-zcp-disc') === 'root') {
+        store.rootOpen = Boolean(d.open);
+      }
+    }, true);
   }
 
   var syncScheduled = false;
@@ -1116,6 +1129,7 @@
   }
 
   function boot() {
+    if (!store || !store.userOpened) return;
     attachEvents();
     if (root && typeof root.addEventListener === 'function') {
       root.addEventListener('zone:render', scheduleSync);

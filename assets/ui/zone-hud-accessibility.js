@@ -59,68 +59,68 @@
   var COPY = {
     en: {
       pillShort: 'Radar',
-      pillLong: 'Radar & A11y',
-      drawerTitle: 'Tactical Radar & Accessibility',
-      closeLabel: 'Close tactical radar drawer',
-      tabRadar: 'Threat Radar',
-      tabEconomy: 'Sinks & Ratio',
-      tabA11y: 'A11y & Keys',
-      nextObjKicker: 'Next Tactical Objective',
+      pillLong: 'District Radar',
+      drawerTitle: 'District Threat Radar',
+      closeLabel: 'Close threat radar',
+      tabRadar: 'District Heat',
+      tabEconomy: 'Bribes & Perks',
+      tabA11y: 'Display & Keys',
+      nextObjKicker: 'Active Lead',
       goBtn: 'Go',
       bribeHeatShort: 'Bribe Heat',
       honeWeaponShort: 'Hone +6%',
       bribeWardensShort: 'Bribe Wardens',
-      eqTitle: '24h Faucet / Sink Equilibrium',
-      eqHealthyBand: 'Healthy Band: 1.08 - 1.15',
-      faucetsLbl: '24h Faucets',
-      sinksLbl: '24h Sinks',
-      cbHeading: 'Colorblind Vision Mode',
+      eqTitle: 'Street Heat & Bribe Ledger',
+      eqHealthyBand: 'Street Balance: Steady',
+      faucetsLbl: 'Street Take',
+      sinksLbl: 'Protection Paid',
+      cbHeading: 'Color Vision Filter',
       cbModes: {
         standard: 'Standard',
         deuteranopia: 'Deuteranopia',
         protanopia: 'Protanopia',
         tritanopia: 'Tritanopia'
       },
-      motionLbl: 'Reduced Motion & Camera Shake',
-      contrastLbl: 'High-Contrast Fountain Ink',
-      bareKeysLbl: 'Single-key 1..6 nav outside inputs',
-      hotkeysHeading: 'Quick-Nav Hotkeys (Alt+Key or Key)',
+      motionLbl: 'Reduce Motion & Shake',
+      contrastLbl: 'High-Contrast Ink',
+      bareKeysLbl: 'Single-key 1-6 shortcuts',
+      hotkeysHeading: 'Quick Shortcuts (Alt+Key)',
       pressKeyPrompt: 'Press key...',
-      resetKeys: 'Reset Default Keys (1..6)',
+      resetKeys: 'Reset Keys (1-6)',
       activeBuffTag: 'ACTIVE',
       onTxt: 'ON',
       offTxt: 'OFF'
     },
     ar: {
       pillShort: 'الرادار',
-      pillLong: 'الرادار والوصول',
-      drawerTitle: 'الرادار التكتيكي وإمكانية الوصول',
-      closeLabel: 'إغلاق لوحة الرادار والوصول',
-      tabRadar: 'رادار التهديد',
-      tabEconomy: 'التوازن والمصارف',
-      tabA11y: 'الوصول والاختصارات',
-      nextObjKicker: 'الهدف التكتيكي التالي',
+      pillLong: 'رادار المدينة',
+      drawerTitle: 'رادار التهديد الميداني',
+      closeLabel: 'إغلاق رادار التهديد',
+      tabRadar: 'حرارة المناطق',
+      tabEconomy: 'الرشاوى والمزايا',
+      tabA11y: 'العرض والاختصارات',
+      nextObjKicker: 'الخيط النشط',
       goBtn: 'انتقل',
       bribeHeatShort: 'تبييض الحرارة',
       honeWeaponShort: 'صقل +6%',
       bribeWardensShort: 'رشوة الحراس',
-      eqTitle: 'توازن التدفق والمصارف (24 ساعة)',
-      eqHealthyBand: 'النطاق الصحي: 1.08 - 1.15',
-      faucetsLbl: 'التدفقات 24س',
-      sinksLbl: 'المصارف 24س',
-      cbHeading: 'نمط عمى الألوان البصري',
+      eqTitle: 'دفتر الحرارة والرشاوى',
+      eqHealthyBand: 'توازن الشارع: مستقر',
+      faucetsLbl: 'عائد الشارع',
+      sinksLbl: 'إتاوات الحماية',
+      cbHeading: 'مرشح الرؤية اللونية',
       cbModes: {
         standard: 'قياسي',
         deuteranopia: 'عمى الأخضر',
         protanopia: 'عمى الأحمر',
         tritanopia: 'عمى الأزرق'
       },
-      motionLbl: 'تقليل الحركة واهتزاز الكاميرا',
+      motionLbl: 'تقليل الحركة والاهتزاز',
       contrastLbl: 'حبر عالي التباين',
-      bareKeysLbl: 'تنقل سريع بالأزرار خارج الحقول',
-      hotkeysHeading: 'اختصارات التنقل السريع (Alt+زر)',
+      bareKeysLbl: 'اختصارات سريعة بالأزرار',
+      hotkeysHeading: 'اختصارات التنقل (Alt+زر)',
       pressKeyPrompt: 'اضغط زراً...',
-      resetKeys: 'استعادة الافتراضي (1..6)',
+      resetKeys: 'استعادة الأزرار (1-6)',
       activeBuffTag: 'مفعّل',
       onTxt: 'مفعّل',
       offTxt: 'معطّل'
@@ -584,7 +584,10 @@
             msg: isArabic() ? 'تم خصم التكلفة وتفعيل الميزة بنجاح!' : 'Syndicate Sink settled on ledger!'
           };
         } else if (out.data && out.data.error && /insufficient|cash/i.test(out.data.error)) {
-          state.toast = { tone: 'error', msg: out.data.error };
+          var hudErr = typeof window.ZoneLocalizeError === 'function'
+            ? window.ZoneLocalizeError(String(out.data.error), isArabic() ? 'ar' : 'en')
+            : String(out.data.error);
+          state.toast = { tone: 'error', msg: hudErr };
         } else {
           // Graceful client-side activation before Phase 2 route merge or offline mode
           applyLocalFallback();
@@ -615,17 +618,10 @@
     if (!root) return;
     var trigger = document.getElementById('zhud-trigger') || root.querySelector('#zhud-trigger');
     if (!trigger) return;
-
-    var hudInner = document.getElementById('ztl-hud-inner');
-    if (hudInner) {
-      if (trigger.parentElement !== hudInner) {
-        hudInner.appendChild(trigger);
-      }
-      setAttrIfChanged(root, 'data-zhud-docked', 'topstrip');
-      setAttrIfChanged(trigger, 'data-zhud-docked', 'topstrip');
-      return;
+    if (trigger.parentElement !== root) {
+      root.insertBefore(trigger, root.firstChild);
     }
-
+    trigger.setAttribute('hidden', '');
     if (root.hasAttribute('data-zhud-docked')) root.removeAttribute('data-zhud-docked');
     if (trigger.hasAttribute('data-zhud-docked')) trigger.removeAttribute('data-zhud-docked');
   }
@@ -643,9 +639,9 @@
     root = document.createElement('div');
     root.id = 'zhud-root';
     root.setAttribute('role', 'region');
-    root.setAttribute('aria-label', 'Tactical Radar & Accessibility');
+    root.setAttribute('aria-label', 'District Threat Radar');
     root.innerHTML =
-      '<button type="button" id="zhud-trigger" class="ztl-hud-pill zhud-topbar-pill" aria-expanded="false" aria-controls="zhud-popover"></button>' +
+      '<button type="button" id="zhud-trigger" class="ztl-hud-pill zhud-topbar-pill" aria-expanded="false" aria-controls="zhud-popover" hidden></button>' +
       '<section id="zhud-popover" role="dialog" aria-modal="false" hidden></section>';
 
     document.body.appendChild(root);
@@ -918,13 +914,11 @@
 
     var trigger = document.getElementById('zhud-trigger') || root.querySelector('#zhud-trigger');
     if (trigger) {
+      trigger.setAttribute('hidden', '');
       setAttrIfChanged(trigger, 'aria-expanded', state.open ? 'true' : 'false');
-      setAttrIfChanged(trigger, 'aria-label', copy.pillLong);
-      if (trigger.title !== copy.pillLong) trigger.title = copy.pillLong;
-      var nextTrigHtml =
-        '<span class="zhud-trig-ico">' + SVG_RADAR_ICON + '</span>' +
-        '<span class="zhud-trig-label-long">' + esc(copy.pillLong) + '</span>' +
-        '<bdi class="zhud-trig-badge"' + (maxHeat >= 70 ? ' data-alert="high"' : '') + '>' + Math.round(maxHeat) + '%</bdi>';
+      setAttrIfChanged(trigger, 'aria-label', copy.pillShort);
+      if (trigger.title !== copy.pillShort) trigger.title = copy.pillShort;
+      var nextTrigHtml = '<span class="zhud-trig-ico">' + SVG_RADAR_ICON + '</span>';
       if (trigger.__zhudLastHtml !== nextTrigHtml) {
         trigger.__zhudLastHtml = nextTrigHtml;
         trigger.innerHTML = nextTrigHtml;

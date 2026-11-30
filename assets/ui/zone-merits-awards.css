@@ -814,6 +814,20 @@ html:lang(ar) #zone-merits-hub .zma-title {
   color: var(--zma-ink-muted);
 }
 
+.zma-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.zma-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.zma-disclosure[open] .zma-overview-body {
+  margin-top: 6px;
+}
+
 /* ---- Torn 3-Tab Switcher (Merits | Honors | Medals) ---- */
 .zma-tabs {
   display: flex;

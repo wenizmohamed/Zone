@@ -491,14 +491,14 @@ html[dir="rtl"] #zas-install-banner {
 @media (max-width: 900px) {
   #zas-install-banner {
     bottom: max(12px, calc(10px + var(--zas-sab)));
-    inset-inline-start: calc(var(--zaaa-mob-rail-w, 86px) + 12px);
-    max-width: calc(100vw - var(--zaaa-mob-rail-w, 86px) - 82px - var(--zas-sal) - var(--zas-sar));
+    inset-inline-start: calc(var(--zaaa-mob-rail-w, 76px) + 10px);
+    max-width: calc(100vw - var(--zaaa-mob-rail-w, 76px) - 78px - var(--zas-sal) - var(--zas-sar));
     gap: 6px;
     padding: 5px 6px;
   }
 
   html[dir="rtl"] #zas-install-banner {
-    inset-inline-start: calc(var(--zaaa-mob-rail-w, 86px) + 12px);
+    inset-inline-start: calc(var(--zaaa-mob-rail-w, 76px) + 10px);
   }
 
   #zas-install-banner .zas-install-ico {

@@ -10,6 +10,7 @@ import { RoomEnvironment } from '../../lib/three184/RoomEnvironment.js';
 import { OBJLoader } from '../../lib/three184/OBJLoader.js';
 import { MTLLoader } from '../../lib/three184/MTLLoader.js';
 import { GLTFLoader } from '../../lib/three184/GLTFLoader.js';
+import * as SkeletonUtils from '../../lib/three184/SkeletonUtils.js';
 import {
   PARTICLE_PRESETS,
   DECAL_PRESETS,
@@ -37,6 +38,7 @@ export {
   OBJLoader,
   MTLLoader,
   GLTFLoader,
+  SkeletonUtils,
   PARTICLE_PRESETS,
   DECAL_PRESETS,
   SCREEN_FX_KINDS,
@@ -1370,9 +1372,9 @@ export const WEAPON_ASSET_MAP = Object.freeze({
   assaultrifle_2: { type: 'glb', url: '/assets/weapons/upgrades111/g3a3-detail111.glb', family: 'rifle' },
   assaultrifle_4: { type: 'glb', url: '/assets/weapons/upgrades111/g3a3-detail111.glb', family: 'rifle' },
   assaultrifle2_1: { type: 'glb', url: '/assets/weapons/premium/akm/akm.glb', family: 'ak' },
-  assaultrifle2_2: { type: 'obj', obj: '/assets/weapons/AssaultRifle2_2.obj', mtl: '/assets/weapons/AssaultRifle2_2.mtl', family: 'ak' },
-  assaultrifle2_3: { type: 'obj', obj: '/assets/weapons/AssaultRifle2_3.obj', mtl: '/assets/weapons/AssaultRifle2_3.mtl', family: 'ak' },
-  assaultrifle2_4: { type: 'obj', obj: '/assets/weapons/AssaultRifle2_4.obj', mtl: '/assets/weapons/AssaultRifle2_4.mtl', family: 'ak' },
+  assaultrifle2_2: { type: 'glb', url: '/assets/weapons/library/models/cc0-guns-explosives-pack-glb--ak47.glb', family: 'ak' },
+  assaultrifle2_3: { type: 'glb', url: '/assets/weapons/library/models/cc0-flat-guns-east--rifle-assault-east.glb', family: 'ak' },
+  assaultrifle2_4: { type: 'glb', url: '/assets/weapons/library/models/cc0-flat-guns-east--rifle-battle-east.glb', family: 'ak' },
   ak: { type: 'glb', url: '/assets/weapons/premium/akm/akm.glb', family: 'ak' },
   bullpup_1: { type: 'glb', url: '/assets/weapons/upgrades111/l85-detail111.glb', family: 'bullpup' },
   bullpup_2: { type: 'glb', url: '/assets/weapons/upgrades111/l85-detail111.glb', family: 'bullpup' },
@@ -1380,44 +1382,77 @@ export const WEAPON_ASSET_MAP = Object.freeze({
   pistol: { type: 'glb', url: '/assets/weapons/premium/v99/tabasco-m1911.glb', family: 'pistol' },
   pistol_1: { type: 'glb', url: '/assets/weapons/premium/v99/tabasco-m1911.glb', family: 'pistol' },
   pistol_2: { type: 'glb', url: '/assets/weapons/upgrades111/glock18-detail111.glb', family: 'pistol' },
-  pistol_3: { type: 'obj', obj: '/assets/weapons/Pistol_3.obj', mtl: '/assets/weapons/Pistol_3.mtl', family: 'pistol' },
-  pistol_4: { type: 'obj', obj: '/assets/weapons/Pistol_4.obj', mtl: '/assets/weapons/Pistol_4.mtl', family: 'pistol' },
-  pistol_5: { type: 'obj', obj: '/assets/weapons/Pistol_5.obj', mtl: '/assets/weapons/Pistol_5.mtl', family: 'pistol' },
+  pistol_3: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--pistol-coonan.glb', family: 'pistol' },
+  pistol_4: { type: 'glb', url: '/assets/weapons/library/models/cc0-guns-explosives-pack-glb--makarov.glb', family: 'pistol' },
+  pistol_5: { type: 'glb', url: '/assets/weapons/library/models/cc0-guns-explosives-pack-glb--luger.glb', family: 'pistol' },
   pistol_6: { type: 'glb', url: '/assets/weapons/upgrades111/glock18-detail111.glb', family: 'pistol' },
   pistol_t: { type: 'glb', url: '/assets/weapons/upgrades111/glock18-detail111.glb', family: 'pistol' },
   revolver: { type: 'glb', url: '/assets/weapons/premium/detective-special/detective-special.glb', family: 'revolver' },
   revolver_1: { type: 'glb', url: '/assets/weapons/premium/detective-special/detective-special.glb', family: 'revolver' },
-  revolver_2: { type: 'obj', obj: '/assets/weapons/Revolver_2.obj', mtl: '/assets/weapons/Revolver_2.mtl', family: 'revolver' },
-  revolver_3: { type: 'obj', obj: '/assets/weapons/Revolver_3.obj', mtl: '/assets/weapons/Revolver_3.mtl', family: 'revolver' },
-  revolver_4: { type: 'obj', obj: '/assets/weapons/Revolver_4.obj', mtl: '/assets/weapons/Revolver_4.mtl', family: 'revolver' },
+  revolver_2: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--revolver-python.glb', family: 'revolver' },
+  revolver_3: { type: 'glb', url: '/assets/weapons/library/models/quaternius-ultimate-gun--revolver_2.glb', family: 'revolver' },
+  revolver_4: { type: 'glb', url: '/assets/weapons/library/models/quaternius-ultimate-gun--revolver_3.glb', family: 'revolver' },
   revolver_5: { type: 'glb', url: '/assets/weapons/premium/v99/loafbrr-revolver.glb', family: 'revolver' },
   magnum: { type: 'glb', url: '/assets/weapons/premium/v99/loafbrr-revolver.glb', family: 'revolver' },
-  shotgun: { type: 'obj', obj: '/assets/weapons/Shotgun_2.obj', mtl: '/assets/weapons/Shotgun_2.mtl', family: 'shotgun' },
-  shotgun_1: { type: 'obj', obj: '/assets/weapons/Shotgun_1.obj', mtl: '/assets/weapons/Shotgun_1.mtl', family: 'shotgun' },
-  shotgun_2: { type: 'obj', obj: '/assets/weapons/Shotgun_2.obj', mtl: '/assets/weapons/Shotgun_2.mtl', family: 'shotgun' },
-  shotgun_3: { type: 'obj', obj: '/assets/weapons/Shotgun_3.obj', mtl: '/assets/weapons/Shotgun_3.mtl', family: 'shotgun' },
-  shotgun_4: { type: 'obj', obj: '/assets/weapons/Shotgun_4.obj', mtl: '/assets/weapons/Shotgun_4.mtl', family: 'shotgun' },
+  shotgun: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--shotgun.glb', family: 'shotgun' },
+  shotgun_1: { type: 'glb', url: '/assets/weapons/library/models/cc0-guns-explosives-pack-glb--shotgun.glb', family: 'shotgun' },
+  shotgun_2: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--shotgun.glb', family: 'shotgun' },
+  shotgun_3: { type: 'glb', url: '/assets/weapons/library/models/cc0-flat-guns-west--shotgun-pump-west.glb', family: 'shotgun' },
+  shotgun_4: { type: 'glb', url: '/assets/weapons/library/models/cc0-flat-guns-west--shotgun-auto-west.glb', family: 'shotgun' },
   shotgun_sawedoff: { type: 'glb', url: '/assets/weapons/premium/v99/jean-doublebarrel-safe.glb', family: 'shotgun' },
   sawedoff: { type: 'glb', url: '/assets/weapons/premium/v99/jean-doublebarrel-safe.glb', family: 'shotgun' },
-  shotgun_shortstock: { type: 'obj', obj: '/assets/weapons/Shotgun_ShortStock.obj', mtl: '/assets/weapons/Shotgun_ShortStock.mtl', family: 'shotgun' },
+  shotgun_shortstock: { type: 'glb', url: '/assets/weapons/library/models/cc0-flat-guns-east--shotgun-pump-east.glb', family: 'shotgun' },
   sniper: { type: 'glb', url: '/assets/weapons/upgrades112/mosin9130-detail112.glb', family: 'sniper' },
-  sniperrifle_1: { type: 'obj', obj: '/assets/weapons/SniperRifle_1.obj', mtl: '/assets/weapons/SniperRifle_1.mtl', family: 'sniper' },
+  sniperrifle_1: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--sniper.glb', family: 'sniper' },
   sniperrifle_2: { type: 'glb', url: '/assets/weapons/upgrades112/dragunov-detail112.glb', family: 'sniper' },
   sniperrifle_3: { type: 'glb', url: '/assets/weapons/upgrades112/mosin9130-detail112.glb', family: 'sniper' },
-  sniperrifle_4: { type: 'obj', obj: '/assets/weapons/SniperRifle_4.obj', mtl: '/assets/weapons/SniperRifle_4.mtl', family: 'sniper' },
+  sniperrifle_4: { type: 'glb', url: '/assets/weapons/library/models/cc0-guns-explosives-pack-glb--sniper.glb', family: 'sniper' },
   sniperrifle_5: { type: 'glb', url: '/assets/weapons/upgrades112/dragunov-detail112.glb', family: 'sniper' },
   sniperrifle_6: { type: 'glb', url: '/assets/weapons/upgrades112/mosin9130-detail112.glb', family: 'sniper' },
-  smg: { type: 'obj', obj: '/assets/weapons/SubmachineGun_1.obj', mtl: '/assets/weapons/SubmachineGun_1.mtl', family: 'smg' },
-  submachinegun_1: { type: 'obj', obj: '/assets/weapons/SubmachineGun_1.obj', mtl: '/assets/weapons/SubmachineGun_1.mtl', family: 'smg' },
-  submachinegun_2: { type: 'obj', obj: '/assets/weapons/SubmachineGun_2.obj', mtl: '/assets/weapons/SubmachineGun_2.mtl', family: 'smg' },
-  submachinegun_3: { type: 'obj', obj: '/assets/weapons/SubmachineGun_3.obj', mtl: '/assets/weapons/SubmachineGun_3.mtl', family: 'smg' },
-  submachinegun_4: { type: 'obj', obj: '/assets/weapons/SubmachineGun_4.obj', mtl: '/assets/weapons/SubmachineGun_4.mtl', family: 'smg' },
-  submachinegun_5: { type: 'obj', obj: '/assets/weapons/SubmachineGun_5.obj', mtl: '/assets/weapons/SubmachineGun_5.mtl', family: 'smg' },
+  smg: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--smg-mp5.glb', family: 'smg' },
+  submachinegun_1: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--smg-mp5.glb', family: 'smg' },
+  submachinegun_2: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--smg-mp5x.glb', family: 'smg' },
+  submachinegun_3: { type: 'glb', url: '/assets/weapons/library/models/3d-weapons-pack--uzi.glb', family: 'smg' },
+  submachinegun_4: { type: 'glb', url: '/assets/weapons/library/models/cc0-guns-explosives-pack-glb--suomi-kp.glb', family: 'smg' },
+  submachinegun_5: { type: 'glb', url: '/assets/weapons/library/models/quaternius-animatedguns--p90.glb', family: 'smg' },
   knife: { type: 'glb', url: '/assets/weapons/premium/m9-knife/m9-knife.glb', family: 'knife' },
   bat: { type: 'glb', url: '/assets/weapons/premium/wooden-bat/baseball_bat.glb', family: 'bat' },
   katana: { type: 'glb', url: '/assets/weapons/library/models/the-base-mesh--saber_01.glb', family: 'katana' },
   hammer: { type: 'glb', url: '/assets/weapons/library/models/the-base-mesh--sledgehammer.glb', family: 'hammer' },
   iron_knuckles: { type: 'glb', url: '/assets/weapons/library/models/the-base-mesh--knuckle_duster.glb', family: 'knuckles' },
+});
+
+export const CLASS_HERO_GLB_MAP = Object.freeze({
+  rifle: WEAPON_ASSET_MAP.assaultrifle_1,
+  ak: WEAPON_ASSET_MAP.ak,
+  bullpup: WEAPON_ASSET_MAP.bullpup_1,
+  pistol: WEAPON_ASSET_MAP.pistol_2,
+  revolver: WEAPON_ASSET_MAP.revolver_2,
+  shotgun: WEAPON_ASSET_MAP.shotgun_2,
+  sniper: WEAPON_ASSET_MAP.sniperrifle_2,
+  smg: WEAPON_ASSET_MAP.submachinegun_1,
+  knife: WEAPON_ASSET_MAP.knife,
+  bat: WEAPON_ASSET_MAP.bat,
+  katana: WEAPON_ASSET_MAP.katana,
+  hammer: WEAPON_ASSET_MAP.hammer,
+  knuckles: WEAPON_ASSET_MAP.iron_knuckles,
+});
+
+export const VEHICLE_ASSET_MAP = Object.freeze({
+  sports_car: { type: 'glb', url: '/assets/vehicles/sports_car.glb', family: 'vehicle', optional: true },
+  armored_van: { type: 'glb', url: '/assets/vehicles/armored_van.glb', family: 'vehicle', optional: true },
+  interceptor_sedan: { type: 'glb', url: '/assets/vehicles/interceptor_sedan.glb', family: 'vehicle', optional: true },
+  mountain_bike: { type: 'glb', url: '/assets/vehicles/mountain_bike.glb', family: 'vehicle', optional: true },
+});
+
+export const PROPERTY_ASSET_MAP = Object.freeze({
+  prop_shack: { type: 'glb', url: '/assets/properties/shack.glb', family: 'property', optional: true },
+  prop_trailer: { type: 'glb', url: '/assets/properties/trailer.glb', family: 'property', optional: true },
+  prop_apt: { type: 'glb', url: '/assets/properties/apt.glb', family: 'property', optional: true },
+  prop_semi: { type: 'glb', url: '/assets/properties/semi.glb', family: 'property', optional: true },
+  prop_house: { type: 'glb', url: '/assets/properties/house.glb', family: 'property', optional: true },
+  prop_villa: { type: 'glb', url: '/assets/properties/villa.glb', family: 'property', optional: true },
+  prop_island: { type: 'glb', url: '/assets/properties/island.glb', family: 'property', optional: true },
 });
 
 const RARITY_RIM_COLORS = Object.freeze({
@@ -1440,16 +1475,19 @@ export function resolveItemSpec3D(itemId, category = '', rarity = 'rare') {
     return { id: rawId, category: isMelee ? 'melee' : 'weapon', subtype: entry.family, archetype: entry.family, asset: entry, rimColor };
   }
 
-  // 7 Architectural 3D Property Estates (`prop_shack` .. `prop_island`)
+  // 10 Architectural 3D Property Estates (`prop_shack` .. `prop_island`, incl. `prop_safehouse`, `prop_penthouse`, `prop_compound`)
   if (/^prop_|property_/.test(rawId) || rawCat === 'property') {
     let pSub = 'prop_shack';
-    if (/island/.test(rawId)) pSub = 'prop_island';
-    else if (/villa/.test(rawId)) pSub = 'prop_villa';
-    else if (/house|manor|detached/.test(rawId)) pSub = 'prop_house';
-    else if (/semi|duplex/.test(rawId)) pSub = 'prop_semi';
-    else if (/apt|apart|loft/.test(rawId)) pSub = 'prop_apt';
-    else if (/trailer|caravan/.test(rawId)) pSub = 'prop_trailer';
-    return { id: rawId, category: 'property', subtype: pSub, archetype: pSub, asset: null, rimColor: 0xf3c969 };
+    if (/island|citadel|atoll|جزير/.test(rawId)) pSub = 'prop_island';
+    else if (/compound|fortress|bastion|مجمع|قلع/.test(rawId)) pSub = 'prop_compound';
+    else if (/penthouse|skyline|high-rise|بنتهاوس|ناطحة/.test(rawId)) pSub = 'prop_penthouse';
+    else if (/villa|palazzo|coastal|فيلا/.test(rawId)) pSub = 'prop_villa';
+    else if (/safehouse|safe_house|hideout|bunker|stronghold|مخبأ|وكر/.test(rawId)) pSub = 'prop_safehouse';
+    else if (/semi|duplex|مزدوج|شبه/.test(rawId)) pSub = 'prop_semi';
+    else if (/detached|\bhouse\b|prop_house|manor|منزل مستقل/.test(rawId)) pSub = 'prop_house';
+    else if (/apt|apart|loft|condo|شقة/.test(rawId)) pSub = 'prop_apt';
+    else if (/trailer|caravan|مقطور/.test(rawId)) pSub = 'prop_trailer';
+    return { id: rawId, category: 'property', subtype: pSub, archetype: pSub, asset: PROPERTY_ASSET_MAP[pSub] || null, rimColor: 0xf3c969 };
   }
 
   // Academy 3D Discipline Artifacts (`edu_*`)
@@ -1468,7 +1506,7 @@ export function resolveItemSpec3D(itemId, category = '', rarity = 'rare') {
     return { id: rawId, category: 'material', subtype: mSub, archetype: mSub, asset: null, rimColor };
   }
 
-  // Specific Crime Enhancers & Syndicate Tools (#1-#13 + bespoke tools — checked BEFORE broad armor/melee rules so zero items collide!)
+  // Specific Crime Enhancers & Syndicate Tools (#1-#13 + bespoke tools - checked BEFORE broad armor/melee rules so zero items collide!)
   if (/cut_throat_razor|straight_razor|\brazor\b/.test(rawId)) {
     return { id: rawId, category: 'melee', subtype: 'cut_throat_razor', archetype: 'cut_throat_razor', asset: null, rimColor };
   }
@@ -1535,7 +1573,8 @@ export function resolveItemSpec3D(itemId, category = '', rarity = 'rare') {
     else if (/\bbat\b|baseball|club/.test(rawId)) subtype = 'bat';
     else if (/hammer|mace/.test(rawId)) subtype = 'hammer';
     else if (/knuckle/.test(rawId)) subtype = 'knuckles';
-    return { id: rawId, category: 'melee', subtype, archetype: subtype, asset: WEAPON_ASSET_MAP[subtype] || null, rimColor };
+    const meleeAsset = CLASS_HERO_GLB_MAP[subtype] || WEAPON_ASSET_MAP[subtype] || (subtype === 'stun_baton' ? WEAPON_ASSET_MAP.bat : WEAPON_ASSET_MAP.knife);
+    return { id: rawId, category: 'melee', subtype, archetype: subtype, asset: meleeAsset, rimColor };
   }
 
   // Firearms & tactical grenades
@@ -1547,7 +1586,10 @@ export function resolveItemSpec3D(itemId, category = '', rarity = 'rare') {
     else if (/shotgun|sawed/.test(rawId)) subtype = 'shotgun';
     else if (/sniper|dragunov|mosin/.test(rawId)) subtype = 'sniper';
     else if (/smg|submachine/.test(rawId)) subtype = 'smg';
-    return { id: rawId, category: 'weapon', subtype, archetype: subtype, asset: null, rimColor };
+    else if (/bullpup/.test(rawId)) subtype = 'bullpup';
+    else if (/ak/.test(rawId)) subtype = 'ak';
+    const heroAsset = subtype === 'grenade' ? null : (CLASS_HERO_GLB_MAP[subtype] || CLASS_HERO_GLB_MAP.rifle);
+    return { id: rawId, category: 'weapon', subtype, archetype: subtype, asset: heroAsset, rimColor };
   }
 
   // Drugs
@@ -1589,13 +1631,13 @@ export function resolveItemSpec3D(itemId, category = '', rarity = 'rare') {
     return { id: rawId, category: 'companion', subtype, archetype: subtype, asset: null, rimColor };
   }
 
-  // Vehicles (4 Distinct Syndicate Fleet Archetypes — checked before armor so armored_van never collides with armor!)
+  // Vehicles (4 Distinct Syndicate Fleet Archetypes - checked before armor so armored_van never collides with armor!)
   if (rawCat === 'vehicle' || /(car|civic|evo|gtr|gt3|nightshade|van|armored_van|pier4|truck|interceptor|sedan|apex|racer)/.test(rawId)) {
     let subtype = 'sports_car';
     if (/armored_van|pier4|\bvan\b|truck|hauler/.test(rawId)) subtype = 'armored_van';
     else if (/interceptor|sedan|apex|cruiser/.test(rawId)) subtype = 'interceptor_sedan';
     else if (/bike|enduro/.test(rawId)) subtype = 'mountain_bike';
-    return { id: rawId, category: 'vehicle', subtype, archetype: subtype, asset: null, rimColor };
+    return { id: rawId, category: 'vehicle', subtype, archetype: subtype, asset: VEHICLE_ASSET_MAP[subtype] || null, rimColor };
   }
 
   // Armor & paperdoll
@@ -2778,18 +2820,87 @@ function buildContrabandVehicleCacheProcedural(category, subtype, rimColor) {
   const neon = makePbr(0x22d3ee, 0.12, 0.3, { color: 0x67e8f9, power: 1.8, intensity: 0.95 }, { emissive: 0x0891b2, emissiveIntensity: 0.8 });
 
   if (category === 'vehicle') {
+    const tireRubberMat = makePbr(0x16181e, 0.84, 0.08, false);
+    const brakeDiscMat = makePbr(0x94a3b8, 0.28, 0.92, false);
+    const caliperMat = makePbr(0xdc2626, 0.22, 0.65, false, { clearcoat: 0.7 });
+    const tintedGlassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0b1220,
+      roughness: 0.08,
+      metalness: 0.15,
+      transmission: 0.35,
+      thickness: 0.12,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 1.35,
+    });
+    const ledWhiteMat = makePbr(0xf8fafc, 0.08, 0.2, false, { emissive: 0xe0f2fe, emissiveIntensity: 2.2 });
+    const ledRedMat = makePbr(0xf87171, 0.10, 0.2, false, { emissive: 0xef4444, emissiveIntensity: 2.2 });
+    const ledAmberMat = makePbr(0xfbbf24, 0.10, 0.2, false, { emissive: 0xf59e0b, emissiveIntensity: 2.1 });
+
+    const makeSculptedExtrusion = (pts, depth, bevel = 0.036) => {
+      const shape = new THREE.Shape();
+      shape.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i][0], pts[i][1]);
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel * 0.85,
+        bevelSegments: 3,
+        curveSegments: 8,
+      });
+      geo.translate(0, 0, -depth * 0.5);
+      geo.computeVertexNormals();
+      return geo;
+    };
+
     const addDetailedWheelSet = (coords, tireR = 0.19, tireW = 0.12, hubMat = gold) => {
-      const tireGeo = new THREE.CylinderGeometry(tireR, tireR, tireW, 20);
-      const rimGeo = new THREE.CylinderGeometry(tireR * 0.62, tireR * 0.62, tireW + 0.015, 12);
+      const halfW = tireW * 0.5;
+      // LatheGeometry recessed alloy wheel + contoured rubber sidewall tread profile
+      const tireProfile = [
+        new THREE.Vector2(tireR * 0.64, -halfW),
+        new THREE.Vector2(tireR * 0.96, -halfW),
+        new THREE.Vector2(tireR, -halfW * 0.72),
+        new THREE.Vector2(tireR, halfW * 0.72),
+        new THREE.Vector2(tireR * 0.96, halfW),
+        new THREE.Vector2(tireR * 0.64, halfW),
+      ];
+      const tireGeo = new THREE.LatheGeometry(tireProfile, 24);
+      const alloyProfile = [
+        new THREE.Vector2(0.015, halfW * 0.45),
+        new THREE.Vector2(tireR * 0.24, halfW * 0.58),
+        new THREE.Vector2(tireR * 0.42, halfW * 0.30),
+        new THREE.Vector2(tireR * 0.62, halfW * 0.82),
+        new THREE.Vector2(tireR * 0.66, halfW * 0.92),
+        new THREE.Vector2(tireR * 0.66, -halfW * 0.86),
+        new THREE.Vector2(0.015, -halfW * 0.42),
+      ];
+      const alloyGeo = new THREE.LatheGeometry(alloyProfile, 20);
+      const discGeo = new THREE.CylinderGeometry(tireR * 0.48, tireR * 0.48, tireW * 0.22, 18);
+      const spokeGeo = new THREE.BoxGeometry(tireR * 1.12, 0.022, 0.026);
+      const caliperGeo = new THREE.BoxGeometry(tireR * 0.26, tireR * 0.38, tireW * 0.36);
+
       for (let i = 0; i < coords.length; i++) {
         const [wx, wy, wz] = coords[i];
-        const tire = new THREE.Mesh(tireGeo, dark);
+        const wGrp = new THREE.Group();
+        wGrp.position.set(wx, wy, wz);
+        const tire = new THREE.Mesh(tireGeo, tireRubberMat);
         tire.rotation.x = Math.PI / 2;
-        tire.position.set(wx, wy, wz);
-        const rim = new THREE.Mesh(rimGeo, hubMat);
-        rim.rotation.x = Math.PI / 2;
-        rim.position.set(wx, wy, wz);
-        g.add(tire, rim);
+        const alloy = new THREE.Mesh(alloyGeo, hubMat);
+        alloy.rotation.x = Math.PI / 2;
+        const disc = new THREE.Mesh(discGeo, brakeDiscMat);
+        disc.rotation.x = Math.PI / 2;
+        const caliper = new THREE.Mesh(caliperGeo, caliperMat);
+        caliper.position.set(tireR * 0.30, tireR * 0.08, 0);
+        wGrp.add(tire, alloy, disc, caliper);
+        for (let sp = 0; sp < 5; sp++) {
+          const spoke = new THREE.Mesh(spokeGeo, hubMat);
+          spoke.rotation.z = (sp / 5) * Math.PI;
+          spoke.position.z = wz >= 0 ? halfW * 0.46 : -halfW * 0.46;
+          wGrp.add(spoke);
+        }
+        g.add(wGrp);
       }
     };
 
@@ -2835,93 +2946,145 @@ function buildContrabandVehicleCacheProcedural(category, subtype, rimColor) {
     }
 
     if (subtype === 'armored_van') {
-      // Pier 4 Heavy Bullion Armored Van: Sloped Ballistic Cab + Grille + Mirrors + Roof Turret + Wheel Flares
-      const armorBodyMat = makePbr(0x334155, 0.30, 0.86, { color: 0xfbbf24, power: 2.2, intensity: 0.62 }, { clearcoat: 0.65 });
-      const trimGold = makePbr(0xf3c969, 0.18, 0.95, { color: 0xfef08a, power: 2.1, intensity: 0.72 });
-      const beaconAmber = makePbr(0xf59e0b, 0.10, 0.25, false, { emissive: 0xd97706, emissiveIntensity: 0.95 });
-      const cargoBox = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.62, 0.80), armorBodyMat);
-      cargoBox.position.set(-0.20, 0.16, 0);
-      const roofRib = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.05, 0.72), dark);
-      roofRib.position.set(-0.20, 0.49, 0);
-      const cab = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.48, 0.76), armorBodyMat);
-      cab.position.set(0.58, 0.09, 0);
-      const hood = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 0.74), armorBodyMat);
-      hood.position.set(0.76, -0.01, 0);
-      const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.20, 0.66), neon);
-      windshield.position.set(0.74, 0.22, 0);
-      windshield.rotation.z = 0.32;
-      const grille = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.20, 0.46), dark);
-      grille.position.set(0.93, -0.01, 0);
-      const bullbar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.84), trimGold);
-      bullbar.position.set(0.96, -0.06, 0);
-      const roofHatch = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.08, 18), steel);
-      roofHatch.position.set(-0.12, 0.53, 0);
-      const beaconL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.08, 12), beaconAmber);
-      beaconL.position.set(0.46, 0.37, 0.24);
+      // Pier 4 Heavy Bullion Armored Van: Sculpted Beveled Extrusion Hull + Tinted Armored Glass + Alloy Wheels + LED Bars
+      const armorBodyMat = new THREE.MeshPhysicalMaterial({
+        color: 0x2a3342,
+        roughness: 0.28,
+        metalness: 0.84,
+        clearcoat: 0.72,
+        clearcoatRoughness: 0.18,
+        envMapIntensity: 1.25,
+      });
+      const trimGold = makePbr(0xd4a656, 0.20, 0.94, { color: 0xfef08a, power: 2.2, intensity: 0.58 });
+      const hullGeo = makeSculptedExtrusion([
+        [-0.86, -0.14], [0.88, -0.14], [0.94, -0.02], [0.90, 0.14],
+        [0.68, 0.20], [0.52, 0.44], [-0.78, 0.46], [-0.88, 0.36],
+      ], 0.76, 0.038);
+      const hull = new THREE.Mesh(hullGeo, armorBodyMat);
+      hull.name = 'vehicle_body_paint';
+      const cabinGlassGeo = makeSculptedExtrusion([
+        [0.44, 0.19], [0.68, 0.19], [0.54, 0.39], [0.40, 0.39],
+      ], 0.68, 0.016);
+      const windshield = new THREE.Mesh(cabinGlassGeo, tintedGlassMat);
+      const sideSlitGeo = makeSculptedExtrusion([
+        [-0.64, 0.22], [0.22, 0.22], [0.22, 0.34], [-0.64, 0.34],
+      ], 0.79, 0.01);
+      const sideSlit = new THREE.Mesh(sideSlitGeo, tintedGlassMat);
+      const beltTrimGeo = makeSculptedExtrusion([
+        [-0.82, 0.02], [0.86, 0.02], [0.86, 0.08], [-0.82, 0.08],
+      ], 0.82, 0.012);
+      const beltTrim = new THREE.Mesh(beltTrimGeo, trimGold);
+      const roofRack = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.08, 20), steel);
+      roofRack.position.set(-0.18, 0.51, 0);
+      const bullbar = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.024, 10, 20, Math.PI), trimGold);
+      bullbar.rotation.y = Math.PI / 2;
+      bullbar.position.set(0.95, -0.04, 0);
+      const beaconL = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.052, 0.07, 14), ledAmberMat);
+      beaconL.position.set(0.38, 0.49, 0.22);
       const beaconR = beaconL.clone();
-      beaconR.position.z = -0.24;
-      const sideTrimL = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.07, 0.84), trimGold);
-      sideTrimL.position.set(-0.20, 0.04, 0);
-      const viewportSlit = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.10, 0.83), neon);
-      viewportSlit.position.set(-0.22, 0.28, 0);
-      const mirrorL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.11, 0.09), steel);
-      mirrorL.position.set(0.66, 0.20, 0.44);
-      const mirrorR = mirrorL.clone();
-      mirrorR.position.z = -0.44;
-      const lightL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.07, 0.13), neon);
-      lightL.position.set(0.93, 0.03, 0.28);
-      const lightR = lightL.clone();
-      lightR.position.z = -0.28;
+      beaconR.position.z = -0.22;
+      const headStripL = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.16, 12), ledWhiteMat);
+      headStripL.rotation.x = Math.PI / 2;
+      headStripL.position.set(0.94, 0.04, 0.25);
+      const headStripR = headStripL.clone();
+      headStripR.position.z = -0.25;
+      const tailStripL = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 12), ledRedMat);
+      tailStripL.rotation.x = Math.PI / 2;
+      tailStripL.position.set(-0.90, 0.08, 0.26);
+      const tailStripR = tailStripL.clone();
+      tailStripR.position.z = -0.26;
       addDetailedWheelSet([[0.54, -0.18, 0.41], [0.54, -0.18, -0.41], [-0.52, -0.18, 0.41], [-0.52, -0.18, -0.41]], 0.20, 0.14, trimGold);
-      g.add(cargoBox, roofRib, cab, hood, windshield, grille, bullbar, roofHatch, beaconL, beaconR, sideTrimL, viewportSlit, mirrorL, mirrorR, lightL, lightR);
+      g.add(hull, windshield, sideSlit, beltTrim, roofRack, bullbar, beaconL, beaconR, headStripL, headStripR, tailStripL, tailStripR);
       return g;
     }
 
     if (subtype === 'interceptor_sedan') {
-      // Apex Interceptor AWD Pursuit Sedan: Midnight Blue Clearcoat + Hood Scoop + Stealth Lightbar + Diffuser
-      const midnight = makePbr(0x1e3a8a, 0.16, 0.84, { color: 0x38bdf8, power: 2.1, intensity: 0.72 }, { clearcoat: 1.0 });
-      const sirenRed = makePbr(0xef4444, 0.12, 0.3, false, { emissive: 0xdc2626, emissiveIntensity: 0.9 });
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.26, 0.76), midnight);
-      chassis.position.y = 0.02;
-      const fastback = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.24, 0.66), midnight);
-      fastback.position.set(-0.06, 0.24, 0);
-      const glass = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.18, 0.68), neon);
-      glass.position.set(-0.06, 0.23, 0);
-      const scoop = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.07, 0.30), dark);
-      scoop.position.set(0.46, 0.17, 0);
-      const lightbarL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.24), sirenRed);
-      lightbarL.position.set(0.02, 0.38, 0.13);
-      const lightbarR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.05, 0.24), neon);
-      lightbarR.position.set(0.02, 0.38, -0.13);
-      const diffuser = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.10, 0.72), dark);
-      diffuser.position.set(-0.78, -0.06, 0);
-      addDetailedWheelSet([[0.48, -0.14, 0.39], [0.48, -0.14, -0.39], [-0.48, -0.14, 0.39], [-0.48, -0.14, -0.39]], 0.185, 0.12, steel);
-      g.add(chassis, fastback, glass, scoop, lightbarL, lightbarR, diffuser);
+      // Apex Interceptor AWD Pursuit Sedan: Sculpted Fastback Extrusion + Tinted Glass Canopy + Recessed LED Lightbar & Diffuser
+      const midnightCoat = new THREE.MeshPhysicalMaterial({
+        color: 0x172b5f,
+        roughness: 0.16,
+        metalness: 0.82,
+        clearcoat: 0.96,
+        clearcoatRoughness: 0.09,
+        envMapIntensity: 1.35,
+      });
+      const sirenRed = makePbr(0xef4444, 0.10, 0.25, false, { emissive: 0xef4444, emissiveIntensity: 2.2 });
+      const sirenBlue = makePbr(0x38bdf8, 0.10, 0.25, false, { emissive: 0x0ea5e9, emissiveIntensity: 2.2 });
+      const bodyGeo = makeSculptedExtrusion([
+        [-0.86, -0.11], [0.88, -0.11], [0.93, 0.0], [0.84, 0.11],
+        [0.44, 0.15], [0.16, 0.36], [-0.36, 0.36], [-0.72, 0.16], [-0.88, 0.12],
+      ], 0.72, 0.038);
+      const bodyMesh = new THREE.Mesh(bodyGeo, midnightCoat);
+      bodyMesh.name = 'vehicle_body_paint';
+      const glassGeo = makeSculptedExtrusion([
+        [-0.58, 0.14], [0.36, 0.14], [0.14, 0.33], [-0.33, 0.33],
+      ], 0.64, 0.02);
+      const glassMesh = new THREE.Mesh(glassGeo, tintedGlassMat);
+      const diffuserGeo = makeSculptedExtrusion([
+        [-0.90, -0.13], [-0.72, -0.13], [-0.74, -0.02], [-0.88, -0.02],
+      ], 0.70, 0.015);
+      const diffuser = new THREE.Mesh(diffuserGeo, dark);
+      const lightbarL = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.14, 6, 10), sirenRed);
+      lightbarL.rotation.x = Math.PI / 2;
+      lightbarL.position.set(-0.04, 0.40, 0.11);
+      const lightbarR = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.14, 6, 10), sirenBlue);
+      lightbarR.rotation.x = Math.PI / 2;
+      lightbarR.position.set(-0.04, 0.40, -0.11);
+      const headL = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, 0.14, 6, 10), ledWhiteMat);
+      headL.rotation.x = Math.PI / 2;
+      headL.position.set(0.92, 0.04, 0.24);
+      const headR = headL.clone();
+      headR.position.z = -0.24;
+      const tailBar = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.60, 6, 12), ledRedMat);
+      tailBar.rotation.x = Math.PI / 2;
+      tailBar.position.set(-0.89, 0.07, 0);
+      addDetailedWheelSet([[0.50, -0.14, 0.39], [0.50, -0.14, -0.39], [-0.50, -0.14, 0.39], [-0.50, -0.14, -0.39]], 0.185, 0.12, steel);
+      g.add(bodyMesh, glassMesh, diffuser, lightbarL, lightbarR, headL, headR, tailBar);
       return g;
     }
 
-    // Nightshade GT Twin-Turbo Supercar: Sculpted Aero Splitter, Flared Arches, Panoramic Canopy & GT Wing
-    const crimsonCoat = makePbr(0xdc2626, 0.14, 0.82, { color: 0xfca5a5, power: 2.1, intensity: 0.7 }, { clearcoat: 1.0 });
-    const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.24, 0.78), crimsonCoat);
-    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.74), crimsonCoat);
-    nose.position.set(0.76, -0.04, 0);
-    const splitter = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 0.82), dark);
-    splitter.position.set(0.84, -0.12, 0);
-    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 12), neon);
-    canopy.scale.set(1.25, 0.52, 0.76);
-    canopy.position.set(-0.04, 0.18, 0);
-    const wingBlade = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.84), dark);
-    wingBlade.position.set(-0.72, 0.30, 0);
-    const strutL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.03), gold);
-    strutL.position.set(-0.70, 0.20, 0.26);
+    // Nightshade GT Twin-Turbo Supercar: Sculpted Wedge Extrusion, Clearcoat Crimson, Tinted Canopy, Carbon GT Wing & LEDs
+    const crimsonCoat = new THREE.MeshPhysicalMaterial({
+      color: 0xc9252d,
+      roughness: 0.14,
+      metalness: 0.80,
+      clearcoat: 0.98,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 1.4,
+    });
+    const superBodyGeo = makeSculptedExtrusion([
+      [-0.86, -0.12], [0.90, -0.12], [0.96, -0.04], [0.84, 0.07],
+      [0.36, 0.13], [0.06, 0.29], [-0.42, 0.27], [-0.82, 0.14], [-0.88, 0.06],
+    ], 0.74, 0.036);
+    const superBody = new THREE.Mesh(superBodyGeo, crimsonCoat);
+    superBody.name = 'vehicle_body_paint';
+    const splitterGeo = makeSculptedExtrusion([
+      [0.72, -0.14], [1.00, -0.14], [0.98, -0.10], [0.72, -0.10],
+    ], 0.80, 0.01);
+    const splitter = new THREE.Mesh(splitterGeo, dark);
+    const canopyGeo = makeSculptedExtrusion([
+      [-0.44, 0.11], [0.34, 0.11], [0.08, 0.27], [-0.34, 0.25],
+    ], 0.58, 0.026);
+    const canopy = new THREE.Mesh(canopyGeo, tintedGlassMat);
+    const wingBladeGeo = makeSculptedExtrusion([
+      [-0.86, 0.28], [-0.66, 0.26], [-0.68, 0.30], [-0.88, 0.33],
+    ], 0.84, 0.01);
+    const wingBlade = new THREE.Mesh(wingBladeGeo, dark);
+    const strutL = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.026, 0.18, 10), gold);
+    strutL.position.set(-0.74, 0.20, 0.25);
+    strutL.rotation.z = 0.18;
     const strutR = strutL.clone();
-    strutR.position.z = -0.26;
-    const headL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.16), neon);
-    headL.position.set(0.86, 0.02, 0.25);
+    strutR.position.z = -0.25;
+    const headL = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.14, 6, 10), ledWhiteMat);
+    headL.rotation.x = Math.PI / 2;
+    headL.position.set(0.91, 0.01, 0.25);
     const headR = headL.clone();
     headR.position.z = -0.25;
-    addDetailedWheelSet([[0.48, -0.13, 0.40], [0.48, -0.13, -0.40], [-0.48, -0.13, 0.40], [-0.48, -0.13, -0.40]], 0.185, 0.13, gold);
-    g.add(chassis, nose, splitter, canopy, wingBlade, strutL, strutR, headL, headR);
+    const tailBlade = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.64, 6, 12), ledRedMat);
+    tailBlade.rotation.x = Math.PI / 2;
+    tailBlade.position.set(-0.88, 0.09, 0);
+    addDetailedWheelSet([[0.50, -0.13, 0.40], [0.50, -0.13, -0.40], [-0.50, -0.13, 0.40], [-0.50, -0.13, -0.40]], 0.185, 0.13, gold);
+    g.add(superBody, splitter, canopy, wingBlade, strutL, strutR, headL, headR, tailBlade);
     return g;
   }
 
@@ -2993,8 +3156,71 @@ function buildContrabandVehicleCacheProcedural(category, subtype, rimColor) {
   return g;
 }
 
+let _sharedGltfLoader = null;
+const _glbTemplateCache = new Map();
 const _weaponAssetPromiseCache = new Map();
 const _weaponUpgradeListeners = new Set();
+
+export function getSharedGltfLoader() {
+  if (_sharedGltfLoader) return _sharedGltfLoader;
+  const loader = new GLTFLoader();
+  if (typeof globalThis !== 'undefined' && globalThis.MeshoptDecoder && typeof loader.setMeshoptDecoder === 'function') {
+    try { loader.setMeshoptDecoder(globalThis.MeshoptDecoder); } catch (_) { /* ignore */ }
+  }
+  _sharedGltfLoader = loader;
+  return _sharedGltfLoader;
+}
+
+export function disposeObject3D(root, opts = {}) {
+  if (!root || typeof root.traverse !== 'function') return;
+  const keepSharedGeometry = Boolean(opts.keepSharedGeometry);
+  const keepSharedTextures = opts.keepSharedTextures !== false;
+  root.traverse((node) => {
+    if (!node || !node.isMesh) return;
+    if (!keepSharedGeometry && node.geometry && typeof node.geometry.dispose === 'function' && !node.geometry.userData?.z3dSharedTemplate) {
+      try { node.geometry.dispose(); } catch (_) { /* ignore */ }
+    }
+    const mats = Array.isArray(node.material) ? node.material : [node.material];
+    for (let i = 0; i < mats.length; i++) {
+      const m = mats[i];
+      if (!m || m.userData?.z3dSharedTemplate) continue;
+      if (!keepSharedTextures) {
+        for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap']) {
+          if (m[key] && typeof m[key].dispose === 'function') {
+            try { m[key].dispose(); } catch (_) { /* ignore */ }
+          }
+        }
+      }
+      if (typeof m.dispose === 'function') {
+        try { m.dispose(); } catch (_) { /* ignore */ }
+      }
+    }
+  });
+}
+
+function loadGlbTemplateCached(url) {
+  if (!url) return Promise.resolve(null);
+  if (_glbTemplateCache.has(url)) return _glbTemplateCache.get(url);
+  const loader = getSharedGltfLoader();
+  const attempt = (targetUrl) => new Promise((resolve, reject) => {
+    loader.load(targetUrl, (gltf) => resolve(gltf || null), undefined, (err) => reject(err));
+  });
+  const p = attempt(url).catch((firstErr) => {
+    const cleanUrl = String(url).split('?')[0];
+    if (cleanUrl && cleanUrl !== url) {
+      return attempt(cleanUrl);
+    }
+    throw firstErr;
+  }).catch((err) => {
+    if (typeof console !== 'undefined' && typeof console.warn === 'function') {
+      console.warn('[Z3D] GLB load failed', url, err && err.message ? err.message : err);
+    }
+    _glbTemplateCache.delete(url);
+    return null;
+  });
+  _glbTemplateCache.set(url, p);
+  return p;
+}
 
 export function onWeaponAssetUpgraded(fn) {
   _weaponUpgradeListeners.add(fn);
@@ -3007,24 +3233,44 @@ function applyPbrAndRimToLoadedWeapon(rootObj, rimColor) {
     if (!node.isMesh) return;
     node.castShadow = true;
     node.receiveShadow = true;
+    if (node.geometry && node.geometry.userData) node.geometry.userData.z3dSharedTemplate = true;
     const srcMats = Array.isArray(node.material) ? node.material : [node.material];
     const nextMats = srcMats.map((m) => {
-      if (!m) return makePbr(0x4a4e55, 0.38, 0.82, { color: rimColor, power: 2.8, intensity: 0.36 });
-      const override = matTable[m.name] || null;
+      if (!m) return makePbr(0x4a4e55, 0.42, 0.65, { color: rimColor, power: 2.8, intensity: 0.34 });
+      const hasAuthoredMaps = Boolean(m.map || m.normalMap || m.roughnessMap || m.metalnessMap || m.aoMap || m.emissiveMap);
+      const override = !hasAuthoredMaps ? (matTable[m.name] || null) : null;
       if (override) {
-        return makePbr(override.color, override.roughness, override.metalness, { color: rimColor, power: 2.8, intensity: 0.36 }, {
+        return makePbr(override.color, override.roughness, override.metalness, { color: rimColor, power: 2.8, intensity: 0.34 }, {
           transparent: !!override.transparent,
           opacity: override.opacity !== undefined ? override.opacity : 1.0,
+          envMapIntensity: 1.15,
         });
       }
       const cloned = m.isMeshStandardMaterial ? m.clone() : new THREE.MeshStandardMaterial({
         color: m.color ? m.color.getHex() : 0x585d63,
         map: m.map || null,
-        roughness: 0.36,
-        metalness: 0.78,
+        normalMap: m.normalMap || null,
+        roughnessMap: m.roughnessMap || null,
+        metalnessMap: m.metalnessMap || null,
+        aoMap: m.aoMap || null,
+        emissiveMap: m.emissiveMap || null,
+        roughness: 0.42,
+        metalness: 0.65,
       });
+      // Preserve authored PBR maps untouched; calibrate sRGB vs linear color spaces cleanly
       if (cloned.map) cloned.map.colorSpace = THREE.SRGBColorSpace;
-      applyFresnelRimShader(cloned, { color: rimColor, power: 2.8, intensity: 0.36, pulseHz: 0.5 });
+      if (cloned.emissiveMap) cloned.emissiveMap.colorSpace = THREE.SRGBColorSpace;
+      if (cloned.roughnessMap) cloned.roughnessMap.colorSpace = THREE.NoColorSpace;
+      if (cloned.metalnessMap) cloned.metalnessMap.colorSpace = THREE.NoColorSpace;
+      if (cloned.normalMap) cloned.normalMap.colorSpace = THREE.NoColorSpace;
+      if (cloned.aoMap) cloned.aoMap.colorSpace = THREE.NoColorSpace;
+      if (cloned.roughnessMap == null && cloned.metalnessMap == null) {
+        if (!Number.isFinite(cloned.roughness) || cloned.roughness > 0.92) cloned.roughness = 0.42;
+        if (!Number.isFinite(cloned.metalness) || cloned.metalness < 0.05) cloned.metalness = 0.65;
+      }
+      cloned.envMapIntensity = 1.15;
+      cloned.userData = Object.assign({}, cloned.userData, { z3dSharedTemplate: true });
+      applyFresnelRimShader(cloned, { color: rimColor, power: 2.8, intensity: 0.32, pulseHz: 0.5 });
       return cloned;
     });
     node.material = Array.isArray(node.material) ? nextMats : nextMats[0];
@@ -3042,25 +3288,31 @@ function loadRealWeaponTemplateAsync(assetSpec, rimColor) {
   ) {
     return Promise.resolve(null);
   }
-  const cacheKey = assetSpec.url || assetSpec.obj;
+  const cacheKey = (assetSpec.url || assetSpec.obj) + '|' + String(rimColor || '');
   if (_weaponAssetPromiseCache.has(cacheKey)) {
     return _weaponAssetPromiseCache.get(cacheKey);
   }
 
   const p = new Promise((resolve) => {
     if (assetSpec.type === 'glb') {
-      const loader = new GLTFLoader();
-      loader.load(
-        assetSpec.url,
-        (gltf) => {
-          const raw = gltf && gltf.scene ? gltf.scene : null;
-          if (!raw) return resolve(null);
-          applyPbrAndRimToLoadedWeapon(raw, rimColor);
-          resolve(normalizeAndAlignModel(raw, 1.68, true));
-        },
-        undefined,
-        () => resolve(null)
-      );
+      loadGlbTemplateCached(assetSpec.url).then((gltf) => {
+        if (gltf && gltf.scene) {
+          const clonedScene = gltf.scene.clone(true);
+          applyPbrAndRimToLoadedWeapon(clonedScene, rimColor);
+          return resolve(normalizeAndAlignModel(clonedScene, 1.68, true));
+        }
+        // Fallback to verified class hero GLB if non-optional weapon GLB failed
+        const fallbackSpec = !assetSpec.optional && assetSpec.family ? CLASS_HERO_GLB_MAP[assetSpec.family] : null;
+        if (fallbackSpec && fallbackSpec.url && fallbackSpec.url !== assetSpec.url) {
+          return loadGlbTemplateCached(fallbackSpec.url).then((fbGltf) => {
+            if (!fbGltf || !fbGltf.scene) return resolve(null);
+            const fbScene = fbGltf.scene.clone(true);
+            applyPbrAndRimToLoadedWeapon(fbScene, rimColor);
+            return resolve(normalizeAndAlignModel(fbScene, 1.68, true));
+          });
+        }
+        return resolve(null);
+      });
     } else if (assetSpec.type === 'obj') {
       const mtlLoader = new MTLLoader();
       mtlLoader.load(
@@ -3955,11 +4207,25 @@ function createPropertyEstate3D(itemId) {
   const warmWin = makePbr(0xfef08a, 0.1, 0.2, false, { emissive: 0xd97706, emissiveIntensity: 0.95 });
   const turf = makePbr(0x166534, 0.7, 0.12);
 
-  // Architectural Diorama Plinth
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.10, 1.12), obsidian);
-  plinth.position.y = -0.36;
-  const trim = new THREE.Mesh(new THREE.BoxGeometry(1.40, 0.035, 1.16), brass);
-  trim.position.y = -0.40;
+  // Beveled Architectural Diorama Plinth with Brushed Brass Inlay & Soft Ground Rim
+  const plinthShape = new THREE.Shape();
+  plinthShape.moveTo(-0.68, -0.56);
+  plinthShape.lineTo(0.68, -0.56);
+  plinthShape.lineTo(0.68, 0.56);
+  plinthShape.lineTo(-0.68, 0.56);
+  plinthShape.closePath();
+  const plinthGeo = new THREE.ExtrudeGeometry(plinthShape, {
+    depth: 0.08,
+    bevelEnabled: true,
+    bevelThickness: 0.025,
+    bevelSize: 0.025,
+    bevelSegments: 2,
+  });
+  plinthGeo.rotateX(Math.PI / 2);
+  const plinth = new THREE.Mesh(plinthGeo, obsidian);
+  plinth.position.y = -0.31;
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.028, 1.18), brass);
+  trim.position.y = -0.405;
   g.add(plinth, trim);
 
   if (/island/.test(s)) {
@@ -3992,7 +4258,79 @@ function createPropertyEstate3D(itemId) {
     return g;
   }
 
-  if (/villa/.test(s)) {
+  if (/compound|fortress|bastion|مجمع|قلع/.test(s)) {
+    // Walled Cartel Fortress Compound: Perimeter Walls + 4 Corner Watchtowers + Iron Gatehouse + Twin Barracks + Central Keep
+    const courtyard = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.06, 1.04), makePbr(0x27272a, 0.62, 0.28));
+    courtyard.position.y = -0.28;
+    const wallMat = makePbr(0x3f3f46, 0.52, 0.42, { color: 0xf3c969, power: 2.6, intensity: 0.35 });
+    const wallBack = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.24, 0.08), wallMat);
+    wallBack.position.set(0, -0.14, -0.46);
+    const wallFrontL = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.22, 0.08), wallMat);
+    wallFrontL.position.set(-0.40, -0.15, 0.46);
+    const wallFrontR = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.22, 0.08), wallMat);
+    wallFrontR.position.set(0.40, -0.15, 0.46);
+    const wallL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.96), wallMat);
+    wallL.position.set(-0.58, -0.14, 0);
+    const wallR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.96), wallMat);
+    wallR.position.set(0.58, -0.14, 0);
+    const gateArch = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.30, 0.14), obsidian);
+    gateArch.position.set(0, -0.11, 0.46);
+    const gateBars = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.20, 0.16), brass);
+    gateBars.position.set(0, -0.15, 0.46);
+    const keep = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.56, 0.44), obsidian);
+    keep.position.set(0, 0.04, -0.10);
+    const keepCrown = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.05, 0.48), brass);
+    keepCrown.position.set(0, 0.33, -0.10);
+    const keepWin = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.10, 0.46), warmWin);
+    keepWin.position.set(0, 0.16, -0.10);
+    const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.36), brick);
+    wingL.position.set(-0.36, -0.08, -0.12);
+    const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.36), brick);
+    wingR.position.set(0.36, -0.08, -0.12);
+    for (const [tx, tz] of [[-0.56, -0.44], [0.56, -0.44], [-0.56, 0.44], [0.56, 0.44]]) {
+      const wt = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.10, 0.46, 10), obsidian);
+      wt.position.set(tx, -0.03, tz);
+      const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 10), cyanWin);
+      beacon.position.set(tx, 0.22, tz);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.10, 10), brass);
+      cap.position.set(tx, 0.29, tz);
+      g.add(wt, beacon, cap);
+    }
+    g.add(courtyard, wallBack, wallFrontL, wallFrontR, wallL, wallR, gateArch, gateBars, keep, keepCrown, keepWin, wingL, wingR);
+    return g;
+  }
+
+  if (/penthouse|skyline|high-rise|بنتهاوس|ناطحة/.test(s)) {
+    // Obsidian & Glass Skyline Penthouse Tower: Tall Fluted Shaft + Cantilevered Sky-Terrace + Rooftop Infinity Pool + Helipad
+    const podium = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.18, 0.72), obsidian);
+    podium.position.y = -0.22;
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.78, 0.48), obsidian);
+    shaft.position.set(-0.06, 0.18, -0.04);
+    for (let lv = 0; lv < 3; lv++) {
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.055, 0.50), warmWin);
+      band.position.set(-0.06, -0.04 + lv * 0.17, -0.04);
+      g.add(band);
+    }
+    const skyTerrace = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.06, 0.66), brass);
+    skyTerrace.position.set(0.06, 0.42, 0.04);
+    const glassSuite = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.28, 0.50), cyanWin);
+    glassSuite.position.set(-0.02, 0.58, -0.02);
+    const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.045, 0.56), obsidian);
+    roofSlab.position.set(-0.02, 0.74, -0.02);
+    const skyPool = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, 0.42), cyanWin);
+    skyPool.position.set(0.32, 0.46, 0.06);
+    const heliPad = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.035, 20), chrome);
+    heliPad.position.set(-0.06, 0.78, -0.02);
+    const heliRing = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.014, 8, 20), brass);
+    heliRing.rotation.x = Math.PI / 2;
+    heliRing.position.set(-0.06, 0.80, -0.02);
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.024, 0.26, 8), brass);
+    spire.position.set(-0.26, 0.88, -0.18);
+    g.add(podium, shaft, skyTerrace, glassSuite, roofSlab, skyPool, heliPad, heliRing, spire);
+    return g;
+  }
+
+  if (/villa|palazzo|coastal|فيلا/.test(s)) {
     // Mediterranean Beachfront Villa: White Stucco Wings + Infinity Pool + Sunset Pergola + Palm Tree
     const deck = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.06, 0.98), stucco);
     deck.position.y = -0.28;
@@ -4015,7 +4353,42 @@ function createPropertyEstate3D(itemId) {
     return g;
   }
 
-  if (/house|manor|detached/.test(s)) {
+  if (/safehouse|safe_house|hideout|bunker|stronghold|مخبأ|وكر/.test(s)) {
+    // Fortified Brick & Steel Syndicate Safehouse: Armored Warehouse + Blast Shutters + Vault Bay Door + Rooftop Comms Array
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.06, 0.94), makePbr(0x27272a, 0.65, 0.3));
+    slab.position.y = -0.28;
+    const bunker = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.52, 0.62), brick);
+    bunker.position.set(-0.04, 0.0, -0.04);
+    const steelParapet = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.08, 0.68), obsidian);
+    steelParapet.position.set(-0.04, 0.29, -0.04);
+    const vaultBay = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.30, 0.64), chrome);
+    vaultBay.position.set(-0.20, -0.10, -0.04);
+    const redAwning = new THREE.Mesh(
+      new THREE.BoxGeometry(0.38, 0.04, 0.20),
+      makePbr(0xdc2626, 0.28, 0.35, false, { emissive: 0x991b1b, emissiveIntensity: 0.72 })
+    );
+    redAwning.position.set(-0.20, 0.08, 0.34);
+    for (const sx of [0.16, 0.32]) {
+      const slitWin = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.65), warmWin);
+      slitWin.position.set(sx, 0.08, -0.04);
+      const shutter = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.03, 0.67), obsidian);
+      shutter.position.set(sx, 0.13, -0.04);
+      g.add(slitWin, shutter);
+    }
+    const commsBox = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.22), obsidian);
+    commsBox.position.set(0.18, 0.39, -0.10);
+    const radarDish = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.08, 14), chrome);
+    radarDish.rotation.x = -0.65;
+    radarDish.position.set(-0.24, 0.42, -0.08);
+    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.34, 8), brass);
+    antenna.position.set(0.24, 0.56, -0.10);
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), cyanWin);
+    beacon.position.set(0.24, 0.74, -0.10);
+    g.add(slab, bunker, steelParapet, vaultBay, redAwning, commsBox, radarDish, antenna, beacon);
+    return g;
+  }
+
+  if (/detached|\bhouse\b|prop_house|manor|منزل مستقل/.test(s)) {
     // Gated Executive Manor: Classical Portico Columns + Steep Slate Gable Roof + Twin Chimneys
     const lawn = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.05, 0.98), turf);
     lawn.position.y = -0.28;
@@ -4310,7 +4683,10 @@ export function createItemMesh3D(itemId, category = '', rarity = 'rare', opts = 
       const cloned = template.clone(true);
       cloned.name = 'z3d-item-body-real';
       const old = root.getObjectByName('z3d-item-body');
-      if (old) root.remove(old);
+      if (old) {
+        root.remove(old);
+        disposeObject3D(old, { keepSharedGeometry: true, keepSharedTextures: true });
+      }
       root.add(cloned);
       root.userData.z3dRealUpgraded = true;
       for (const cb of _weaponUpgradeListeners) {
@@ -4341,23 +4717,25 @@ export function countMeshStats3D(object3d) {
  *    Plug-and-Play support for globalThis.__ZoneRiggedOperative (@char-3d-anim)
  *    with seamless fallback to built-in articulated humanoid when absent.
  * -------------------------------------------------------------------------- */
-const _operativeGlbBufferCache = new Map();
+const _operativeGlbTemplateCache = new Map();
 
-function fetchOperativeGlbBuffer(outfitKey) {
+function loadOperativeGlbTemplate(outfitKey) {
   const fileMap = { suit: 'Suit', tactical: 'Swat', street: 'Casual_Hoodie' };
   const file = fileMap[outfitKey] || 'Suit';
-  if (_operativeGlbBufferCache.has(file)) return _operativeGlbBufferCache.get(file);
+  if (_operativeGlbTemplateCache.has(file)) return _operativeGlbTemplateCache.get(file);
   const url = `/assets/character/quaternius/${file}.glb`;
-  const p = fetch(url)
-    .then((res) => {
-      if (!res.ok) throw new Error('GLB HTTP ' + res.status);
-      return res.arrayBuffer();
-    })
-    .catch((err) => {
-      _operativeGlbBufferCache.delete(file);
-      throw err;
+  const p = loadGlbTemplateCached(url).then((gltf) => {
+    if (!gltf || !gltf.scene) {
+      _operativeGlbTemplateCache.delete(file);
+      return null;
+    }
+    try { prepareCharacterArt(THREE, gltf.scene); } catch (_) { /* keep raw if non-standard */ }
+    gltf.scene.traverse((n) => {
+      if (n.isMesh && n.geometry && n.geometry.userData) n.geometry.userData.z3dSharedTemplate = true;
     });
-  _operativeGlbBufferCache.set(file, p);
+    return gltf;
+  });
+  _operativeGlbTemplateCache.set(file, p);
   return p;
 }
 
@@ -4402,18 +4780,19 @@ function upgradeOperativeWithRealGlb(targetRoot, initialOutfit, opts = {}) {
   const mountOutfitGlb = (outfitName) => {
     const norm = /suit/.test(outfitName) ? 'suit' : /tact|swat|armor/.test(outfitName) ? 'tactical' : 'street';
     const token = ++seq;
-    fetchOperativeGlbBuffer(norm)
-      .then((buf) => new GLTFLoader().parseAsync(buf.slice(0), ''))
+    loadOperativeGlbTemplate(norm)
       .then((gltf) => {
         if (disposed || token !== seq || !gltf || !gltf.scene) return;
-        try { prepareCharacterArt(THREE, gltf.scene); } catch (_) { /* keep raw if non-standard */ }
-        gltf.scene.updateMatrixWorld(true);
-        const box = new THREE.Box3().setFromObject(gltf.scene);
+        const clonedScene = (SkeletonUtils && typeof SkeletonUtils.clone === 'function')
+          ? SkeletonUtils.clone(gltf.scene)
+          : gltf.scene.clone(true);
+        clonedScene.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(clonedScene);
         const size = box.getSize(new THREE.Vector3());
         const fitScale = 1.48 / Math.max(size.y, 0.01);
-        gltf.scene.scale.multiplyScalar(fitScale);
-        gltf.scene.position.set(0, -box.min.y * fitScale, 0);
-        gltf.scene.traverse((n) => {
+        clonedScene.scale.multiplyScalar(fitScale);
+        clonedScene.position.set(0, -box.min.y * fitScale, 0);
+        clonedScene.traverse((n) => {
           if (n.isMesh) {
             n.castShadow = true;
             n.receiveShadow = true;
@@ -4441,8 +4820,9 @@ function upgradeOperativeWithRealGlb(targetRoot, initialOutfit, opts = {}) {
           glbMixer.stopAllAction();
           glbMixer.uncacheRoot(glbHolder);
           targetRoot.remove(glbHolder);
+          disposeObject3D(glbHolder, { keepSharedGeometry: true, keepSharedTextures: true });
         }
-        glbHolder = gltf.scene;
+        glbHolder = clonedScene;
         targetRoot.add(glbHolder);
         glbClips = Object.fromEntries((gltf.animations || []).map((c) => [c.name, c]));
         glbMixer = new THREE.AnimationMixer(glbHolder);
@@ -4477,6 +4857,7 @@ function upgradeOperativeWithRealGlb(targetRoot, initialOutfit, opts = {}) {
       if (glbMixer && glbHolder) {
         glbMixer.stopAllAction();
         glbMixer.uncacheRoot(glbHolder);
+        disposeObject3D(glbHolder, { keepSharedGeometry: true, keepSharedTextures: true });
       }
       return origDispose();
     };
@@ -5149,46 +5530,28 @@ export function buildStageScene3D(stageKind, world, initialState = {}) {
     scene.add(compoundGroup);
     refs.compoundGroup = compoundGroup;
 
-    const rebuildCompoundEra = (eraNum) => {
+    const resolveEraPropertySpec = (eraVal, propRaw) => {
+      if (propRaw && String(propRaw).trim() !== '') {
+        return resolveItemSpec3D(String(propRaw), 'property').subtype;
+      }
+      const eraIdx = Math.max(1, Math.min(6, Number(eraVal) || 1));
+      const eraMap = ['prop_shack', 'prop_apt', 'prop_safehouse', 'prop_villa', 'prop_penthouse', 'prop_compound'];
+      return eraMap[eraIdx - 1] || 'prop_shack';
+    };
+
+    const rebuildCompoundEra = (eraNum, propOverride = undefined) => {
       while (compoundGroup.children.length) compoundGroup.remove(compoundGroup.children[0]);
       const era = Math.max(1, Math.min(6, Number(eraNum) || 1));
-      const baseH = 0.72 + era * 0.28;
-      const baseW = 1.52 + era * 0.14;
-      const wallHex = [0x475569, 0x334155, 0xd6c7b2, 0x1e293b, 0x292524, 0x18181b][era - 1];
-      const trimHex = [0x94a3b8, 0x38bdf8, 0x22c55e, 0xa855f7, 0xf59e0b, 0xfbbf24][era - 1];
-
-      const tower = new THREE.Mesh(
-        new THREE.BoxGeometry(baseW, baseH, 1.15),
-        makePbr(wallHex, 0.36, 0.62, { color: trimHex, power: 2.6, intensity: 0.45 })
-      );
-      tower.position.set(0, baseH * 0.5, -1.55);
-      tower.castShadow = true;
-      tower.receiveShadow = true;
-      compoundGroup.add(tower);
-
-      for (let r = 0; r < era; r++) {
-        const winStrip = new THREE.Mesh(
-          new THREE.BoxGeometry(baseW * 0.82, 0.08, 1.19),
-          makePbr(trimHex, 0.14, 0.3, false, { emissive: trimHex, emissiveIntensity: 0.85 })
-        );
-        winStrip.position.set(0, 0.28 + r * 0.26, -1.55);
-        compoundGroup.add(winStrip);
-      }
-      if (era >= 3) {
-        const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.75, baseH * 0.68, 0.9), makePbr(wallHex, 0.4, 0.58));
-        wingL.position.set(-baseW * 0.72, baseH * 0.34, -1.48);
-        const wingR = wingL.clone();
-        wingR.position.x = baseW * 0.72;
-        compoundGroup.add(wingL, wingR);
-      }
-      if (era >= 5) {
-        const spire = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.85, 8), makePbr(0xfbbf24, 0.18, 0.94, false, { emissive: 0xd97706, emissiveIntensity: 0.5 }));
-        spire.position.set(0, baseH + 0.42, -1.55);
-        compoundGroup.add(spire);
-      }
+      const propSpec = resolveEraPropertySpec(era, propOverride);
+      const estate = createPropertyEstate3D(propSpec);
+      estate.rotation.y = 0.18;
+      estate.scale.setScalar(1.86);
+      estate.position.set(0, 0.76, -1.62);
+      compoundGroup.add(estate);
       compoundGroup.userData.era = era;
+      compoundGroup.userData.propertySpec = propSpec;
     };
-    rebuildCompoundEra(initialState.era || 1);
+    rebuildCompoundEra(initialState.era || 1, initialState.propertyId);
     refs.rebuildCompoundEra = rebuildCompoundEra;
 
     // 3D Tactical Holotable + Contraband Crates in Safehouse Courtyard
@@ -5384,7 +5747,7 @@ export function buildStageScene3D(stageKind, world, initialState = {}) {
     scene.add(safe);
     registerPickable(spawnTracked(safe), { stage: 'heist-breach', target: 'safe' });
 
-    const car = createItemMesh3D('sports_car', 'vehicle', 'legendary', { withPedestalRing: false, forHandHold: true, disableAsyncUpgrade: true });
+    const car = createItemMesh3D('sports_car', 'vehicle', 'legendary', { withPedestalRing: false, forHandHold: true });
     car.scale.setScalar(0.88);
     car.position.set(1.85, 0.26, 0.95);
     car.rotation.y = -0.58;
@@ -6163,16 +6526,23 @@ export function buildStageScene3D(stageKind, world, initialState = {}) {
 
     if (kind === 'safehouse-empire') {
       const prevEra = refs.compoundGroup && refs.compoundGroup.userData ? refs.compoundGroup.userData.era : 1;
+      const prevProp = refs.compoundGroup && refs.compoundGroup.userData ? (refs.compoundGroup.userData.propertySpec || '') : '';
       const nextEra = Number(
         stateObj.era ??
         (stateObj.eraProgression && stateObj.eraProgression.currentEra) ??
         prevEra ??
         1
       );
-      if (refs.rebuildCompoundEra && nextEra !== prevEra) {
-        refs.rebuildCompoundEra(nextEra);
-        stageVfx.triggerAction('era_breakthrough', { era: nextEra });
-        emitGlobal3DActionEvent(kind, 'era_breakthrough', { era: nextEra });
+      const requestedProp = stateObj.propertyId !== undefined && stateObj.propertyId !== null && String(stateObj.propertyId).trim() !== ''
+        ? resolveItemSpec3D(String(stateObj.propertyId), 'property').subtype
+        : '';
+      const propChanged = Boolean(requestedProp && requestedProp !== prevProp);
+      if (refs.rebuildCompoundEra && (nextEra !== prevEra || propChanged)) {
+        refs.rebuildCompoundEra(nextEra, requestedProp || (prevProp || undefined));
+        if (nextEra !== prevEra) {
+          stageVfx.triggerAction('era_breakthrough', { era: nextEra });
+          emitGlobal3DActionEvent(kind, 'era_breakthrough', { era: nextEra });
+        }
       }
       if (stateObj.companionId && refs.rebuildCompanion) {
         const prevComp = refs.companionGroup && refs.companionGroup.userData ? refs.companionGroup.userData.companionId : '';
@@ -6468,15 +6838,54 @@ export class ZoneEcs3DRuntime {
     };
   }
 
+  _createStudioContactShadowDisc(radius = 0.84, y = -0.66) {
+    let tex = null;
+    if (typeof document !== 'undefined' && typeof document.createElement === 'function') {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 128;
+        cv.height = 128;
+        const ctx = cv.getContext('2d');
+        if (ctx) {
+          const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+          g.addColorStop(0, 'rgba(0,0,0,0.46)');
+          g.addColorStop(0.55, 'rgba(0,0,0,0.20)');
+          g.addColorStop(1, 'rgba(0,0,0,0.0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 128, 128);
+          tex = new THREE.CanvasTexture(cv);
+        }
+      } catch (_) { /* headless safe */ }
+    }
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x000000,
+      map: tex,
+      transparent: true,
+      opacity: tex ? 0.92 : 0.24,
+      depthWrite: false,
+    });
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 36), mat);
+    disc.rotation.x = -Math.PI / 2;
+    disc.position.y = y;
+    disc.name = 'z3d-contact-shadow';
+    return disc;
+  }
+
   _setupItemStudioLighting() {
-    const hemi = new THREE.HemisphereLight(0xfffbeb, 0x1e293b, 1.45);
-    const key = new THREE.DirectionalLight(0xffffff, 2.95);
-    key.position.set(3.2, 4.5, 4.0);
-    const fill = new THREE.DirectionalLight(0x38bdf8, 1.35);
-    fill.position.set(-3.5, 1.8, 2.2);
-    const rim = new THREE.DirectionalLight(0xfbbf24, 1.65);
-    rim.position.set(0.5, -2.2, -3.5);
-    this.itemScene.add(hemi, key, fill, rim);
+    const mobile = isMobileViewport();
+    const key = new THREE.DirectionalLight(0xfff1dc, 2.8);
+    key.position.set(3.2, 4.4, 3.6);
+    key.castShadow = true;
+    if (key.shadow) {
+      key.shadow.bias = -0.0005;
+      key.shadow.normalBias = 0.02;
+      if (key.shadow.mapSize) key.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024);
+    }
+    const rim = new THREE.DirectionalLight(0x8ec5ff, 1.9);
+    rim.position.set(-3.4, 2.6, -2.8);
+    const fill = new THREE.HemisphereLight(0xdce6f5, 0x26211c, 0.72);
+    const shadowDisc = this._createStudioContactShadowDisc(0.82, -0.68);
+    this.itemScene.add(fill, key, rim, shadowDisc);
   }
 
   _ensureSharedRenderer() {
@@ -6489,11 +6898,12 @@ export class ZoneEcs3DRuntime {
     });
     r.setPixelRatio(1);
     r.setSize(220, 180, false);
+    if ('outputColorSpace' in r) r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.16;
+    r.toneMappingExposure = 1.12;
     if (r.shadowMap) {
       r.shadowMap.enabled = true;
-      r.shadowMap.type = THREE.PCFShadowMap;
+      r.shadowMap.type = THREE.PCFSoftShadowMap || THREE.PCFShadowMap;
     }
 
     const el = r.domElement;
@@ -6515,7 +6925,7 @@ export class ZoneEcs3DRuntime {
         const rt = pmrem.fromScene(envScene, 0.04);
         this.sharedEnvTexture = rt.texture;
         this.itemScene.environment = this.sharedEnvTexture;
-        this.itemScene.environmentIntensity = 0.88;
+        this.itemScene.environmentIntensity = 0.78;
         if (typeof envScene.dispose === 'function') envScene.dispose();
         pmrem.dispose();
       } catch (_) { /* headless safe */ }
@@ -6530,7 +6940,7 @@ export class ZoneEcs3DRuntime {
     this._ensureSharedRenderer();
     if (this.sharedEnvTexture) {
       targetScene.environment = this.sharedEnvTexture;
-      targetScene.environmentIntensity = 0.85;
+      targetScene.environmentIntensity = 0.78;
     }
   }
 
@@ -6630,12 +7040,13 @@ export class ZoneEcs3DRuntime {
       canvas2d.className = 'z3d-item-canvas';
       canvas2d.width = 220;
       canvas2d.height = 180;
+      if (canvas2d.style) canvas2d.style.touchAction = 'pan-y';
       slotEl.appendChild(canvas2d);
     }
 
     const mesh = createItemMesh3D(itemId, category, rarity);
     const eid = this.world.spawnImmediate(mesh);
-    this.world.setTurntable(eid, 0.88, 6.5);
+    this.world.setTurntable(eid, 0.28, 6.5);
     this.world.setHoverFloat(eid, 0, 0.045, 1.15, (eid % 11) * 0.55);
 
     const rec = {
@@ -6651,7 +7062,15 @@ export class ZoneEcs3DRuntime {
       dragging: false,
       dirty: true,
       renderedFrames: 0,
+      ro: null,
     };
+
+    if (typeof ResizeObserver === 'function' && slotEl && typeof slotEl.getBoundingClientRect === 'function') {
+      try {
+        rec.ro = new ResizeObserver(() => { rec.dirty = true; });
+        rec.ro.observe(slotEl);
+      } catch (_) { rec.ro = null; }
+    }
 
     if (canvas2d && !canvas2d.__z3dBound) {
       canvas2d.__z3dBound = true;
@@ -6702,10 +7121,19 @@ export class ZoneEcs3DRuntime {
     const outfit = stageEl.getAttribute('data-z3d-outfit') || 'street';
     const submode = stageEl.getAttribute('data-z3d-submode') || '';
     const companionId = stageEl.getAttribute('data-z3d-companion') || '';
+    const propertyId = stageEl.getAttribute('data-z3d-property') || '';
 
     const existing = this.stageInstances.get(stageEl);
     if (existing && existing.kind === kind) {
-      existing.built.updateState({ era, originChosen, origin, outfit, submode: submode || undefined, companionId: companionId || undefined });
+      existing.built.updateState({
+        era,
+        originChosen,
+        origin,
+        outfit,
+        submode: submode || undefined,
+        companionId: companionId || undefined,
+        propertyId: propertyId || undefined,
+      });
       if (existing.controls && existing.built.camera.userData && existing.built.camera.userData.z3dLookTarget) {
         const lt = existing.built.camera.userData.z3dLookTarget;
         existing.controls.target.set(lt.x, lt.y, lt.z);
@@ -6719,7 +7147,15 @@ export class ZoneEcs3DRuntime {
     }
 
     this._ensureSharedRenderer();
-    const built = buildStageScene3D(kind, this.world, { era, originChosen, origin, outfit, submode: submode || 'full', companionId: companionId || undefined });
+    const built = buildStageScene3D(kind, this.world, {
+      era,
+      originChosen,
+      origin,
+      outfit,
+      submode: submode || 'full',
+      companionId: companionId || undefined,
+      propertyId: propertyId || undefined,
+    });
     this._applyIBL(built.scene);
 
     let stageCanvas = stageEl.querySelector ? stageEl.querySelector('canvas.z3d-stage-webgl-canvas') : null;
@@ -6732,11 +7168,12 @@ export class ZoneEcs3DRuntime {
     }
 
     if (typeof document !== 'undefined' && stageEl.querySelector && !stageEl.querySelector('.z3d-stage-hud')) {
+      const isAr = document.documentElement && (document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar');
       const hud = document.createElement('div');
       hud.className = 'z3d-stage-hud';
       const labelSpan = document.createElement('span');
       labelSpan.className = 'z3d-stage-chip';
-      labelSpan.textContent = '';
+      labelSpan.textContent = kind === 'character-turntable' ? '' : (isAr ? 'اسحب للدوران ٣٦٠°' : 'Drag 360° to Orbit');
       hud.appendChild(labelSpan);
       stageEl.appendChild(hud);
     }
@@ -6803,10 +7240,28 @@ export class ZoneEcs3DRuntime {
   _blitSingleItemSlot(rec) {
     if (!rec || !rec.ctx2d) return;
     const renderer = this._ensureSharedRenderer();
+    const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+    let cssW = 220;
+    let cssH = 180;
+    if (rec.el && typeof rec.el.getBoundingClientRect === 'function') {
+      const r = rec.el.getBoundingClientRect();
+      if (r.width >= 48) cssW = Math.round(r.width);
+      if (r.height >= 48) cssH = Math.round(r.height);
+    }
+    const targetW = Math.max(120, Math.min(720, Math.round(cssW * dpr)));
+    const targetH = Math.max(100, Math.min(600, Math.round(cssH * dpr)));
+    if (rec.canvas2d && (rec.canvas2d.width !== targetW || rec.canvas2d.height !== targetH)) {
+      rec.canvas2d.width = targetW;
+      rec.canvas2d.height = targetH;
+    }
+    if (this.itemCamera) {
+      this.itemCamera.aspect = targetW / Math.max(1, targetH);
+      this.itemCamera.updateProjectionMatrix();
+    }
     const prevBg = this.itemScene.background;
     this.itemScene.background = null;
     if (typeof renderer.setClearColor === 'function') renderer.setClearColor(0x000000, 0);
-    this._setRendererSize(renderer, 220, 180);
+    this._setRendererSize(renderer, targetW, targetH);
     this.itemScene.add(rec.mesh);
     renderer.render(this.itemScene, this.itemCamera);
     const calls = renderer.info ? Math.max(1, renderer.info.render.calls) : 1;
@@ -6965,13 +7420,23 @@ export class ZoneEcs3DRuntime {
 
   _shouldDeferCoveredStage(stageEl) {
     if (!stageEl || typeof window === 'undefined' || typeof document === 'undefined') return false;
-    if (typeof document.querySelector !== 'function' || !document.querySelector('link[href*="watercolor-sketchbook.css"]')) return false;
     if (stageEl.getAttribute && stageEl.getAttribute('data-zwc-3d-unlocked') === '1') return false;
     const kind = stageEl.getAttribute ? (stageEl.getAttribute('data-z3d-stage') || '') : '';
     if (kind === 'character-turntable') return false;
     if (stageEl.classList && typeof stageEl.classList.contains === 'function' && stageEl.classList.contains('z3d-char-turntable-stage')) return false;
-    if (typeof stageEl.closest === 'function' && stageEl.closest('#zone-main')) return true;
-    if (typeof stageEl.querySelector === 'function' && stageEl.querySelector('.zwc-handdrawn-3d-gate')) return true;
+    // Only defer if stage is explicitly display:none or covered by a visible gate element (never skip visible #zone-main stages!)
+    try {
+      if (typeof window.getComputedStyle === 'function') {
+        const cs = window.getComputedStyle(stageEl);
+        if (cs && cs.display === 'none') return true;
+      }
+      if (typeof stageEl.querySelector === 'function') {
+        const gate = stageEl.querySelector('.zwc-handdrawn-3d-gate');
+        if (gate && typeof window.getComputedStyle === 'function' && window.getComputedStyle(gate).display !== 'none') {
+          return true;
+        }
+      }
+    } catch (_) { /* ignore */ }
     return false;
   }
 
@@ -7122,75 +7587,153 @@ export class ZoneEcs3DRuntime {
 
     this._ensureSharedRenderer();
     const vp = this.inspectorModalEl.querySelector('.z3d-inspector-viewport');
+    const syncInspectorBacking = () => {
+      if (!this.inspectorCanvas) return;
+      const dpr = Math.min((typeof window !== 'undefined' && window.devicePixelRatio) || 1, 2);
+      const cw = Math.max(240, Math.round((vp && vp.clientWidth) || this.inspectorCanvas.clientWidth || 560));
+      const ch = Math.max(180, Math.round((vp && vp.clientHeight) || this.inspectorCanvas.clientHeight || 340));
+      const pw = Math.round(cw * dpr);
+      const ph = Math.round(ch * dpr);
+      if (this.inspectorCanvas.width !== pw || this.inspectorCanvas.height !== ph) {
+        this.inspectorCanvas.width = pw;
+        this.inspectorCanvas.height = ph;
+      }
+      if (this.inspectorCamera) {
+        this.inspectorCamera.aspect = pw / Math.max(1, ph);
+        this.inspectorCamera.updateProjectionMatrix();
+      }
+    };
+
     if (!this.inspectorCanvas) {
       const c = document.createElement('canvas');
       c.className = 'z3d-inspector-canvas';
-      c.width = 560;
-      c.height = 340;
+      c.style.width = '100%';
+      c.style.height = '100%';
+      c.style.touchAction = 'none';
       vp.innerHTML = '';
       vp.appendChild(c);
       this.inspectorCanvas = c;
       this.inspectorCtx = typeof c.getContext === 'function' ? c.getContext('2d') : null;
+      if (typeof ResizeObserver === 'function' && vp) {
+        try {
+          this._inspectorResizeObserver = new ResizeObserver(() => { syncInspectorBacking(); });
+          this._inspectorResizeObserver.observe(vp);
+        } catch (_) { this._inspectorResizeObserver = null; }
+      }
     }
+    syncInspectorBacking();
 
     if (this.inspectorItemEid >= 0) {
+      const prevObj = this.world.object3d[this.inspectorItemEid];
       this.world.despawnImmediate(this.inspectorItemEid);
+      if (prevObj) disposeObject3D(prevObj, { keepSharedGeometry: true, keepSharedTextures: true });
       this.inspectorItemEid = -1;
     }
 
-    // Dedicated close-up 3D Orbit Studio scene with compact 0.78-radius glowing Syndicate pedestal ring!
+    // Dedicated close-up 3D Orbit Studio scene with obsidian backdrop, 3-point studio lighting & contact shadow
     this.inspectorScene = new THREE.Scene();
-    this.inspectorScene.background = new THREE.Color(0x14120f);
+    this.inspectorScene.background = new THREE.Color(0x0f1117);
     this._applyIBL(this.inspectorScene);
 
-    const hemi = new THREE.HemisphereLight(0xfffbeb, 0x1c1917, 1.45);
-    const key = new THREE.DirectionalLight(0xffffff, 3.15);
-    key.position.set(2.8, 3.8, 3.2);
-    const fill = new THREE.DirectionalLight(0x38bdf8, 1.45);
-    fill.position.set(-2.8, 1.5, 2.0);
-    const rim = new THREE.DirectionalLight(spec.rimColor, 1.85);
-    rim.position.set(0.0, 1.8, -2.8);
-    this.inspectorScene.add(hemi, key, fill, rim);
+    const mobile = isMobileViewport();
+    const key = new THREE.DirectionalLight(0xfff1dc, 2.8);
+    key.position.set(3.2, 4.4, 3.6);
+    key.castShadow = true;
+    if (key.shadow) {
+      key.shadow.bias = -0.0005;
+      key.shadow.normalBias = 0.02;
+      if (key.shadow.mapSize) key.shadow.mapSize.set(mobile ? 512 : 1024, mobile ? 512 : 1024);
+    }
+    const rim = new THREE.DirectionalLight(0x8ec5ff, 1.9);
+    rim.position.set(-3.4, 2.6, -2.8);
+    const fill = new THREE.HemisphereLight(0xdce6f5, 0x26211c, 0.72);
+    const accentRim = new THREE.DirectionalLight(spec.rimColor, 0.95);
+    accentRim.position.set(0.0, 1.6, -3.0);
+    this.inspectorScene.add(fill, key, rim, accentRim);
 
     const plinthDisc = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.76, 0.80, 0.06, 40),
-      makePbr(0x1e1b18, 0.35, 0.78, false)
+      new THREE.CylinderGeometry(0.86, 0.92, 0.06, 44),
+      makePbr(0x14161d, 0.34, 0.78, false)
     );
-    plinthDisc.position.y = -0.18;
+    plinthDisc.position.y = -0.22;
+    plinthDisc.receiveShadow = true;
     const pedRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.78, 0.024, 12, 48),
-      makePbr(spec.rimColor, 0.18, 0.92, false, { emissive: spec.rimColor, emissiveIntensity: 0.72 })
+      new THREE.TorusGeometry(0.88, 0.018, 12, 52),
+      makePbr(spec.rimColor, 0.18, 0.92, false, { emissive: spec.rimColor, emissiveIntensity: 0.65 })
     );
     pedRing.rotation.x = Math.PI / 2;
-    pedRing.position.y = -0.15;
-    this.inspectorScene.add(plinthDisc, pedRing);
-
-    this.inspectorCamera = new THREE.PerspectiveCamera(40, 560 / 340, 0.1, 30);
-    const camZ = (spec.category === 'casino' || spec.category === 'vehicle' || spec.category === 'property') ? 2.28 : 1.98;
-    const camY = (spec.category === 'casino' || spec.category === 'property') ? 0.92 : 0.74;
-    this.inspectorCamera.position.set(0, camY, camZ);
-    this.inspectorCamera.lookAt(0, 0.38, 0);
+    pedRing.position.y = -0.19;
+    const contactShadow = this._createStudioContactShadowDisc(0.82, -0.184);
+    this.inspectorScene.add(plinthDisc, pedRing, contactShadow);
 
     const mesh = createItemMesh3D(itemId, opts.category || spec.category, opts.rarity || 'legendary', { withPedestalRing: false });
-    mesh.position.set(0, 0.38, 0);
+    const isGrounded = spec.category === 'vehicle' || spec.category === 'property' || spec.category === 'casino';
+    mesh.updateMatrixWorld(true);
+    const bounds = new THREE.Box3().setFromObject(mesh);
+    const center = new THREE.Vector3();
+    const sphere = new THREE.Sphere();
+    bounds.getCenter(center);
+    bounds.getBoundingSphere(sphere);
+    const radius = Math.max(0.45, sphere.radius || 0.85);
+    const pivotY = isGrounded ? (-bounds.min.y - 0.18) : (0.36 - center.y);
+    mesh.position.set(-center.x, pivotY, -center.z);
     this.inspectorScene.add(mesh);
     this.inspectorItemEid = this.world.spawnImmediate(mesh);
 
+    const targetY = isGrounded ? Math.max(0.18, (bounds.max.y - bounds.min.y) * 0.42 - 0.18) : 0.36;
+    const aspect = (this.inspectorCanvas.width || 560) / Math.max(1, this.inspectorCanvas.height || 340);
+    this.inspectorCamera = new THREE.PerspectiveCamera(40, aspect, 0.08, 40);
+    const fitDist = Math.max(1.55, Math.min(3.4, (radius / Math.sin(THREE.MathUtils.degToRad(this.inspectorCamera.fov * 0.5))) * 1.18));
+    const camElev = isGrounded ? fitDist * 0.36 : fitDist * 0.24;
+    const defaultCamPos = new THREE.Vector3(0, targetY + camElev, fitDist);
+    const defaultTarget = new THREE.Vector3(0, targetY, 0);
+    this.inspectorCamera.position.copy(defaultCamPos);
+    this.inspectorCamera.lookAt(defaultTarget);
+
     if (this.inspectorControls) this.inspectorControls.dispose();
+    if (this._inspectorAutoResumeTimer) {
+      clearTimeout(this._inspectorAutoResumeTimer);
+      this._inspectorAutoResumeTimer = null;
+    }
     try {
       this.inspectorControls = new OrbitControls(this.inspectorCamera, this.inspectorCanvas);
       this.inspectorControls.enableDamping = true;
+      this.inspectorControls.dampingFactor = 0.07;
+      this.inspectorControls.enablePan = false;
       this.inspectorControls.autoRotate = true;
-      this.inspectorControls.autoRotateSpeed = 1.8;
-      this.inspectorControls.minDistance = 1.15;
-      this.inspectorControls.maxDistance = 4.5;
-      this.inspectorControls.target.set(0, 0.38, 0);
+      this.inspectorControls.autoRotateSpeed = 0.28 * (180 / Math.PI) * 0.08;
+      this.inspectorControls.minPolarAngle = 0.22;
+      this.inspectorControls.maxPolarAngle = 1.42;
+      this.inspectorControls.minDistance = Math.max(0.85, fitDist * 0.72);
+      this.inspectorControls.maxDistance = Math.max(2.6, fitDist * 1.65);
+      this.inspectorControls.target.copy(defaultTarget);
+      this.inspectorControls.addEventListener('start', () => {
+        if (this._inspectorAutoResumeTimer) {
+          clearTimeout(this._inspectorAutoResumeTimer);
+          this._inspectorAutoResumeTimer = null;
+        }
+        if (this.inspectorControls) this.inspectorControls.autoRotate = false;
+      });
+      this.inspectorControls.addEventListener('end', () => {
+        if (this._inspectorAutoResumeTimer) clearTimeout(this._inspectorAutoResumeTimer);
+        this._inspectorAutoResumeTimer = setTimeout(() => {
+          if (this.inspectorOpen && this.inspectorControls) this.inspectorControls.autoRotate = true;
+        }, 2500);
+      });
+      this.inspectorCanvas.ondblclick = () => {
+        if (this.inspectorCamera && this.inspectorControls) {
+          this.inspectorCamera.position.copy(defaultCamPos);
+          this.inspectorControls.target.copy(defaultTarget);
+          this.inspectorControls.update();
+        }
+      };
     } catch (_) {
       this.inspectorControls = null;
     }
 
     this.inspectorModalEl.classList.add('is-open');
     this.inspectorOpen = true;
+    syncInspectorBacking();
     this._renderFrame(0.016, 0.016);
     if (!this._running && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
       this.startLoop();
@@ -7200,6 +7743,10 @@ export class ZoneEcs3DRuntime {
 
   closeInspector() {
     this.inspectorOpen = false;
+    if (this._inspectorAutoResumeTimer) {
+      clearTimeout(this._inspectorAutoResumeTimer);
+      this._inspectorAutoResumeTimer = null;
+    }
     if (this.inspectorModalEl) {
       this.inspectorModalEl.classList.remove('is-open');
     }
@@ -7208,7 +7755,9 @@ export class ZoneEcs3DRuntime {
       this.inspectorControls = null;
     }
     if (this.inspectorItemEid >= 0) {
+      const prevObj = this.world.object3d[this.inspectorItemEid];
       this.world.despawnImmediate(this.inspectorItemEid);
+      if (prevObj) disposeObject3D(prevObj, { keepSharedGeometry: true, keepSharedTextures: true });
       this.inspectorItemEid = -1;
     }
   }

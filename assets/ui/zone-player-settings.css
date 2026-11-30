@@ -485,6 +485,47 @@ html[data-theme="light"] body .zone-topbar .zone-header-actions #zps-global-mute
   border-color: #f5b82e;
 }
 
+/* Deduplicate Settings button in main game topbar (Settings lives in sidebar #zps-sidebar-settings-btn) */
+html body:not(.zone-account) .zone-topbar .zone-header-actions #zps-open-settings-btn,
+html body:not(.zone-account) #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zps-open-settings-btn {
+  display: none !important;
+}
+
+/* Keep Topbar Mute button sleek icon-only on all viewports (label retained in DOM for a11y & tests) */
+html body .zone-topbar .zone-header-actions #zps-global-mute-btn,
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zps-global-mute-btn {
+  min-width: 34px !important;
+  width: 34px !important;
+  padding-inline: 0 !important;
+  gap: 0 !important;
+}
+
+html body .zone-topbar .zone-header-actions #zps-global-mute-btn .zps-btn-lbl,
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions #zps-global-mute-btn .zps-btn-lbl {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.zps-json-details {
+  margin-top: 4px;
+}
+
+.zps-json-summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--zaaa-text-3, #aca08a);
+  padding: 4px 0;
+  user-select: none;
+}
+
 /* Snapshot JSON Textarea */
 #zps-snapshot-json-box {
   width: 100%;

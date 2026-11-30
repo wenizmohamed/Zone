@@ -156,7 +156,8 @@ html body #dc-root [data-torn-city-smuggling="1"],
 html body #dc-root [data-torn-island-staff="1"],
 html body #dc-root [data-torn-jail-tools="1"],
 html body #dc-root [data-torn-bank-cds="1"],
-html body #dc-root [data-torn-hospital-blood="1"] {
+html body #dc-root [data-torn-hospital-blood="1"],
+html body #dc-root #zone-main[data-zone-screen="newspaper"] > div.zone-panel-note {
   display: none !important;
 }
 
@@ -916,6 +917,13 @@ html body .ztl-drawer-body {
   }
 }
 
+@media (max-width: 900px) {
+  /* Hide idle Ready pills on mobile so 390px HUD strip stays ultra-concise with zero clipped text */
+  html body .zone-topbar #zone-torn-hud-strip .ztl-hud-status-group .ztl-hud-pill[data-tone="ready"] {
+    display: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   html body .zone-topbar #zone-torn-hud-strip {
     height: 34px !important;
@@ -923,7 +931,7 @@ html body .ztl-drawer-body {
   }
 
   html body .zone-topbar #zone-torn-hud-strip .ztl-hud-inner {
-    padding: 0 8px;
+    padding: 0 6px;
     gap: 4px;
   }
 
@@ -931,9 +939,15 @@ html body .ztl-drawer-body {
     height: 24px !important;
     min-height: 24px !important;
     max-height: 24px !important;
-    font-size: 11px !important;
-    padding: 1px 7px !important;
+    font-size: 10.5px !important;
+    padding: 1px 6px !important;
     flex: 0 0 auto;
+  }
+
+  html body .zone-topbar #zone-torn-hud-strip #ztl-hud-chain-pill .ztl-chain-word,
+  html body .zone-topbar #zone-torn-hud-strip #ztl-hud-chain-pill .ztl-chain-timer-part,
+  html body .zone-topbar #zone-torn-hud-strip #ztl-hud-story-slot #zre-hud-rank-pill {
+    display: none !important;
   }
 
   html body .ztl-section-box {
@@ -1050,6 +1064,31 @@ html body .ztl-scope .zpa-inline-avatar {
   overflow: hidden;
   vertical-align: middle;
   flex: 0 0 auto;
+}
+
+html body .ztl-fold {
+  margin-top: 4px;
+  border-top: 1px dashed var(--ztl-border);
+  padding-top: 6px;
+}
+
+html body .ztl-fold-summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--ztl-radius-sm);
+  border: 1.3px solid var(--ztl-border);
+  background: var(--ztl-btn-bg);
+  color: var(--ztl-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  user-select: none;
+}
+
+html body .ztl-fold[open] .ztl-fold-summary {
+  margin-bottom: 8px;
 }
 
 @media (max-width: 640px) {

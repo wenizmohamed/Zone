@@ -279,10 +279,24 @@ final class ProgressionService
                     $result['cashDelta'] = $price;
                     break;
                 case 'item.equip':
-                    if ($id === 'fists') $state['equip'] = null;
-                    else {
+                    if ($id === 'fists') {
+                        $state['equip'] = null;
+                        if (isset($state['loadoutSlots']) && is_array($state['loadoutSlots'])) {
+                            foreach (LoadoutService::WEAPON_SLOTS as $wSlot) {
+                                $state['loadoutSlots'][$wSlot] = null;
+                            }
+                        }
+                    } else {
                         $item = $this->ownedItem($id, $state);
                         if (!in_array($item['type'], ['weapon', 'armor'], true)) throw new RuntimeException('Only owned weapons or armor can be equipped.');
+                        $targetSlot = $item['type'] === 'armor'
+                            ? 'body'
+                            : LoadoutService::naturalWeaponSlot($id, $item);
+                        LoadoutService::equipSlot($state, $this->catalog['items'], $targetSlot, $id);
+                        if ($item['type'] === 'weapon') {
+                            $state['tornCombat'] = is_array($state['tornCombat'] ?? null) ? $state['tornCombat'] : ['hitbox' => 'head', 'ammo' => 'hp', 'slot' => 'primary'];
+                            $state['tornCombat']['slot'] = $targetSlot === 'temporary' ? 'temp' : $targetSlot;
+                        }
                         $state[$item['type'] === 'armor' ? 'armorEquip' : 'equip'] = $id;
                     }
                     break;
@@ -290,8 +304,17 @@ final class ProgressionService
                     $item = $this->ownedItem($id, $state);
                     if (!in_array($item['type'], ['weapon', 'armor'], true)) throw new RuntimeException('Only weapons or armor can be unequipped.');
                     $slot = $item['type'] === 'armor' ? 'armorEquip' : 'equip';
-                    if (($state[$slot] ?? null) !== $id) throw new RuntimeException('This item is not equipped.');
-                    $state[$slot] = null;
+                    $inLoadout = false;
+                    if (isset($state['loadoutSlots']) && is_array($state['loadoutSlots'])) {
+                        foreach (LoadoutService::ALL_SLOTS as $ls) {
+                            if (($state['loadoutSlots'][$ls] ?? null) === $id) {
+                                $state['loadoutSlots'][$ls] = null;
+                                $inLoadout = true;
+                            }
+                        }
+                    }
+                    if (($state[$slot] ?? null) !== $id && !$inLoadout) throw new RuntimeException('This item is not equipped.');
+                    if (($state[$slot] ?? null) === $id) $state[$slot] = null;
                     break;
                 case 'drug.use':
                     $this->ownedItem($id, $state);
@@ -551,6 +574,7 @@ final class ProgressionService
                     $cost = max($minCost, (int) ($expectedPrice ?? $minCost));
                     $this->cash($playerId, -$cost, 'social.bazaarBuy:' . $id, $correlationId);
                     $state['inv'][$id] = (int) ($state['inv'][$id] ?? 0) + 1;
+                    $state['ctr']['buys'] = (int) ($state['ctr']['buys'] ?? 0) + 1;
                     $this->ledger->record($playerId, 'item:' . $id, 1, (int) $state['inv'][$id], 'social.bazaarBuy', $correlationId);
                     $result['cashDelta'] = -$cost;
                     break;
@@ -896,6 +920,9 @@ final class ProgressionService
             if (getenv('ZONE_EPHEMERAL_VERCEL_SQLITE') === '1') {
                 $this->hydrateVercelLedgerCookie($playerId, $state, (int) ($row['version'] ?? 1));
             }
+            if (PHP_SAPI !== 'cli') {
+                $this->stripDebugFixtureItems($state);
+            }
             return $state;
         }
         $now = $this->now();
@@ -1013,9 +1040,34 @@ final class ProgressionService
         if (!empty($snap['fl']) && is_array($snap['fl'])) $state['friendsList'] = $snap['fl'];
         if (!empty($snap['tl']) && is_array($snap['tl'])) $state['targetsList'] = $snap['tl'];
         if (isset($snap['pn']) && is_string($snap['pn']) && $snap['pn'] !== '') $state['personalNotes'] = $snap['pn'];
+        if (!empty($snap['ctr']) && is_array($snap['ctr'])) {
+            $state['ctr'] = is_array($state['ctr'] ?? null) ? $state['ctr'] : ['crimes' => 0, 'trains' => 0, 'wins' => 0, 'shifts' => 0, 'buys' => 0];
+            foreach ($snap['ctr'] as $ck => $cv) {
+                if (is_string($ck)) {
+                    $state['ctr'][$ck] = max((int) ($state['ctr'][$ck] ?? 0), (int) $cv);
+                }
+            }
+        }
+        if (!empty($snap['clm']) && is_array($snap['clm'])) {
+            $state['claimed'] = array_replace(is_array($state['claimed'] ?? null) ? $state['claimed'] : [], $snap['clm']);
+        }
+        if (array_key_exists('ls', $snap) && is_array($snap['ls'])) {
+            $state['loadoutSlots'] = $snap['ls'];
+        }
+        if (!empty($snap['onb']) && is_array($snap['onb'])) {
+            $state['onboarding'] = array_replace(is_array($state['onboarding'] ?? null) ? $state['onboarding'] : [], $snap['onb']);
+        }
+        $this->syncOnboarding($state);
         if ($snapVersion > $dbVersion) {
             if ($snapVersion > 1 && isset($snap['c'], $snap['b'])) {
                 $this->database->execute('UPDATE players SET cash = :c, bank_balance = :b WHERE id = :id', ['c' => (int) $snap['c'], 'b' => (int) $snap['b'], 'id' => $playerId]);
+            }
+            if (isset($snap['lst']) || (isset($snap['lld']) && is_string($snap['lld']) && $snap['lld'] !== '')) {
+                $this->database->execute('UPDATE players SET login_streak = :lst, last_login_day = :lld WHERE id = :id', [
+                    'lst' => max(0, (int) ($snap['lst'] ?? 0)),
+                    'lld' => (isset($snap['lld']) && is_string($snap['lld']) && $snap['lld'] !== '') ? $snap['lld'] : null,
+                    'id' => $playerId,
+                ]);
             }
             $this->database->execute('UPDATE player_progression SET state_json = :state, version = :version, updated_at = :updated WHERE player_id = :id', [
                 'state' => json_encode($state, JSON_THROW_ON_ERROR),
@@ -1024,6 +1076,32 @@ final class ProgressionService
                 'id' => $playerId,
             ]);
         }
+    }
+
+    private function stripDebugFixtureItems(array &$state): void
+    {
+        if (isset($state['inv']) && is_array($state['inv'])) {
+            foreach (array_keys($state['inv']) as $itemKey) {
+                if (is_string($itemKey) && preg_match('/^omar[-_]?(beta[-_]?)?blade$/i', $itemKey) === 1) {
+                    unset($state['inv'][$itemKey]);
+                }
+            }
+        }
+        if (is_string($state['equip'] ?? null) && preg_match('/^omar[-_]?(beta[-_]?)?blade$/i', $state['equip']) === 1) {
+            $state['equip'] = null;
+        }
+        if (isset($state['loadoutSlots']) && is_array($state['loadoutSlots'])) {
+            foreach ($state['loadoutSlots'] as $slotKey => $slotVal) {
+                if (is_string($slotVal) && preg_match('/^omar[-_]?(beta[-_]?)?blade$/i', $slotVal) === 1) {
+                    $state['loadoutSlots'][$slotKey] = null;
+                }
+            }
+        }
+    }
+
+    public function emitLedgerCookieForPlayer(string $playerId, array $state): void
+    {
+        $this->emitLedgerCookie($playerId, $state);
     }
 
     private function emitLedgerCookie(string $playerId, array $state): void
@@ -1045,6 +1123,7 @@ final class ProgressionService
             'inv' => $compactInv,
             'eq' => $state['equip'] ?? null,
             'aeq' => $state['armorEquip'] ?? null,
+            'ls' => is_array($state['loadoutSlots'] ?? null) ? $state['loadoutSlots'] : null,
             'gym' => (int) ($state['gym'] ?? 1),
             'gxp' => (int) ($state['gymXp'] ?? 0),
             'job' => (string) ($state['job'] ?? 'grocer'),
@@ -1053,6 +1132,11 @@ final class ProgressionService
             'prop' => (string) ($state['prop'] ?? 'shack'),
             'op' => $state['ownedProperties'] ?? ['shack' => 1],
             'cxp' => (int) ($state['crimeXp'] ?? 0),
+            'ctr' => is_array($state['ctr'] ?? null) ? $state['ctr'] : [],
+            'clm' => is_array($state['claimed'] ?? null) ? $state['claimed'] : [],
+            'onb' => is_array($state['onboarding'] ?? null) ? $state['onboarding'] : null,
+            'lst' => (int) ($p['login_streak'] ?? 0),
+            'lld' => (string) ($p['last_login_day'] ?? ''),
             'fac' => $state['fac'] ?? [],
             'tc' => $state['tornCombat'] ?? [],
             'ts' => $state['tornState'] ?? [],

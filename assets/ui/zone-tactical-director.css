@@ -301,6 +301,25 @@ html:lang(ar) .ztd-scope * {
   flex-wrap: wrap;
 }
 
+/* Compact Disclosure Toggle for Stance Breakdown */
+.ztd-disclosure {
+  margin-block-start: 7px;
+  border: 1.2px dashed var(--ztd-border-sub);
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: var(--ztd-well-bg);
+}
+.ztd-disc-sum {
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ztd-ink-soft);
+  user-select: none;
+}
+.ztd-disclosure[open] .ztd-utility-bars {
+  margin-block-start: 6px;
+}
+
 .ztd-mode-switch {
   display: inline-flex;
   align-items: center;

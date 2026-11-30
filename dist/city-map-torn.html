@@ -618,14 +618,14 @@ initializeMapTheme();
 <script src="../assets/city/service-buildings108.js?v=118"></script>
 <script src="../assets/city/compact-district.js?v=118"></script>
 <script src="map-frame-sample.js?v=118"></script>
-<script src="../assets/city/zone-map-expansion.js?v=118&cb=v146"></script>
+<script src="../assets/city/zone-map-expansion.js?v=118&cb=v187"></script>
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.32.0/mapbox-gl.js"></script>
 <script>
 (function(){
   "use strict";
   if(typeof XMLHttpRequest!=='undefined'&&typeof WebGLRenderingContext!=='undefined'){
     try{var x=new XMLHttpRequest();x.open('GET','../assets/city/compact-district.js?v=118&cb=v146',false);x.send();if(x.status===200&&x.responseText)(0,eval)(x.responseText);}catch(_){}
-    try{var xz=new XMLHttpRequest();xz.open('GET','../assets/city/zone-map-expansion.js?v=118&cb=v146',false);xz.send();if(xz.status===200&&xz.responseText){window.__zoneMapExpansionInstance=null;(0,eval)(xz.responseText);}}catch(_){}
+    /* v184: removed blocking sync XHR */
   }
   var TOKEN="pk.eyJ1Ijoid2VuaW1vaGFtZWQiLCJhIjoiY211YnlhcmtnMDdxYTJ6czVmMThoZTY0YiJ9.3eATNhlNNEJDCJPGNDx-LA";
   if(!window.mapboxgl){ var e0=document.getElementById('err'); e0.textContent='Mapbox GL failed to load'; e0.style.display='block'; return; }
@@ -657,11 +657,11 @@ initializeMapTheme();
 
   var cityStyle=ZoneCompactDistrict.createStyle();
   function detectMobileApp(){return typeof window!=='undefined'&&(window.innerWidth<=900||!!(window.matchMedia&&window.matchMedia('(pointer: coarse)').matches));}
-  function desiredMapPixelRatio(){var raw=(typeof window!=='undefined'&&window.devicePixelRatio)||1;return detectMobileApp()?Math.min(raw,1.5):raw;}
+  function desiredMapPixelRatio(){var raw=(typeof window!=='undefined'&&window.devicePixelRatio)||1;return detectMobileApp()?Math.min(raw,1.25):Math.min(raw,2);}
   var isMobileApp=detectMobileApp();
   var map=new mapboxgl.Map({ container:'map', style:cityStyle,
     center:CENTER, zoom:Z, minZoom:13.2, maxZoom:20, pitch:35, bearing:0, maxPitch:60,
-    antialias:typeof WebGLRenderingContext!=='undefined',
+    antialias:typeof WebGLRenderingContext!=='undefined'&&!detectMobileApp(),
     pixelRatio:typeof WebGLRenderingContext!=='undefined'?desiredMapPixelRatio():1,
     interactive:true,pitchWithRotate:true,renderWorldCopies:false,
     attributionControl:false,dragPan:true,scrollZoom:true,boxZoom:true,dragRotate:true,keyboard:true,doubleClickZoom:true,touchZoomRotate:true,touchPitch:true });

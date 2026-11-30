@@ -47,22 +47,22 @@
     home: [
       {
         mood: 'idle',
-        kickerEn: 'SAFEHOUSE CHECK-IN', kickerAr: 'تفقد المخبأ',
-        en: 'Welcome back to your desk, kid. Every empire in Zone City starts with two habits: burn your Energy at the Gym, and never let Nerve sit capped.',
-        ar: 'أهلاً بعودتك يا بطل. كل إمبراطورية في مدينة زون تبدأ بعادتين: احرق طاقتك في النادي الرياضي، ولا تترك الجرأة ممتلئة بلا عمل.',
+        kickerEn: 'SAFEHOUSE BRIEF', kickerAr: 'تفقد المخبأ',
+        en: 'Two rules build empires in Zone City: burn Energy at the Gym, and never leave Nerve sitting full.',
+        ar: 'قاعدتان تبنيان الإمبراطوريات في زون: احرق طاقتك في النادي، ولا تترك الجرأة ممتلئة بلا عمل.',
         actions: [
-          { labelEn: 'Run Street Crime', labelAr: 'نفّذ عملية', screen: 'crimes', primary: true },
-          { labelEn: 'Hit the Gym', labelAr: 'تدرّب بالنادي', screen: 'gym' }
+          { labelEn: 'Run Crimes', labelAr: 'نفّذ جريمة', screen: 'crimes', primary: true },
+          { labelEn: 'Hit Gym', labelAr: 'النادي', screen: 'gym' }
         ]
       },
       {
         mood: 'scheming',
-        kickerEn: 'SYNDICATE ARCADE', kickerAr: 'طاولات الأركيد',
-        en: 'Need a quick adrenaline warm-up between contracts? Test your hands on the Safe-Crack Heist or Velvet Roulette right here on your Safehouse table.',
-        ar: 'تريد تسخيناً سريعاً بين العقود؟ جرّب كسر الخزنة أو روليت المخمل مباشرة هنا على طاولة مخبئك.',
+        kickerEn: 'STREET HUSTLES', kickerAr: 'عمليات سريعة',
+        en: 'Need fast cash between contracts? Crack a back-alley safe or outrun harbor patrol from your desk.',
+        ar: 'تحتاج سيولة سريعة بين العقود؟ اكسر خزنة خلفية أو افلت من دوريات المرفأ مباشرة من مكتبك.',
         actions: [
-          { labelEn: 'Open City Map', labelAr: 'افتح خريطة المدينة', screen: 'city', primary: true },
-          { labelEn: 'Check Missions', labelAr: 'لوحة المهمات', screen: 'missions' }
+          { labelEn: 'City Map', labelAr: 'خريطة المدينة', screen: 'city', primary: true },
+          { labelEn: 'Missions', labelAr: 'المهمات', screen: 'missions' }
         ]
       }
     ],
@@ -505,8 +505,8 @@
           mood: 'scheming',
           kicker: ar ? 'الجرأة ممتلئة!' : 'NERVE READY',
           text: ar
-            ? 'مؤشر الجرأة لديك جاهز للعمل (' + nerve.val + '/' + nerve.max + '). لا تضيعه — نفّذ عملية سريعة وارفع خبرة الجريمة!'
-            : 'Your Nerve bar is loaded (' + nerve.val + '/' + nerve.max + '). Do not let it sit idle - run a quick street op and stack Crime XP.',
+            ? 'مؤشر الجرأة لديك جاهز للعمل (' + nerve.val + '/' + nerve.max + '). لا تضيعه: نفّذ عملية سريعة وارفع خبرة الجريمة!'
+            : 'Your Nerve bar is loaded (' + nerve.val + '/' + nerve.max + '). Run a quick street op and stack Crime XP.',
           actions: [
             { label: ar ? 'نفّذ جريمة' : 'Run Crimes', screen: 'crimes', primary: true },
             { label: ar ? 'لوحة المهمات' : 'Missions', screen: 'missions' }
@@ -571,10 +571,10 @@
         '#zone-mayor-widget[data-zmw-open="0"] .zmw-avatar-frame{width:28px !important;height:28px !important;margin:0 auto !important;}',
         '#zone-mayor-widget[data-zmw-open="0"] .zmw-unread-pip{top:-4px !important;inset-inline-start:-4px !important;inset-inline-end:auto !important;width:14px !important;height:14px !important;font-size:9px !important;}',
         '@media (max-width:900px){',
-        '#zone-mayor-widget[data-zmw-open="0"]{bottom:calc(68px + env(safe-area-inset-bottom,0px)) !important;inset-inline-end:0 !important;}',
+        '#zone-mayor-widget[data-zmw-open="0"]{bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important;inset-inline-end:0 !important;}',
         '#zone-mayor-widget[data-zmw-open="1"]{bottom:calc(74px + env(safe-area-inset-bottom,0px)) !important;inset-inline-end:10px !important;}',
-        '#zone-mayor-widget[data-zmw-open="0"] #zmw-avatar-btn{width:32px !important;height:38px !important;min-width:32px !important;min-height:38px !important;}',
-        '#zone-mayor-widget[data-zmw-open="0"] .zmw-avatar-frame{width:24px !important;height:24px !important;}',
+        '#zone-mayor-widget[data-zmw-open="0"] #zmw-avatar-btn{width:44px !important;height:44px !important;min-width:44px !important;min-height:44px !important;}',
+        '#zone-mayor-widget[data-zmw-open="0"] .zmw-avatar-frame{width:28px !important;height:28px !important;}',
         '}'
       ].join('');
       (document.head || document.documentElement).appendChild(style);

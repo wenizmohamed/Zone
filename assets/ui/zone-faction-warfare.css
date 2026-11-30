@@ -338,6 +338,23 @@ html:lang(ar) .zfw-scope * {
   gap: 7px;
 }
 
+.zfw-disc-sum {
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.zfw-disc-sum::-webkit-details-marker {
+  display: none;
+}
+
+.zfw-disc-body {
+  margin-block-start: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .zfw-btn {
   min-width: 0;
   flex: 1 1 120px;

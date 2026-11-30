@@ -455,6 +455,12 @@ html:lang(ar) .zcp-scope * {
 .zcp-feedback[data-tone="gold"] { background: var(--zcp-gold-bg); color: var(--zcp-gold-ink); }
 .zcp-feedback[data-tone="crimson"] { background: var(--zcp-crimson-bg); color: var(--zcp-crimson-ink); }
 
+.zcp-unit-spec {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 @media (max-width: 760px) {
   .zcp-roster-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,9 +1,9 @@
-/* ZONE Syndicate Crime MMO - Production Service Worker (v179) */
-const SHELL_CACHE_NAME = 'zone-shell-v179';
+/* ZONE Syndicate Crime MMO - Production Service Worker (v187) */
+const SHELL_CACHE_NAME = 'zone-shell-v187';
 const SHELL_CACHE_PREFIX = 'zone-shell-';
 const CACHE_NAME = 'zone-app-v146';
 const CACHE_PREFIX = 'zone-app-';
-const NAV_TIMEOUT_MS = 3500;
+const NAV_TIMEOUT_MS = 8000;
 const INSTALL_CORE_URLS = [
   './offline.html',
   './manifest.webmanifest',
@@ -16,54 +16,56 @@ const PRECACHE_URLS = [
   './assets/data/zone-batch-skill-pack.json',
   './assets/data/zone-300-skills-encyclopedia.json',
   './assets/data/zone-config-skills-468.json',
-  './assets/ui/react18-umd.min.js?v=178',
-  './assets/ui/aaa-topbar-sidebar.css?v=178',
-  './assets/ui/aaa-topbar-sidebar.js?v=178',
-  './assets/ui/aaa-game-surfaces.css?v=178',
-  './assets/ui/aaa-game-fx.js?v=178',
-  './assets/ui/watercolor-sketchbook.css?v=178',
-  './assets/ui/watercolor-sketchbook.js?v=179',
-  './assets/ui/zone-app-shell.css?v=164',
-  './assets/ui/zone-app-shell.js?v=178',
-  './assets/ui/zone-torn-live.css?v=168',
-  './assets/ui/zone-torn-live.js?v=178',
-  './assets/ui/zone-rpg-empire.css?v=168',
-  './assets/ui/zone-rpg-empire.js?v=178',
-  './assets/ui/zone-ascension-breakthrough.css?v=167',
-  './assets/ui/zone-ascension-breakthrough.js?v=178',
-  './assets/ui/zone-ecs-3d.css?v=167',
-  './assets/ui/zone-gamekit-bridge.js?v=167',
-  './assets/ui/zone-ecs-3d-bridge.js?v=178',
-  './assets/ui/zone-3d-rigged-operative.mjs?v=165',
-  './assets/ui/zone-3d-environments.mjs?v=174',
+  './assets/ui/react18-umd.min.js?v=187',
+  './assets/ui/aaa-topbar-sidebar.css?v=187',
+  './assets/ui/aaa-topbar-sidebar.js?v=187',
+  './assets/ui/aaa-game-surfaces.css?v=187',
+  './assets/ui/aaa-game-fx.js?v=187',
+  './assets/ui/watercolor-sketchbook.css?v=187',
+  './assets/ui/watercolor-sketchbook.js?v=187',
+  './assets/ui/wakr-noir-ux.css?v=187',
+  './assets/ui/zone-app-shell.css?v=187',
+  './assets/ui/zone-app-shell.js?v=187',
+  './assets/ui/zone-torn-live.css?v=187',
+  './assets/ui/zone-torn-live.js?v=187',
+  './assets/ui/zone-rpg-empire.css?v=187',
+  './assets/ui/zone-rpg-empire.js?v=187',
+  './assets/ui/zone-ascension-breakthrough.css?v=187',
+  './assets/ui/zone-ascension-breakthrough.js?v=187',
+  './assets/ui/zone-gameplay-fixes.js?v=187',
+  './assets/ui/zone-ecs-3d.css?v=187',
+  './assets/ui/zone-gamekit-bridge.js?v=187',
+  './assets/ui/zone-ecs-3d-bridge.js?v=187',
+  './assets/ui/zone-3d-rigged-operative.mjs?v=187',
+  './assets/ui/zone-3d-environments.mjs?v=187',
   './assets/ui/zone-vfx-particles.mjs',
-  './assets/ui/zone-ecs-3d-engine.mjs?v=178',
-  './assets/ui/zone-profile-avatar.css?v=161',
-  './assets/ui/zone-profile-avatar.js?v=178',
-  './assets/ui/zone-instant-games.js?v=167',
-  './assets/ui/zone-audio-haptics.js?v=161',
-  './assets/ui/zone-tactical-director.css?v=161',
-  './assets/ui/zone-tactical-director.js?v=167',
-  './assets/ui/zone-hud-accessibility.css?v=161',
-  './assets/ui/zone-hud-accessibility.js?v=161',
-  './assets/ui/zone-batch-liveops.js?v=179',
-  './assets/ui/zone-vehicle-garage.css?v=167',
-  './assets/ui/zone-vehicle-garage.js?v=167',
-  './assets/ui/zone-faction-warfare.css?v=161',
-  './assets/ui/zone-faction-warfare.js?v=161',
-  './assets/ui/zone-loadout-synergies.css?v=161',
-  './assets/ui/zone-loadout-synergies.js?v=167',
-  './assets/ui/zone-casino-tables.css?v=167',
-  './assets/ui/zone-casino-tables.js?v=167',
-  './assets/ui/zone-world-encounters.js?v=179',
-  './assets/ui/zone-player-settings.css?v=164',
-  './assets/ui/zone-player-settings.js?v=178',
-  './assets/ui/zone-replay-viewer.css?v=161',
-  './assets/ui/zone-replay-viewer.js?v=168',
-  './assets/ui/zone-chat-system.css?v=161',
-  './assets/ui/zone-chat-system.js?v=168',
-  './assets/ui/zone-companion-3d.css?v=167',
-  './assets/ui/zone-companion-3d.js?v=167'
+  './assets/ui/zone-ecs-3d-engine.mjs?v=187',
+  './assets/ui/zone-profile-avatar.css?v=187',
+  './assets/ui/zone-profile-avatar.js?v=187',
+  './assets/ui/zone-instant-games.js?v=187',
+  './assets/ui/zone-audio-haptics.js?v=187',
+  './assets/ui/zone-tactical-director.css?v=187',
+  './assets/ui/zone-tactical-director.js?v=187',
+  './assets/ui/zone-hud-accessibility.css?v=187',
+  './assets/ui/zone-hud-accessibility.js?v=187',
+  './assets/ui/zone-batch-liveops.js?v=187',
+  './assets/ui/zone-vehicle-garage.css?v=187',
+  './assets/ui/zone-vehicle-garage.js?v=187',
+  './assets/ui/zone-faction-warfare.css?v=187',
+  './assets/ui/zone-faction-warfare.js?v=187',
+  './assets/ui/zone-loadout-synergies.css?v=187',
+  './assets/ui/zone-loadout-synergies.js?v=187',
+  './assets/ui/zone-casino-tables.css?v=187',
+  './assets/ui/zone-casino-tables.js?v=187',
+  './assets/ui/zone-world-encounters.js?v=187',
+  './assets/ui/zone-player-settings.css?v=187',
+  './assets/ui/zone-player-settings.js?v=187',
+  './assets/ui/zone-replay-viewer.css?v=187',
+  './assets/ui/zone-replay-viewer.js?v=187',
+  './assets/ui/zone-chat-system.css?v=187',
+  './assets/ui/zone-chat-system.js?v=187',
+  './assets/ui/zone-companion-3d.css?v=187',
+  './assets/ui/zone-companion-3d.js?v=187'
 ];
 
 const IMMUTABLE_BINARY_RE = /\.(?:woff2|webp|png|jpe?g|glb)$/i;
@@ -179,6 +181,17 @@ self.addEventListener('activate', (event) => {
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
+      .then(() => {
+        if (self.clients && typeof self.clients.matchAll === 'function') {
+          return self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        }
+        return [];
+      })
+      .then((clients) => {
+        clients.forEach((client) => {
+          try { client.postMessage({ type: 'ZONE_SW_UPDATED', version: 'v187' }); } catch (_) {}
+        });
+      })
   );
 });
 

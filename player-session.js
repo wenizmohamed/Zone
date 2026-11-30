@@ -27,7 +27,7 @@
       } });
     } catch (error) { clearTimeout(timer); throw error; }
   };
-  const playerPath = /^\/api\/v1\/(?:player|player-combat|player-market|family-activities|world|gameplay|combat|achievements|leaderboards|city\/map|territories|factions|crimes\/[^/]+\/attempt|gym|bank|hospital|travel|casino|social|jobs|attack|daily|notifications)(?:\/|$)/;
+  const playerPath = /^\/api\/v1\/(?:player|player-profile|player-combat|player-market|player-rpg|family-activities|world|gameplay|combat|achievements|leaderboards|city\/map|city-activities|territories|factions|faction-chain|faction-empire|faction-war|foreign-market|story-campaign|ascension|tactical|economy-security|synergies|companions|syndicate-economy|syndicate-chat|chat|events-feed|settings|items|properties|crimes\/[^/]+\/attempt|gym|bank|hospital|travel|casino|social|jobs|attack|daily|notifications)(?:\/|$)/;
   const sessionExpired = () => {
     if (expired || (identity?.expiresAt && identity.expiresAt * 1000 <= Date.now())) {
       expired = true; document.documentElement.dataset.zonePlayerAccess = 'expired';
@@ -87,7 +87,22 @@
     const playerRequest = url.origin === location.origin && playerPath.test(url.pathname);
     if (playerRequest) await ensure();
     const method = String(options?.method || (typeof input === 'object' ? input.method : '') || 'GET').toUpperCase();
-    const response = await (playerRequest && method === 'GET' ? boundedRead(input, options) : nativeFetch(input, options));
+    let response;
+    if (playerRequest && method === 'GET') {
+      try {
+        response = await boundedRead(input, options);
+      } catch (readErr) {
+        // Recover cleanly from transient boot-race aborts (e.g. direct navigation to ?screen=gym|bank|jobs|education)
+        if (!options?.signal && (readErr?.name === 'AbortError' || readErr?.name === 'TypeError')) {
+          await new Promise(r => setTimeout(r, 550));
+          response = await boundedRead(input, options);
+        } else {
+          throw readErr;
+        }
+      }
+    } else {
+      response = await nativeFetch(input, options);
+    }
     if (playerRequest && response.status === 401) {
       expired = true; sessionExpired();
     }

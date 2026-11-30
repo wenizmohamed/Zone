@@ -180,7 +180,7 @@
     pass_line: {
       id: 'pass_line',
       en: 'Pass Line',
-      ar: 'خط النجاح (Pass)',
+      ar: 'خط النجاح',
       payoutEn: '1:1',
       payoutAr: '1:1',
       houseEdgePct: 1.41,
@@ -189,7 +189,7 @@
     dont_pass: {
       id: 'dont_pass',
       en: "Don't Pass",
-      ar: 'ضد الرامي (Don\'t Pass)',
+      ar: 'ضد الرامي',
       payoutEn: '1:1 (Bar 12)',
       payoutAr: '1:1 (12 تعادل)',
       houseEdgePct: 1.36,
@@ -396,10 +396,10 @@
           payout = 0;
           netDelta = -stake;
           reasonEn = 'Seven-Out (7). Pass Line clears.';
-          reasonAr = 'خروج بالرقم 7 (Seven-Out). خسارة الجولة.';
+          reasonAr = 'خروج بالرقم 7. خسارة الجولة.';
         } else {
           outcome = 'continue';
-          reasonEn = 'Rolled ' + sum + ' — Point remains ON ' + point + '.';
+          reasonEn = 'Rolled ' + sum + ' · Point stays ON ' + point + '.';
           reasonAr = 'النتيجة ' + sum + ' - النقطة ما زالت على ' + point + '.';
         }
       }
@@ -415,7 +415,7 @@
           outcome = 'push';
           payout = stake;
           netDelta = 0;
-          reasonEn = 'Bar 12 on come-out — Push, stake returned.';
+          reasonEn = 'Bar 12 on come-out · Push, stake returned.';
           reasonAr = 'حظر 12 في الافتتاح - تعادل وإرجاع الرهان.';
         } else if (sum === 7 || sum === 11) {
           outcome = 'lose';
@@ -446,7 +446,7 @@
           reasonAr = 'تم تحقيق النقطة ' + point + '. خسارة ضد الرامي.';
         } else {
           outcome = 'continue';
-          reasonEn = 'Rolled ' + sum + ' — Point remains ON ' + point + '.';
+          reasonEn = 'Rolled ' + sum + ' · Point stays ON ' + point + '.';
           reasonAr = 'النتيجة ' + sum + ' - النقطة ما زالت على ' + point + '.';
         }
       }
@@ -475,7 +475,7 @@
         outcome = 'lose';
         payout = 0;
         netDelta = -stake;
-        reasonEn = 'Rolled ' + sum + ' — Field loses (5/6/7/8).';
+        reasonEn = 'Rolled ' + sum + ' · Field loses (5/6/7/8).';
         reasonAr = 'النتيجة ' + sum + ' - خسارة الحقل (5/6/7/8).';
       }
     } else if (betId === 'hardways') {
@@ -499,7 +499,7 @@
           : 'مجموع سهل ' + spec.sum + ' (' + d1 + '+' + d2 + ') أنهى الرهان.';
       } else {
         outcome = 'continue';
-        reasonEn = 'Rolled ' + sum + ' (' + d1 + '+' + d2 + ') — Hard ' + spec.sum + ' stays working!';
+        reasonEn = 'Rolled ' + sum + ' (' + d1 + '+' + d2 + ') · Hard ' + spec.sum + ' stays working!';
         reasonAr = 'النتيجة ' + sum + ' (' + d1 + '+' + d2 + ') - رهان الصلب ' + spec.sum + ' مستمر!';
       }
     }
@@ -963,6 +963,7 @@
   function createZoneCasinoTablesRuntime() {
     var store = {
       vipMode: false,
+      pitOpen: false,
       bankroll: 250000,
       initialBankroll: 250000,
       economy: {
@@ -986,8 +987,8 @@
         spinCount: 0,
         history: [17, 0, 32, 26, 7, 23],
         statusTone: 'gold',
-        statusEn: 'Monte-Carlo Noir 3D Wheel ready · 37 pockets · 2.70% uniform European house edge.',
-        statusAr: 'عجلة مونت كارلو ثلاثية الأبعاد جاهزة · ٣٧ خانة · هامش أوروبي موحّد 2.70%.'
+        statusEn: 'Single-zero wheel open · 37 pockets.',
+        statusAr: 'عجلة الصفر المفرد جاهزة · ٣٧ خانة.'
       },
       craps: {
         betId: 'pass_line',
@@ -999,8 +1000,8 @@
         rolling: false,
         rollCount: 0,
         statusTone: 'neutral',
-        statusEn: 'Come-Out Roll ready. Pass Line (1.41% edge) or Don\'t Pass (1.36% edge).',
-        statusAr: 'رمية الافتتاح جاهزة. خط النجاح (1.41%) أو ضد الرامي (1.36%).',
+        statusEn: 'Come-out roll open. Pick Pass Line or Don\'t Pass.',
+        statusAr: 'رمية الافتتاح جاهزة. اختر خط النجاح أو ضد الرامي.',
         bodies: createDiceBodies({ width: 320, height: 152 }, 5, 2)
       },
       bj: {
@@ -1012,8 +1013,8 @@
         canDouble: false,
         result: null,
         statusTone: 'neutral',
-        statusEn: 'Provably-Fair 6-deck shoe ready. Deal a hand to inspect real-time EV.',
-        statusAr: 'حذاء 6 مجموعات عادل وقابل للتحقق جاهز. وزّع يداً لفحص القيمة المتوقعة.',
+        statusEn: 'Six-deck shoe shuffled. Place your stake to deal.',
+        statusAr: 'علبة ٦ مجموعات جاهزة. اختر الرهان وابدأ التوزيع.',
         fair: {
           serverSeed: 'zone-velvet-2026-srv',
           clientSeed: 'operative-777',
@@ -1084,7 +1085,7 @@
 
     function getVipTier() {
       var vol = store.economy.totalWagered;
-      if (vol >= 250000 || store.vipMode) return { en: 'Syndicate Whale', ar: 'حوت النقابة VIP', tone: 'gold' };
+      if (vol >= 250000 || store.vipMode) return { en: 'Syndicate Whale', ar: 'حوت النقابة', tone: 'gold' };
       if (vol >= 50000) return { en: 'Velvet High-Roller', ar: 'كبار الشخصيات', tone: 'sage' };
       if (vol >= 10000) return { en: 'Salon Regular', ar: 'عضو الصالون', tone: 'blue' };
       return { en: 'Street Table', ar: 'طاولة الشارع', tone: 'neutral' };
@@ -1122,17 +1123,18 @@
       var depthX = clamp(Math.sin(body.ry || 0.35) * 6, -6, 6);
       var depthY = 5;
 
+      var isLightTheme = typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-theme') === 'light';
       // Side bevel shadow face (3D depth extrusion)
-      ctx.fillStyle = '#c8bea7';
-      ctx.strokeStyle = '#1e1b18';
+      ctx.fillStyle = isLightTheme ? '#c8ccd4' : '#262a36';
+      ctx.strokeStyle = isLightTheme ? '#1e1b18' : '#d4a656';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.roundRect ? ctx.roundRect(-half + depthX * 0.5, -half + depthY, s, s, 5) : ctx.rect(-half + depthX * 0.5, -half + depthY, s, s);
       ctx.fill();
       ctx.stroke();
 
-      // Top ivory face
-      ctx.fillStyle = '#fbf7ee';
+      // Top obsidian / editorial stone face
+      ctx.fillStyle = isLightTheme ? '#f3f4f7' : '#14161d';
       ctx.beginPath();
       ctx.roundRect ? ctx.roundRect(-half, -half, s, s, 5) : ctx.rect(-half, -half, s, s);
       ctx.fill();
@@ -1143,7 +1145,7 @@
         ? body.face
         : (Math.abs(Math.floor((body.rx + body.ry) * 3)) % 6) + 1;
 
-      ctx.fillStyle = showFace === 1 ? '#b83227' : '#1e1b18';
+      ctx.fillStyle = showFace === 1 ? '#c9333b' : (isLightTheme ? '#14161d' : '#f2f0ec');
       var off = s * 0.27;
       var pr = showFace === 1 ? 3.1 : 2.3;
       if (showFace === 1 || showFace === 3 || showFace === 5) drawPip(ctx, 0, 0, pr);
@@ -1345,7 +1347,7 @@
       }
 
       var liveGame = (typeof window !== 'undefined' && window.__zoneGame && typeof window.fetch === 'function') ? window.__zoneGame : null;
-      if (!forcedDice && liveGame && Boolean(typeof document !== 'undefined' && (document.getElementById('dc-root') || (document.querySelector && document.querySelector('x-dc'))))) {
+      if (!forcedDice && !window.__zoneCrapsRelay404 && liveGame && Boolean(typeof document !== 'undefined' && (document.getElementById('dc-root') || (document.querySelector && document.querySelector('x-dc'))))) {
         if (c.rolling) return { ok: false, error: 'busy' };
         c.rolling = true;
         renderActiveScreenMount();
@@ -1360,7 +1362,13 @@
             alreadyCommitted: alreadyCommitted
           })
         })
-          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (r) {
+            if (r.status === 404) {
+              try { window.__zoneCrapsRelay404 = true; } catch (_) {}
+              return { ok: false, status: 404, data: null };
+            }
+            return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+          })
           .then(function (resp) {
             c.rolling = false;
             if (resp.ok && resp.data && Array.isArray(resp.data.dice)) {
@@ -1427,7 +1435,7 @@
         rl.statusAr = evalRes.pocketGlyph + ' أصابت الخانة ' + pocket + ' في «' + betMeta.ar + '»! العائد ' + fmtMoney(evalRes.payout) + ' (صافي +' + fmtMoney(evalRes.netDelta) + ').';
       } else {
         rl.statusTone = 'crimson';
-        rl.statusEn = evalRes.pocketGlyph + ' Ball settled in Pocket ' + pocket + ' — missed ' + betMeta.en + '.';
+        rl.statusEn = evalRes.pocketGlyph + ' Ball settled in Pocket ' + pocket + ' · missed ' + betMeta.en + '.';
         rl.statusAr = evalRes.pocketGlyph + ' استقرت الكرة في الخانة ' + pocket + ' - خارج «' + betMeta.ar + '».';
       }
 
@@ -1517,7 +1525,7 @@
       } else {
         settleBlackjackHand(
           'push',
-          'Push at ' + pEval.total + ' — Full stake returned.',
+          'Push at ' + pEval.total + ' · Full stake returned.',
           'تعادل عند ' + pEval.total + ' - تم إرجاع الرهان.',
           1,
           false
@@ -1555,15 +1563,15 @@
         var pEval = evaluateHand(bj.playerCards);
         var dEval = evaluateHand(bj.dealerCards);
         if (pEval.isBlackjack && dEval.isBlackjack) {
-          settleBlackjackHand('push', 'Dual Blackjack — Push!', 'بلاك جاك مزدوج - تعادل!', 1, false);
+          settleBlackjackHand('push', 'Dual Blackjack · Push!', 'بلاك جاك مزدوج - تعادل!', 1, false);
         } else if (pEval.isBlackjack) {
           settleBlackjackHand('win', 'NATURAL BLACKJACK 3:2! +' + fmtMoney(bj.bet * 1.5), 'بلاك جاك طبيعي 3:2! +' + fmtMoney(bj.bet * 1.5), 2.5, true);
         } else if (dEval.isBlackjack) {
           settleBlackjackHand('lose', 'Dealer revealed Natural Blackjack.', 'كشف الموزع بلاك جاك طبيعي.', 0, false);
         } else {
           bj.statusTone = 'neutral';
-          bj.statusEn = 'Hand live (' + pEval.total + ' vs ' + bj.dealerCards[0].rank + '). Check Tactical EV HUD!';
-          bj.statusAr = 'اليد نشطة (' + pEval.total + ' ضد ' + bj.dealerCards[0].rank + '). راقب لوحة القيمة المتوقعة!';
+          bj.statusEn = 'Hand live (' + pEval.total + ' vs ' + bj.dealerCards[0].rank + ').';
+          bj.statusAr = 'اليد نشطة (' + pEval.total + ' ضد ' + bj.dealerCards[0].rank + ').';
         }
         renderActiveScreenMount();
         return { ok: true, status: bj.status, playerTotal: pEval.total };
@@ -1704,46 +1712,46 @@
       var ev = insp.ev;
 
       var optLabel = ev.optimalAction === 'hit'
-        ? (ar ? 'سحب (HIT)' : 'HIT')
-        : (ev.optimalAction === 'double' ? (ar ? 'مضاعفة (DOUBLE)' : 'DOUBLE') : (ar ? 'وقوف (STAND)' : 'STAND'));
+        ? (ar ? 'سحب' : 'HIT')
+        : (ev.optimalAction === 'double' ? (ar ? 'مضاعفة' : 'DOUBLE') : (ar ? 'وقوف' : 'STAND'));
 
       var html = [];
-      // 1. VIP Pit Header
-      html.push('<header class="zct-vip-head">');
-      html.push('  <div class="zct-title-wrap">');
-      html.push('    <span class="zct-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="17" cy="17" r="1" fill="currentColor"/><path d="M14 6h7M17.5 3v6"/></svg></span>');
-      html.push('    <div>');
-      html.push('      <h3 class="zct-title">' + (ar ? 'قاعة كبار الشخصيات · الكرابس 3D ومحلل البلاك جاك' : 'High-Roller VIP Pit · 3D Street Craps & Blackjack EV') + '</h3>');
-      html.push('      <p class="zct-sub">' + (ar ? 'فيزياء نرد ثلاثية الأبعاد · توازن اقتصادي 1.36% - 1.41% · حذاء عادل قابل للتحقق' : 'Rigid-Body 2d6 Physics · 1.36% - 1.41% Equilibrium Sink · Provably-Fair EV Inspector') + '</p>');
+      // 1. Collapsible VIP Pit Fold (prevents duplicating native casino games into a 6,000px vertical wall)
+      html.push('<details class="zct-pit-fold ztl-simple-fold" data-zct-fold="vip-pit"' + (store.pitOpen ? ' open' : '') + '>');
+      html.push('  <summary class="zct-vip-head ztl-simple-fold-summary">');
+      html.push('    <div class="zct-title-wrap">');
+      html.push('      <span class="zct-crest" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="17" cy="17" r="1" fill="currentColor"/><path d="M14 6h7M17.5 3v6"/></svg></span>');
+      html.push('      <div>');
+      html.push('        <h3 class="zct-title">' + (ar ? 'قاعة كبار الشخصيات · كرابس الشوارع وبلاك جاك النقابة' : 'High-Roller VIP Pit · Street Craps') + '</h3>');
+      html.push('        <p class="zct-sub">' + (ar ? 'طاولات النرد والورق الخاصة لكبار المراهنين' : 'Back-room dice & high-limit felt') + '</p>');
+      html.push('      </div>');
       html.push('    </div>');
-      html.push('  </div>');
-      html.push('  <div class="zct-badges">');
-      html.push('    <span class="zct-pill" data-tone="' + vip.tone + '">' + esc(ar ? vip.ar : vip.en) + '</span>');
-      html.push('    <button type="button" class="zct-chip-btn" data-zct-act="toggle-vip" aria-pressed="' + (store.vipMode ? 'true' : 'false') + '">' + (ar ? (store.vipMode ? 'وضع VIP: مفعل' : 'تفعيل VIP') : (store.vipMode ? 'VIP Stakes: ON' : 'VIP Stakes')) + '</button>');
-      html.push('  </div>');
-      html.push('</header>');
+      html.push('    <div class="zct-badges">');
+      html.push('      <span class="zct-pill" data-tone="' + vip.tone + '">' + esc(ar ? vip.ar : vip.en) + '</span>');
+      html.push('      <button type="button" class="zct-chip-btn" data-zct-act="toggle-vip" aria-pressed="' + (store.vipMode ? 'true' : 'false') + '">' + (ar ? (store.vipMode ? 'رهان كبار: مفعل' : 'رهان كبار') : (store.vipMode ? 'VIP Stakes: ON' : 'VIP Stakes')) + '</button>');
+      html.push('    </div>');
+      html.push('  </summary>');
+      html.push('  <div class="zct-pit-fold-body ztl-simple-fold-body">');
 
-      // 2. VIP Telemetry Strip
-      html.push('<div class="zct-vip-strip">');
+      // 2. Compact Pit Bankroll Strip (secondary ledger metrics collapsed cleanly)
+      html.push('<div class="zct-vip-strip is-compact">');
       html.push('  <div class="zct-stat-cell"><span class="zct-stat-label">' + (ar ? 'رصيد الطاولة' : 'Pit Bankroll') + '</span><bdi class="zct-stat-val" data-zct-bankroll="1">' + esc(fmtMoney(store.bankroll)) + '</bdi></div>');
-      html.push('  <div class="zct-stat-cell"><span class="zct-stat-label">' + (ar ? 'توازن الكازينو' : 'Equilibrium Sink') + '</span><bdi class="zct-stat-val">' + esc(eq.coreLineTargetRange) + '</bdi></div>');
-      html.push('  <div class="zct-stat-cell"><span class="zct-stat-label">' + (ar ? 'الحجم المراهن' : 'Session Volume') + '</span><bdi class="zct-stat-val">' + esc(fmtMoney(eq.totalWagered)) + '</bdi></div>');
-      html.push('  <div class="zct-stat-cell"><span class="zct-stat-label">' + (ar ? 'سلسلة الخسائر' : 'Streak Guard') + '</span><bdi class="zct-stat-val">' + (store.streakGuard.lossStreak >= 3 ? (ar ? 'تنبيه حماية' : 'PROTECTED') : (ar ? 'سليم (' + store.streakGuard.lossStreak + ')' : 'CLEAR (' + store.streakGuard.lossStreak + ')')) + '</bdi></div>');
+      html.push('  <div class="zct-stat-cell zct-stat-cell--secondary"><span class="zct-stat-label">' + (ar ? 'عمولة الصالة' : 'House Cut') + '</span><bdi class="zct-stat-val">' + esc(eq.coreLineTargetRange) + '</bdi></div>');
+      html.push('  <div class="zct-stat-cell zct-stat-cell--secondary"><span class="zct-stat-label">' + (ar ? 'إجمالي الرهانات' : 'Session Action') + '</span><bdi class="zct-stat-val">' + esc(fmtMoney(eq.totalWagered)) + '</bdi></div>');
+      html.push('  <div class="zct-stat-cell"><span class="zct-stat-label">' + (ar ? 'حد الطاولة' : 'Table Guard') + '</span><bdi class="zct-stat-val">' + (store.streakGuard.lossStreak >= 3 ? (ar ? 'تنبيه التبريد' : 'COOLING') : (ar ? 'مفتوح (' + store.streakGuard.lossStreak + ')' : 'OPEN (' + store.streakGuard.lossStreak + ')')) + '</bdi></div>');
       html.push('</div>');
 
       // Streak Protection Guard Banner
       if (store.streakGuard.triggered) {
         html.push('<div class="zct-guard-banner" data-zct-streak-guard="1" role="alert">');
         html.push('  <span>' + (ar
-          ? 'تنبيه حماية السلسلة: تذبذب خاسر (' + store.streakGuard.lossStreak + ' جولات). الاحتمال الحقيقي ثابت (-0.49% بلاك جاك / 1.36% كرابس).'
-          : 'Streak Protection Guard: ' + store.streakGuard.lossStreak + ' consecutive losses. True house odds stay fixed; cap risk to $500.') + '</span>');
-        html.push('  <button type="button" class="zct-guard-btn" data-zct-act="reset-guard">' + (ar ? 'خفض الرهان إلى $500 وتهدئة' : 'Cap $500 & Cooldown') + '</button>');
+          ? 'تنبيه الطاولة: ' + store.streakGuard.lossStreak + ' جولات خاسرة متتالية. يوصى بخفض الرهان إلى $500.'
+          : 'Cold run (' + store.streakGuard.lossStreak + ' straight losses). Cap stakes to $500 to protect your roll.') + '</span>');
+        html.push('  <button type="button" class="zct-guard-btn" data-zct-act="reset-guard">' + (ar ? 'خفض الرهان إلى $500' : 'Cap $500 Stake') + '</button>');
         html.push('</div>');
       }
 
-      // 2.5 LUNA HOUSE OF OBSIDIAN & CHAMPAGNE GOLD: 37-POCKET 3D MONTE-CARLO ROULETTE SALON
-      // On live index.html (<x-dc>), Roulette + French Call Bets + Blackjack EV are integrated directly
-      // into the primary server-authoritative Velvet Noir Pit above — avoid rendering duplicate client-only copies!
+      // 2.5 37-POCKET EUROPEAN ROULETTE SALON
       var isLiveXdcHost = Boolean(typeof document !== 'undefined' && document.getElementById('dc-root'));
       var rl = store.roulette;
       var rlCurve = computeRouletteCostCurve({ stake: rl.stake, spinsPerMin: 4 });
@@ -1751,15 +1759,14 @@
       if (!isLiveXdcHost) {
       html.push('<section class="zct-roulette-salon" id="zct-roulette-card" data-zct-table="roulette-3d">');
       html.push('  <div class="zct-table-head">');
-      html.push('    <h4 class="zct-table-title">' + (ar ? 'صالون روليت مونت كارلو ثلاثي الأبعاد (٣٧ خانة · الرهانات الفرنسية)' : 'Monte-Carlo Noir 37-Pocket 3D Roulette Salon & French Call Bets') + '</h4>');
+      html.push('    <h4 class="zct-table-title">' + (ar ? 'روليت الصالون الأوروبي (٣٧ خانة)' : 'European Roulette Salon') + '</h4>');
       html.push('    <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">');
-      html.push('      <span class="zct-pill" data-tone="gold"><bdi>' + (ar ? 'هامش موحّد ' : 'Uniform Edge ') + '2.70%</bdi></span>');
-      html.push('      <button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="roulette_wheel" data-z3d-cat="casino" data-z3d-title="Monte-Carlo 37-Pocket 3D Roulette Wheel">' + (ar ? 'فحص العجلة ٣٦٠°' : '360° 3D Orbit Wheel') + '</button>');
+      html.push('      <span class="zct-pill" data-tone="gold"><bdi>' + (ar ? 'صفر مفرد' : 'Single Zero') + '</bdi></span>');
+      html.push('      <button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="roulette_wheel" data-z3d-cat="casino" data-z3d-title="' + (ar ? 'عجلة الروليت الأوروبي' : 'European Roulette Wheel') + '">' + (ar ? 'معاينة العجلة' : 'Inspect Wheel') + '</button>');
       html.push('    </div>');
       html.push('  </div>');
       html.push('  <div class="zct-roulette-grid">');
       html.push('    <div class="zct-roulette-viewport-wrap">');
-      html.push('      <div class="z3d-action-stage zct-roulette-viewport" data-z3d-stage="casino-royale" data-z3d-submode="roulette" aria-label="' + (ar ? 'عجلة الروليت ثلاثية الأبعاد' : '3D European Roulette Wheel') + '"></div>');
       html.push('      <div class="zct-roulette-history" data-zct-roulette-hud="1">');
       html.push('        <span class="zct-pocket-chip" data-color="' + lastGlyph.color + '"><bdi>' + lastGlyph.symbol + ' ' + rl.lastPocket + '</bdi></span>');
       for (var rhi = 0; rhi < rl.history.length; rhi++) {
@@ -1783,12 +1790,12 @@
         var cbActive = rl.betId === cb.id;
         html.push('        <button type="button" class="zct-bet-btn" data-zct-act="roulette-bet" data-bet="' + cb.id + '" aria-pressed="' + (cbActive ? 'true' : 'false') + '">');
         html.push('          <span class="zct-bet-name">' + esc(ar ? cb.ar : cb.en) + '</span>');
-        html.push('          <span class="zct-bet-meta"><bdi>EV -2.70% · RTP ' + rlCurve.expectedReturnPct.toFixed(1) + '%</bdi></span>');
+        html.push('          <span class="zct-bet-meta"><bdi>' + (ar ? 'عائد ' : 'RTP ') + rlCurve.expectedReturnPct.toFixed(1) + '%</bdi></span>');
         html.push('        </button>');
       }
       html.push('      </div>');
       html.push('      <div class="zct-number-select-row">');
-      html.push('        <span>' + (ar ? 'الخانة المستهدفة (0-36):' : 'Target Pocket (0-36):') + '</span>');
+      html.push('        <span>' + (ar ? 'الخانة (0-36):' : 'Pocket (0-36):') + '</span>');
       var quickPockets = [0, 7, 17, 23, 32, 36];
       for (var qpi = 0; qpi < quickPockets.length; qpi++) {
         var qp = quickPockets[qpi];
@@ -1796,31 +1803,30 @@
         html.push('        <button type="button" class="zct-chip-btn" data-zct-act="roulette-pocket" data-pocket="' + qp + '" aria-pressed="' + (rl.targetPocket === qp ? 'true' : 'false') + '"><bdi>' + qg.symbol + ' ' + qp + '</bdi></button>');
       }
       html.push('      </div>');
-      html.push('      <button type="button" class="zct-primary-btn" data-zct-act="roulette-spin">' + (ar ? 'أدر عجلة الروليت ٣D · ' + fmtMoney(rl.stake) : 'Spin 37-Pocket 3D Wheel · ' + fmtMoney(rl.stake)) + '</button>');
+      html.push('      <button type="button" class="zct-primary-btn" data-zct-act="roulette-spin">' + (ar ? 'أدر العجلة · ' + fmtMoney(rl.stake) : 'Spin Wheel · ' + fmtMoney(rl.stake)) + '</button>');
       html.push('      <div class="zct-status-msg" data-tone="' + esc(rl.statusTone) + '" data-zct-roulette-status="1">' + esc(ar ? rl.statusAr : rl.statusEn) + '</div>');
       html.push('    </div>');
       html.push('  </div>');
       html.push('</section>');
       }
 
-      // 3. Tables Grid (Single Full-Width Server-Authoritative 3D Craps Lounge on Live <x-dc>; 2-Col in Standalone)
+      // 3. Tables Grid (Single Full-Width Street Craps Lounge on Live <x-dc>; 2-Col in Standalone)
       html.push('<div class="zct-tables-grid' + (isLiveXdcHost ? ' zct-tables-grid--single' : '') + '">');
 
-      // --- LEFT: Interactive Street Craps & 3D Dice Physics ---
+      // --- LEFT: Street Craps ---
       html.push('  <section class="zct-table-card" id="zct-craps-card" data-zct-table="craps">');
       html.push('    <div class="zct-table-head">');
-      html.push('      <h4 class="zct-table-title">' + (ar ? 'كرابس الشوارع ومونت كارلو 3D (نرد ٢١ نقطة)' : 'Monte-Carlo 3D Street Craps (21-Pip Tumbling 2d6)') + '</h4>');
+      html.push('      <h4 class="zct-table-title">' + (ar ? 'كرابس الشوارع' : 'Street Craps') + '</h4>');
       html.push('      <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">');
-      html.push('        <span class="zct-pill" data-tone="gold"><bdi>' + (ar ? 'نسبة الكازينو ' : 'House Edge ') + cOdds.houseEdgePct + '%</bdi></span>');
-      html.push('        <button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="craps_dice" data-z3d-cat="casino" data-z3d-title="Monte-Carlo 21-Pip 3D Casino Dice">' + (ar ? 'فحص النرد ٣٦٠°' : '360° 3D Orbit Dice') + '</button>');
+      html.push('        <span class="zct-pill" data-tone="gold"><bdi>' + (ar ? 'نسبة الصالة ' : 'House ') + cOdds.houseEdgePct + '%</bdi></span>');
+      html.push('        <button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="craps_dice" data-z3d-cat="casino" data-z3d-title="Street Craps Dice">' + (ar ? 'معاينة النرد' : 'Inspect Dice') + '</button>');
       html.push('      </div>');
       html.push('    </div>');
 
       html.push('    <div class="zct-craps-stage">');
-      html.push('      <div class="z3d-action-stage zct-craps-3d-viewport" data-z3d-stage="casino-royale" data-z3d-submode="craps" aria-label="' + (ar ? 'طاولة نرد كرابس ثلاثية الأبعاد' : '3D Monte-Carlo Craps Dice Tub') + '"></div>');
-      html.push('      <canvas id="' + CRAPS_CANVAS_ID + '" class="zct-craps-canvas zct-craps-canvas--telemetry" hidden aria-hidden="true"></canvas>');
+      html.push('      <canvas id="' + CRAPS_CANVAS_ID + '" class="zct-craps-canvas" aria-label="' + (ar ? 'طاولة نرد كرابس' : 'Street Craps Table') + '"></canvas>');
       html.push('      <div class="zct-craps-hud">');
-      html.push('        <span class="zct-puck ' + (c.point ? 'is-on' : '') + '"><bdi>' + (c.point ? (ar ? 'النقطة ON ' + c.point : 'POINT ON ' + c.point) : (ar ? 'الافتتاح OFF' : 'COME-OUT OFF')) + '</bdi></span>');
+      html.push('        <span class="zct-puck ' + (c.point ? 'is-on' : '') + '"><bdi>' + (c.point ? (ar ? 'النقطة: ' + c.point : 'POINT ON ' + c.point) : (ar ? 'الافتتاح' : 'COME-OUT OFF')) + '</bdi></span>');
       html.push('        <span><bdi>' + (ar ? 'آخر رمية: ' : 'Last Roll: ') + '🎲 ' + c.lastDice[0] + ' + ' + c.lastDice[1] + ' = ' + (c.lastDice[0] + c.lastDice[1]) + '</bdi></span>');
       html.push('      </div>');
       html.push('    </div>');
@@ -1841,7 +1847,7 @@
         var active = c.betId === b.id;
         html.push('      <button type="button" class="zct-bet-btn" data-zct-act="craps-bet" data-bet="' + b.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">');
         html.push('        <span class="zct-bet-name">' + esc(ar ? b.ar : b.en) + '</span>');
-        html.push('        <span class="zct-bet-meta"><bdi>' + esc(ar ? b.payoutAr : b.payoutEn) + ' · ' + b.houseEdgePct + '%</bdi></span>');
+        html.push('        <span class="zct-bet-meta"><bdi>' + esc(ar ? b.payoutAr : b.payoutEn) + '</bdi></span>');
         html.push('      </button>');
       }
       html.push('    </div>');
@@ -1852,21 +1858,21 @@
         for (var hi = 0; hi < hKeys.length; hi++) {
           var hk = hKeys[hi];
           var ht = HARDWAY_TARGETS[hk];
-          html.push('      <button type="button" class="zct-chip-btn" data-zct-act="craps-hard" data-hard="' + hk + '" aria-pressed="' + (c.hardTarget === hk ? 'true' : 'false') + '"><bdi>H' + hk + ' (' + ht.mult + ':1)</bdi></button>');
+          html.push('      <button type="button" class="zct-chip-btn" data-zct-act="craps-hard" data-hard="' + hk + '" aria-pressed="' + (c.hardTarget === hk ? 'true' : 'false') + '"><bdi>' + (ar ? ('صلب ' + hk + ' (' + ht.mult + ':1)') : ('H' + hk + ' (' + ht.mult + ':1)')) + '</bdi></button>');
         }
         html.push('    </div>');
       }
 
-      html.push('    <button type="button" class="zct-primary-btn" data-zct-act="craps-roll"' + (c.rolling ? ' disabled' : '') + '>' + (c.rolling ? (ar ? 'النرد يتدحرج...' : 'Dice Tumbling...') : (ar ? 'ارمِ النرد الآن · ' + fmtMoney(c.stake) : 'Shoot 3D Dice · ' + fmtMoney(c.stake))) + '</button>');
+      html.push('    <button type="button" class="zct-primary-btn" data-zct-act="craps-roll"' + (c.rolling ? ' disabled' : '') + '>' + (c.rolling ? (ar ? 'النرد يتدحرج...' : 'Rolling...') : (ar ? 'ارمِ النرد · ' + fmtMoney(c.stake) : 'Roll Dice · ' + fmtMoney(c.stake))) + '</button>');
       html.push('    <div class="zct-status-msg" data-tone="' + esc(c.statusTone) + '" data-zct-craps-status="1">' + esc(ar ? c.statusAr : c.statusEn) + '</div>');
       html.push('  </section>');
 
-      // --- RIGHT: Syndicate Blackjack & Provably-Fair Odds Inspector (Standalone Only; Live <x-dc> embeds EV Advisor directly in primary Blackjack 21!) ---
+      // --- RIGHT: Syndicate Blackjack (Standalone Only; Live <x-dc> embeds EV Advisor directly in primary Blackjack 21!) ---
       if (!isLiveXdcHost) {
       html.push('  <section class="zct-table-card" id="zct-bj-card" data-zct-table="blackjack-ev">');
       html.push('    <div class="zct-table-head">');
-      html.push('      <h4 class="zct-table-title">' + (ar ? 'بلاك جاك النقابة ومحلل الاحتمالات' : 'Syndicate Blackjack & Fair Odds Inspector') + '</h4>');
-      html.push('      <span class="zct-pill" data-tone="sage">' + (ar ? 'طبيعي 3:2 · الموزع يقف عند 17' : 'Natural 3:2 · S17') + '</span>');
+      html.push('      <h4 class="zct-table-title">' + (ar ? 'بلاك جاك النقابة' : 'Syndicate Blackjack') + '</h4>');
+      html.push('      <span class="zct-pill" data-tone="sage" style="white-space:nowrap">' + (ar ? 'طبيعي 3:2 · يقف عند 17' : 'Natural 3:2 · S17') + '</span>');
       html.push('    </div>');
 
       // Felt Cards Display
@@ -1913,13 +1919,13 @@
       html.push('      <button type="button" class="zct-action-btn' + (bjPlaying && ev.optimalAction === 'double' ? ' is-optimal' : '') + '" data-zct-act="bj-double"' + (!bjPlaying || !bj.canDouble ? ' disabled' : '') + '>' + (ar ? 'مضاعفة' : 'Double') + '</button>');
       html.push('    </div>');
 
-      // Tactical Odds & Expected-Value HUD
+      // House Book Callout (secondary bars collapsed cleanly)
       html.push('    <div class="zct-ev-hud" data-zct-ev-hud="1">');
       html.push('      <div class="zct-ev-head">');
-      html.push('        <span>' + (ar ? 'محلل القيمة المتوقعة التكتيكي (EV)' : 'Tactical Odds & Expected-Value HUD') + '</span>');
-      html.push('        <span class="zct-pill" data-tone="sage"><bdi>' + (ar ? 'الأمثل: ' : 'Best: ') + esc(optLabel) + '</bdi></span>');
+      html.push('        <span>' + (ar ? 'دليل الطاولة' : 'House Book') + '</span>');
+      html.push('        <span class="zct-pill" data-tone="sage"><bdi>' + (ar ? 'اللعب الأمثل: ' : 'Best Play: ') + esc(optLabel) + '</bdi></span>');
       html.push('      </div>');
-      html.push('      <div class="zct-ev-bars">');
+      html.push('      <div class="zct-ev-bars zct-secondary-fold">');
       var evRows = [
         { id: 'hit', en: 'Hit', ar: 'سحب', val: ev.hitEV },
         { id: 'stand', en: 'Stand', ar: 'وقوف', val: ev.standEV },
@@ -1935,14 +1941,14 @@
       }
       html.push('      </div>');
       html.push('      <div class="zct-hand-row" style="color:var(--zct-ink-muted);font-size:10px">');
-      html.push('        <span><bdi>' + (ar ? 'احتمال الخسارة بالسحب: ' : 'Bust on Hit: ') + ev.bustProbPct + '%</bdi></span>');
-      html.push('        <span><bdi>' + (ar ? 'تجاوز الموزع: ' : 'Dealer Bust: ') + ev.dealerBustPct + '%</bdi></span>');
+      html.push('        <span><bdi>' + (ar ? 'تجاوز بالسحب: ' : 'Bust Risk: ') + ev.bustProbPct + '%</bdi></span>');
+      html.push('        <span><bdi>' + (ar ? 'سقوط الموزع: ' : 'Dealer Bust: ') + ev.dealerBustPct + '%</bdi></span>');
       html.push('      </div>');
       html.push('    </div>');
 
-      // Provably-Fair Commitment Inspector
-      html.push('    <div class="zct-fair-box" data-zct-provably-fair="1">');
-      html.push('      <span>' + (ar ? 'بصمة الحذاء العادل:' : 'Provably-Fair Shoe:') + ' <bdi>' + bj.fair.shoe.length + '/312</bdi> · #' + bj.fair.nonce + '</span>');
+      // Shoe Seal
+      html.push('    <div class="zct-fair-box zct-secondary-fold" data-zct-provably-fair="1">');
+      html.push('      <span>' + (ar ? 'علبة ٦ مجموعات:' : '6-Deck Shoe:') + ' <bdi>' + bj.fair.shoe.length + '/312</bdi> · #' + bj.fair.nonce + '</span>');
       html.push('      <span class="zct-fair-hash"><bdi>' + esc(bj.fair.serverSeedHash) + '</bdi></span>');
       html.push('    </div>');
 
@@ -1951,6 +1957,8 @@
       }
 
       html.push('</div>');
+      html.push('  </div>');
+      html.push('</details>');
       return html.join('\n');
     }
 
@@ -2090,6 +2098,13 @@
     function boot() {
       if (typeof document === 'undefined' || typeof window === 'undefined') return;
       document.addEventListener('click', handleDomClick);
+      document.addEventListener('toggle', function (ev) {
+        var d = ev && ev.target;
+        if (d && d.getAttribute && d.getAttribute('data-zct-fold') === 'vip-pit') {
+          store.pitOpen = Boolean(d.open);
+          if (store.pitOpen) drawCrapsCanvas();
+        }
+      }, true);
       window.addEventListener('zone:render', scheduleSync);
       window.addEventListener('zone:3d-stage-click', function (ev) {
         var d = ev && ev.detail ? ev.detail : {};

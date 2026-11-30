@@ -1,5 +1,5 @@
 /* ==========================================================================
- * ZONE v152 — PLAYER PROFILE PHOTO STUDIO & LIVE AVATAR SYNC STYLESHEET
+ * ZONE v152 - PLAYER PROFILE PHOTO STUDIO & LIVE AVATAR SYNC STYLESHEET
  * Full 4-Way Parity: Light Cream Paper + Dark Charcoal + EN LTR + AR RTL
  * Responsive down to 390x844 mobile viewports; works on index.html & account.html
  * ========================================================================== */
@@ -81,42 +81,47 @@ button.zpa-camera-badge svg {
  * 2. HOME BRIEF (.zone-home-brief) & DOSSIER ACTIONS (.zone-dossier-actions)
  * -------------------------------------------------------------------------- */
 .zpa-home-brief-widget {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-block-start: 8px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1.5px solid var(--zwc-border-strong, rgba(242, 234, 217, 0.38));
-  background: var(--zwc-surface-alt, rgba(30, 27, 24, 0.88));
-  box-shadow: var(--zwc-shadow-sub, 2px 3px 0 rgba(0, 0, 0, 0.38));
+  gap: 7px;
+  min-height: 36px;
+  margin: 0;
+  padding: 3px 10px 3px 4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--zwc-border-strong, rgba(242, 234, 217, 0.42));
+  background: var(--zwc-tag-bg, var(--zwc-surface-alt, rgba(30, 27, 24, 0.9)));
+  box-shadow: var(--zwc-shadow-sub, 1.5px 2px 0 rgba(0, 0, 0, 0.35));
   color: var(--zwc-ink, #f3ecdc);
   font-family: var(--zwc-font-hand, "Rubik", system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, border-color 0.14s ease;
 }
 
-.zpa-home-brief-lead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+html[dir="rtl"] .zpa-home-brief-widget {
+  padding: 3px 4px 3px 10px;
+}
+
+.zpa-home-brief-widget:hover {
+  transform: translateY(-1px);
+  border-color: var(--zwc-gold-ink, #f0c465);
 }
 
 .zpa-avatar-box {
   position: relative;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: 11px;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--zwc-border-strong, #f3ecdc);
+  border: 1.5px solid var(--zwc-border-strong, #f3ecdc);
   background: var(--zwc-btn-bg, #2a251f);
-  box-shadow: 1.5px 2px 0 rgba(0, 0, 0, 0.35);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
 }
 
 .zpa-avatar-box img,
@@ -127,24 +132,28 @@ button.zpa-camera-badge svg {
   display: block;
 }
 
-.zpa-home-brief-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.zpa-home-brief-title {
-  font-size: 13.5px;
+.zpa-home-chip-lbl {
+  font-size: 12px;
   font-weight: 800;
-  color: var(--zwc-title-ink, #faf4e6);
-  line-height: 1.2;
+  line-height: 1.15;
+  color: var(--zwc-ink, #f3ecdc);
 }
 
-.zpa-home-brief-sub {
-  font-size: 11.5px;
-  color: var(--zwc-ink-muted, #b8ac95);
-  line-height: 1.25;
+@media (max-width: 900px) {
+  .zpa-home-brief-widget {
+    min-height: 44px;
+    padding: 4px 12px 4px 6px;
+  }
+
+  html[dir="rtl"] .zpa-home-brief-widget {
+    padding: 4px 6px 4px 12px;
+  }
+
+  .zpa-avatar-box {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
 }
 
 button.zpa-upload-btn,

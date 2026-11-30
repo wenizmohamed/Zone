@@ -569,24 +569,31 @@
           'font:800 12.5px/1.2 "Rubik","Noto Sans Arabic",system-ui,sans-serif;' +
           'font-variant-numeric:tabular-nums;white-space:nowrap;' +
           'letter-spacing:0.02em;' +
-          'background:var(--zwc-surface,#fbf7ee);' +
-          'border:2px solid var(--zwc-border-strong,#1e1b18);' +
-          'color:var(--zwc-ink,#1e1b18);' +
-          'box-shadow:2px 2px 0 var(--zwc-border-strong,#1e1b18);' +
+          'background:rgba(20,22,29,0.96);' +
+          'border:1px solid rgba(212,166,86,0.45);' +
+          'color:#f2f0ec;' +
+          'box-shadow:0 6px 18px rgba(0,0,0,0.52);' +
           'transform:translate3d(-50%,0,0);will-change:transform,opacity;' +
           'animation:zfxDeltaFloat 1120ms cubic-bezier(0.16,1,0.3,1) var(--zfx-delay,0ms) both;' +
         '}' +
         'html[dir="rtl"] .zfx-delta-chip,html[lang="ar"] .zfx-delta-chip{letter-spacing:0 !important;}' +
         'html[data-theme="light"] .zfx-delta-chip{' +
-          'background:var(--zwc-surface,#fbf7ee);' +
-          'border:2px solid var(--zwc-border-strong,#1e1b18);' +
-          'color:var(--zwc-ink,#1e1b18);' +
-          'box-shadow:2px 2px 0 var(--zwc-border-strong,#1e1b18);' +
+          'background:rgba(255,255,255,0.96);' +
+          'border:1px solid rgba(15,23,42,0.16);' +
+          'color:#111318;' +
+          'box-shadow:0 6px 18px rgba(15,23,42,0.14);' +
         '}' +
         '.zfx-delta-chip.is-levelup{' +
-          'padding:6px 14px;font-size:14px;border-width:2px;' +
-          'background:var(--zwc-surface,#fbf7ee);' +
+          'padding:6px 14px;font-size:14px;border-width:1px;' +
+          'border-color:rgba(240,200,120,0.72);' +
+          'background:rgba(20,22,29,0.98);' +
+          'color:#f0c878;' +
         '}' +
+        '.zfx-vignette-pulse{' +
+          'position:fixed;inset:0;z-index:9991;pointer-events:none;' +
+          'animation:zfxVignetteFlash 360ms cubic-bezier(0.16,1,0.3,1) forwards;' +
+        '}' +
+        '@keyframes zfxVignetteFlash{0%{opacity:0;}24%{opacity:0.85;}100%{opacity:0;}}' +
         '.zfx-delta-icon{display:inline-grid;place-items:center;font-size:11.5px;line-height:1;}' +
         '.zfx-delta-icon svg{width:14px;height:14px;display:block;}' +
         '.zfx-delta-num{unicode-bidi:isolate;direction:ltr;display:inline-block;}' +
@@ -810,80 +817,112 @@
     } catch (_) {}
   }
 
-  /* ---------------- WebAudio Procedural Tactical Synth ---------------- */
-  function getAudioContext() {
-    if (!state.gestureUnlocked || isMuted()) return null;
-    try {
-      if (!state.audioCtx) {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        state.audioCtx = new Ctx();
-        if (typeof state.audioCtx.createBiquadFilter === 'function') {
-          state.masterFilter = state.audioCtx.createBiquadFilter();
-          state.masterFilter.type = 'lowpass';
-          state.masterFilter.frequency.value = 3400;
-          state.masterFilter.Q.value = 0.7;
-          state.masterFilter.connect(state.audioCtx.destination);
-        }
-      }
-      if (state.audioCtx.state === 'suspended') {
-        var p = state.audioCtx.resume();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
-      }
-      return state.audioCtx;
-    } catch (_) {
-      return null;
-    }
-  }
+  /* ---------------- Unified Audio Delegation (Single Shared AudioContext via ZoneAudioHaptics) ---------------- */
+  var FX_CUE_MAP = {
+    hover: 'ui_hover',
+    click: 'ui_click',
+    nav: 'ui_click',
+    primary: 'crime_tension_sting',
+    crime: 'crime_tension_sting',
+    gym: 'heavy_bag_impact',
+    cash: 'cash_register',
+    xp: 'cash_register',
+    levelup: 'era_breakthrough',
+    weapon: 'weapon_rack_clank',
+    equip: 'weapon_rack_clank',
+    vault: 'vault_latch_open',
+    chip: 'casino_chip_clack',
+    card: 'casino_card_flick',
+    wheel: 'casino_wheel_tick'
+  };
 
-  function synthVoice(type, fStart, fEnd, durSec, peakGain, delaySec) {
-    var ctx = getAudioContext();
-    if (!ctx) return;
-    try {
-      var t0 = ctx.currentTime + (delaySec || 0);
-      var osc = ctx.createOscillator();
-      var gain = ctx.createGain();
-      osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(Math.max(24, fStart), t0);
-      if (fEnd && fEnd !== fStart) {
-        osc.frequency.exponentialRampToValueAtTime(Math.max(24, fEnd), t0 + durSec);
-      }
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.linearRampToValueAtTime(Math.max(0.001, peakGain), t0 + Math.min(0.008, durSec * 0.25));
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + durSec + 0.012);
-      osc.connect(gain);
-      gain.connect(state.masterFilter || ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + durSec + 0.018);
-    } catch (_) {}
-  }
-
-  function playCue(kind) {
+  function playCue(kind, opts) {
     if (!state.gestureUnlocked || isMuted()) return;
     try {
-      if (kind === 'hover') {
-        synthVoice('sine', 1520, 960, 0.016, 0.012, 0);
-      } else if (kind === 'primary' || kind === 'crime') {
-        synthVoice('triangle', 225, 88, 0.044, 0.038, 0);
-        synthVoice('sine', 1360, 720, 0.028, 0.024, 0.006);
-      } else if (kind === 'gym') {
-        synthVoice('sine', 148, 58, 0.052, 0.044, 0);
-        synthVoice('triangle', 520, 860, 0.034, 0.022, 0.01);
-      } else if (kind === 'nav') {
-        synthVoice('sine', 420, 670, 0.028, 0.022, 0);
-      } else if (kind === 'cash') {
-        synthVoice('triangle', 987.77, 1318.51, 0.075, 0.042, 0);
-        synthVoice('sine', 1318.51, 1975.53, 0.135, 0.036, 0.055);
-      } else if (kind === 'xp') {
-        synthVoice('sine', 783.99, 1174.66, 0.07, 0.024, 0);
-      } else if (kind === 'levelup') {
-        synthVoice('triangle', 523.25, 659.25, 0.09, 0.045, 0);
-        synthVoice('triangle', 659.25, 783.99, 0.10, 0.045, 0.075);
-        synthVoice('sine', 1046.50, 1567.98, 0.20, 0.05, 0.15);
-      } else {
-        synthVoice('triangle', 700, 470, 0.022, 0.018, 0);
+      var zah = window.ZoneAudioHaptics;
+      if (!zah) return;
+      var mapped = FX_CUE_MAP[String(kind || 'click').toLowerCase()] || String(kind || 'ui_click');
+      if (typeof zah.playCue === 'function') {
+        zah.playCue(mapped, opts || {});
+      } else if (typeof zah.play === 'function') {
+        zah.play(mapped, opts || {});
       }
     } catch (_) {}
+  }
+
+  var playSfx = playCue;
+
+  /* ---------------- Trauma-Squared Summed-Sine Micro-Shake on #zone-main & WCAG 2.3.1 Flash Cap ---------------- */
+  var traumaState = { value: 0, rafId: 0, lastTs: 0, phase: 0 };
+  var flashTimestamps = [];
+
+  function isMotionReduced() {
+    try {
+      var de = document.documentElement;
+      if (de) {
+        if (de.getAttribute('data-zone-reduced-motion') === 'true' || de.getAttribute('data-zone-reduced-motion') === '1') return true;
+        if (de.dataset && (de.dataset.zoneReducedMotion === 'true' || de.dataset.zoneReducedMotion === '1')) return true;
+      }
+      if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function stepTraumaShake(ts) {
+    traumaState.rafId = 0;
+    var main = document.getElementById('zone-main');
+    if (!main || isMotionReduced()) {
+      traumaState.value = 0;
+      if (main && main.style) main.style.transform = '';
+      return;
+    }
+    var dt = traumaState.lastTs ? Math.min(0.05, Math.max(0.004, (ts - traumaState.lastTs) / 1000)) : 0.016;
+    traumaState.lastTs = ts;
+    traumaState.phase += dt * 28;
+    traumaState.value = Math.max(0, traumaState.value - 1.8 * dt);
+
+    if (traumaState.value <= 0.001) {
+      traumaState.value = 0;
+      main.style.transform = '';
+      return;
+    }
+
+    var sq = traumaState.value * traumaState.value;
+    var t = traumaState.phase;
+    var ox = (Math.sin(t * 1.7) * 0.65 + Math.sin(t * 2.3 + 1.1) * 0.35) * 9 * sq;
+    var oy = (Math.cos(t * 1.9 + 0.4) * 0.65 + Math.sin(t * 2.7) * 0.35) * 9 * sq;
+    var rollRad = (Math.sin(t * 2.1 + 0.7) * 0.012) * sq;
+    main.style.transform = 'translate3d(' + ox.toFixed(2) + 'px,' + oy.toFixed(2) + 'px,0) rotate(' + rollRad.toFixed(4) + 'rad)';
+    traumaState.rafId = window.requestAnimationFrame(stepTraumaShake);
+  }
+
+  function addTrauma(amount) {
+    if (isMotionReduced()) return 0;
+    var inc = Math.max(0, Math.min(1, Number(amount) || 0));
+    if (inc <= 0) return traumaState.value;
+    traumaState.value = Math.min(1, traumaState.value + inc);
+    if (!traumaState.rafId && typeof window.requestAnimationFrame === 'function') {
+      traumaState.lastTs = 0;
+      traumaState.rafId = window.requestAnimationFrame(stepTraumaShake);
+    }
+    return traumaState.value;
+  }
+
+  function triggerVignettePulse(tone) {
+    if (isMotionReduced()) return false;
+    var now = Date.now();
+    // WCAG 2.3.1 strict cap: <= 2 flashes per 1000ms window
+    flashTimestamps = flashTimestamps.filter(function (t) { return now - t < 1000; });
+    if (flashTimestamps.length >= 2) return false;
+    flashTimestamps.push(now);
+    var node = document.createElement('div');
+    node.className = 'zfx-vignette-pulse';
+    var isGold = tone === 'gold' || tone === 'levelup' || tone === 'jackpot';
+    node.style.background = isGold
+      ? 'radial-gradient(ellipse at center, transparent 58%, rgba(212,166,86,0.28) 100%)'
+      : 'radial-gradient(ellipse at center, transparent 58%, rgba(201,51,59,0.32) 100%)';
+    appendFxNode(node, 420);
+    return true;
   }
 
   function classifyButtonCue(btn) {
@@ -1740,9 +1779,65 @@
         }
       }
 
-      /* Draw 1 crisp static atmospheric frame at rest (0 continuous rAF loops!) */
-      if (created || !state.heroRaf) {
+      /* Draw 1 crisp static atmospheric frame at rest (0 continuous rAF loops, memoized per theme!) */
+      var curThemeKey = isLightTheme() ? 'light' : 'dark';
+      if (created || (!state.heroRaf && cv.__zfxStaticTheme !== curThemeKey)) {
+        cv.__zfxStaticTheme = curThemeKey;
         renderHeroAtmosphereFrame(1480, true);
+      }
+    } catch (_) {}
+  }
+
+  /* ---------------- Prevent #zone-city-map Double-Src net::ERR_ABORTED Race ---------------- */
+  function appendMapThemeParam(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string' || rawUrl === 'about:blank') return rawUrl;
+    if (!/city-map-torn\.html/i.test(rawUrl) || /([?&])theme=/i.test(rawUrl)) return rawUrl;
+    var th = isLightTheme() ? 'light' : 'dark';
+    var hashIdx = rawUrl.indexOf('#');
+    var base = hashIdx >= 0 ? rawUrl.slice(0, hashIdx) : rawUrl;
+    var hash = hashIdx >= 0 ? rawUrl.slice(hashIdx) : '';
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return base + sep + 'theme=' + th + hash;
+  }
+
+  function installMapIframeSrcGuard() {
+    try {
+      if (
+        typeof HTMLIFrameElement === 'undefined' ||
+        !HTMLIFrameElement.prototype ||
+        typeof HTMLIFrameElement.prototype.setAttribute !== 'function' ||
+        HTMLIFrameElement.prototype.__zfxMapSrcGuarded
+      ) {
+        return;
+      }
+      var origSetAttr = HTMLIFrameElement.prototype.setAttribute;
+      HTMLIFrameElement.prototype.__zfxMapSrcGuarded = true;
+      HTMLIFrameElement.prototype.setAttribute = function (name, value) {
+        if (
+          this &&
+          this.id === 'zone-city-map' &&
+          typeof name === 'string' &&
+          typeof value === 'string' &&
+          isRealBrowserRuntime()
+        ) {
+          var attrLow = name.toLowerCase();
+          if (attrLow === 'src' || attrLow === 'data-map-src') {
+            return origSetAttr.call(this, name, appendMapThemeParam(value));
+          }
+        }
+        return origSetAttr.call(this, name, value);
+      };
+    } catch (_) {}
+  }
+
+  function syncCityMapDataSrcTheme() {
+    try {
+      if (!isRealBrowserRuntime()) return;
+      var mapFrame = document.getElementById('zone-city-map');
+      if (!mapFrame) return;
+      var dataSrc = mapFrame.getAttribute('data-map-src');
+      if (dataSrc && !/([?&])theme=/i.test(dataSrc)) {
+        mapFrame.setAttribute('data-map-src', appendMapThemeParam(dataSrc));
       }
     } catch (_) {}
   }
@@ -1817,7 +1912,25 @@
           mapFrame.setAttribute('data-zfx-io', '1');
           try { state.iframeIo.observe(mapFrame); } catch (_) {}
         }
-        var pauseMap = hiddenDoc || scr !== 'city' || state.iframeIntersecting.cityMap === false;
+        if (!mapFrame.__zfxThrottleBound && typeof mapFrame.addEventListener === 'function') {
+          mapFrame.__zfxThrottleBound = true;
+          mapFrame.addEventListener('load', function () {
+            mapFrame.__zfxLoaded = true;
+            setTimeout(syncWebglIframeThrottle, 120);
+          });
+        }
+        var mapBooted = Boolean(mapFrame.__zfxLoaded);
+        if (!mapBooted) {
+          try {
+            mapBooted = Boolean(
+              mapFrame.getAttribute('src') &&
+              mapFrame.contentDocument &&
+              mapFrame.contentDocument.readyState === 'complete'
+            );
+            if (mapBooted) mapFrame.__zfxLoaded = true;
+          } catch (_) {}
+        }
+        var pauseMap = hiddenDoc || scr !== 'city' || (mapBooted && state.iframeIntersecting.cityMap === false);
         setIframePauseState(mapFrame, 'cityMap', pauseMap);
       }
     } catch (_) {}
@@ -1971,6 +2084,7 @@
   function runSurfacePolish() {
     ensureStyles();
     if (document.querySelector('x-dc')) return;
+    syncCityMapDataSrcTheme();
     enhanceQuickActions();
     enhanceCityDestinations();
     enhanceCityLegendIcons();
@@ -2269,8 +2383,10 @@
           if (typeof navigator !== 'undefined' && navigator.webdriver) return;
           if (document.hidden || vCheckInFlight || autoReloadedOnce) return;
           if (!location || (location.protocol !== 'https:' && location.protocol !== 'http:')) return;
+          var conn = typeof navigator !== 'undefined' ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection) : null;
+          if (conn && (conn.saveData || /2g/i.test(String(conn.effectiveType || '')))) return;
           var now = Date.now();
-          if (!forceCheck && now - lastVCheck <= 45000) return;
+          if (!forceCheck && now - lastVCheck <= 300000) return;
           var curScript = document.querySelector('script[src*="aaa-game-fx.js?v="]');
           var curSrc = curScript ? curScript.getAttribute('src') || '' : '';
           var curMatch = curSrc.match(/aaa-game-fx\.js\?v=(\d+)/);
@@ -2278,9 +2394,26 @@
           if (!curVer) return;
           lastVCheck = now;
           vCheckInFlight = true;
-          fetch('/?__vc=' + now, { cache: 'no-store', credentials: 'same-origin' })
-            .then(function (res) {
-              return res && res.ok ? res.text() : '';
+          var vAbort = typeof AbortController === 'function' ? new AbortController() : null;
+          fetch('/?__vc=' + now, { cache: 'no-store', credentials: 'same-origin', signal: vAbort ? vAbort.signal : undefined })
+            .then(async function (res) {
+              if (!res || !res.ok) return '';
+              if (res.body && typeof res.body.getReader === 'function' && typeof TextDecoder === 'function') {
+                var reader = res.body.getReader();
+                var decoder = new TextDecoder();
+                var chunkText = '';
+                while (chunkText.length < 24576) {
+                  var step = await reader.read();
+                  if (!step || step.done) break;
+                  chunkText += decoder.decode(step.value, { stream: true });
+                  if (chunkText.indexOf('aaa-game-fx.js?v=') >= 0 || chunkText.indexOf('</head>') >= 0) {
+                    try { if (vAbort) vAbort.abort(); else reader.cancel(); } catch (_) {}
+                    break;
+                  }
+                }
+                return chunkText;
+              }
+              return res.text();
             })
             .then(function (html) {
               vCheckInFlight = false;
@@ -2378,7 +2511,7 @@
       pill.className = 'zfx-net-sync-pill';
       pill.setAttribute('role', 'status');
       pill.setAttribute('aria-live', 'polite');
-      pill.innerHTML = '<span class="zfx-net-dot" aria-hidden="true"></span><bdi class="zfx-net-txt">Synced</bdi>';
+      pill.innerHTML = '<span class="zfx-net-dot" aria-hidden="true"></span><bdi class="zfx-net-txt" hidden></bdi>';
       actions.appendChild(pill);
     }
 
@@ -2389,23 +2522,19 @@
 
     var txtEl = pill.querySelector('.zfx-net-txt');
     if (txtEl) {
-      var label = '';
-      if (mode === 'offline') {
-        label = ar ? 'غير متصل' : 'Offline';
-      } else if (mode === 'saving') {
-        label = ar ? 'يحفظ...' : 'Saving...';
-      } else if (netState.lastRttMs > 0) {
-        label = (ar ? 'مزامن · ' : 'Synced · ') + netState.lastRttMs + 'ms';
-      } else {
-        label = ar ? 'مزامن' : 'Synced';
-      }
+      var label = mode === 'offline' ? (ar ? 'غير متصل' : 'Offline') : '';
       if (txtEl.textContent !== label) txtEl.textContent = label;
+      if (label) txtEl.removeAttribute('hidden');
+      else txtEl.setAttribute('hidden', '');
     }
 
     var tip = netState.lastServerMs > 0
-      ? ('Server ' + netState.lastServerMs + 'ms / RTT ' + netState.lastRttMs + 'ms (' + netState.syncMode + ')')
-      : (ar ? 'المزامنة الفورية مع خادم اللعبة' : 'Authoritative server sync');
-    if (pill.getAttribute('title') !== tip) pill.setAttribute('title', tip);
+      ? ((ar ? 'متصل بالخادم' : 'Connected') + ' (' + netState.lastRttMs + 'ms)')
+      : (ar ? 'متصل بخادم اللعبة' : 'Connected to game server');
+    if (pill.getAttribute('title') !== tip) {
+      pill.setAttribute('title', tip);
+      pill.setAttribute('aria-label', tip);
+    }
   }
 
   function renderCooldownToast() {
@@ -2617,6 +2746,88 @@
     } catch (_) {}
   }
 
+  /* V185: Route alias (?screen=halloffame -> ?screen=hof), one-shot SW update reload for stale iOS Safari tabs, and HTTP 409 stale-state auto-resync */
+  try {
+    var curParams = new URLSearchParams(window.location.search || '');
+    if (curParams.get('screen') === 'halloffame') {
+      curParams.set('screen', 'hof');
+      var nextUrl = window.location.pathname + '?' + curParams.toString() + (window.location.hash || '');
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', nextUrl);
+      }
+    }
+  } catch (_) {}
+
+  try {
+    if (typeof navigator !== 'undefined' && navigator.serviceWorker && !navigator.webdriver) {
+      navigator.serviceWorker.addEventListener('message', function (ev) {
+        var msg = ev && ev.data;
+        if (!msg || msg.type !== 'ZONE_SW_UPDATED' || !msg.version) return;
+        try {
+          var key = 'zone.sw.reloaded.' + msg.version;
+          if (!window.sessionStorage.getItem(key)) {
+            window.sessionStorage.setItem(key, '1');
+            window.location.reload();
+          }
+        } catch (_) {}
+      });
+    }
+  } catch (_) {}
+
+  try {
+    if (typeof window !== 'undefined' && typeof window.fetch === 'function' && !window.__zone409AutoSyncInstalled) {
+      window.__zone409AutoSyncInstalled = true;
+      var origFetch409 = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        return origFetch409(input, init).then(function (resp) {
+          try {
+            var u = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+            if (resp && resp.status === 409 && /\/api\/v1\/gameplay\/action/.test(u)) {
+              setTimeout(function () {
+                try {
+                  if (window.__zoneGame && typeof window.__zoneGame.loadGameplay === 'function') {
+                    window.__zoneGame.loadGameplay();
+                  }
+                } catch (_) {}
+              }, 80);
+            }
+          } catch (_) {}
+          return resp;
+        });
+      };
+    }
+  } catch (_) {}
+
+  /* V186: Home Daily Objective post-auth self-heal (eliminates stuck "Loading player activity..." on fresh guest boots) */
+  try {
+    var v186ActivityPolls = 0;
+    var v186ActivityTimer = setInterval(function () {
+      v186ActivityPolls++;
+      if (v186ActivityPolls > 16) { clearInterval(v186ActivityTimer); return; }
+      try {
+        var g = window.__zoneGame;
+        if (!g || !g.gameplayReady) return;
+        if (g.state && g.state.screen === 'home' && typeof g.loadPlayerActivity === 'function') {
+          var mp = g.modulePanel;
+          var stuckLoading = mp && typeof mp.isLoading === 'function' && mp.isLoading() && v186ActivityPolls >= 8;
+          var missingContract = !mp || (typeof mp.hasContract === 'function' && !mp.hasContract() && (!mp.isLoading || !mp.isLoading()));
+          var hasErr = mp && typeof mp.hasErrors === 'function' && mp.hasErrors();
+          if (stuckLoading) {
+            try { mp.dispose(); g.modulePanel = null; } catch (_) {}
+            g.loadPlayerActivity();
+            clearInterval(v186ActivityTimer);
+          } else if (missingContract || hasErr) {
+            g.loadPlayerActivity();
+            clearInterval(v186ActivityTimer);
+          } else if (mp && typeof mp.hasContract === 'function' && mp.hasContract()) {
+            clearInterval(v186ActivityTimer);
+          }
+        }
+      } catch (_) {}
+    }, 850);
+  } catch (_) {}
+
+  installMapIframeSrcGuard();
   installFetchTelemetryBridge();
   setupInputListeners();
 
@@ -2627,12 +2838,15 @@
   }
 
   window.ZoneGameFX = {
-    version: '178.0',
+    version: '187.0',
     isMuted: isMuted,
     setMuted: setMuted,
     spawnDelta: spawnDelta,
     triggerScreenReveal: triggerScreenReveal,
     playCue: playCue,
+    playSfx: playSfx,
+    addTrauma: addTrauma,
+    triggerVignettePulse: triggerVignettePulse,
     runSurfacePolish: runSurfacePolish,
     syncWebglIframeThrottle: syncWebglIframeThrottle,
     healExpiredPlayerSession: healExpiredPlayerSession,

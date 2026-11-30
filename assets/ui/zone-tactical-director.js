@@ -1,5 +1,5 @@
 /* ==========================================================================
- * ZONE v155 - TRACK 4: UTILITY AI NEMESIS & PERCEPTION STEALTH UI BRIDGE
+ * ZONE v155 - TRACK 4: TACTICAL NEMESIS & STEALTH BREACH UI BRIDGE
  * Exclusive Ownership: @ai-stealth-combat (assets/ui/zone-tactical-director.js)
  * Exposes: window.ZoneTacticalDirector
  * Mounts:
@@ -74,6 +74,8 @@
     busy: false,
     lastSyncAt: 0,
     rafId: 0,
+    sweepTimerId: 0,
+    openStanceDetails: false,
     stealth: {
       noiseLevel: 10,
       threatTier: 'CLEAR',
@@ -120,7 +122,7 @@
   }
 
   function esc(val) {
-    return String(val == null ? '' : val).replace(/[&<>"']/g, function (c) {
+    return String(val == null ? '' : val).replace(/[\u2014\u2013]/g, '-').replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] || c;
     });
   }
@@ -557,14 +559,14 @@
 
     var windowTone = cone.inBlindSpot && cone.threatTier !== 'HUNTED' ? 'sage' : 'gold';
     var windowText = cone.inBlindSpot && cone.threatTier !== 'HUNTED'
-      ? (ar ? 'النقطة العمياء متاحة · +15%..+35%' : 'BLIND SPOT OPEN · +15%..+35%')
-      : (ar ? 'الحارس يمشّط القطاع' : 'GUARD CONE SWEEPING');
+      ? (ar ? 'نقطة عمياء +25%' : 'BLIND SPOT +25%')
+      : (ar ? 'مسح نشط' : 'PATROL SWEEP');
 
     var btnLabel = cdRem > 0
-      ? (ar ? ('تهدئة الاختراق (' + cdRem + 'ث)') : ('Cooldown (' + cdRem + 's)'))
+      ? (ar ? ('تهدئة (' + cdRem + 'ث)') : ('Cooldown (' + cdRem + 's)'))
       : (store.approach === 'stealth'
-          ? (ar ? 'نفّذ اختراق التخفي (3 جرأة)' : 'Execute Stealth Breach (3N)')
-          : (ar ? 'نفّذ اقتحاماً صاخباً (3 جرأة)' : 'Execute Loud Breach (3N)'));
+          ? (ar ? 'اختراق صامت (3N)' : 'Stealth Breach (3N)')
+          : (ar ? 'اقتحام صاخب (3N)' : 'Loud Breach (3N)'));
 
     var cursorPct = Math.round(cone.phase * 1000) / 10;
     var w1Left = Math.round(cone.windows[0][0] * 1000) / 10;
@@ -581,21 +583,20 @@
     }
 
     return (
-      '<div class="ztd-head">' +
+      '<details class="wakr-extra-fold" data-ztd-disc="stealth-root"' + (store.stealthOpen ? ' open' : '') + '>' +
+      '<summary class="ztd-head">' +
         '<div class="ztd-title-wrap">' +
           '<span class="ztd-crest" aria-hidden="true">' +
             '<svg viewBox="0 0 24 24" fill="none"><path d="M2 12C5.2 6.5 9.2 4.5 12 4.5C14.8 4.5 18.8 6.5 22 12C18.8 17.5 14.8 19.5 12 19.5C9.2 19.5 5.2 17.5 2 12Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="#5c8e3e" stroke="currentColor" stroke-width="1.5"/></svg>' +
           '</span>' +
-          '<div>' +
-            '<h3 class="ztd-title">' + esc(ar ? 'رادار مخروط الرؤية والضوضاء الصوتية' : 'Perception Vision-Cone & Acoustic Stealth') + '</h3>' +
-            '<p class="ztd-sub">' + esc(ar ? (dist.ar + ' · زاوية الرؤية ') : (dist.en + ' · Cone ')) + '<bdi>' + Math.round(cone.coneDeg) + '°</bdi></p>' +
-          '</div>' +
+          '<h3 class="ztd-title">' + esc(ar ? 'مسح الحراسة والنقطة العمياء' : 'Patrol Sweep & Blind Spot') + '</h3>' +
         '</div>' +
         '<div class="ztd-badges">' +
           '<span class="ztd-pill" data-ztd-blindspot-pill="1" data-tone="' + windowTone + '"><span class="ztd-dot"></span><span data-ztd-blindspot-txt="1">' + esc(windowText) + '</span></span>' +
-          '<span class="ztd-pill" data-tone="' + tierTone + '">' + esc(ar ? 'التهديد: ' : 'Threat: ') + '<bdi>' + esc(tierLabel) + '</bdi></span>' +
+          '<span class="ztd-pill" data-tone="' + tierTone + '"><bdi>' + esc(tierLabel) + '</bdi></span>' +
         '</div>' +
-      '</div>' +
+      '</summary>' +
+      '<div class="wakr-extra-fold-body">' +
       '<div class="ztd-stealth-grid">' +
         '<div class="ztd-cone-dial" aria-hidden="true">' +
           '<svg class="ztd-cone-svg" viewBox="0 0 84 64">' +
@@ -613,8 +614,8 @@
             '<div class="ztd-sweep-cursor' + (cone.inBlindSpot ? ' is-blindspot' : '') + '" data-ztd-cursor="1" style="left:' + cursorPct + '%"></div>' +
           '</div>' +
           '<div class="ztd-meter-row">' +
-            '<span>' + esc(ar ? 'الضوضاء الصوتية' : 'Acoustic Noise') + ': <bdi>' + store.stealth.noiseLevel + '/100 dB</bdi></span>' +
-            '<span>' + esc(ar ? 'سلسلة نظيفة' : 'Clean Streak') + ': <bdi>x' + store.stealth.cleanStreak + '</bdi></span>' +
+            '<span>' + esc(ar ? 'الضوضاء' : 'Noise') + ': <bdi>' + store.stealth.noiseLevel + ' dB</bdi></span>' +
+            '<span>' + esc(ar ? 'سلسلة' : 'Streak') + ': <bdi>x' + store.stealth.cleanStreak + '</bdi></span>' +
           '</div>' +
           '<div class="ztd-noise-bar"><div class="ztd-noise-fill" style="width:' + store.stealth.noiseLevel + '%"></div></div>' +
         '</div>' +
@@ -628,7 +629,9 @@
           esc(btnLabel) +
         '</button>' +
       '</div>' +
-      fbHtml
+      fbHtml +
+      '</div>' +
+      '</details>'
     );
   }
 
@@ -679,44 +682,88 @@
         '</div>';
     }
 
-    return (
-      '<div class="ztd-head">' +
-        '<div class="ztd-title-wrap">' +
-          '<span class="ztd-crest" aria-hidden="true">' +
-            '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12H15.5M12 8.5V15.5" stroke="#d99a38" stroke-width="2" stroke-linecap="round"/></svg>' +
-          '</span>' +
-          '<div>' +
-            '<h3 class="ztd-title">' + esc(ar ? 'موجّه الذكاء التكتيكي والمناورات المضادة' : 'Utility AI Enemy Intent & Counter Deck') + '</h3>' +
-            '<p class="ztd-sub">' + esc(ar ? enc.nemesisNameAr : enc.nemesisNameEn) + ' · <bdi>' + esc(enc.fsmState) + '</bdi></p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="ztd-badges">' +
-          '<span class="ztd-pill" data-tone="crimson">' + esc(ar ? 'نية الخصم: ' : 'Intent: ') + '<strong>' + esc(ar ? activeSpec.ar : activeSpec.en) + '</strong></span>' +
-          (enc.comboChain > 0 ? ('<span class="ztd-pill" data-tone="gold">Combo <bdi>x' + enc.comboChain + '</bdi></span>') : '') +
-          (cdRem > 0 ? ('<span class="ztd-pill" data-tone="blue"><bdi>' + cdRem + 's</bdi></span>') : '') +
+    var inActiveAttackFight = getActiveScreen() === 'attack' && Boolean(
+      document.getElementById('zone-combat-frame') || document.querySelector('.zone-combat-turn-dock')
+    );
+
+    var headInner =
+      '<div class="ztd-title-wrap">' +
+        '<span class="ztd-crest" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12H15.5M12 8.5V15.5" stroke="#d99a38" stroke-width="2" stroke-linecap="round"/></svg>' +
+        '</span>' +
+        '<div>' +
+          '<h3 class="ztd-title">' + esc(ar ? 'وضعية الخصم والحركات المضادة' : 'Rival Stance & Counter Moves') + '</h3>' +
+          '<p class="ztd-sub">' + esc(ar ? enc.nemesisNameAr : enc.nemesisNameEn) + '</p>' +
         '</div>' +
       '</div>' +
+      '<div class="ztd-badges">' +
+        '<span class="ztd-pill" data-tone="crimson"><strong>' + esc(ar ? activeSpec.ar : activeSpec.en) + '</strong></span>' +
+        (enc.comboChain > 0 ? ('<span class="ztd-pill" data-tone="gold"><bdi>x' + enc.comboChain + '</bdi></span>') : '') +
+        (cdRem > 0 ? ('<span class="ztd-pill" data-tone="blue"><bdi>' + cdRem + 's</bdi></span>') : '') +
+      '</div>';
+
+    var bodyInner =
       '<div class="ztd-intent-callout">' +
         '<div class="ztd-intent-top">' +
           '<span class="ztd-intent-name">' + esc(ar ? activeSpec.teleAr : activeSpec.teleEn) + '</span>' +
-          '<span class="ztd-pill" data-tone="sage">' + esc(ar ? 'المضاد الأمثل: ' : 'Counter: ') + esc(ar ? MANEUVERS.find(function (x) { return x.id === activeSpec.counter; }).ar : MANEUVERS.find(function (x) { return x.id === activeSpec.counter; }).en) + '</span>' +
+          '<span class="ztd-pill" data-tone="sage">' + esc(ar ? 'الرد: ' : 'Counter: ') + esc(ar ? MANEUVERS.find(function (x) { return x.id === activeSpec.counter; }).ar : MANEUVERS.find(function (x) { return x.id === activeSpec.counter; }).en) + '</span>' +
         '</div>' +
         '<div class="ztd-hp-strip">' +
-          '<div class="ztd-hp-cell"><span>' + esc(ar ? 'صحتك' : 'Your HP') + ': <bdi>' + youPct + '%</bdi></span><div class="ztd-hp-track"><div class="ztd-hp-fill-you" style="width:' + youPct + '%"></div></div></div>' +
-          '<div class="ztd-hp-cell"><span>' + esc(ar ? 'صحة الخصم' : 'Rival HP') + ': <bdi>' + rivPct + '%</bdi> · Stims: <bdi>' + enc.stimsRemaining + '</bdi></span><div class="ztd-hp-track"><div class="ztd-hp-fill-rival" style="width:' + rivPct + '%"></div></div></div>' +
+          '<div class="ztd-hp-cell"><span>' + esc(ar ? 'صحتك' : 'Your HP') + ' <bdi>' + youPct + '%</bdi></span><div class="ztd-hp-track"><div class="ztd-hp-fill-you" style="width:' + youPct + '%"></div></div></div>' +
+          '<div class="ztd-hp-cell"><span>' + esc(ar ? 'الخصم' : 'Rival') + ' <bdi>' + rivPct + '%</bdi> · <bdi>' + enc.stimsRemaining + '</bdi></span><div class="ztd-hp-track"><div class="ztd-hp-fill-rival" style="width:' + rivPct + '%"></div></div></div>' +
         '</div>' +
       '</div>' +
-      barsHtml +
       deckHtml +
-      fbHtml
+      '<details class="ztd-disclosure"' + (store.openStanceDetails ? ' open' : '') + ' data-ztd-disc="stances">' +
+        '<summary class="ztd-disc-sum">' + esc(ar ? 'قراءة وضعية الخصم' : 'Stance Breakdown') + '</summary>' +
+        barsHtml +
+      '</details>' +
+      fbHtml;
+
+    if (inActiveAttackFight) {
+      return '<div class="ztd-head">' + headInner + '</div>' + bodyInner;
+    }
+    return (
+      '<details class="wakr-extra-fold" data-ztd-disc="combat-root"' + (store.combatOpen ? ' open' : '') + '>' +
+        '<summary class="ztd-head">' + headInner + '</summary>' +
+        '<div class="wakr-extra-fold-body">' + bodyInner + '</div>' +
+      '</details>'
     );
   }
 
-  /* ---------------- 60fps Lightweight Sweep Indicator Loop (Crimes Only) ---------------- */
+  /* ---------------- Calm 250ms Sweep Indicator Interval (Crimes Only) ---------------- */
+  function stopStealthSweepTimer() {
+    if (store.sweepTimerId) {
+      window.clearInterval(store.sweepTimerId);
+      store.sweepTimerId = 0;
+    }
+    if (store.rafId && typeof window.cancelAnimationFrame === 'function') {
+      try { window.cancelAnimationFrame(store.rafId); } catch (_) {}
+    }
+    store.rafId = 0;
+  }
+
+  function ensureStealthSweepTimer() {
+    if (isReducedMotion() || (typeof document.visibilityState === 'string' && document.visibilityState === 'hidden')) {
+      stopStealthSweepTimer();
+      return;
+    }
+    if (!store.sweepTimerId && typeof window.setInterval === 'function') {
+      store.sweepTimerId = window.setInterval(tickLiveStealthIndicator, 250);
+    }
+  }
+
   function tickLiveStealthIndicator() {
     store.rafId = 0;
+    if (getActiveScreen() !== 'crimes' || isReducedMotion() || (typeof document.visibilityState === 'string' && document.visibilityState === 'hidden')) {
+      stopStealthSweepTimer();
+      return;
+    }
     var bar = document.getElementById('ztd-stealth-bar');
-    if (!bar || !bar.isConnected) return;
+    if (!bar || !bar.isConnected) {
+      stopStealthSweepTimer();
+      return;
+    }
 
     var ar = isAr();
     var now = nowSecFloat();
@@ -744,8 +791,8 @@
       var open = cone.inBlindSpot && cone.threatTier !== 'HUNTED';
       pill.setAttribute('data-tone', open ? 'sage' : 'gold');
       var nextTxt = open
-        ? (ar ? 'النقطة العمياء متاحة · +15%..+35%' : 'BLIND SPOT OPEN · +15%..+35%')
-        : (ar ? 'الحارس يمشّط القطاع' : 'GUARD CONE SWEEPING');
+        ? (ar ? 'نقطة عمياء +25%' : 'BLIND SPOT +25%')
+        : (ar ? 'مسح نشط' : 'PATROL SWEEP');
       if (pillTxt.textContent !== nextTxt) pillTxt.textContent = nextTxt;
     }
 
@@ -755,12 +802,7 @@
       var cdRem = Math.max(0, Math.ceil(store.stealth.cooldownUntilSec - now));
       if (cdRem === 0 && btn.disabled && !store.busy) {
         renderActiveScreenMount();
-        return;
       }
-    }
-
-    if (!isReducedMotion() && typeof window.requestAnimationFrame === 'function') {
-      store.rafId = window.requestAnimationFrame(tickLiveStealthIndicator);
     }
   }
 
@@ -793,6 +835,11 @@
   }
 
   function renderActiveScreenMount() {
+    if (!store || !store.userOpened) {
+      removeIfPresent('ztd-stealth-bar');
+      removeIfPresent('ztd-combat-deck');
+      return;
+    }
     if (document.querySelector && document.querySelector('x-dc')) return;
     var main = document.getElementById('zone-main');
     if (!main) return;
@@ -820,12 +867,11 @@
         bar.__ztdLastSig = stealthSig;
         bar.innerHTML = renderStealthCardHtml();
       }
-      if (!store.rafId && !isReducedMotion() && typeof window.requestAnimationFrame === 'function') {
-        store.rafId = window.requestAnimationFrame(tickLiveStealthIndicator);
-      }
+      ensureStealthSweepTimer();
       return;
     }
 
+    stopStealthSweepTimer();
     removeIfPresent('ztd-stealth-bar');
 
     // 2. Attack / Boss / PvP Arena Screens -> Utility AI Enemy Intent & Counter-Maneuver Deck
@@ -904,6 +950,7 @@
   }
 
   function boot() {
+    if (!store || !store.userOpened) return;
     var initEval = scoreUtilityStances({
       playerHpPct: 1,
       rivalHpPct: 1,
@@ -915,6 +962,18 @@
     store.encounter.scores = initEval.scores;
 
     window.addEventListener('zone:render', scheduleSync);
+    document.addEventListener('toggle', function (ev) {
+      var d = ev && ev.target;
+      if (!d || !d.getAttribute) return;
+      var dk = d.getAttribute('data-ztd-disc');
+      if (dk === 'stances') store.openStanceDetails = Boolean(d.open);
+      else if (dk === 'stealth-root') store.stealthOpen = Boolean(d.open);
+      else if (dk === 'combat-root') store.combatOpen = Boolean(d.open);
+    }, true);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') stopStealthSweepTimer();
+      else if (getActiveScreen() === 'crimes') ensureStealthSweepTimer();
+    });
 
     if (typeof MutationObserver === 'function' && document.documentElement) {
       var rootObs = new MutationObserver(function () {

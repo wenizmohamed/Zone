@@ -197,6 +197,20 @@ button[data-z3d-inspect]:hover {
   z-index: 3;
 }
 
+.z3d-action-stage.zwc-3d-unlocked:not(.zct-inline-3d-stage):not(.zab-3d-viewport) > .z3d-stage-hud:has(.z3d-stage-chip:not(:empty)),
+.z3d-action-stage[data-zwc-3d-unlocked="1"]:not(.zct-inline-3d-stage):not(.zab-3d-viewport) > .z3d-stage-hud:has(.z3d-stage-chip:not(:empty)) {
+  display: flex !important;
+}
+
+.z3d-action-stage.zwc-3d-locked ~ .zct-viewport-live-pill,
+.z3d-action-stage.zwc-3d-locked ~ .zct-inline-3d-bar,
+.z3d-action-stage.zwc-3d-locked ~ .zab-stage-overlay-badges,
+.z3d-action-stage:not(.z3d-char-turntable-stage):not([data-zwc-3d-unlocked="1"]) ~ .zct-viewport-live-pill,
+.z3d-action-stage:not(.z3d-char-turntable-stage):not([data-zwc-3d-unlocked="1"]) ~ .zct-inline-3d-bar,
+.z3d-action-stage:not(.z3d-char-turntable-stage):not([data-zwc-3d-unlocked="1"]) ~ .zab-stage-overlay-badges {
+  display: none !important;
+}
+
 .z3d-stage-chip {
   display: inline-flex;
   align-items: center;

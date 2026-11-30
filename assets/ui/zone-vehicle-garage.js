@@ -1,5 +1,5 @@
 /* ==========================================================================
- * ZONE v157 - TRACK 8: SYNDICATE 3D VEHICLE GARAGE & A* SMUGGLING PLANNER
+ * ZONE v157 - TRACK 8: SYNDICATE VEHICLE GARAGE & SMUGGLING ROUTE PLANNER
  * Exclusive Ownership: @vehicle-3d-sim (assets/ui/zone-vehicle-garage.js)
  * Exposes: window.ZoneVehicleGarage & globalThis.__ZoneVehicleGarage157
  * Mounts ONLY on screen === 'city' (and travel panels); 0 mounts on home!
@@ -125,7 +125,7 @@
     }
   };
 
-  /* ---------------- 6-District Zone City Smuggling Graph (A*) ---------------- */
+  /* ---------------- 6-District Zone City Smuggling Graph ---------------- */
   var DISTRICTS = [
     { id: 'pier_4', en: 'Pier 4 Docks', ar: 'أرصفة الميناء ٤', x: 14, y: 78, svgX: 38, svgY: 132, labelX: 16, labelY: 152, anchor: 'start', checkpoints: 2, roughness: 0.65 },
     { id: 'industrial_foundry', en: 'Industrial Foundry', ar: 'المسبك الصناعي', x: 38, y: 84, svgX: 156, svgY: 146, labelX: 156, labelY: 168, anchor: 'middle', checkpoints: 1, roughness: 0.55 },
@@ -155,74 +155,78 @@
 
   var I18N = {
     en: {
-      title: 'Syndicate 3D Vehicle Garage & Smuggling Corridor',
-      subtitle: 'Suspension/drivetrain physics tuning paired with A* checkpoint corridor planning.',
-      badgeMode: 'City & Travel Ops',
-      fleetTitle: '1. Syndicate Fleet & 3D Preview',
-      tuningTitle: '2. Physics & Suspension Workbench',
-      inspect3d: '3D Inspect',
-      pulse3d: 'Test Spring & Nitro',
-      springTelemetry: 'Damped Spring Pitch/Roll',
-      lblSuspension: 'Suspension Stiffness',
-      lblGearRatio: 'Final Gear Ratio',
-      lblTireGrip: 'Tire Compound Grip',
-      lblNitro: 'Nitro Boost Mix',
-      kpiTransfer: 'Weight Transfer / Roll',
-      kpiTraction: 'Traction & Lateral G',
-      kpiSpeed: 'Top Speed / 0-100',
-      kpiEvasion: 'Evasion / Heat Sig',
-      plannerTitle: '3. A* District Smuggling Corridor',
-      originLbl: 'Origin District',
-      destLbl: 'Target Drop',
-      alertLbl: 'Police Alert Level',
-      modeLowHeat: 'Low-Heat Stealth',
-      modeFastest: 'Fastest Sprint',
-      etaLbl: 'Route ETA',
-      riskLbl: 'Checkpoint Risk',
-      nodesLbl: 'A* Expanded',
-      comparePrefix: 'Alternate',
-      runSmuggleBtn: 'Simulate Smuggling Run',
-      clickHint: 'Tap any map node to set Origin / Drop',
-      runSuccess: 'Corridor cleared cleanly!',
-      runIntercept: 'Checkpoint spotlight grazed your plate!',
-      pulseMsg: '3D Stage & suspension rig pulsed.'
+      title: 'Getaway Garage & Smuggling Routes',
+      subtitle: 'Prep your getaway ride and map low-heat drops.',
+      badgeMode: 'City & Travel',
+      fleetTitle: 'Getaway Fleet',
+      tuningTitle: 'Chop-Shop Tuning',
+      inspect3d: 'Inspect Ride',
+      pulse3d: 'Test Nitro',
+      springTelemetry: 'Chassis Stance',
+      lblSuspension: 'Suspension',
+      lblGearRatio: 'Gear Ratio',
+      lblTireGrip: 'Tire Grip',
+      lblNitro: 'Nitro Mix',
+      kpiTransfer: 'Body Roll',
+      kpiTraction: 'Corner Grip',
+      kpiSpeed: 'Top Speed',
+      kpiEvasion: 'Heat Cover',
+      plannerTitle: 'Smuggling Route Map',
+      originLbl: 'Pickup',
+      destLbl: 'Drop-Off',
+      alertLbl: 'Police Heat',
+      modeLowHeat: 'Low Heat',
+      modeFastest: 'Fast Sprint',
+      etaLbl: 'ETA',
+      riskLbl: 'Patrol Risk',
+      nodesLbl: 'Checkpoints',
+      comparePrefix: 'Backup Route',
+      runSmuggleBtn: 'Run Smuggling Drop',
+      clickHint: 'Tap a district to set Pickup or Drop',
+      runSuccess: 'Drop delivered clean.',
+      runIntercept: 'Roadblock spotted your plates!',
+      pulseMsg: 'Chassis & nitro checked.',
+      toggleTuneBtn: 'Fine-Tune Sliders',
+      toggleLegsBtn: 'Leg Breakdown'
     },
     ar: {
-      title: 'كراج المركبات ثلاثي الأبعاد ومخطط مسارات التهريب A*',
-      subtitle: 'ضبط فيزياء التعليق ونقل الحركة مع تخطيط مسارات التهريب وتفادي نقاط التفتيش.',
-      badgeMode: 'عمليات المدينة والسفر',
-      fleetTitle: '١. أسطول النقابة والمعاينة ثلاثية الأبعاد',
-      tuningTitle: '٢. طاولة ضبط الفيزياء والتعليق',
-      inspect3d: 'فحص ٣D',
-      pulse3d: 'اختبار التعليق والنيترو',
-      springTelemetry: 'اهتزاز النابض والميلان',
-      lblSuspension: 'صلابة نظام التعليق',
-      lblGearRatio: 'نسبة الترس النهائي',
-      lblTireGrip: 'تماسك الإطارات',
-      lblNitro: 'خليط دفعة النيترو',
-      kpiTransfer: 'انتقال الوزن / الميلان',
-      kpiTraction: 'التماسك والقوة الجانبية',
-      kpiSpeed: 'السرعة القصوى / ٠-١٠٠',
-      kpiEvasion: 'المراوغة / البصمة الحرارية',
-      plannerTitle: '٣. مخطط مسار التهريب A* بين الأحياء',
-      originLbl: 'حي الانطلاق',
+      title: 'كراج المركبات ومسارات التهريب',
+      subtitle: 'جهّز مركبتك وخطط لمسارات التسليم الآمنة.',
+      badgeMode: 'المدينة والسفر',
+      fleetTitle: 'أسطول الهروب',
+      tuningTitle: 'ورشة التعديل',
+      inspect3d: 'معاينة المركبة',
+      pulse3d: 'اختبار النيترو',
+      springTelemetry: 'توازن الهيكل',
+      lblSuspension: 'نظام التعليق',
+      lblGearRatio: 'نسبة التروس',
+      lblTireGrip: 'ثبات الإطارات',
+      lblNitro: 'خلطة النيترو',
+      kpiTransfer: 'ميلان الهيكل',
+      kpiTraction: 'تماسك المنعطفات',
+      kpiSpeed: 'السرعة القصوى',
+      kpiEvasion: 'تغطية المطاردة',
+      plannerTitle: 'خريطة مسارات التهريب',
+      originLbl: 'نقطة الاستلام',
       destLbl: 'نقطة التسليم',
-      alertLbl: 'حالة استنفار الشرطة',
-      modeLowHeat: 'أقل حرارة وتخفّي',
-      modeFastest: 'الأسرع زمنياً',
-      etaLbl: 'زمن الوصول',
+      alertLbl: 'حرارة الدوريات',
+      modeLowHeat: 'تخفّي هادئ',
+      modeFastest: 'اندفاع سريع',
+      etaLbl: 'الوقت',
       riskLbl: 'خطر التفتيش',
-      nodesLbl: 'عقد A*',
+      nodesLbl: 'نقاط العبور',
       comparePrefix: 'المسار البديل',
-      runSmuggleBtn: 'محاكاة جولة التهريب',
-      clickHint: 'اضغط على أي حي بالخريطة لتحديد الانطلاق أو الهدف',
-      runSuccess: 'تم عبور المسار بنجاح ونظافة تامة!',
-      runIntercept: 'كشّاف التفتيش رصد لوحتك أثناء العبور!',
-      pulseMsg: 'تم تنشيط منصة ٣D واختبار نوابض التعليق.'
+      runSmuggleBtn: 'تنفيذ عملية التهريب',
+      clickHint: 'اضغط على حي لتحديد الاستلام أو التسليم',
+      runSuccess: 'وصلت الشحنة بسلام دون أثر.',
+      runIntercept: 'نقطة تفتيش رصدت لوحة المركبة!',
+      pulseMsg: 'تم فحص الهيكل والنيترو.',
+      toggleTuneBtn: 'ضبط متقدم',
+      toggleLegsBtn: 'تفاصيل المحطات'
     }
   };
 
-  /* ---------------- Shared Numeric & Frame-Rate-Independent Helpers ---------------- */
+  /* ---------------- Shared Numeric Smoothing Helpers ---------------- */
   function clamp(v, min, max) {
     var n = Number(v);
     if (!Number.isFinite(n)) return min;
@@ -728,6 +732,7 @@
   }
 
   function shouldMountOnCurrentScreen() {
+    if (!store || !store.userOpened) return false;
     var doc = getDoc();
     if (!doc) return false;
     if (doc.querySelector && doc.querySelector('x-dc')) return false;
@@ -969,6 +974,12 @@
       : '';
 
     return (
+      '<details class="wakr-extra-fold" data-zvg-fold="1"' + (store.foldOpen ? ' open' : '') + '>' +
+        '<summary>' +
+          '<span>' + esc(copy.title) + '</span>' +
+          '<span class="zvg-pill" data-tone="gold">' + esc(copy.badgeMode) + '</span>' +
+        '</summary>' +
+        '<div class="wakr-extra-fold-body">' +
       '<header class="zvg-head">' +
         '<div class="zvg-title-wrap">' +
           '<span class="zvg-crest" aria-hidden="true">' +
@@ -1010,10 +1021,13 @@
           '</div>' +
           '<div class="zvg-panel-head">' +
             '<h4 class="zvg-panel-title">' + esc(copy.tuningTitle) + '</h4>' +
+            '<button type="button" class="zvg-btn zvg-fold-btn" data-zvg-act="toggle-tune" aria-expanded="' + (store.tuneOpen ? 'true' : 'false') + '">' + esc(copy.toggleTuneBtn) + (store.tuneOpen ? ' ▴' : ' ▾') + '</button>' +
           '</div>' +
           presetsHtml +
-          slidersHtml +
           kpisHtml +
+          '<div class="zvg-fold' + (store.tuneOpen ? ' is-open' : '') + '">' +
+            slidersHtml +
+          '</div>' +
         '</section>' +
         '<section class="zvg-panel" data-zvg-panel="corridor">' +
           '<div class="zvg-panel-head">' +
@@ -1041,16 +1055,21 @@
           '<div class="zvg-route-summary">' +
             '<div class="zvg-route-stat"><div class="zvg-kpi-lbl">' + esc(copy.etaLbl) + '</div><div class="zvg-kpi-val" data-zvg-route-eta="1"><bdi>' + (route ? fmtEta(route.totalTimeSec) : '0:00') + '</bdi></div></div>' +
             '<div class="zvg-route-stat"><div class="zvg-kpi-lbl">' + esc(copy.riskLbl) + '</div><div class="zvg-kpi-val" data-zvg-route-risk="1"><bdi>' + (route ? route.totalCheckpointRiskPct : 0) + '%</bdi></div></div>' +
-            '<div class="zvg-route-stat"><div class="zvg-kpi-lbl">' + esc(copy.nodesLbl) + '</div><div class="zvg-kpi-val" data-zvg-route-nodes="1"><bdi>' + (route ? route.nodesExpanded : 0) + ' (' + (route ? route.path.length : 0) + ')</bdi></div></div>' +
+            '<div class="zvg-route-stat"><div class="zvg-kpi-lbl">' + esc(copy.nodesLbl) + '</div><div class="zvg-kpi-val" data-zvg-route-nodes="1"><bdi>' + (route ? route.path.length : 0) + '</bdi></div></div>' +
           '</div>' +
-          legsHtml +
-          altSummary +
-          '<div class="zvg-dispatch-row">' +
+          '<div class="zvg-dispatch-row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+            '<button type="button" class="zvg-btn zvg-fold-btn" data-zvg-act="toggle-legs" aria-expanded="' + (store.legsOpen ? 'true' : 'false') + '">' + esc(copy.toggleLegsBtn) + (store.legsOpen ? ' ▴' : ' ▾') + '</button>' +
             '<button type="button" class="zvg-btn" data-variant="gold" data-zvg-act="run-corridor">' + esc(copy.runSmuggleBtn) + '</button>' +
+          '</div>' +
+          '<div class="zvg-fold' + (store.legsOpen ? ' is-open' : '') + '">' +
+            legsHtml +
+            altSummary +
           '</div>' +
         '</section>' +
       '</div>' +
-      fbHtml
+      fbHtml +
+        '</div>' +
+      '</details>'
     );
   }
 
@@ -1116,7 +1135,7 @@
       var riskEl = hub.querySelector('[data-zvg-route-risk]');
       if (riskEl) riskEl.innerHTML = '<bdi>' + route.totalCheckpointRiskPct + '%</bdi>';
       var nodesEl = hub.querySelector('[data-zvg-route-nodes]');
-      if (nodesEl) nodesEl.innerHTML = '<bdi>' + route.nodesExpanded + ' (' + route.path.length + ')</bdi>';
+      if (nodesEl) nodesEl.innerHTML = '<bdi>' + route.path.length + '</bdi>';
 
       var mapWrap = hub.querySelector('[data-zvg-map-wrap]');
       if (mapWrap) {
@@ -1274,6 +1293,14 @@
     } else if (act === 'run-corridor') {
       if (ev.preventDefault) ev.preventDefault();
       simulateSmugglingRun();
+    } else if (act === 'toggle-tune') {
+      if (ev.preventDefault) ev.preventDefault();
+      store.tuneOpen = !store.tuneOpen;
+      renderGarageMount();
+    } else if (act === 'toggle-legs') {
+      if (ev.preventDefault) ev.preventDefault();
+      store.legsOpen = !store.legsOpen;
+      renderGarageMount();
     } else if (act === 'clear-feedback') {
       if (ev.preventDefault) ev.preventDefault();
       store.feedback = null;
@@ -1309,11 +1336,18 @@
   }
 
   function boot() {
+    if (!store || !store.userOpened) return;
     var doc = getDoc();
     if (!doc) return;
     doc.addEventListener('click', handleDocClick);
     doc.addEventListener('input', handleDocInput);
     doc.addEventListener('change', handleDocInput);
+    doc.addEventListener('toggle', function (ev) {
+      var d = ev && ev.target;
+      if (d && d.getAttribute && d.getAttribute('data-zvg-fold') === '1') {
+        store.foldOpen = Boolean(d.open);
+      }
+    }, true);
 
     if (root && typeof root.addEventListener === 'function') {
       root.addEventListener('zone:render', scheduleSync);

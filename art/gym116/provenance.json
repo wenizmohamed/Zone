@@ -43,13 +43,13 @@
     {
       "station": "dex",
       "file": "art/gym116/dexterity.webp",
-      "bytes": 30422,
-      "sha256": "890cb06bfd9356939f1ce55239f34f6470c1274b501c0dcbc614c0baa92c46c2",
+      "bytes": 9122,
+      "sha256": "2a1117c142804fc4cd41695336610946f5a9a702ca6922d90cd9910d745ac2bb",
       "width": 384,
       "height": 384,
       "fallback": "art/g_dex.jpg",
-      "sourceFile": "exec-20916969-853c-4de2-91ac-271ed357d168.png",
-      "sourceSha256": "e896a5fc1c029238288e3168e0802b2c1e04529dfa04e9584304f9a24ddcf946"
+      "sourceFile": "dexterity-yoga-agility-v187.png",
+      "sourceSha256": "ab3388808281ce4467ac5bf91960202b033e77198d58cbe6b9edac68293e2f4a"
     }
   ]
 }

@@ -100,62 +100,62 @@
     en: {
       soundOn: 'Sound',
       soundMuted: 'Muted',
-      soundAriaOn: 'Global game audio active (Press M to mute)',
-      soundAriaMuted: 'Global game audio muted (Press M to unmute)',
+      soundAriaOn: 'Game audio active (Press M to mute)',
+      soundAriaMuted: 'Game audio muted (Press M to unmute)',
       settingsBtn: 'Settings',
-      settingsAria: 'Open Player Settings Center (Hotkey , or Alt+S)',
-      modalTitle: 'Player Settings Center',
-      modalSub: 'Hardware-Tight Audio Gate · 3D Quality · Controls · Accessibility · Cloud ProfileStore',
+      settingsAria: 'Open Game Settings (Shortcut , or Alt+S)',
+      modalTitle: 'Game Settings',
+      modalSub: 'Audio · Graphics · Gameplay · Controls · Cloud Save',
       closeBtn: '✕ Close',
-      tabAudio: '1. Audio & DSP',
-      tabGraphics: '2. 3D & Perf',
-      tabGameplay: '3. Gameplay',
-      tabControls: '4. Controls',
-      tabA11y: '5. Accessibility',
-      tabCloud: '6. Cloud & Snapshots',
-      masterMuteLbl: 'Global Master Mute Kill-Switch',
-      masterMuteDesc: 'Silences 100% of WebAudio oscillators, tactical SFX, Arcade & Noir stems in 0ms',
-      masterVolLbl: 'Master Output Volume',
-      masterVolDesc: 'Scales the hardware master gate gain across all AudioContexts (0-100%)',
-      sfxVolLbl: 'Tactical & Combat SFX Volume',
-      sfxVolDesc: 'Gunshots, vault breach tumblers, heavy bag impacts & casino cues',
-      musicToggleLbl: 'Adaptive Noir Soundtrack',
-      musicToggleDesc: 'Markov minor-9th interactive stems with 0.6s district crossfading',
-      musicVolLbl: 'Adaptive Music Volume',
-      ambienceVolLbl: 'Pier 4 / City Room Ambience',
-      ambienceVolDesc: 'Room-scale harbor rain, street tone & intelligibility-checked bed',
-      uiClicksLbl: 'UI Navigation & Button Clicks',
-      testCueBtn: '▶ Test Audio Cue',
-      qualityPresetLbl: '3D Graphics Quality Preset',
-      qualityPresetDesc: 'Adjusts WebGL/Three.js shader complexity, anti-aliasing & lighting budget',
-      dynResLbl: 'Dynamic Resolution Scaler (Auto 60fps Target)',
-      dynResDesc: 'Automatically scales pixel ratio under heavy combat load to hold 60fps',
-      particlesLbl: 'Particle & Gouache FX Density',
-      shadowsRimLbl: 'Realtime Shadows & Rim Shaders',
-      fpsCounterLbl: 'Live FPS & Draw-Call Counter Overlay',
-      themeLbl: 'Visual Sketchbook Theme',
+      tabAudio: 'Audio',
+      tabGraphics: 'Graphics',
+      tabGameplay: 'Gameplay',
+      tabControls: 'Controls',
+      tabA11y: 'Display',
+      tabCloud: 'Cloud Save',
+      masterMuteLbl: 'Mute All Audio',
+      masterMuteDesc: 'Silences all sound effects and music immediately',
+      masterVolLbl: 'Master Volume',
+      masterVolDesc: 'Overall game volume (0-100%)',
+      sfxVolLbl: 'Combat & Street Effects',
+      sfxVolDesc: 'Gunfire, safecracking, gym hits, and casino audio',
+      musicToggleLbl: 'Noir Soundtrack',
+      musicToggleDesc: 'Atmospheric district soundtrack',
+      musicVolLbl: 'Music Volume',
+      ambienceVolLbl: 'City Street Ambience',
+      ambienceVolDesc: 'Harbor rain and night street background',
+      uiClicksLbl: 'Interface Clicks',
+      testCueBtn: '▶ Test Sound',
+      qualityPresetLbl: '3D Visual Quality',
+      qualityPresetDesc: 'Adjusts 3D scene detail, lighting, and shadows',
+      dynResLbl: 'Adaptive Resolution',
+      dynResDesc: 'Keeps 3D scenes smooth during heavy street action',
+      particlesLbl: 'Visual Effects Density',
+      shadowsRimLbl: 'Realtime Shadows & Lighting',
+      fpsCounterLbl: 'Performance Counter',
+      themeLbl: 'Visual Theme',
       themeDark: 'Dark Noir',
-      themeLight: 'Light Sketchbook',
-      langLbl: 'Interface Language (EN / AR RTL)',
+      themeLight: 'Light Paper',
+      langLbl: 'Language',
       langEn: 'English (LTR)',
       langAr: 'العربية (RTL)',
-      highStakesLbl: 'High-Stakes Spend Confirmation (> $50,000 / Merits)',
-      replaysLbl: 'Auto-Record Combat Replays',
-      tickerLbl: 'Syndicate Ticker Bulletin Visibility',
-      gamepadLbl: 'Gamepad Input Polling (navigator.getGamepads)',
-      bareKeysLbl: 'Single-Key Quick Hotkeys Outside Inputs',
-      keybindsTitle: 'Interactive Keybind Remapping (Click a key to rebind)',
+      highStakesLbl: 'Confirm High-Stakes Spending (> $50,000)',
+      replaysLbl: 'Save Combat Replays',
+      tickerLbl: 'Show Street News Ticker',
+      gamepadLbl: 'Controller Support',
+      bareKeysLbl: 'Single-Key Shortcuts Outside Text Boxes',
+      keybindsTitle: 'Keyboard Shortcuts (Click to rebind)',
       pressKey: 'Press key...',
-      resetKeysBtn: 'Reset Default Keybinds',
-      cbModeLbl: 'Colorblind Vision Filter',
-      reducedMotionLbl: 'Reduced Motion & Camera Shake',
-      highContrastLbl: 'High-Contrast Fountain Ink',
-      textScaleLbl: 'UI Text Scale',
-      cloudStatusLbl: 'PostgreSQL 16 ProfileStore Sync Status',
-      exportJsonBtn: 'Export Settings JSON',
-      importJsonBtn: 'Import Settings JSON',
-      resetDefaultsBtn: 'Reset All to Defaults',
-      syncNowBtn: 'Sync to Cloud Now',
+      resetKeysBtn: 'Reset Shortcuts',
+      cbModeLbl: 'Color Vision Filter',
+      reducedMotionLbl: 'Reduce Motion & Camera Shake',
+      highContrastLbl: 'High-Contrast Ink',
+      textScaleLbl: 'Text Size',
+      cloudStatusLbl: 'Account Cloud Save',
+      exportJsonBtn: 'Export Backup',
+      importJsonBtn: 'Import Backup',
+      resetDefaultsBtn: 'Reset Defaults',
+      syncNowBtn: 'Save Now',
       onTxt: 'ON',
       offTxt: 'OFF',
       mutedTxt: 'MUTED',
@@ -165,61 +165,61 @@
       soundOn: 'الصوت',
       soundMuted: 'صامت',
       soundAriaOn: 'صوت اللعبة مفعل (اضغط M لكتم الصوت)',
-      soundAriaMuted: 'صوت اللعبة مكتوم بالكامل (اضغط M لإلغاء الكتم)',
+      soundAriaMuted: 'صوت اللعبة مكتوم (اضغط M لإلغاء الكتم)',
       settingsBtn: 'الإعدادات',
-      settingsAria: 'فتح مركز إعدادات اللاعب (اختصار , أو Alt+S)',
-      modalTitle: 'مركز إعدادات اللاعب الشامل',
-      modalSub: 'بوابة كتم الصوت الفورية · الرسومات ثلاثية الأبعاد · التحكم · الوصول · المزامنة السحابية',
+      settingsAria: 'فتح إعدادات اللعبة (اختصار , أو Alt+S)',
+      modalTitle: 'إعدادات اللعبة',
+      modalSub: 'الصوت · الرسومات · اللعب · التحكم · الحفظ السحابي',
       closeBtn: '✕ إغلاق',
-      tabAudio: '١. الصوت والمزج',
-      tabGraphics: '٢. الرسومات والأداء',
-      tabGameplay: '٣. اللعب والأمان',
-      tabControls: '٤. التحكم والأزرار',
-      tabA11y: '٥. إمكانية الوصول',
-      tabCloud: '٦. السحابة واللقطات',
-      masterMuteLbl: 'مفتاح كتم الصوت الشامل الفوري',
-      masterMuteDesc: 'يكتم 100% من مذبذبات الصوت والمؤثرات والموسيقى والأركيد في 0 مللي ثانية',
-      masterVolLbl: 'مستوى الصوت الرئيسي',
-      masterVolDesc: 'يتحكم في بوابة الكسب الرئيسية عبر جميع سياقات الصوت (0-100%)',
-      sfxVolLbl: 'مستوى المؤثرات التكتيكية والقتالية',
-      sfxVolDesc: 'طلقات النار، أقفال الخزائن، ضربات النادي ومؤثرات الكازينو',
-      musicToggleLbl: 'الموسيقى التكيفية (نوار)',
-      musicToggleDesc: 'موسيقى تفاعلية تتغير تلقائياً حسب المنطقة ومستوى التهديد',
-      musicVolLbl: 'مستوى صوت الموسيقى',
-      ambienceVolLbl: 'أجواء الرصيف ٤ وغلاف المدينة الصوتي',
-      ambienceVolDesc: 'أمطار المرفأ وأجواء الغرف المحسّنة لوضوح الحوار',
-      uiClicksLbl: 'نقرات الواجهة والتنقل',
-      testCueBtn: '▶ تجربة نغمة الصوت',
-      qualityPresetLbl: 'مستوى جودة الرسومات ثلاثية الأبعاد',
-      qualityPresetDesc: 'يضبط دقة الإضاءة والظلال وجودة المشاهد ثلاثية الأبعاد',
-      dynResLbl: 'موازن الدقة الديناميكي (هدف 60 إطار/ثانية)',
-      dynResDesc: 'يضبط دقة العرض تلقائياً أثناء المعارك الكثيفة للحفاظ على 60fps',
-      particlesLbl: 'كثافة الجسيمات والمؤثرات البصرية',
-      shadowsRimLbl: 'الظلال الحية وإضاءة الحواف',
-      fpsCounterLbl: 'عداد الإطارات ومكالمات الرسم المباشر (FPS)',
-      themeLbl: 'السمة البصرية لدفتر الرسم',
+      tabAudio: 'الصوت',
+      tabGraphics: 'الرسومات',
+      tabGameplay: 'اللعب',
+      tabControls: 'التحكم',
+      tabA11y: 'العرض',
+      tabCloud: 'الحفظ السحابي',
+      masterMuteLbl: 'كتم الصوت بالكامل',
+      masterMuteDesc: 'كتم جميع المؤثرات الصوتية والموسيقى فوراً',
+      masterVolLbl: 'مستوى الصوت العام',
+      masterVolDesc: 'درجة صوت اللعبة الإجمالية (0-100%)',
+      sfxVolLbl: 'مؤثرات القتال والشارع',
+      sfxVolDesc: 'طلقات النار، الخزائن، النادي والكازينو',
+      musicToggleLbl: 'موسيقى النوار',
+      musicToggleDesc: 'موسيقى تصويرية حسب المنطقة',
+      musicVolLbl: 'مستوى الموسيقى',
+      ambienceVolLbl: 'أجواء المدينة والمرفأ',
+      ambienceVolDesc: 'صوت المطر وأجواء الشوارع الليلية',
+      uiClicksLbl: 'نقرات الواجهة',
+      testCueBtn: '▶ تجربة الصوت',
+      qualityPresetLbl: 'جودة الرسومات ثلاثية الأبعاد',
+      qualityPresetDesc: 'ضبط تفاصيل المشاهد والإضاءة والظلال',
+      dynResLbl: 'دقة العرض التلقائية',
+      dynResDesc: 'الحفاظ على سلاسة المشاهد أثناء المواجهات الكثيفة',
+      particlesLbl: 'كثافة المؤثرات البصرية',
+      shadowsRimLbl: 'الظلال والإضاءة الحية',
+      fpsCounterLbl: 'عداد الأداء',
+      themeLbl: 'المظهر البصري',
       themeDark: 'داكن (نوار)',
-      themeLight: 'فاتح (دفتر رسم)',
-      langLbl: 'لغة الواجهة (العربية / الإنجليزية)',
+      themeLight: 'فاتح (ورقي)',
+      langLbl: 'اللغة',
       langEn: 'English (LTR)',
       langAr: 'العربية (RTL)',
-      highStakesLbl: 'تأكيد الإنفاق للمبالغ الكبيرة (> $50,000 / الأوسمة)',
-      replaysLbl: 'تسجيل إعادات القتال تلقائياً',
-      tickerLbl: 'إظهار شريط أخبار النقابة العلوي',
-      gamepadLbl: 'تفعيل ذراع التحكم (Gamepad Polling)',
-      bareKeysLbl: 'اختصارات الأزرار الفردية خارج حقول الكتابة',
-      keybindsTitle: 'تخصيص اختصارات لوحة المفاتيح (اضغط لتغيير الزر)',
+      highStakesLbl: 'تأكيد المشتريات الكبيرة (> $50,000)',
+      replaysLbl: 'حفظ إعادات القتال',
+      tickerLbl: 'إظهار شريط أخبار الشارع',
+      gamepadLbl: 'دعم ذراع التحكم',
+      bareKeysLbl: 'اختصارات الأزرار خارج حقول الكتابة',
+      keybindsTitle: 'اختصارات لوحة المفاتيح (اضغط للتخصيص)',
       pressKey: 'اضغط زراً...',
-      resetKeysBtn: 'استعادة الاختصارات الافتراضية',
-      cbModeLbl: 'مرشح عمى الألوان البصري',
+      resetKeysBtn: 'استعادة الاختصارات',
+      cbModeLbl: 'مرشح عمى الألوان',
       reducedMotionLbl: 'تقليل الحركة واهتزاز الكاميرا',
-      highContrastLbl: 'حبر عالي التباين للخطوط',
-      textScaleLbl: 'حجم نصوص الواجهة',
-      cloudStatusLbl: 'حالة المزامنة السحابية (PostgreSQL 16 ProfileStore)',
-      exportJsonBtn: 'تصدير الإعدادات JSON',
-      importJsonBtn: 'استيراد الإعدادات JSON',
-      resetDefaultsBtn: 'استعادة الإعدادات الافتراضية',
-      syncNowBtn: 'مزامنة مع السحابة الآن',
+      highContrastLbl: 'حبر عالي التباين',
+      textScaleLbl: 'حجم النص',
+      cloudStatusLbl: 'الحفظ السحابي للحساب',
+      exportJsonBtn: 'تصدير نسخة',
+      importJsonBtn: 'استيراد نسخة',
+      resetDefaultsBtn: 'استعادة الافتراضي',
+      syncNowBtn: 'حفظ الآن',
       onTxt: 'مفعّل',
       offTxt: 'معطّل',
       mutedTxt: 'مكتوم',
@@ -455,6 +455,26 @@
         }
       }
 
+      // One-time v187 Obsidian Dark-Default Migration (migrates stale 'light' storage to 'dark' once)
+      if (safeGetStorage('zone.theme.v187.migrated') !== '1') {
+        base.gameplay.theme = 'dark';
+        safeSetStorage('zone.sketch.theme', 'dark');
+        safeSetStorage('zone.theme.v187.migrated', '1');
+        try {
+          var v2Raw = safeGetStorage('zone.v2.save');
+          if (v2Raw) {
+            var v2Obj = JSON.parse(v2Raw);
+            if (v2Obj && typeof v2Obj === 'object') {
+              v2Obj.theme = 'dark';
+              safeSetStorage('zone.v2.save', JSON.stringify(v2Obj));
+            }
+          }
+        } catch (_) {}
+        if (doc && doc.documentElement && typeof doc.documentElement.setAttribute === 'function') {
+          doc.documentElement.setAttribute('data-theme', 'dark');
+        }
+      }
+
       return base;
     }
 
@@ -462,11 +482,16 @@
      * 1. HARDWARE-TIGHT MASTER AUDIO KILL-SWITCH (`ZoneMasterAudioGate`)
      *    Intercepts `AudioNode.prototype.connect` when connecting to ANY
      *    `BaseAudioContext.destination`, routing through a per-context
-     *    Master Gate `GainNode` scaled by `masterMuted ? 0 : masterVolume / 100`.
+     *    Master Gate `GainNode` scaled by perceptual squared sliderToGain.
      * ------------------------------------------------------------------------ */
+    function sliderToGain(pct) {
+      var s = Math.max(0, Math.min(1, Number(pct || 0) / 100));
+      return s <= 0.001 ? 0 : s * s;
+    }
+
     function computeEffectiveMasterGain() {
       if (settings.audio.masterMuted) return 0;
-      return Math.max(0, Math.min(1, Number(settings.audio.masterVolume) / 100));
+      return sliderToGain(settings.audio.masterVolume);
     }
 
     function applyGainValueImmediate(gainNode, targetVal, ctx) {
@@ -785,6 +810,18 @@
           if (typeof win.ZoneAudioHaptics.setMasterVolume === 'function') {
             win.ZoneAudioHaptics.setMasterVolume(muted ? 0 : effMaster * 0.7);
           }
+          if (typeof win.ZoneAudioHaptics.setSfxVolume === 'function') {
+            win.ZoneAudioHaptics.setSfxVolume(settings.audio.sfxVolume);
+          }
+          if (typeof win.ZoneAudioHaptics.setMusicVolume === 'function') {
+            win.ZoneAudioHaptics.setMusicVolume(settings.audio.musicVolume);
+          }
+          if (typeof win.ZoneAudioHaptics.setAmbienceVolume === 'function') {
+            win.ZoneAudioHaptics.setAmbienceVolume(settings.audio.ambienceVolume);
+          }
+          if (typeof win.ZoneAudioHaptics.setUiClicksEnabled === 'function') {
+            win.ZoneAudioHaptics.setUiClicksEnabled(Boolean(settings.audio.uiClicks));
+          }
         } catch (_) {
         } finally {
           syncingInternal = false;
@@ -1016,8 +1053,7 @@
           '<span class="zps-sidebar-btn-main">' +
             '<span class="zps-sidebar-btn-ico" aria-hidden="true">' + SVG_SETTINGS_GEAR + '</span>' +
             '<span class="zps-sidebar-btn-lbl">' + copy.settingsBtn + '</span>' +
-          '</span>' +
-          '<kbd class="zps-sidebar-btn-kbd">' + (settings.controls.keybinds.settings || ',') + '</kbd>';
+          '</span>';
         if (sidebarBtn.__zpsLastHtml !== nextSidebarHtml) {
           sidebarBtn.__zpsLastHtml = nextSidebarHtml;
           sidebarBtn.innerHTML = nextSidebarHtml;
@@ -1595,7 +1631,7 @@
                 '<div class="zps-row">' +
                   '<div class="zps-row-info">' +
                     '<span class="zps-row-label">' + copy.cloudStatusLbl + '</span>' +
-                    '<span class="zps-row-desc">Pointer: ' + currentSnapshotId + ' · Rev #' + cloudRevision + ' · ' + lastCloudSyncStatus + '</span>' +
+                    '<span class="zps-row-desc">' + (ar ? ('محفوظ على الحساب · المراجعة #' + cloudRevision) : ('Saved to account · Rev #' + cloudRevision)) + '</span>' +
                   '</div>' +
                   '<div class="zps-row-control">' +
                     '<button type="button" id="zps-sync-cloud-btn" class="zps-action-btn zps-btn-primary">' + copy.syncNowBtn + '</button>' +
@@ -1604,14 +1640,17 @@
                     '<button type="button" id="zps-reset-defaults-btn" class="zps-action-btn zps-btn-danger">' + copy.resetDefaultsBtn + '</button>' +
                   '</div>' +
                 '</div>' +
-                '<textarea id="zps-snapshot-json-box" aria-label="Config Snapshot JSON">' + exportSnapshotJson() + '</textarea>' +
+                '<details class="zps-json-details">' +
+                  '<summary class="zps-json-summary">' + (ar ? 'بيانات النسخ الاحتياطي المتقدمة' : 'Advanced Backup Data') + '</summary>' +
+                  '<textarea id="zps-snapshot-json-box" aria-label="Settings Backup JSON">' + exportSnapshotJson() + '</textarea>' +
+                '</details>' +
               '</div>' +
             '</section>' +
           '</div>' +
 
           '<div class="zps-modal-footer">' +
-            '<span>MCM v7 · ProfileStore Rev #' + cloudRevision + ' · Snapshot: ' + currentSnapshotId + '</span>' +
-            '<span>Hotkeys: [M] Mute · [,] Settings · [1..6] Quick Nav</span>' +
+            '<span>' + (ar ? 'الحفظ التلقائي مفعل' : 'Auto-save active') + '</span>' +
+            '<span>' + (ar ? 'الاختصارات: [M] كتم · [,] الإعدادات · [1-6] تنقل' : 'Shortcuts: [M] Mute · [,] Settings · [1-6] Navigate') + '</span>' +
           '</div>' +
         '</div>'
       );
