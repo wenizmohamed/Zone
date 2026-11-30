@@ -62,13 +62,15 @@
       try { return Boolean(typeof sessionStorage !== 'undefined' && sessionStorage.getItem(k)); }
       catch (_) { return false; }
     };
+    let gateTimer = null;
     const openBootGate = () => {
       if (bootGateOpen) return;
       bootGateOpen = true;
+      if (gateTimer) { clearTimeout(gateTimer); gateTimer = null; }
       pumpBgQueue();
     };
-    /* Hold secondary reads up to 3.4s until initial /api/v1/gameplay?__bundle=1 seeds readCache! */
-    setTimeout(openBootGate, 3400);
+    /* Hold secondary reads across cold POST /auth/session + GET /gameplay?__bundle=1 so all 24 endpoints hit 0ms cache! */
+    gateTimer = setTimeout(openBootGate, 6500);
 
     function pumpBgQueue() {
       if (!bootGateOpen) return;
@@ -82,10 +84,13 @@
       }
     }
 
-    function getReadTtlMs(pathname) {
+    function getReadTtlMs(pathname, search) {
       if (/^\/api\/v1\/auth\/(?:session|login|logout|claim|recover)$/.test(pathname)) return 0;
-      if (/^\/api\/v1\/(?:assets\/|player-profile\/avatar)/.test(pathname)) return -1;
-      if (pathname === '/api/v1/gameplay' || pathname === '/api/v1/player' || pathname === '/api/v1/combat') return 6000;
+      if (/^\/api\/v1\/assets\//.test(pathname)) return -1;
+      if (pathname === '/api/v1/player-profile/avatar') {
+        return (search && String(search).indexOf('raw=1') >= 0) ? -1 : 25000;
+      }
+      if (pathname === '/api/v1/gameplay' || pathname === '/api/v1/player' || pathname === '/api/v1/combat') return 20000;
       if (/^\/api\/v1\/(?:game\/bootstrap|city\/map|cities|crimes|settings|admin\/session|admin\/playtest|auth\/account)$/.test(pathname)) return 45000;
       if (pathname.startsWith('/api/v1/')) return 25000;
       return -1;
@@ -158,7 +163,7 @@
         );
       }
 
-      const ttlMs = getReadTtlMs(pathname);
+      const ttlMs = getReadTtlMs(pathname, parsed.search);
       if (ttlMs < 0) {
         return nativeFetch(input, init);
       }
@@ -178,7 +183,13 @@
 
       const reqEpoch = cacheEpoch;
       const useBundle = pathname === '/api/v1/gameplay' && !parsed.search && !bundleAttempted;
-      if (useBundle) bundleAttempted = true;
+      if (useBundle) {
+        bundleAttempted = true;
+        if (!bootGateOpen) {
+          if (gateTimer) clearTimeout(gateTimer);
+          gateTimer = setTimeout(openBootGate, 4800);
+        }
+      }
       const fetchTarget = useBundle ? '/api/v1/gameplay?__bundle=1' : input;
 
       const runNetwork = () => {
@@ -212,7 +223,10 @@
                 bodyText = JSON.stringify(fullObj);
                 const seedAt = Date.now();
                 for (const subPath of Object.keys(subMap)) {
-                  const subTtl = getReadTtlMs(subPath);
+                  const qIdx = subPath.indexOf('?');
+                  const subPathname = qIdx >= 0 ? subPath.slice(0, qIdx) : subPath;
+                  const subSearch = qIdx >= 0 ? subPath.slice(qIdx) : '';
+                  const subTtl = getReadTtlMs(subPathname, subSearch);
                   if (subTtl > 0 && reqEpoch === cacheEpoch) {
                     readCache.set(subPath, {
                       status: 200,
@@ -382,7 +396,7 @@
 <script defer src="./assets/ui/zone-instant-games.js?v=167"></script>
 <script defer src="./assets/ui/aaa-topbar-sidebar.js?v=178"></script>
 <script defer src="./assets/ui/aaa-game-fx.js?v=178"></script>
-<script defer src="./assets/ui/watercolor-sketchbook.js?v=178"></script>
+<script defer src="./assets/ui/watercolor-sketchbook.js?v=179"></script>
 <script defer src="./assets/ui/zone-mayor-widget.js?v=161"></script>
 <script defer src="./assets/ui/zone-merits-data.js?v=161"></script>
 <script defer src="./assets/ui/zone-merits-awards.js?v=161"></script>
@@ -393,12 +407,12 @@
 <script defer src="./assets/ui/zone-audio-haptics.js?v=161"></script>
 <script defer src="./assets/ui/zone-tactical-director.js?v=167"></script>
 <script defer src="./assets/ui/zone-hud-accessibility.js?v=161"></script>
-<script defer src="./assets/ui/zone-batch-liveops.js?v=168"></script>
+<script defer src="./assets/ui/zone-batch-liveops.js?v=179"></script>
 <script defer src="./assets/ui/zone-vehicle-garage.js?v=167"></script>
 <script defer src="./assets/ui/zone-faction-warfare.js?v=161"></script>
 <script defer src="./assets/ui/zone-loadout-synergies.js?v=167"></script>
 <script defer src="./assets/ui/zone-casino-tables.js?v=167"></script>
-<script defer src="./assets/ui/zone-world-encounters.js?v=161"></script>
+<script defer src="./assets/ui/zone-world-encounters.js?v=179"></script>
 <script defer src="./assets/ui/zone-replay-viewer.js?v=168"></script>
 <script defer src="./assets/ui/zone-chat-system.js?v=168"></script>
 <script defer src="./assets/ui/zone-companion-3d.js?v=165"></script>

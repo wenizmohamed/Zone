@@ -1305,13 +1305,35 @@
     }
   }
 
+  var lastSyncDoneAt = 0;
+  var trailingSyncTimer = null;
+
   function scheduleSync() {
     if (rafScheduled) return;
+    var main = document.getElementById('zone-main');
+    var curScreen = main ? (main.getAttribute('data-zone-screen') || '') : '';
+    var isMobile = typeof window.innerWidth === 'number' && window.innerWidth <= 900;
+    if (isMobile && curScreen && curScreen === lastObservedScreen && lastSyncDoneAt > 0) {
+      var elapsed = Date.now() - lastSyncDoneAt;
+      if (elapsed < 110) {
+        if (!trailingSyncTimer) {
+          trailingSyncTimer = setTimeout(function () {
+            trailingSyncTimer = null;
+            scheduleSync();
+          }, 110 - elapsed);
+        }
+        return;
+      }
+    }
     rafScheduled = true;
+    var runSync = function () {
+      lastSyncDoneAt = Date.now();
+      syncAll();
+    };
     if (typeof window.requestAnimationFrame === 'function') {
-      window.requestAnimationFrame(syncAll);
+      window.requestAnimationFrame(runSync);
     } else {
-      setTimeout(syncAll, 16);
+      setTimeout(runSync, 16);
     }
   }
 

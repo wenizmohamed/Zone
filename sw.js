@@ -1,5 +1,5 @@
-/* ZONE Syndicate Crime MMO - Production Service Worker (v178) */
-const SHELL_CACHE_NAME = 'zone-shell-v178';
+/* ZONE Syndicate Crime MMO - Production Service Worker (v179) */
+const SHELL_CACHE_NAME = 'zone-shell-v179';
 const SHELL_CACHE_PREFIX = 'zone-shell-';
 const CACHE_NAME = 'zone-app-v146';
 const CACHE_PREFIX = 'zone-app-';
@@ -22,7 +22,7 @@ const PRECACHE_URLS = [
   './assets/ui/aaa-game-surfaces.css?v=178',
   './assets/ui/aaa-game-fx.js?v=178',
   './assets/ui/watercolor-sketchbook.css?v=178',
-  './assets/ui/watercolor-sketchbook.js?v=178',
+  './assets/ui/watercolor-sketchbook.js?v=179',
   './assets/ui/zone-app-shell.css?v=164',
   './assets/ui/zone-app-shell.js?v=178',
   './assets/ui/zone-torn-live.css?v=168',
@@ -46,7 +46,7 @@ const PRECACHE_URLS = [
   './assets/ui/zone-tactical-director.js?v=167',
   './assets/ui/zone-hud-accessibility.css?v=161',
   './assets/ui/zone-hud-accessibility.js?v=161',
-  './assets/ui/zone-batch-liveops.js?v=168',
+  './assets/ui/zone-batch-liveops.js?v=179',
   './assets/ui/zone-vehicle-garage.css?v=167',
   './assets/ui/zone-vehicle-garage.js?v=167',
   './assets/ui/zone-faction-warfare.css?v=161',
@@ -55,7 +55,7 @@ const PRECACHE_URLS = [
   './assets/ui/zone-loadout-synergies.js?v=167',
   './assets/ui/zone-casino-tables.css?v=167',
   './assets/ui/zone-casino-tables.js?v=167',
-  './assets/ui/zone-world-encounters.js?v=161',
+  './assets/ui/zone-world-encounters.js?v=179',
   './assets/ui/zone-player-settings.css?v=164',
   './assets/ui/zone-player-settings.js?v=178',
   './assets/ui/zone-replay-viewer.css?v=161',

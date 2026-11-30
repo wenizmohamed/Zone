@@ -54,6 +54,7 @@ const AUTHORIZED_V150_FILES = new Set([
   'assets/ui/aaa-topbar-sidebar.js',
   'assets/ui/watercolor-sketchbook.css',
   'assets/ui/watercolor-sketchbook.js',
+  'assets/ui/zone-world-encounters.js',
   'assets/ui/zone-replay-viewer.js',
   'assets/ui/zone-chat-system.js',
   'index.html',

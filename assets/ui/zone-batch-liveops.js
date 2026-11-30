@@ -609,16 +609,12 @@
   }
 
   function renderAll() {
-    if (!state.pack) return false;
-    injectStyles();
-    syncModalProvenance();
-
     var main = document.getElementById('zone-main');
-    if (!main) return true;
     var screen = getActiveScreen();
+    var hasOpenInspector = Boolean(document.querySelector('.z3d-inspector-modal'));
 
-    // Strict Home Zero-Clutter Guard: NEVER mount anything on Home (#zig-home-arcade stays #1, 0px delta)
-    if (screen === 'home') {
+    // Strict Home Zero-Clutter & Zero-Fetch Guard: NEVER fetch 100KB JSON or mount anything on Home
+    if (screen === 'home' && !hasOpenInspector) {
       removeEl('zbl-rumor-wire');
       removeEl('zbl-quest-hub');
       state.mounts.itemInspector = false;
@@ -626,6 +622,17 @@
       state.mounts.questHub = false;
       return true;
     }
+
+    if (!state.pack) {
+      if (!state.loading && (hasOpenInspector || screen === 'items' || screen === 'newspaper' || screen === 'city' || screen === 'missions')) {
+        loadPack();
+      }
+      return false;
+    }
+    injectStyles();
+    syncModalProvenance();
+
+    if (!main) return true;
 
     syncItemsInspector(main, screen);
     syncRumorWire(main, screen);
@@ -744,7 +751,7 @@
     });
     attachScopedObservers();
     setTimeout(attachScopedObservers, 500);
-    loadPack();
+    scheduleRender();
   }
 
   window.ZoneBatchLiveOps = {

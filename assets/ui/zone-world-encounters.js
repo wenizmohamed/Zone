@@ -1096,6 +1096,10 @@
       return;
     }
 
+    if (!state.loaded && !state.loading) {
+      loadData();
+    }
+
     ensureStyles();
 
     var hasAnyData = Boolean(state.data || state.codexData);
@@ -1236,7 +1240,6 @@
     var doc = getDoc();
     if (!doc) return;
     loadProgress();
-    loadData();
 
     var scheduled = false;
     var schedule = function () {
