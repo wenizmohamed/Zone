@@ -169,7 +169,17 @@ if ($relayOrigin !== '' || $relayKey !== '') {
             header('X-Content-Type-Options: nosniff');
             header('X-Zone-Edge-Ms: ' . number_format(max(0.1, (microtime(true) - $zoneProxyStartedAt) * 1000.0), 1, '.', ''));
             header('X-Zone-Sync-State: edge-cache');
-            echo $cachedPayload['body'];
+            $outBody = (string) $cachedPayload['body'];
+            if (strlen($outBody) > 1024 && function_exists('gzencode') && str_contains((string) ($_SERVER['HTTP_ACCEPT_ENCODING'] ?? ''), 'gzip')) {
+                $gz = gzencode($outBody, 6);
+                if ($gz !== false) {
+                    header('Content-Encoding: gzip');
+                    header('Vary: Accept-Encoding');
+                    echo $gz;
+                    exit;
+                }
+            }
+            echo $outBody;
             exit;
         }
     }
@@ -184,6 +194,113 @@ if ($relayOrigin !== '' || $relayKey !== '') {
         || array_filter($cookies, static fn ($part) => explode('=', trim($part), 2)[0] === 'zone_player_session') !== [];
     if ($path === '/api/v1/settings' && $method === 'GET' && !$hasPlayerAuth) {
         zone_proxy_json(['ok' => true, 'authenticated' => false, 'settings' => null]);
+    }
+    $wantBootBundle = false;
+    if ($path === '/api/v1/gameplay' && $method === 'GET' && (($_GET['__bundle'] ?? '') === '1')) {
+        unset($_GET['__bundle']);
+        $wantBootBundle = $hasPlayerAuth && $ownerMethods === [];
+    }
+    if ($wantBootBundle && function_exists('curl_multi_init')) {
+        $bundlePaths = [
+            '/api/v1/gameplay',
+            '/api/v1/player',
+            '/api/v1/settings',
+            '/api/v1/ascension',
+            '/api/v1/player-rpg',
+            '/api/v1/story-campaign',
+            '/api/v1/faction-chain',
+            '/api/v1/foreign-market',
+            '/api/v1/events-feed',
+            '/api/v1/daily/contract',
+            '/api/v1/achievements',
+            '/api/v1/notifications',
+            '/api/v1/social',
+            '/api/v1/auth/account',
+            '/api/v1/city/map',
+        ];
+        $bootCachePath = rtrim(sys_get_temp_dir(), '/\\') . '/zone-edge-pub-' . md5($host . ':/api/v1/game/bootstrap') . '.json';
+        $cachedBootstrap = null;
+        if (is_file($bootCachePath) && (time() - (int) @filemtime($bootCachePath)) <= 60) {
+            $cb = @json_decode((string) @file_get_contents($bootCachePath), true);
+            if (is_array($cb) && isset($cb['body'])) {
+                $decodedCb = @json_decode((string) $cb['body'], true);
+                if (is_array($decodedCb)) $cachedBootstrap = $decodedCb;
+            }
+        }
+        if ($cachedBootstrap === null) {
+            $bundlePaths[] = '/api/v1/game/bootstrap';
+        }
+        $reqHeaders = $baseHeaders;
+        if ($cookies !== []) $reqHeaders[] = 'Cookie: ' . implode(';', $cookies);
+        $mh = curl_multi_init();
+        $handles = [];
+        foreach ($bundlePaths as $subPath) {
+            $ch = curl_init(rtrim($relayOrigin, '/') . $subPath);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_HTTPHEADER => $reqHeaders,
+                CURLOPT_TIMEOUT => 18,
+                CURLOPT_CONNECTTIMEOUT => 8,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_SSL_VERIFYPEER => true,
+                CURLOPT_SSL_VERIFYHOST => 2,
+            ]);
+            curl_multi_add_handle($mh, $ch);
+            $handles[$subPath] = $ch;
+        }
+        $running = null;
+        do {
+            $mrc = curl_multi_exec($mh, $running);
+            if ($running > 0) curl_multi_select($mh, 0.25);
+        } while ($running > 0 && $mrc === CURLM_OK);
+
+        $gpPayload = null;
+        $subPayloads = [];
+        if ($cachedBootstrap !== null) {
+            $subPayloads['/api/v1/game/bootstrap'] = $cachedBootstrap;
+        }
+        foreach ($handles as $subPath => $ch) {
+            $code = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+            $respBody = curl_multi_getcontent($ch);
+            curl_multi_remove_handle($mh, $ch);
+            if ($code === 200 && is_string($respBody) && $respBody !== '') {
+                $decoded = @json_decode($respBody, true);
+                if (is_array($decoded)) {
+                    if ($subPath === '/api/v1/gameplay') {
+                        $gpPayload = $decoded;
+                    } else {
+                        $subPayloads[$subPath] = $decoded;
+                        if ($subPath === '/api/v1/game/bootstrap') {
+                            @file_put_contents($bootCachePath, json_encode(['ct' => 'application/json; charset=utf-8', 'body' => $respBody]));
+                        }
+                    }
+                }
+            }
+        }
+        curl_multi_close($mh);
+        if (is_array($gpPayload)) {
+            $gpPayload['_zoneBootBundle'] = $subPayloads;
+            $encodedBundle = json_encode($gpPayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            if (is_string($encodedBundle)) {
+                http_response_code(200);
+                header('Content-Type: application/json; charset=utf-8');
+                header('Cache-Control: no-store');
+                header('X-Content-Type-Options: nosniff');
+                header('X-Zone-Edge-Ms: ' . number_format(max(0.1, (microtime(true) - $zoneProxyStartedAt) * 1000.0), 1, '.', ''));
+                header('X-Zone-Sync-State: edge-bundle');
+                if (function_exists('gzencode') && str_contains((string) ($_SERVER['HTTP_ACCEPT_ENCODING'] ?? ''), 'gzip')) {
+                    $gz = gzencode($encodedBundle, 6);
+                    if ($gz !== false) {
+                        header('Content-Encoding: gzip');
+                        header('Vary: Accept-Encoding');
+                        echo $gz;
+                        exit;
+                    }
+                }
+                echo $encodedBundle;
+                exit;
+            }
+        }
     }
     $query = http_build_query($_GET, '', '&', PHP_QUERY_RFC3986);
     $requestTarget = $path . ($query === '' ? '' : '?' . $query);
@@ -266,7 +383,22 @@ if ($relayOrigin !== '' || $relayKey !== '') {
     if (!headers_sent()) {
         header('X-Zone-Edge-Ms: ' . number_format(max(0.1, (microtime(true) - $zoneProxyStartedAt) * 1000.0), 1, '.', ''));
     }
-    if ($method !== 'HEAD') echo $raw;
+    if ($method !== 'HEAD') {
+        $canGzip = strlen($raw) > 1024
+            && !str_starts_with($downstreamContentType, 'image/')
+            && function_exists('gzencode')
+            && str_contains((string) ($_SERVER['HTTP_ACCEPT_ENCODING'] ?? ''), 'gzip');
+        if ($canGzip && !headers_sent()) {
+            $gz = gzencode($raw, 6);
+            if ($gz !== false) {
+                header('Content-Encoding: gzip');
+                header('Vary: Accept-Encoding');
+                echo $gz;
+                exit;
+            }
+        }
+        echo $raw;
+    }
     exit;
 }
 

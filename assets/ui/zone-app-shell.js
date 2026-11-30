@@ -865,10 +865,30 @@
     optimizeMainImages();
 
     if (document.body && typeof MutationObserver === 'function') {
+      var observedShellMain = null;
+      var shellMainObserver = null;
+      var attachShellMain = function () {
+        var m = document.getElementById('zone-main');
+        if (!m || m === observedShellMain) return;
+        observedShellMain = m;
+        if (shellMainObserver) {
+          try { shellMainObserver.disconnect(); } catch (_) {}
+        }
+        shellMainObserver = new MutationObserver(function () {
+          scheduleDomOptimization();
+        });
+        shellMainObserver.observe(m, { childList: true, subtree: false, attributes: true, attributeFilter: ['data-zone-screen'] });
+      };
       var bodyObserver = new MutationObserver(function () {
+        attachShellMain();
         scheduleDomOptimization();
       });
-      bodyObserver.observe(document.body, { childList: true, subtree: true });
+      bodyObserver.observe(document.body, { childList: true, subtree: false });
+      attachShellMain();
+      window.addEventListener('zone:render', function () {
+        attachShellMain();
+        scheduleDomOptimization();
+      }, { passive: true });
     }
   }
 

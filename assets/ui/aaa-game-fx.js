@@ -1694,6 +1694,7 @@
 
   function ensureHeroAtmosphereCanvas() {
     if (prefersReducedMotion()) return;
+    if (typeof window.innerWidth === 'number' && window.innerWidth <= 900) return;
     try {
       var heading = document.querySelector('#zone-main .zone-page-heading');
       if (!heading) {
@@ -1794,6 +1795,14 @@
         if (state.iframeIo && !charFrame.hasAttribute('data-zfx-io')) {
           charFrame.setAttribute('data-zfx-io', '1');
           try { state.iframeIo.observe(charFrame); } catch (_) {}
+        }
+        if (!charFrame.__zfxThrottleBound && typeof charFrame.addEventListener === 'function') {
+          charFrame.__zfxThrottleBound = true;
+          charFrame.addEventListener('load', function () {
+            setTimeout(syncWebglIframeThrottle, 120);
+            setTimeout(syncWebglIframeThrottle, 1400);
+            setTimeout(syncWebglIframeThrottle, 3200);
+          });
         }
         var charBooted = false;
         try {
@@ -2618,7 +2627,7 @@
   }
 
   window.ZoneGameFX = {
-    version: '177.0',
+    version: '178.0',
     isMuted: isMuted,
     setMuted: setMuted,
     spawnDelta: spawnDelta,

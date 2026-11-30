@@ -1946,12 +1946,39 @@
     }
 
     if (doc && typeof MutationObserver === 'function' && doc.body) {
+      var observedSettingsMain = null;
+      var mainSettingsObs = null;
+      var attachSettingsMain = function () {
+        if (destroyed || !doc.getElementById) return;
+        var m = doc.getElementById('zone-main');
+        if (!m || m === observedSettingsMain) return;
+        observedSettingsMain = m;
+        if (mainSettingsObs) {
+          try { mainSettingsObs.disconnect(); } catch (_) {}
+        }
+        mainSettingsObs = new MutationObserver(function () {
+          if (destroyed) return;
+          mountChromeButtons();
+          wrapZoneAppTacticalSfx();
+        });
+        mainSettingsObs.observe(m, { childList: true, subtree: false, attributes: true, attributeFilter: ['data-zone-screen'] });
+      };
       domObserver = new MutationObserver(function () {
         if (destroyed) return;
+        attachSettingsMain();
         mountChromeButtons();
         wrapZoneAppTacticalSfx();
       });
-      domObserver.observe(doc.body, { childList: true, subtree: true });
+      domObserver.observe(doc.body, { childList: true, subtree: false });
+      attachSettingsMain();
+      if (win && typeof win.addEventListener === 'function') {
+        win.addEventListener('zone:render', function () {
+          if (destroyed) return;
+          attachSettingsMain();
+          mountChromeButtons();
+          wrapZoneAppTacticalSfx();
+        }, { passive: true });
+      }
     }
 
     // Attempt initial non-blocking cloud hydration if fetch is provided (skip on standalone signed-out /account page so zero 401s fire)

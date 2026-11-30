@@ -1511,8 +1511,24 @@
           attributeFilter: ['lang', 'dir', 'data-theme']
         });
         if (document.body) {
-          var bodyObs = new MutationObserver(scheduleSync);
-          bodyObs.observe(document.body, { childList: true, subtree: true });
+          var observedAvatarMain = null;
+          var avatarMainObs = null;
+          var attachAvatarMain = function () {
+            var m = document.getElementById('zone-main');
+            if (!m || m === observedAvatarMain) return;
+            observedAvatarMain = m;
+            if (avatarMainObs) {
+              try { avatarMainObs.disconnect(); } catch (_) {}
+            }
+            avatarMainObs = new MutationObserver(scheduleSync);
+            avatarMainObs.observe(m, { childList: true, subtree: false, attributes: true, attributeFilter: ['data-zone-screen'] });
+          };
+          var bodyObs = new MutationObserver(function () {
+            attachAvatarMain();
+            scheduleSync();
+          });
+          bodyObs.observe(document.body, { childList: true, subtree: false });
+          attachAvatarMain();
         }
       } catch (_) {}
     }

@@ -427,7 +427,33 @@ try {
         json_response($engine->leaderboards(current_player_id()));
     }
     if ($method === 'GET' && $path === '/api/v1/gameplay') {
-        json_response($engine->gameplay(current_player_id()));
+        $pid = current_player_id();
+        $gpPayload = $engine->gameplay($pid);
+        if (($_GET['__bundle'] ?? '') === '1' && is_array($gpPayload)) {
+            $sessTok = \Zone\Engine\Core\Security\RequestGuard::cookie($_SERVER, \Zone\Engine\Core\Security\BrowserSessions::COOKIE);
+            $acctSnap = ['authenticated' => false, 'claimed' => false];
+            try {
+                if ($sessTok !== '') $acctSnap = $engine->playerAccounts()->status($sessTok);
+            } catch (Throwable) {}
+            $gpPayload['_zoneBootBundle'] = [
+                '/api/v1/player' => ['player' => $engine->player($pid)],
+                '/api/v1/settings' => $engine->playerSettings($pid),
+                '/api/v1/game/bootstrap' => $engine->gameBootstrap(),
+                '/api/v1/city/map' => $engine->territoryMap($pid),
+                '/api/v1/ascension' => $engine->ascension($pid),
+                '/api/v1/player-rpg' => $engine->playerRpg($pid),
+                '/api/v1/story-campaign' => $engine->storyCampaign($pid),
+                '/api/v1/faction-chain' => $engine->factionChain($pid),
+                '/api/v1/foreign-market' => $engine->foreignMarket($pid),
+                '/api/v1/events-feed' => $engine->eventsFeed($pid, 40),
+                '/api/v1/daily/contract' => $engine->dailyContract($pid),
+                '/api/v1/achievements' => ['achievements' => $engine->achievements($pid)],
+                '/api/v1/notifications' => ['notifications' => $engine->notifications($pid)],
+                '/api/v1/social' => $engine->socialSnapshot($pid),
+                '/api/v1/auth/account' => $acctSnap,
+            ];
+        }
+        json_response($gpPayload);
     }
     if ($method === 'GET' && $path === '/api/v1/combat') {
         json_response($engine->combat(current_player_id()));

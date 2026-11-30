@@ -3484,3 +3484,39 @@ html body #zone-main button[data-zfx-pending="1"] {
 #zfx-cooldown-toast[data-zfx-cd-ready="1"] .zfx-cd-fill {
   background-color: var(--zwc-green-ink, #92d17e);
 }
+
+/* ==========================================================================
+ * v178 MOBILE GPU TILE-COMPOSITOR & 60FPS TOUCH SCROLL ACCELERATION (<= 900px)
+ * Eliminates expensive mobile backdrop-filter passes and SVG drop-shadow rasters.
+ * ========================================================================== */
+@media (max-width: 900px) {
+  html, body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  button, a, [role="button"], [role="tab"], input, select {
+    touch-action: manipulation;
+  }
+
+  .zone-topbar,
+  #zone-torn-hud-strip,
+  .zone-mobile-tabbar,
+  aside.zone-sidebar,
+  #zone-main .zone-panel,
+  #zone-main .zone-page-heading,
+  #zone-main .zig-game-card,
+  #zone-main .zone-quick-actions > button {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  #zone-main svg,
+  aside.zone-sidebar svg,
+  .zone-mobile-tabbar svg {
+    filter: none !important;
+  }
+
+  canvas.zaaa-hero-atmosphere {
+    display: none !important;
+  }
+}

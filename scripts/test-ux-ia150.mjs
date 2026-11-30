@@ -13,8 +13,11 @@ const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const AUTHORIZED_V150_FILES = new Set([
   'assets/ui/aaa-topbar-sidebar.css',
   'assets/ui/aaa-topbar-sidebar.js',
+  'assets/ui/react18-umd.min.js',
   'assets/ui/zone-app-shell.css',
+  'assets/ui/zone-app-shell.js',
   'assets/ui/zone-player-settings.css',
+  'assets/ui/zone-player-settings.js',
   'assets/ui/zone-torn-live.css',
   'assets/ui/zone-torn-live.js',
   'assets/ui/zone-rpg-empire.css',
