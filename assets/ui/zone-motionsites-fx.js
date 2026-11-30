@@ -1125,13 +1125,13 @@
   window.ZoneMotionSites = api;
 
   /* =========================================================================
-   * 9. Bootstrap
+   * 9. Bootstrap (Sketchbook-Safe Kinetic Mode: Zero Dark-Navy Backdrop Hijack)
    * ========================================================================= */
   function boot() {
-    ensureCanvasMounted();
-    initWebGL();
+    var staleBg = document.getElementById(CANVAS_ID);
+    if (staleBg && staleBg.parentNode) staleBg.parentNode.removeChild(staleBg);
+    webglMode = 'sketchbook-kinetic';
     wireGlobalObservers();
-    syncShaderPlayback(true);
     attachDcRootObserver();
 
     var attempts = 0;

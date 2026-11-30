@@ -6096,23 +6096,104 @@ export function buildStageScene3D(stageKind, world, initialState = {}) {
     );
     shoeBox.position.set(0.62, 0.57, -0.22);
     shoeBox.rotation.y = -0.42;
-    const cardMatWhite = makePbr(0xfefce8, 0.22, 0.08, { color: 0xfef08a, power: 2.5, intensity: 0.35 });
-    const cardMatBack = makePbr(0x991b1b, 0.28, 0.22, { color: 0xf3c969, power: 2.3, intensity: 0.45 });
+    const cardMatSide = makePbr(0xe8e2d0, 0.35, 0.05);
+    const makeCardTexture = (labelText, isBack) => {
+      if (headless || typeof document === 'undefined') return null;
+      const cv = document.createElement('canvas');
+      cv.width = 128;
+      cv.height = 176;
+      const ctx = cv.getContext('2d');
+      if (!ctx) return null;
+      if (isBack) {
+        ctx.fillStyle = '#7f1d1d';
+        ctx.fillRect(0, 0, 128, 176);
+        ctx.strokeStyle = '#f3c969';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(8, 8, 112, 160);
+        ctx.strokeStyle = 'rgba(243,201,105,0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(16, 16, 96, 144);
+        ctx.fillStyle = '#f3c969';
+        ctx.font = 'bold 42px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Z', 64, 88);
+      } else {
+        ctx.fillStyle = '#fcfaf2';
+        ctx.fillRect(0, 0, 128, 176);
+        ctx.strokeStyle = '#1e1b18';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(4, 4, 120, 168);
+        const raw = String(labelText || 'A♠');
+        const isRed = /[♥♦]/.test(raw);
+        ctx.fillStyle = isRed ? '#b91c1c' : '#111827';
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(raw, 14, 14);
+        ctx.font = 'bold 58px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const suit = (raw.match(/[♠♥♦♣]/) || ['♠'])[0];
+        ctx.fillText(suit, 64, 102);
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.needsUpdate = true;
+      return tex;
+    };
+    const makeCardMesh = (labelText, isBack) => {
+      const topTex = makeCardTexture(labelText, isBack);
+      const topMat = topTex
+        ? new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.28, metalness: 0.06 })
+        : makePbr(isBack ? 0x991b1b : 0xfefce8, 0.24, 0.12);
+      const mats = [cardMatSide, cardMatSide, topMat, cardMatSide, cardMatSide, cardMatSide];
+      return new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.009, 0.28), mats);
+    };
+    const bjCardsLayer = new THREE.Group();
+    bjGroup.add(bjCardsLayer);
     const bjCardMeshes = [];
-    const cardPositions = [
-      [-0.22, 0.505, 0.36, 0.08, cardMatWhite],
-      [0.02, 0.508, 0.38, -0.09, cardMatWhite],
-      [-0.18, 0.505, -0.18, 0.04, cardMatWhite],
-      [0.06, 0.508, -0.18, -0.05, cardMatBack],
-    ];
-    for (let ci = 0; ci < cardPositions.length; ci++) {
-      const cp = cardPositions[ci];
-      const cMesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.008, 0.26), cp[4]);
-      cMesh.position.set(cp[0], cp[1], cp[2]);
-      cMesh.rotation.y = cp[3];
-      bjGroup.add(cMesh);
-      bjCardMeshes.push(cMesh);
-    }
+    const formatCardLabel3D = (c) => {
+      if (!c) return 'A♠';
+      if (typeof c === 'string') return c;
+      if (c.label) return String(c.label);
+      const r = c.rank || c.r || c.value || c.val || 'A';
+      const sMap = { spades: '♠', hearts: '♥', diamonds: '♦', clubs: '♣', s: '♠', h: '♥', d: '♦', c: '♣' };
+      const sRaw = String(c.suit || c.s || '♠').toLowerCase();
+      return String(r) + (sMap[sRaw] || (/[♠♥♦♣]/.test(sRaw) ? sRaw : '♠'));
+    };
+    const rebuildBlackjackCards3D = (playerCards, dealerCards, status) => {
+      while (bjCardsLayer.children.length > 0) {
+        const ch = bjCardsLayer.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+        if (Array.isArray(ch.material)) {
+          ch.material.forEach((m) => { if (m && m !== cardMatSide) { if (m.map) m.map.dispose(); m.dispose(); } });
+        }
+      }
+      bjCardMeshes.length = 0;
+      const pList = Array.isArray(playerCards) && playerCards.length ? playerCards.slice(0, 5) : ['A♠', 'K♦'];
+      const dList = Array.isArray(dealerCards) && dealerCards.length ? dealerCards.slice(0, 5) : ['10♥', '??'];
+      const hideHole = status === 'playing';
+      for (let pi = 0; pi < pList.length; pi++) {
+        const mesh = makeCardMesh(formatCardLabel3D(pList[pi]), false);
+        const offset = (pi - (pList.length - 1) * 0.5) * 0.23;
+        mesh.position.set(offset, 0.506 + pi * 0.004, 0.36);
+        mesh.rotation.y = (pi - (pList.length - 1) * 0.5) * -0.07;
+        bjCardsLayer.add(mesh);
+        bjCardMeshes.push(mesh);
+      }
+      for (let di = 0; di < dList.length; di++) {
+        const rawLabel = formatCardLabel3D(dList[di]);
+        const isHole = (hideHole && di === 1) || rawLabel === '??' || (dList[di] && dList[di].hidden);
+        const mesh = makeCardMesh(rawLabel, isHole);
+        const offset = (di - (dList.length - 1) * 0.5) * 0.23;
+        mesh.position.set(offset, 0.506 + di * 0.004, -0.18);
+        mesh.rotation.y = (di - (dList.length - 1) * 0.5) * 0.05;
+        bjCardsLayer.add(mesh);
+        bjCardMeshes.push(mesh);
+      }
+    };
+    rebuildBlackjackCards3D(['A♠', 'K♦'], ['Q♥', '??'], 'playing');
+    refs.rebuildBlackjackCards3D = rebuildBlackjackCards3D;
     for (let st = -1; st <= 1; st++) {
       const chipMat = makePbr(chipPalette[(st + 1) % chipPalette.length], 0.22, 0.65);
       for (let ch = 0; ch < 4; ch++) {
@@ -6460,8 +6541,13 @@ export function buildStageScene3D(stageKind, world, initialState = {}) {
         }
       }
 
-      if (isBjAction && refs.bjDealerEid !== undefined) {
-        playEidRigState(refs.bjDealerEid, 'combat_stance');
+      if (isBjAction) {
+        if (refs.rebuildBlackjackCards3D && payload && (Array.isArray(payload.playerCards) || Array.isArray(payload.dealerCards))) {
+          refs.rebuildBlackjackCards3D(payload.playerCards, payload.dealerCards, payload.status || 'playing');
+        }
+        if (refs.bjDealerEid !== undefined) {
+          playEidRigState(refs.bjDealerEid, 'combat_stance');
+        }
       }
 
       if (isCrapsAction) {
@@ -6988,7 +7074,8 @@ export class ZoneEcs3DRuntime {
 
     canvasEl.addEventListener('pointerup', (ev) => {
       const dist = Math.hypot(ev.clientX - downX, ev.clientY - downY);
-      if (dist > 7) return;
+      const maxClickDist = stageRec.kind === 'casino-royale' ? 14 : 7;
+      if (dist > maxClickDist) return;
       const ndc = toNdc(ev);
       this.world.queuePointerRaycast({
         type: 'click',
@@ -6997,12 +7084,13 @@ export class ZoneEcs3DRuntime {
         camera: stageRec.built.camera,
         pickableEids: stageRec.built.pickableEids,
         onResult: (hitEid, meta) => {
-          if (hitEid >= 0 && meta) {
+          if (stageRec.kind === 'casino-royale') {
+            const sm = (stageRec.built.camera.userData && stageRec.built.camera.userData.z3dSubmode) || (meta && meta.target) || 'roulette';
+            const playMeta = { stage: 'casino-royale', target: sm, submode: sm };
+            this._dispatchStageClick(stageRec.el, playMeta);
+          } else if (hitEid >= 0 && meta) {
             stageRec.built.triggerAction('click', meta);
             this._dispatchStageClick(stageRec.el, meta);
-          } else if (stageRec.kind === 'casino-royale') {
-            const sm = (stageRec.built.camera.userData && stageRec.built.camera.userData.z3dSubmode) || 'roulette';
-            this._dispatchStageClick(stageRec.el, { stage: 'casino-royale', target: sm, submode: sm });
           }
         },
       });
@@ -7173,7 +7261,11 @@ export class ZoneEcs3DRuntime {
       hud.className = 'z3d-stage-hud';
       const labelSpan = document.createElement('span');
       labelSpan.className = 'z3d-stage-chip';
-      labelSpan.textContent = kind === 'character-turntable' ? '' : (isAr ? 'اسحب للدوران ٣٦٠°' : 'Drag 360° to Orbit');
+      labelSpan.textContent = kind === 'character-turntable'
+        ? ''
+        : (kind === 'casino-royale'
+          ? (isAr ? 'انقر للعب · 3D تفاعلي' : 'Click to Play · Live 3D')
+          : (isAr ? 'اسحب للدوران ٣٦٠°' : 'Drag 360° to Orbit'));
       hud.appendChild(labelSpan);
       stageEl.appendChild(hud);
     }
@@ -7185,6 +7277,9 @@ export class ZoneEcs3DRuntime {
         controls.enableDamping = true;
         controls.dampingFactor = 0.065;
         controls.enablePan = false;
+        if (kind === 'casino-royale') {
+          controls.enableZoom = false;
+        }
         controls.minDistance = kind === 'character-turntable' ? 1.8 : (kind === 'casino-royale' ? 1.15 : 2.4);
         controls.maxDistance = 9.5;
         controls.minPolarAngle = 0.25;

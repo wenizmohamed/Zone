@@ -963,7 +963,7 @@
   function createZoneCasinoTablesRuntime() {
     var store = {
       vipMode: false,
-      pitOpen: false,
+      pitOpen: true,
       bankroll: 250000,
       initialBankroll: 250000,
       economy: {
@@ -1816,14 +1816,14 @@
       // --- LEFT: Street Craps ---
       html.push('  <section class="zct-table-card" id="zct-craps-card" data-zct-table="craps">');
       html.push('    <div class="zct-table-head">');
-      html.push('      <h4 class="zct-table-title">' + (ar ? 'كرابس الشوارع' : 'Street Craps') + '</h4>');
+      html.push('      <h4 class="zct-table-title">' + (ar ? 'كرابس الشوارع ٣D' : '3D Street Craps') + '</h4>');
       html.push('      <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">');
       html.push('        <span class="zct-pill" data-tone="gold"><bdi>' + (ar ? 'نسبة الصالة ' : 'House ') + cOdds.houseEdgePct + '%</bdi></span>');
-      html.push('        <button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="craps_dice" data-z3d-cat="casino" data-z3d-title="Street Craps Dice">' + (ar ? 'معاينة النرد' : 'Inspect Dice') + '</button>');
       html.push('      </div>');
       html.push('    </div>');
 
-      html.push('    <div class="zct-craps-stage">');
+      html.push('    <div class="zct-craps-stage zct-craps-stage--has-3d">');
+      html.push('      <div class="zct-live-3d-wrap" data-zct-craps-3d-slot="1"></div>');
       html.push('      <canvas id="' + CRAPS_CANVAS_ID + '" class="zct-craps-canvas" aria-label="' + (ar ? 'طاولة نرد كرابس' : 'Street Craps Table') + '"></canvas>');
       html.push('      <div class="zct-craps-hud">');
       html.push('        <span class="zct-puck ' + (c.point ? 'is-on' : '') + '"><bdi>' + (c.point ? (ar ? 'النقطة: ' + c.point : 'POINT ON ' + c.point) : (ar ? 'الافتتاح' : 'COME-OUT OFF')) + '</bdi></span>');
@@ -1996,8 +1996,25 @@
 
       var nextHtml = buildInnerHtml();
       if (host.__zctLastHtml !== nextHtml) {
+        var existingCraps3d = host.querySelector ? host.querySelector('#zct-craps-3d-wrap') : null;
+        if (existingCraps3d && existingCraps3d.parentNode) {
+          existingCraps3d.parentNode.removeChild(existingCraps3d);
+        }
         host.__zctLastHtml = nextHtml;
         host.innerHTML = nextHtml;
+        var slot3d = host.querySelector ? host.querySelector('[data-zct-craps-3d-slot="1"]') : null;
+        if (slot3d) {
+          if (!existingCraps3d) {
+            var arCraps = isAr();
+            existingCraps3d = document.createElement('div');
+            existingCraps3d.id = 'zct-craps-3d-wrap';
+            existingCraps3d.className = 'zct-live-3d-wrap';
+            existingCraps3d.innerHTML =
+              '<div class="z3d-action-stage zct-inline-3d-stage zwc-3d-unlocked" data-z3d-stage="casino-royale" data-z3d-submode="craps" data-zwc-3d-unlocked="1" aria-label="' + (arCraps ? 'طاولة كرابس الشوارع ٣D' : '3D Street Craps Table') + '"></div>' +
+              '<div class="zct-viewport-live-pill" id="zct-craps-live-pill" data-tone="gold" data-zct-act="craps-roll">' + (arCraps ? '🎲 انقر طاولة النرد ٣D لرمي النرد' : '🎲 Click 3D Craps Table to Roll Dice') + '</div>';
+          }
+          slot3d.replaceWith(existingCraps3d);
+        }
         if (typeof window !== 'undefined' && window.ZoneEcs3D && typeof window.ZoneEcs3D.scan === 'function') {
           window.ZoneEcs3D.scan(host);
         }

@@ -688,7 +688,10 @@
   }
 
   function loadEngineModule() {
-    return import('./zone-ecs-3d-engine.mjs?v=177')
+    return import('./zone-ecs-3d-engine.mjs?v=189')
+      .catch(function () {
+        return import('./zone-ecs-3d-engine.mjs?v=177');
+      })
       .catch(function () {
         return import('./zone-ecs-3d-engine.mjs?v=174');
       })

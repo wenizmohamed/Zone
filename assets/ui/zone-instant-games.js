@@ -2414,6 +2414,15 @@
         await origBj(action);
         var bjData = g.blackjackTable;
         if (bjData) {
+          if (window.ZoneEcs3D && typeof window.ZoneEcs3D.triggerStageAction === 'function') {
+            window.ZoneEcs3D.triggerStageAction('casino-royale', 'bj-sync', {
+              submode: 'blackjack',
+              action: action,
+              playerCards: Array.isArray(bjData.playerCards) ? bjData.playerCards : (bjData.playerHand && Array.isArray(bjData.playerHand.cards) ? bjData.playerHand.cards : null),
+              dealerCards: Array.isArray(bjData.dealerCards) ? bjData.dealerCards : (bjData.dealerHand && Array.isArray(bjData.dealerHand.cards) ? bjData.dealerHand.cards : null),
+              status: bjData.status || 'playing'
+            });
+          }
           var ar = isAr();
           if (bjData.status === 'playing') {
             var pTot = typeof bjData.playerHand === 'number' ? bjData.playerHand : ((bjData.playerHand && bjData.playerHand.total) || '-');
@@ -2516,7 +2525,7 @@
       staleCasinoStage.parentElement.removeChild(staleCasinoStage);
     }
 
-    /* 1. Compact Blackjack Bar + Live Tactical EV Advisor (Zero empty 3D stage boxes) */
+    /* 1. Live Interactive 3D Blackjack Table + Live Tactical EV Advisor */
     var bjTable = main.querySelector('[data-casino-table="blackjack"]');
     if (bjTable) {
       if (!bjTable.querySelector('[data-zig-bj-3d="1"]')) {
@@ -2525,17 +2534,24 @@
         bjBox.className = 'zig-casino-canvas-box zct-live-3d-wrap';
         bjBox.setAttribute('data-zig-bj-3d', '1');
         bjBox.innerHTML =
-          '<div class="zct-inline-3d-bar">' +
-            '<span class="zct-inline-3d-badge" id="zct-bj-live-pill" data-tone="gold">' + (ar ? '♠ طاولة ٥٢ ورقة' : '♠ 52-Card Monte-Carlo Shoe') + '</span>' +
-            '<button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="alcohol" data-z3d-cat="booster" data-z3d-title="' + bjLabel + '">' + (ar ? 'فحص ٣٦٠°' : '360° 3D Orbit') + '</button>' +
-          '</div>';
+          '<div class="z3d-action-stage zct-inline-3d-stage zwc-3d-unlocked" data-z3d-stage="casino-royale" data-z3d-submode="blackjack" data-zwc-3d-unlocked="1" aria-label="' + bjLabel + '"></div>' +
+          '<div class="zct-viewport-live-pill" id="zct-bj-live-pill" data-tone="gold" data-zig-play-3d="blackjack">' + (ar ? '♠ انقر طاولة البلاك جاك ٣D للتوزيع أو اللعب' : '♠ Click 3D Blackjack Table to Deal / Play') + '</div>';
+        bjBox.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('[data-zig-play-3d="blackjack"]')) {
+            var gm = window.__zoneGame;
+            if (gm && !gm.bjBusy && typeof gm.playBlackjackAction === 'function') {
+              var isLiveHand = gm.blackjackTable && gm.blackjackTable.status === 'playing';
+              gm.playBlackjackAction(isLiveHand ? 'hit' : 'deal');
+            }
+          }
+        });
         if (bjHeader) bjHeader.insertAdjacentElement('afterend', bjBox);
         else bjTable.prepend(bjBox);
       }
       syncInlineBlackjackEvHud(bjTable);
     }
 
-    /* 2. Compact Monte-Carlo Roulette Bar + French Call Bets + Collapsible 0-36 Felt Grid */
+    /* 2. Live Interactive 3D 37-Pocket Monte-Carlo Roulette + French Call Bets + 0-36 Felt Grid */
     var rTable = main.querySelector('[data-casino-table="roulette"]');
     if (rTable) {
       if (!rTable.querySelector('[data-zig-roulette-3d="1"]')) {
@@ -2544,10 +2560,16 @@
         rBox.className = 'zig-casino-canvas-box zct-live-3d-wrap';
         rBox.setAttribute('data-zig-roulette-3d', '1');
         rBox.innerHTML =
-          '<div class="zct-inline-3d-bar">' +
-            '<span class="zct-inline-3d-badge" id="zct-roulette-live-pill" data-tone="gold">' + (ar ? '★ روليت مونت كارلو · ٣٧ خانة' : '★ 37-Pocket Monte-Carlo Wheel') + '</span>' +
-            '<button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="roulette_wheel" data-z3d-cat="casino" data-z3d-title="' + rouletteLabel + '">' + (ar ? 'فحص ٣٦٠°' : '360° 3D Orbit') + '</button>' +
-          '</div>';
+          '<div class="z3d-action-stage zct-inline-3d-stage zwc-3d-unlocked" data-z3d-stage="casino-royale" data-z3d-submode="roulette" data-zwc-3d-unlocked="1" aria-label="' + rouletteLabel + '"></div>' +
+          '<div class="zct-viewport-live-pill" id="zct-roulette-live-pill" data-tone="gold" data-zig-play-3d="roulette">' + (ar ? '★ انقر عجلة الروليت ٣D لتدوير الكرة العاجية' : '★ Click 3D Roulette Wheel to Spin Ivory Ball') + '</div>';
+        rBox.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('[data-zig-play-3d="roulette"]')) {
+            var gm = window.__zoneGame;
+            if (gm && !gm.rouletteBusy && typeof gm.spinRoulette === 'function') {
+              gm.spinRoulette(lastRouletteSelection.betType || 'red', lastRouletteSelection.number);
+            }
+          }
+        });
         if (rHeader) rHeader.insertAdjacentElement('afterend', rBox);
         else rTable.prepend(rBox);
       }
@@ -2614,7 +2636,7 @@
       }
     }
 
-    /* 3. Compact Mechanical Jackpot Slot Machine Bar */
+    /* 3. Live Interactive 3D Mechanical Jackpot Slot Machine */
     var sTable = main.querySelector('[data-casino-table="slots"]');
     if (sTable) {
       sTable.classList.remove('zig-slots-mounted');
@@ -2624,10 +2646,16 @@
         sBox.className = 'zig-casino-canvas-box zct-live-3d-wrap';
         sBox.setAttribute('data-zig-slots-3d', '1');
         sBox.innerHTML =
-          '<div class="zct-inline-3d-bar">' +
-            '<span class="zct-inline-3d-badge" id="zct-slots-live-pill" data-tone="gold">' + (ar ? '♦ ماكينة الجائزة الكبرى' : '♦ Mechanical Jackpot Reels') + '</span>' +
-            '<button type="button" class="zct-inline-3d-inspect" data-z3d-inspect="slot_machine" data-z3d-cat="casino" data-z3d-title="' + slotsLabel + '">' + (ar ? 'فحص ٣٦٠°' : '360° 3D Orbit') + '</button>' +
-          '</div>';
+          '<div class="z3d-action-stage zct-inline-3d-stage zwc-3d-unlocked" data-z3d-stage="casino-royale" data-z3d-submode="slots" data-zwc-3d-unlocked="1" aria-label="' + slotsLabel + '"></div>' +
+          '<div class="zct-viewport-live-pill" id="zct-slots-live-pill" data-tone="gold" data-zig-play-3d="slots">' + (ar ? '♦ انقر ذراع الماكينة ٣D لتدوير البكرات' : '♦ Click 3D Ruby Lever to Spin Reels') + '</div>';
+        sBox.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('[data-zig-play-3d="slots"]')) {
+            var gm = window.__zoneGame;
+            if (gm && !gm.slotsBusy && typeof gm.spinSlots === 'function') {
+              gm.spinSlots();
+            }
+          }
+        });
         if (jackpotBanner) jackpotBanner.insertAdjacentElement('afterend', sBox);
         else sTable.prepend(sBox);
       }

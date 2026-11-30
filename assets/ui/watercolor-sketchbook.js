@@ -19,7 +19,7 @@
   window.__zoneWatercolorSketchbookLoaded = true;
 
   var THEME_STORAGE_KEY = 'zone.sketch.theme';
-  var THEME_V187_MIGRATED_KEY = 'zone.theme.v187.migrated';
+  var THEME_V189_RESTORED_KEY = 'zone.theme.v189.sketchbook_restored';
   var _webglSupportCached = null;
 
   function hasWebglSupport() {
@@ -38,26 +38,28 @@
     return _webglSupportCached;
   }
 
-  function migrateV187DarkDefault() {
+  function restoreSketchbookThemeOnce() {
     try {
-      if (window.localStorage.getItem(THEME_V187_MIGRATED_KEY) === '1') return;
-      window.localStorage.setItem(THEME_STORAGE_KEY, 'dark');
-      var rawSave = window.localStorage.getItem('zone.v2.save');
-      if (rawSave) {
-        var parsed = JSON.parse(rawSave);
-        if (parsed && typeof parsed === 'object' && parsed.theme === 'light') {
-          parsed.theme = 'dark';
-          window.localStorage.setItem('zone.v2.save', JSON.stringify(parsed));
+      if (window.localStorage.getItem(THEME_V189_RESTORED_KEY) === '1') return;
+      if (window.localStorage.getItem('zone.theme.v187.migrated') === '1') {
+        window.localStorage.setItem(THEME_STORAGE_KEY, 'light');
+        var rawSave = window.localStorage.getItem('zone.v2.save');
+        if (rawSave) {
+          var parsed = JSON.parse(rawSave);
+          if (parsed && typeof parsed === 'object') {
+            parsed.theme = 'light';
+            window.localStorage.setItem('zone.v2.save', JSON.stringify(parsed));
+          }
+        }
+        if (document.documentElement) {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       }
-      if (document.documentElement) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-      window.localStorage.setItem(THEME_V187_MIGRATED_KEY, '1');
+      window.localStorage.setItem(THEME_V189_RESTORED_KEY, '1');
     } catch (_) {}
   }
 
-  migrateV187DarkDefault();
+  restoreSketchbookThemeOnce();
 
   function isAr() {
     var d = document.documentElement;
@@ -65,7 +67,7 @@
   }
 
   function safeGetStoredTheme() {
-    migrateV187DarkDefault();
+    restoreSketchbookThemeOnce();
     try {
       var explicit = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (explicit === 'light' || explicit === 'dark') return explicit;
@@ -91,7 +93,7 @@
     var attr = document.documentElement.getAttribute('data-theme');
     if (attr === 'light' || attr === 'dark') return attr;
     var stored = safeGetStoredTheme();
-    return stored === 'light' ? 'light' : 'dark';
+    return stored === 'dark' ? 'dark' : 'light';
   }
 
   /* Strip any legacy noir mode attribute so Sketchbook UI stays active in BOTH modes */
@@ -101,7 +103,7 @@
 
   /* Pre-seed data-theme on auxiliary pages (/account, /admin) before first paint */
   if (document.documentElement && !document.documentElement.getAttribute('data-theme')) {
-    document.documentElement.setAttribute('data-theme', safeGetStoredTheme() || 'dark');
+    document.documentElement.setAttribute('data-theme', safeGetStoredTheme() || 'light');
   }
 
   /* Hand-Drawn Fountain-Pen Teardrop Pin SVG (matches Key of Symbols & Map Pins) */
@@ -419,12 +421,12 @@
     if (navBtn) navBtn.click();
   }
 
-  /* 0. Keep wakr-noir-ux.css (terminal master layer) after runtime-injected <style> & stylesheet tags */
+  /* 0. Keep watercolor-sketchbook.css (hand-drawn fountain-pen ink & watercolor master layer) last in <head> */
   var headOrderRaf = false;
   function ensureStylesheetLast() {
     var head = document.head;
     if (!head) return;
-    var link = head.querySelector('link[href*="wakr-noir-ux.css"]') || head.querySelector('link[href*="watercolor-sketchbook.css"]');
+    var link = head.querySelector('link[href*="watercolor-sketchbook.css"]');
     if (!link) return;
     var sibling = link.nextElementSibling;
     while (sibling) {
