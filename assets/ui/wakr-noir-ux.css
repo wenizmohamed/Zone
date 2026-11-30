@@ -1,17 +1,27 @@
 /* ==========================================================================
- * ZONE v187 - WAKR AL-AWGHAD (وكر الأوغاد) OBSIDIAN MAFIA-NOIR MASTER LAYER
+ * ZONE v188 - WAKR AL-AWGHAD (وكر الأوغاد) MOTIONSITES LUXURY SYNDICATE NOIR
  * Terminal stylesheet pinned LAST in <head> (overrides watercolor-sketchbook.css,
  * aaa-topbar-sidebar.css, aaa-game-surfaces.css & all overlay styles cleanly).
- * - Dark Default: Obsidian (#0d0e12) + Smoked Steel (#14161d/#1a1d26) +
- *   Brushed Brass (#d4a656) + Arterial Crimson (#c9333b) + Emerald (#2fb373)
- * - Light Optional: Crisp Editorial Stone (#f3f4f7) - ZERO beige parchment
- * - Mobile 390x844 Chrome Budget <= 96px + 56px 5-tab Brass Bottom Dock
- * - Cross-Shard Locks: 1:1 Property Atlas + 56x42 Hero Thumb, Centered High-Low
- *   Card, Protected Gym Icons, RTL Numeric Isolation, 3-Tier Game-Feel Keyframes
+ * - MotionSites Awwwards Obsidian Glass System over live WebGL2/1 silk canvas
+ *   (#zone-ms-ambient-bg at z-index: 0; transparent #dc-root/.zone-app z-index: 1)
+ * - Directional studio top specular rim-light, volumetric ambient shadows,
+ *   rotating metallic brass/crimson conic border sheen (@property --ms-angle),
+ *   pointer radial spotlight (--ms-mx/--ms-my), & desktop micro 3D tilt
+ * - Frosted obsidian glass top HUD bar, liquid-gradient glass-tube stat meters,
+ *   sculpted floating glass mobile bottom dock with luminous brass active pill
+ * - Kinetic blur-to-sharp entrance choreography (@keyframes msRevealUp),
+ *   magnetic button sheen sweep & tactile press ripples (.ms-ripple-wave)
+ * - Editorial Stone Light theme + Cross-Shard Locks A/B/C/D/E 100% preserved
  * ========================================================================== */
 
+@property --ms-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 /* --------------------------------------------------------------------------
- * 1. OBSIDIAN MAFIA-NOIR DESIGN TOKENS (DEFAULT DARK THEME)
+ * 1. OBSIDIAN LUXURY NOIR DESIGN TOKENS (DEFAULT DARK THEME)
  * -------------------------------------------------------------------------- */
 :root,
 html:not([data-theme="light"]),
@@ -20,47 +30,60 @@ html:not([data-theme="light"]) body #dc-root,
 html:not([data-theme="light"]) body #dc-root #zone-main {
   color-scheme: dark;
 
-  /* Core Obsidian & Smoked Steel Elevation Ladder */
-  --wakr-bg:          #0d0e12;
-  --wakr-bg-deep:     #090a0d;
-  --wakr-surface-1:   #14161d;
-  --wakr-surface-2:   #1a1d26;
-  --wakr-surface-3:   #222633;
-  --wakr-chrome:      rgba(13, 14, 18, 0.95);
+  /* Core Obsidian Void & Translucent Frosted Glass Elevation Ladder */
+  --wakr-bg:              #07080c;
+  --wakr-bg-deep:         #050609;
+  --wakr-surface-1:       #12151f;
+  --wakr-surface-2:       #181c29;
+  --wakr-surface-3:       #212638;
+  --wakr-glass-1:         rgba(15, 17, 25, 0.72);
+  --wakr-glass-2:         rgba(22, 25, 36, 0.68);
+  --wakr-glass-3:         rgba(32, 36, 52, 0.78);
+  --wakr-chrome:          rgba(10, 12, 18, 0.78);
 
-  /* Precision 1px Hairline Borders (ZERO 2px comic strokes) */
-  --wakr-border-1:    rgba(255, 255, 255, 0.08);
-  --wakr-border-2:    rgba(255, 255, 255, 0.14);
-  --wakr-border-gold: rgba(212, 166, 86, 0.36);
-  --wakr-border-red:  rgba(201, 51, 59, 0.44);
-  --wakr-divider:     rgba(255, 255, 255, 0.06);
+  /* Directional Specular Borders & Studio Rim-Light */
+  --wakr-border-1:        rgba(255, 255, 255, 0.09);
+  --wakr-border-2:        rgba(255, 255, 255, 0.15);
+  --wakr-border-top:      rgba(255, 244, 214, 0.16);
+  --wakr-border-gold:     rgba(226, 181, 98, 0.44);
+  --wakr-border-red:      rgba(224, 62, 72, 0.48);
+  --wakr-divider:         rgba(255, 255, 255, 0.07);
 
-  /* Syndicate Accent Quartet (WCAG AA >= 4.5:1 on #14161d) */
-  --wakr-gold:        #d4a656;
-  --wakr-gold-hi:     #f0c878;
-  --wakr-crimson:     #c9333b;
-  --wakr-crimson-hi:  #ff6b72;
-  --wakr-emerald:     #2fb373;
-  --wakr-emerald-hi:  #5ee09e;
-  --wakr-steel-blue:  #5b9bd5;
+  /* Syndicate Accent Quartet (WCAG AA >= 4.5:1 on obsidian glass) */
+  --wakr-gold:            #e0b35e;
+  --wakr-gold-hi:         #f6d58e;
+  --wakr-gold-glow:       rgba(224, 179, 94, 0.24);
+  --wakr-crimson:         #d43843;
+  --wakr-crimson-hi:      #ff6e78;
+  --wakr-crimson-glow:    rgba(212, 56, 67, 0.28);
+  --wakr-emerald:         #2dc27e;
+  --wakr-emerald-hi:      #66f0ae;
+  --wakr-emerald-glow:    rgba(45, 194, 126, 0.24);
+  --wakr-steel-blue:      #65a7e6;
 
   /* Ink Hierarchy */
-  --wakr-ink-1:       #f2f0ec;
-  --wakr-ink-2:       #c4c7d0;
-  --wakr-ink-3:       #858b9a;
+  --wakr-ink-1:           #f4f2ee;
+  --wakr-ink-2:           #c8ccd6;
+  --wakr-ink-3:           #8a90a2;
 
-  /* Refined Geometry & Atmospheric Elevation */
-  --wakr-radius-lg:   12px;
-  --wakr-radius-md:   8px;
-  --wakr-radius-sm:   6px;
-  --wakr-shadow-card: 0 6px 20px rgba(0, 0, 0, 0.36);
-  --wakr-shadow-sub:  0 2px 8px rgba(0, 0, 0, 0.28);
-  --wakr-shadow-btn:  0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  /* MotionSites Volumetric Elevation & Specular Shadows */
+  --wakr-radius-lg:       14px;
+  --wakr-radius-md:       10px;
+  --wakr-radius-sm:       7px;
+  --wakr-shadow-card:     0 14px 38px -10px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 244, 214, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.46);
+  --wakr-shadow-sub:      0 8px 22px -8px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 244, 214, 0.10);
+  --wakr-shadow-btn:      0 4px 12px -2px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --wakr-shadow-glow-gold: 0 10px 28px -8px rgba(224, 179, 94, 0.30), inset 0 1px 0 rgba(255, 240, 196, 0.56);
+  --wakr-shadow-glow-red:  0 10px 28px -8px rgba(212, 56, 67, 0.36), inset 0 1px 0 rgba(255, 178, 184, 0.38);
 
-  /* Clean Typography (ZERO Patrick Hand / Caveat Brush comic fonts) */
-  --wakr-font-ui:     "Rubik", "Inter", system-ui, -apple-system, sans-serif;
-  --wakr-font-disp:   "Oswald", "Rubik", system-ui, sans-serif;
-  --wakr-font-ar:     "Cairo", "Noto Sans Arabic", "Rubik", system-ui, sans-serif;
+  /* MotionSites Master Easing Curves */
+  --ms-ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-ease-spring:       cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Editorial Display & Crisp Arabic Cairo/Tajawal Typography */
+  --wakr-font-ui:         "Rubik", "Inter", system-ui, -apple-system, sans-serif;
+  --wakr-font-disp:       "Oswald", "Rubik", system-ui, sans-serif;
+  --wakr-font-ar:         "Cairo", "Tajawal", "Noto Sans Arabic", "Rubik", system-ui, sans-serif;
 
   /* Complete Legacy Token Hijack */
   --zwc-paper: var(--wakr-bg) !important;
@@ -69,16 +92,16 @@ html:not([data-theme="light"]) body #dc-root #zone-main {
   --zwc-paper-elevated: var(--wakr-surface-1) !important;
   --zwc-paper-subcard: var(--wakr-surface-2) !important;
   --zwc-paper-subcard-hover: var(--wakr-surface-3) !important;
-  --zwc-sidebar-bg: #101218 !important;
-  --zwc-input-bg: var(--wakr-bg-deep) !important;
-  --zwc-btn-bg: var(--wakr-surface-2) !important;
-  --zwc-btn-hover: var(--wakr-surface-3) !important;
-  --zwc-tag-bg: rgba(20, 22, 29, 0.94) !important;
+  --zwc-sidebar-bg: rgba(11, 13, 20, 0.76) !important;
+  --zwc-input-bg: rgba(7, 8, 12, 0.84) !important;
+  --zwc-btn-bg: rgba(24, 28, 41, 0.76) !important;
+  --zwc-btn-hover: rgba(34, 39, 57, 0.86) !important;
+  --zwc-tag-bg: rgba(16, 19, 28, 0.86) !important;
   --zwc-ink: var(--wakr-ink-1) !important;
   --zwc-ink-soft: var(--wakr-ink-2) !important;
   --zwc-ink-muted: var(--wakr-ink-3) !important;
   --zwc-title-ink: var(--wakr-ink-1) !important;
-  --zwc-title-shadow: 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+  --zwc-title-shadow: 0 2px 12px rgba(0, 0, 0, 0.72) !important;
   --zwc-gold-ink: var(--wakr-gold-hi) !important;
   --zwc-green-ink: var(--wakr-emerald-hi) !important;
   --zwc-bad-ink: var(--wakr-crimson-hi) !important;
@@ -93,16 +116,16 @@ html:not([data-theme="light"]) body #dc-root #zone-main {
   --zwc-shadow-sub: var(--wakr-shadow-sub) !important;
   --zwc-shadow-btn: var(--wakr-shadow-btn) !important;
   --zwc-shadow-solid: transparent !important;
-  --zwc-topbar-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
+  --zwc-topbar-shadow: 0 8px 28px rgba(0, 0, 0, 0.52) !important;
   --zwc-paper-grain: none !important;
-  --zwc-canvas-bg: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(212, 166, 86, 0.055) 0%, transparent 65%), #0d0e12 !important;
-  --zwc-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.04) 100%) !important;
-  --zwc-pencil-shade: linear-gradient(180deg, #12141b 0%, #0d0e12 100%) !important;
-  --zwc-crosshatch-bg: linear-gradient(180deg, #161820 0%, #101218 100%) !important;
+  --zwc-canvas-bg: radial-gradient(ellipse 85% 50% at 50% -10%, rgba(224, 179, 94, 0.11) 0%, transparent 62%), radial-gradient(ellipse 55% 45% at 88% 92%, rgba(212, 56, 67, 0.09) 0%, transparent 60%), #07080c !important;
+  --zwc-card-bg: linear-gradient(165deg, rgba(26, 30, 44, 0.74) 0%, rgba(13, 15, 22, 0.80) 58%, rgba(9, 11, 17, 0.86) 100%) !important;
+  --zwc-pencil-shade: linear-gradient(180deg, rgba(16, 19, 28, 0.82) 0%, rgba(10, 12, 18, 0.88) 100%) !important;
+  --zwc-crosshatch-bg: linear-gradient(90deg, rgba(16, 19, 28, 0.86) 0%, rgba(11, 13, 20, 0.90) 100%) !important;
   --zwc-crosshatch-border: var(--wakr-border-1) !important;
-  --zwc-plaque-bg: linear-gradient(180deg, #1d202b 0%, #13151d 100%) !important;
+  --zwc-plaque-bg: linear-gradient(165deg, rgba(30, 34, 48, 0.86) 0%, rgba(15, 17, 25, 0.92) 100%) !important;
   --zwc-plaque-border: var(--wakr-border-gold) !important;
-  --zwc-plaque-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(212, 166, 86, 0.18) !important;
+  --zwc-plaque-shadow: 0 4px 16px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(246, 213, 142, 0.24) !important;
   --zwc-radius-sketch: var(--wakr-radius-lg) !important;
   --zwc-radius-sketch-sm: var(--wakr-radius-md) !important;
   --zwc-sketch-radius: var(--wakr-radius-lg) !important;
@@ -112,26 +135,39 @@ html:not([data-theme="light"]) body #dc-root #zone-main {
 
   /* Topbar / Surfaces / Overlay Token Hijack */
   --zaaa-bg-base: var(--wakr-bg) !important;
-  --zaaa-bg-surface: var(--wakr-surface-1) !important;
-  --zaaa-bg-elevated: var(--wakr-surface-2) !important;
-  --zaaa-bg-hover: var(--wakr-surface-3) !important;
+  --zaaa-bg-canvas: var(--wakr-bg) !important;
+  --zaaa-bg-topbar: var(--wakr-chrome) !important;
+  --zaaa-bg-sidebar: rgba(11, 13, 20, 0.76) !important;
+  --zaaa-bg-surface: var(--wakr-glass-1) !important;
+  --zaaa-bg-card: var(--wakr-glass-1) !important;
+  --zaaa-bg-elevated: var(--wakr-glass-2) !important;
+  --zaaa-bg-hover: var(--wakr-glass-3) !important;
+  --zaaa-bg-active: linear-gradient(90deg, rgba(224, 179, 94, 0.22) 0%, rgba(224, 179, 94, 0.05) 100%) !important;
+  --zaaa-btn-bg: rgba(24, 28, 41, 0.76) !important;
+  --zaaa-btn-hover: rgba(34, 39, 57, 0.88) !important;
   --zaaa-radius-sm: var(--wakr-radius-md) !important;
   --zaaa-border: var(--wakr-border-1) !important;
+  --zaaa-border-subtle: var(--wakr-divider) !important;
   --zaaa-border-strong: var(--wakr-border-2) !important;
   --zaaa-shadow-solid: transparent !important;
+  --zaaa-shadow-card: var(--wakr-shadow-card) !important;
+  --zaaa-shadow-topbar: 0 8px 28px rgba(0, 0, 0, 0.52) !important;
   --zaaa-font-ui: var(--wakr-font-ui) !important;
   --zaaa-font-display: var(--wakr-font-disp) !important;
-  --zaaa-cash: var(--wakr-emerald-hi) !important;
-  --zaaa-energy: var(--wakr-emerald) !important;
+  --zaaa-accent: var(--wakr-gold) !important;
+  --zaaa-cash: var(--wakr-gold-hi) !important;
+  --zaaa-energy: var(--wakr-emerald-hi) !important;
   --zaaa-nerve: var(--wakr-crimson-hi) !important;
   --zaaa-life: var(--wakr-gold-hi) !important;
   --zaaa-city: var(--wakr-steel-blue) !important;
   --zaaa-text-1: var(--wakr-ink-1) !important;
   --zaaa-text-2: var(--wakr-ink-2) !important;
+  --zaaa-text-3: var(--wakr-ink-3) !important;
+  --zaaa-title-ink: var(--wakr-ink-1) !important;
 
-  --ags-surface-1: var(--wakr-surface-1) !important;
-  --ags-surface-2: var(--wakr-surface-2) !important;
-  --ags-surface-2-hover: var(--wakr-surface-3) !important;
+  --ags-surface-1: var(--wakr-glass-1) !important;
+  --ags-surface-2: var(--wakr-glass-2) !important;
+  --ags-surface-2-hover: var(--wakr-glass-3) !important;
   --ags-border-1: var(--wakr-border-1) !important;
   --ags-border-2: var(--wakr-border-2) !important;
   --ags-divider: var(--wakr-divider) !important;
@@ -139,25 +175,25 @@ html:not([data-theme="light"]) body #dc-root #zone-main {
   --ags-ink-2: var(--wakr-ink-2) !important;
   --ags-shadow-1: var(--wakr-shadow-card) !important;
   --ags-shadow-2: var(--wakr-shadow-sub) !important;
-  --ags-specular-sheen: none !important;
+  --ags-specular-sheen: linear-gradient(165deg, rgba(255, 244, 214, 0.05) 0%, transparent 45%) !important;
 
-  --zab-paper-elev: var(--wakr-surface-1) !important;
+  --zab-paper-elev: var(--wakr-glass-1) !important;
   --zab-ink: var(--wakr-ink-1) !important;
-  --zmw-bg: var(--wakr-surface-1) !important;
+  --zmw-bg: var(--wakr-glass-1) !important;
   --zmw-ink: var(--wakr-ink-1) !important;
-  --ztl-bg: var(--wakr-surface-1) !important;
-  --ztl-surface: var(--wakr-surface-2) !important;
+  --ztl-bg: var(--wakr-glass-1) !important;
+  --ztl-surface: var(--wakr-glass-2) !important;
   --ztl-border: var(--wakr-border-1) !important;
   --ztl-ink: var(--wakr-ink-1) !important;
-  --zre-bg: var(--wakr-surface-1) !important;
-  --zre-surface: var(--wakr-surface-2) !important;
+  --zre-bg: var(--wakr-glass-1) !important;
+  --zre-surface: var(--wakr-glass-2) !important;
   --zre-border: var(--wakr-border-1) !important;
   --zre-ink: var(--wakr-ink-1) !important;
 
   --bg: var(--wakr-bg) !important;
-  --panel: var(--wakr-surface-1) !important;
-  --panel2: var(--wakr-surface-2) !important;
-  --deep: var(--wakr-bg-deep) !important;
+  --panel: var(--wakr-glass-1) !important;
+  --panel2: var(--wakr-glass-2) !important;
+  --deep: rgba(7, 8, 12, 0.78) !important;
   --t1: var(--wakr-ink-1) !important;
   --t2: var(--wakr-ink-2) !important;
   --t3: var(--wakr-ink-3) !important;
@@ -169,13 +205,13 @@ html:not([data-theme="light"]) body #dc-root #zone-main {
   --border: var(--wakr-border-1) !important;
   --border2: var(--wakr-border-2) !important;
   --line: var(--wakr-divider) !important;
-  --activebg: rgba(212, 166, 86, 0.14) !important;
+  --activebg: rgba(224, 179, 94, 0.16) !important;
   --activefg: var(--wakr-gold-hi) !important;
-  --track: rgba(255, 255, 255, 0.08) !important;
+  --track: rgba(5, 6, 10, 0.72) !important;
 }
 
 /* --------------------------------------------------------------------------
- * 2. OPTIONAL EDITORIAL STONE LIGHT THEME (ZERO BEIGE PARCHMENT / COMIC INK)
+ * 2. OPTIONAL EDITORIAL STONE LIGHT THEME (CRISP FROSTED ALABASTER GLASS)
  * -------------------------------------------------------------------------- */
 html[data-theme="light"],
 html[data-theme="light"] body,
@@ -183,41 +219,53 @@ html[data-theme="light"] body #dc-root,
 html[data-theme="light"] body #dc-root #zone-main {
   color-scheme: light;
 
-  --wakr-bg:          #f3f4f7;
-  --wakr-bg-deep:     #eaecf1;
-  --wakr-surface-1:   #ffffff;
-  --wakr-surface-2:   #f7f8fa;
-  --wakr-surface-3:   #eef0f5;
-  --wakr-chrome:      rgba(255, 255, 255, 0.96);
+  --wakr-bg:              #f3f4f7;
+  --wakr-bg-deep:         #eaecf1;
+  --wakr-surface-1:       #ffffff;
+  --wakr-surface-2:       #f7f8fb;
+  --wakr-surface-3:       #eef0f6;
+  --wakr-glass-1:         rgba(255, 255, 255, 0.84);
+  --wakr-glass-2:         rgba(247, 248, 251, 0.86);
+  --wakr-glass-3:         rgba(238, 240, 246, 0.94);
+  --wakr-chrome:          rgba(255, 255, 255, 0.86);
 
-  --wakr-border-1:    rgba(15, 23, 42, 0.10);
-  --wakr-border-2:    rgba(15, 23, 42, 0.18);
-  --wakr-border-gold: rgba(140, 98, 22, 0.34);
-  --wakr-border-red:  rgba(180, 35, 44, 0.38);
-  --wakr-divider:     rgba(15, 23, 42, 0.08);
+  --wakr-border-1:        rgba(15, 23, 42, 0.10);
+  --wakr-border-2:        rgba(15, 23, 42, 0.18);
+  --wakr-border-top:      rgba(255, 255, 255, 0.96);
+  --wakr-border-gold:     rgba(140, 98, 22, 0.38);
+  --wakr-border-red:      rgba(180, 35, 44, 0.40);
+  --wakr-divider:         rgba(15, 23, 42, 0.08);
 
-  --wakr-gold:        #8c6216;
-  --wakr-gold-hi:     #734f0f;
-  --wakr-crimson:     #b4232c;
-  --wakr-crimson-hi:  #991b22;
-  --wakr-emerald:     #15803d;
-  --wakr-emerald-hi:  #146c34;
-  --wakr-steel-blue:  #1d5fa3;
+  --wakr-gold:            #8c6216;
+  --wakr-gold-hi:         #734f0f;
+  --wakr-gold-glow:       rgba(140, 98, 22, 0.18);
+  --wakr-crimson:         #b4232c;
+  --wakr-crimson-hi:      #991b22;
+  --wakr-crimson-glow:    rgba(180, 35, 44, 0.18);
+  --wakr-emerald:         #15803d;
+  --wakr-emerald-hi:      #146c34;
+  --wakr-emerald-glow:    rgba(21, 128, 61, 0.16);
+  --wakr-steel-blue:      #1d5fa3;
 
-  --wakr-ink-1:       #111318;
-  --wakr-ink-2:       #3d4352;
-  --wakr-ink-3:       #62697a;
+  --wakr-ink-1:           #111318;
+  --wakr-ink-2:           #3d4352;
+  --wakr-ink-3:           #62697a;
 
-  --wakr-radius-lg:   12px;
-  --wakr-radius-md:   8px;
-  --wakr-radius-sm:   6px;
-  --wakr-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
-  --wakr-shadow-sub:  0 1px 4px rgba(15, 23, 42, 0.05);
-  --wakr-shadow-btn:  0 1px 3px rgba(15, 23, 42, 0.08);
+  --wakr-radius-lg:       14px;
+  --wakr-radius-md:       10px;
+  --wakr-radius-sm:       7px;
+  --wakr-shadow-card:     0 10px 28px -10px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --wakr-shadow-sub:      0 4px 12px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --wakr-shadow-btn:      0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --wakr-shadow-glow-gold: 0 8px 20px -6px rgba(140, 98, 22, 0.28), inset 0 1px 0 rgba(255, 245, 210, 0.72);
+  --wakr-shadow-glow-red:  0 8px 20px -6px rgba(180, 35, 44, 0.28), inset 0 1px 0 rgba(255, 200, 204, 0.55);
 
-  --wakr-font-ui:     "Rubik", "Inter", system-ui, -apple-system, sans-serif;
-  --wakr-font-disp:   "Oswald", "Rubik", system-ui, sans-serif;
-  --wakr-font-ar:     "Cairo", "Noto Sans Arabic", "Rubik", system-ui, sans-serif;
+  --ms-ease-out:          cubic-bezier(0.22, 1, 0.36, 1);
+  --ms-ease-spring:       cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --wakr-font-ui:         "Rubik", "Inter", system-ui, -apple-system, sans-serif;
+  --wakr-font-disp:       "Oswald", "Rubik", system-ui, sans-serif;
+  --wakr-font-ar:         "Cairo", "Tajawal", "Noto Sans Arabic", "Rubik", system-ui, sans-serif;
 
   --zwc-paper: var(--wakr-bg) !important;
   --zwc-surface: var(--wakr-surface-1) !important;
@@ -225,11 +273,11 @@ html[data-theme="light"] body #dc-root #zone-main {
   --zwc-paper-elevated: var(--wakr-surface-1) !important;
   --zwc-paper-subcard: var(--wakr-surface-2) !important;
   --zwc-paper-subcard-hover: var(--wakr-surface-3) !important;
-  --zwc-sidebar-bg: #fafbfc !important;
+  --zwc-sidebar-bg: rgba(250, 251, 253, 0.86) !important;
   --zwc-input-bg: #ffffff !important;
   --zwc-btn-bg: var(--wakr-surface-2) !important;
   --zwc-btn-hover: var(--wakr-surface-3) !important;
-  --zwc-tag-bg: rgba(243, 244, 247, 0.96) !important;
+  --zwc-tag-bg: rgba(243, 244, 247, 0.94) !important;
   --zwc-ink: var(--wakr-ink-1) !important;
   --zwc-ink-soft: var(--wakr-ink-2) !important;
   --zwc-ink-muted: var(--wakr-ink-3) !important;
@@ -249,16 +297,16 @@ html[data-theme="light"] body #dc-root #zone-main {
   --zwc-shadow-sub: var(--wakr-shadow-sub) !important;
   --zwc-shadow-btn: var(--wakr-shadow-btn) !important;
   --zwc-shadow-solid: transparent !important;
-  --zwc-topbar-shadow: 0 1px 8px rgba(15, 23, 42, 0.08) !important;
+  --zwc-topbar-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
   --zwc-paper-grain: none !important;
-  --zwc-canvas-bg: #f3f4f7 !important;
-  --zwc-card-bg: none !important;
-  --zwc-pencil-shade: #f7f8fa !important;
-  --zwc-crosshatch-bg: #f7f8fa !important;
-  --zwc-crosshatch-border: var(--wakr-border-1) !important;
+  --zwc-canvas-bg: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(140, 98, 22, 0.06) 0%, transparent 60%), #f3f4f7 !important;
+  --zwc-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 249, 252, 0.84) 100%) !important;
+  --zwc-pencil-shade: rgba(255, 255, 255, 0.88) !important;
+  --zwc-crosshatch-bg: #161922 !important;
+  --zwc-crosshatch-border: rgba(15, 23, 42, 0.14) !important;
   --zwc-plaque-bg: #ffffff !important;
   --zwc-plaque-border: var(--wakr-border-gold) !important;
-  --zwc-plaque-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+  --zwc-plaque-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
   --zwc-radius-sketch: var(--wakr-radius-lg) !important;
   --zwc-radius-sketch-sm: var(--wakr-radius-md) !important;
   --zwc-sketch-radius: var(--wakr-radius-lg) !important;
@@ -267,21 +315,39 @@ html[data-theme="light"] body #dc-root #zone-main {
   --zwc-font-brush: var(--wakr-font-disp) !important;
 
   --zaaa-bg-base: var(--wakr-bg) !important;
-  --zaaa-bg-surface: var(--wakr-surface-1) !important;
-  --zaaa-bg-elevated: var(--wakr-surface-2) !important;
-  --zaaa-bg-hover: var(--wakr-surface-3) !important;
+  --zaaa-bg-canvas: var(--wakr-bg) !important;
+  --zaaa-bg-topbar: var(--wakr-chrome) !important;
+  --zaaa-bg-sidebar: rgba(250, 251, 253, 0.86) !important;
+  --zaaa-bg-surface: var(--wakr-glass-1) !important;
+  --zaaa-bg-card: var(--wakr-glass-1) !important;
+  --zaaa-bg-elevated: var(--wakr-glass-2) !important;
+  --zaaa-bg-hover: var(--wakr-glass-3) !important;
+  --zaaa-bg-active: linear-gradient(90deg, rgba(140, 98, 22, 0.14) 0%, rgba(140, 98, 22, 0.04) 100%) !important;
+  --zaaa-btn-bg: var(--wakr-surface-2) !important;
+  --zaaa-btn-hover: var(--wakr-surface-3) !important;
   --zaaa-radius-sm: var(--wakr-radius-md) !important;
   --zaaa-border: var(--wakr-border-1) !important;
+  --zaaa-border-subtle: var(--wakr-divider) !important;
   --zaaa-border-strong: var(--wakr-border-2) !important;
   --zaaa-shadow-solid: transparent !important;
+  --zaaa-shadow-card: var(--wakr-shadow-card) !important;
+  --zaaa-shadow-topbar: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
   --zaaa-font-ui: var(--wakr-font-ui) !important;
   --zaaa-font-display: var(--wakr-font-disp) !important;
+  --zaaa-accent: var(--wakr-gold) !important;
+  --zaaa-cash: var(--wakr-gold-hi) !important;
+  --zaaa-energy: var(--wakr-emerald) !important;
+  --zaaa-nerve: var(--wakr-crimson) !important;
+  --zaaa-life: var(--wakr-gold) !important;
+  --zaaa-city: var(--wakr-steel-blue) !important;
   --zaaa-text-1: var(--wakr-ink-1) !important;
   --zaaa-text-2: var(--wakr-ink-2) !important;
+  --zaaa-text-3: var(--wakr-ink-3) !important;
+  --zaaa-title-ink: var(--wakr-ink-1) !important;
 
-  --ags-surface-1: var(--wakr-surface-1) !important;
-  --ags-surface-2: var(--wakr-surface-2) !important;
-  --ags-surface-2-hover: var(--wakr-surface-3) !important;
+  --ags-surface-1: var(--wakr-glass-1) !important;
+  --ags-surface-2: var(--wakr-glass-2) !important;
+  --ags-surface-2-hover: var(--wakr-glass-3) !important;
   --ags-border-1: var(--wakr-border-1) !important;
   --ags-border-2: var(--wakr-border-2) !important;
   --ags-divider: var(--wakr-divider) !important;
@@ -291,14 +357,22 @@ html[data-theme="light"] body #dc-root #zone-main {
   --ags-shadow-2: var(--wakr-shadow-sub) !important;
   --ags-specular-sheen: none !important;
 
-  --zab-paper-elev: var(--wakr-surface-1) !important;
+  --zab-paper-elev: var(--wakr-glass-1) !important;
   --zab-ink: var(--wakr-ink-1) !important;
-  --zmw-bg: var(--wakr-surface-1) !important;
+  --zmw-bg: var(--wakr-glass-1) !important;
   --zmw-ink: var(--wakr-ink-1) !important;
+  --ztl-bg: var(--wakr-glass-1) !important;
+  --ztl-surface: var(--wakr-glass-2) !important;
+  --ztl-border: var(--wakr-border-1) !important;
+  --ztl-ink: var(--wakr-ink-1) !important;
+  --zre-bg: var(--wakr-glass-1) !important;
+  --zre-surface: var(--wakr-glass-2) !important;
+  --zre-border: var(--wakr-border-1) !important;
+  --zre-ink: var(--wakr-ink-1) !important;
 
   --bg: var(--wakr-bg) !important;
-  --panel: var(--wakr-surface-1) !important;
-  --panel2: var(--wakr-surface-2) !important;
+  --panel: var(--wakr-glass-1) !important;
+  --panel2: var(--wakr-glass-2) !important;
   --deep: var(--wakr-bg-deep) !important;
   --t1: var(--wakr-ink-1) !important;
   --t2: var(--wakr-ink-2) !important;
@@ -311,12 +385,12 @@ html[data-theme="light"] body #dc-root #zone-main {
   --border: var(--wakr-border-1) !important;
   --border2: var(--wakr-border-2) !important;
   --line: var(--wakr-divider) !important;
-  --activebg: rgba(140, 98, 22, 0.10) !important;
+  --activebg: rgba(140, 98, 22, 0.12) !important;
   --activefg: var(--wakr-gold-hi) !important;
-  --track: rgba(15, 23, 42, 0.08) !important;
+  --track: rgba(15, 23, 42, 0.09) !important;
 }
 
-/* Crisp Arabic RTL Typography & Numeric Isolation Lock */
+/* Crisp Arabic RTL Typography & Numeric Isolation Lock (Lock D) */
 html[dir="rtl"],
 html:lang(ar) {
   --wakr-font-ui: var(--wakr-font-ar);
@@ -339,17 +413,62 @@ html[dir="rtl"] :is(
   unicode-bidi: isolate;
 }
 
+/* Tabular Numerals on all HUD & numeric displays */
+bdi,
+[data-zfig="1"],
+#zone-cash,
+.zaaa-hud-pill,
+.zone-resource-timer {
+  font-variant-numeric: tabular-nums !important;
+}
+
 /* --------------------------------------------------------------------------
- * 3. CANVAS, SURFACES & ZERO-MOCKUP STRUCTURAL CLEANUP
+ * 3. WEBGL AMBIENT SILK CANVAS + TRANSLUCENT OBSIDIAN GLASS ARCHITECTURE
  * -------------------------------------------------------------------------- */
 html,
-body,
-html body .zone-app,
-html body #dc-root {
+body {
   background-color: var(--wakr-bg) !important;
   background-image: var(--zwc-canvas-bg) !important;
   color: var(--wakr-ink-1) !important;
   font-family: var(--wakr-font-ui) !important;
+  overflow-x: clip;
+}
+
+/* Graceful CSS aurora silk fallback when WebGL is unavailable */
+html[data-ms-shader-fallback="css"]:not([data-theme="light"]) body {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 22% 8%, rgba(224, 179, 94, 0.15) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 52% at 86% 84%, rgba(212, 56, 67, 0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(26, 32, 52, 0.55) 0%, transparent 72%),
+    #07080c !important;
+}
+
+/* CRITICAL: Transparent app shell so live WebGL shader canvas breathes through! */
+html body #dc-root,
+html body .zone-app {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--wakr-ink-1) !important;
+  font-family: var(--wakr-font-ui) !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Fixed MotionSites WebGL Ambient Silk Canvas (z-index: 0, zero pointer/overflow impact) */
+#zone-ms-ambient-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+  opacity: 0.92;
+  transition: opacity 420ms var(--ms-ease-out);
+}
+
+html[data-theme="light"] #zone-ms-ambient-bg {
+  opacity: 0.16 !important;
 }
 
 /* Purge paper grain & gouache pseudo-overlays globally */
@@ -364,49 +483,263 @@ html body .zone-app::after {
   pointer-events: none !important;
 }
 
-/* Kill thick 2px comic borders, wobbly radii & solid cartoon offset shadows */
-html body #dc-root :is(
-  .zone-panel,
-  .zone-topbar,
+/* Primary Obsidian Frosted Glass Containers (selectively beats aaa-game-surfaces.css:48!) */
+html:not([data-theme="light"]) body #dc-root :is(
   aside.zone-sidebar,
+  #zone-mayor-widget
+),
+html:not([data-theme="light"]) body #dc-root #zone-main :is(
+  .zone-panel,
   .zone-page-heading,
   .zone-home-brief,
   .zone-street-dispatch,
   .zone-city-directory,
   .zone-city-map-shell,
   .zig-home-arcade,
-  .zig-game-card,
-  .zone-quick-actions > button,
-  .zone-crime-choice,
+  #zig-home-arcade,
   .zone-property-dossier,
   .zone-current-property,
+  .zone-modal-card
+) {
+  background-color: var(--wakr-glass-1) !important;
+  background-image: linear-gradient(
+    165deg,
+    rgba(28, 33, 49, 0.76) 0%,
+    rgba(14, 16, 24, 0.81) 56%,
+    rgba(9, 11, 17, 0.87) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--wakr-border-1) !important;
+  border-top-color: var(--wakr-border-top) !important;
+  border-radius: var(--wakr-radius-lg) !important;
+  box-shadow: var(--wakr-shadow-card) !important;
+}
+
+/* Light Theme Primary Frosted Alabaster Containers */
+html[data-theme="light"] body #dc-root :is(
+  aside.zone-sidebar,
+  #zone-mayor-widget
+),
+html[data-theme="light"] body #dc-root #zone-main :is(
+  .zone-panel,
+  .zone-page-heading,
+  .zone-home-brief,
+  .zone-street-dispatch,
+  .zone-city-directory,
+  .zone-city-map-shell,
+  .zig-home-arcade,
+  #zig-home-arcade,
+  .zone-property-dossier,
+  .zone-current-property,
+  .zone-modal-card
+) {
+  background-color: var(--wakr-glass-1) !important;
+  background-image: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(246, 248, 252, 0.86) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--wakr-border-1) !important;
+  border-top-color: var(--wakr-border-top) !important;
+  border-radius: var(--wakr-radius-lg) !important;
+  box-shadow: var(--wakr-shadow-card) !important;
+}
+
+/* Interactive Dossier Sub-Cards & Rows (fast translucent smoked glass without per-row blur spam) */
+html:not([data-theme="light"]) body #dc-root :is(
+  .zone-quick-actions > button,
+  .zone-crime-choice,
+  .zone-crime-card,
+  .zone-gym-station,
   .zone-mission-row,
   .zone-employment-row,
   .zone-course-row,
   .zone-inventory-row,
   .zone-table-row,
-  .zone-modal-card,
-  #zone-mayor-widget
+  .zig-game-card,
+  .zre-card,
+  .ztl-card
 ) {
+  background-color: var(--wakr-glass-2) !important;
+  background-image: linear-gradient(
+    155deg,
+    rgba(30, 35, 52, 0.74) 0%,
+    rgba(16, 19, 29, 0.84) 100%
+  ) !important;
   border-width: 1px !important;
   border-style: solid !important;
-  border-color: var(--wakr-border-1) !important;
-  border-radius: var(--wakr-radius-lg) !important;
-  box-shadow: var(--wakr-shadow-card) !important;
-  background-color: var(--wakr-surface-1) !important;
+  border-color: rgba(255, 255, 255, 0.085) !important;
+  border-top-color: rgba(255, 244, 214, 0.15) !important;
+  border-radius: var(--wakr-radius-md) !important;
+  box-shadow: var(--wakr-shadow-sub) !important;
+  transition:
+    transform 220ms var(--ms-ease-out),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease !important;
 }
 
-html body #dc-root :is(
+html[data-theme="light"] body #dc-root :is(
   .zone-quick-actions > button,
   .zone-crime-choice,
+  .zone-crime-card,
+  .zone-gym-station,
   .zone-mission-row,
   .zone-employment-row,
   .zone-course-row,
   .zone-inventory-row,
-  .zig-game-card
+  .zone-table-row,
+  .zig-game-card,
+  .zre-card,
+  .ztl-card
 ) {
-  background-color: var(--wakr-surface-2) !important;
+  background-color: var(--wakr-glass-2) !important;
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(244, 246, 250, 0.90) 100%
+  ) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--wakr-border-1) !important;
+  border-top-color: rgba(255, 255, 255, 0.98) !important;
+  border-radius: var(--wakr-radius-md) !important;
   box-shadow: var(--wakr-shadow-sub) !important;
+  transition:
+    transform 220ms var(--ms-ease-out),
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease !important;
+}
+
+/* Interactive Card Hover Elevation & Warm Brass Rim Bloom */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-theme="light"]) body #dc-root #zone-main :is(
+    .zone-quick-actions > button,
+    .zone-crime-choice,
+    .zone-crime-card,
+    .zone-gym-station,
+    .zig-game-card,
+    .zone-property-dossier,
+    .zre-card,
+    .ztl-card
+  ):not(:disabled):hover {
+    border-color: rgba(224, 179, 94, 0.38) !important;
+    border-top-color: rgba(246, 213, 142, 0.46) !important;
+    box-shadow:
+      0 16px 34px -10px rgba(0, 0, 0, 0.74),
+      0 0 0 1px rgba(224, 179, 94, 0.16),
+      inset 0 1px 0 rgba(255, 232, 176, 0.24) !important;
+    transform: translateY(-2px);
+  }
+
+  html[data-theme="light"] body #dc-root #zone-main :is(
+    .zone-quick-actions > button,
+    .zone-crime-choice,
+    .zone-crime-card,
+    .zone-gym-station,
+    .zig-game-card,
+    .zone-property-dossier,
+    .zre-card,
+    .ztl-card
+  ):not(:disabled):hover {
+    border-color: rgba(140, 98, 22, 0.42) !important;
+    box-shadow:
+      0 12px 26px -8px rgba(15, 23, 42, 0.14),
+      0 0 0 1px rgba(140, 98, 22, 0.14) !important;
+    transform: translateY(-2px);
+  }
+
+  /* Subtle 3D Micro-Tilt driven by zone-motionsites-fx.js (--ms-rx / --ms-ry) */
+  html body #dc-root #zone-main [data-ms-card="1"][data-ms-tilt="1"]:not(.zone-playing-card):not(.zone-playing-card-stage):not(.zone-property-art-panel):hover {
+    transform: perspective(900px) rotateX(var(--ms-rx, 0deg)) rotateY(var(--ms-ry, 0deg)) translateY(-2px) !important;
+  }
+}
+
+/* Cursor / Touch Radial Spotlight Illumination (--ms-mx, --ms-my, --ms-spot-a) */
+html body #dc-root #zone-main [data-ms-card="1"]:not(summary):not(.zone-playing-card):not(.zone-playing-card-stage):not(.zone-property-art-panel) {
+  position: relative;
+  overflow: hidden;
+}
+
+html:not([data-theme="light"]) body #dc-root #zone-main [data-ms-card="1"]:not(summary):not(.zone-playing-card):not(.zone-playing-card-stage):not(.zone-property-art-panel)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--ms-spot-a, 0);
+  background: radial-gradient(
+    280px circle at var(--ms-mx, 50%) var(--ms-my, 0%),
+    rgba(224, 179, 94, 0.15) 0%,
+    rgba(212, 56, 67, 0.06) 44%,
+    transparent 68%
+  );
+  transition: opacity 260ms var(--ms-ease-out);
+  z-index: 2;
+}
+
+html[data-theme="light"] body #dc-root #zone-main [data-ms-card="1"]:not(summary):not(.zone-playing-card):not(.zone-playing-card-stage):not(.zone-property-art-panel)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--ms-spot-a, 0);
+  background: radial-gradient(
+    260px circle at var(--ms-mx, 50%) var(--ms-my, 0%),
+    rgba(140, 98, 22, 0.10) 0%,
+    transparent 66%
+  );
+  transition: opacity 260ms var(--ms-ease-out);
+  z-index: 2;
+}
+
+/* Animated Metallic Brass/Crimson Conic Border Shimmer on Hero & Featured Cards */
+@keyframes msBorderSpin {
+  to { --ms-angle: 360deg; }
+}
+
+html:not([data-theme="light"]) body #dc-root #zone-main :is(
+  .zone-home-brief,
+  #zone-result,
+  .zone-panel[data-omar-profile-modal="1"] .zone-modal-card,
+  .zone-hof-podium
+) {
+  position: relative;
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(165deg, rgba(24, 28, 43, 0.84) 0%, rgba(11, 13, 21, 0.90) 100%) padding-box,
+    linear-gradient(135deg, rgba(224, 179, 94, 0.56), rgba(212, 56, 67, 0.44), rgba(255, 255, 255, 0.10)) border-box !important;
+}
+
+@supports (background: conic-gradient(from 0deg, #000, #fff)) {
+  html:not([data-theme="light"]) body #dc-root #zone-main :is(
+    .zone-home-brief,
+    #zone-result,
+    .zone-panel[data-omar-profile-modal="1"] .zone-modal-card,
+    .zone-hof-podium
+  ) {
+    background:
+      linear-gradient(165deg, rgba(24, 28, 43, 0.84) 0%, rgba(11, 13, 21, 0.90) 100%) padding-box,
+      conic-gradient(
+        from var(--ms-angle),
+        rgba(255, 255, 255, 0.08) 0deg,
+        rgba(224, 179, 94, 0.64) 55deg,
+        rgba(255, 236, 184, 0.92) 82deg,
+        rgba(212, 56, 67, 0.54) 128deg,
+        rgba(255, 255, 255, 0.06) 205deg,
+        rgba(255, 255, 255, 0.08) 360deg
+      ) border-box !important;
+    animation: msBorderSpin 8.5s linear infinite;
+  }
 }
 
 html body #dc-root .zwc-gate-open-btn {
@@ -431,14 +764,18 @@ html body #dc-root #zone-main .zwc-edu-3d-btn {
 }
 
 /* --------------------------------------------------------------------------
- * 4. UNIFIED 3-TIER BUTTON HIERARCHY (BRASS / CRIMSON / SMOKED STEEL)
+ * 4. SCULPTED 3-TIER LUMINOUS BUTTONS WITH MAGNETIC GLOSS SHEEN SWEEP
  * -------------------------------------------------------------------------- */
 html body #dc-root #zone-main button {
   font-family: var(--wakr-font-ui) !important;
   border-radius: var(--wakr-radius-md) !important;
   border-width: 1px !important;
   box-shadow: var(--wakr-shadow-btn) !important;
-  transition: transform 95ms ease-out, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease !important;
+  transition:
+    transform 120ms var(--ms-ease-out),
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease !important;
 }
 
 html body #dc-root #zone-main button:not(:disabled):active {
@@ -451,23 +788,63 @@ html body #dc-root #zone-main :is(
   button[style*="accFill1"],
   button.zone-gym-train,
   button[data-home-objective="claim"]:not(:disabled),
-  button[data-home-objective="open"]
+  button[data-home-objective="open"],
+  button.wakr-cta
 ) {
-  background: linear-gradient(180deg, #e0b462 0%, #b88732 100%) !important;
-  background-color: #d4a656 !important;
-  color: #110e08 !important;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f3cd80 0%, #d4a145 52%, #ab7823 100%) !important;
+  background-color: #d4a145 !important;
+  color: #120e07 !important;
   font-weight: 700 !important;
-  border: 1px solid rgba(240, 200, 120, 0.55) !important;
+  border: 1px solid rgba(255, 232, 170, 0.65) !important;
+  box-shadow: var(--wakr-shadow-glow-gold) !important;
   text-shadow: none !important;
 }
 
 html body #dc-root #zone-main :is(
   button.zone-action-primary,
   button[style*="accFill1"],
-  button.zone-gym-train
+  button.zone-gym-train,
+  button[data-home-objective="claim"]:not(:disabled),
+  button[data-home-objective="open"],
+  button.wakr-cta
+)::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 252, 236, 0.45) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 560ms var(--ms-ease-out);
+}
+
+html body #dc-root #zone-main :is(
+  button.zone-action-primary,
+  button[style*="accFill1"],
+  button.zone-gym-train,
+  button[data-home-objective="claim"]:not(:disabled),
+  button[data-home-objective="open"],
+  button.wakr-cta
 ):not(:disabled):hover {
-  background: linear-gradient(180deg, #eac273 0%, #c8953c 100%) !important;
-  border-color: rgba(240, 200, 120, 0.85) !important;
+  background: linear-gradient(180deg, #f9d993 0%, #e0ae52 52%, #bd862b 100%) !important;
+  border-color: rgba(255, 242, 198, 0.90) !important;
+  box-shadow:
+    0 12px 30px -6px rgba(224, 179, 94, 0.44),
+    inset 0 1px 0 rgba(255, 250, 224, 0.78) !important;
+  transform: translateY(-1px);
+}
+
+html body #dc-root #zone-main :is(
+  button.zone-action-primary,
+  button[style*="accFill1"],
+  button.zone-gym-train,
+  button[data-home-objective="claim"]:not(:disabled),
+  button[data-home-objective="open"],
+  button.wakr-cta
+):not(:disabled):hover::before {
+  transform: translateX(360%) skewX(-20deg);
 }
 
 /* Tier 2: Arterial Crimson Danger / Crime / Combat CTA */
@@ -476,12 +853,30 @@ html body #dc-root #zone-main :is(
   button[data-crime-attempt],
   button[data-variant="danger"]
 ) {
-  background: linear-gradient(180deg, #d93b44 0%, #a32028 100%) !important;
-  background-color: #c9333b !important;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ec4c58 0%, #c82a36 52%, #8e1821 100%) !important;
+  background-color: #c82a36 !important;
   color: #ffffff !important;
   font-weight: 700 !important;
-  border: 1px solid rgba(255, 130, 138, 0.38) !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(255, 148, 156, 0.46) !important;
+  box-shadow: var(--wakr-shadow-glow-red) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.42) !important;
+}
+
+html body #dc-root #zone-main :is(
+  button.zone-action-danger,
+  button[data-crime-attempt],
+  button[data-variant="danger"]
+)::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 232, 234, 0.34) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 560ms var(--ms-ease-out);
 }
 
 html body #dc-root #zone-main :is(
@@ -489,19 +884,38 @@ html body #dc-root #zone-main :is(
   button[data-crime-attempt],
   button[data-variant="danger"]
 ):not(:disabled):hover {
-  background: linear-gradient(180deg, #e44b54 0%, #b6262f 100%) !important;
-  border-color: rgba(255, 150, 156, 0.62) !important;
+  background: linear-gradient(180deg, #f65d68 0%, #d93340 52%, #a21d27 100%) !important;
+  border-color: rgba(255, 174, 180, 0.72) !important;
+  box-shadow:
+    0 12px 30px -6px rgba(212, 56, 67, 0.48),
+    inset 0 1px 0 rgba(255, 200, 204, 0.50) !important;
+  transform: translateY(-1px);
 }
 
-/* Tier 3: Smoked Steel Secondary / Ghost */
-html:not([data-theme="light"]) body #dc-root #zone-main button:not(.zone-action-primary):not(.zone-action-danger):not([style*="accFill1"]):not([data-crime-attempt]):not(.zone-gym-train):not([data-variant="danger"]):not([data-home-objective="claim"]):not([data-home-objective="open"]):not(.zone-gym-station):not(.zone-crime-choice) {
-  background-color: #1c202a !important;
+html body #dc-root #zone-main :is(
+  button.zone-action-danger,
+  button[data-crime-attempt],
+  button[data-variant="danger"]
+):not(:disabled):hover::before {
+  transform: translateX(360%) skewX(-20deg);
+}
+
+/* Tier 3: Smoked Obsidian Glass Secondary / Ghost */
+html:not([data-theme="light"]) body #dc-root #zone-main button:not(.zone-action-primary):not(.zone-action-danger):not([style*="accFill1"]):not([data-crime-attempt]):not(.zone-gym-train):not([data-variant="danger"]):not([data-home-objective="claim"]):not([data-home-objective="open"]):not(.zone-gym-station):not(.zone-crime-choice):not(.wakr-cta) {
+  background: linear-gradient(180deg, rgba(32, 37, 54, 0.78) 0%, rgba(20, 24, 36, 0.84) 100%) !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
-  color: #d4d8e2 !important;
+  border-top-color: rgba(255, 244, 214, 0.18) !important;
+  color: #dce0ea !important;
+}
+
+html:not([data-theme="light"]) body #dc-root #zone-main button:not(.zone-action-primary):not(.zone-action-danger):not([style*="accFill1"]):not([data-crime-attempt]):not(.zone-gym-train):not([data-variant="danger"]):not([data-home-objective="claim"]):not([data-home-objective="open"]):not(.zone-gym-station):not(.zone-crime-choice):not(.wakr-cta):not(:disabled):hover {
+  border-color: rgba(224, 179, 94, 0.42) !important;
+  background: linear-gradient(180deg, rgba(40, 46, 66, 0.86) 0%, rgba(25, 29, 44, 0.90) 100%) !important;
+  color: #ffffff !important;
 }
 
 html:not([data-theme="light"]) body #dc-root #zone-main button:disabled {
-  background: rgba(255, 255, 255, 0.05) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
   color: rgba(196, 199, 208, 0.42) !important;
   border-color: rgba(255, 255, 255, 0.06) !important;
   box-shadow: none !important;
@@ -547,8 +961,11 @@ html body #dc-root #zone-main :is(
  * -------------------------------------------------------------------------- */
 html body #dc-root #zone-main details.wakr-extra-fold {
   margin: 10px 0 !important;
-  background: var(--wakr-surface-1) !important;
+  background: var(--wakr-glass-1) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
   border: 1px solid var(--wakr-border-1) !important;
+  border-top-color: var(--wakr-border-top) !important;
   border-radius: var(--wakr-radius-lg) !important;
   box-shadow: var(--wakr-shadow-sub) !important;
   overflow: hidden !important;
@@ -564,14 +981,14 @@ html body #dc-root #zone-main details.wakr-extra-fold > summary {
   padding: 10px 14px !important;
   cursor: pointer !important;
   user-select: none !important;
-  background: var(--wakr-surface-2) !important;
+  background: var(--wakr-glass-2) !important;
   color: var(--wakr-ink-1) !important;
   font-family: var(--wakr-font-ui) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   border: 0 !important;
   border-bottom: 1px solid transparent !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  transition: background-color 160ms ease, color 160ms ease !important;
 }
 
 html body #dc-root #zone-main details.wakr-extra-fold > summary::-webkit-details-marker {
@@ -583,7 +1000,7 @@ html body #dc-root #zone-main details.wakr-extra-fold > summary::after {
   flex: none;
   font-size: 13px;
   color: var(--wakr-gold);
-  transition: transform 180ms ease;
+  transition: transform 200ms var(--ms-ease-out);
 }
 
 html body #dc-root #zone-main details.wakr-extra-fold[open] > summary {
@@ -600,60 +1017,283 @@ html body #dc-root #zone-main details.wakr-extra-fold > .wakr-extra-fold-body {
 }
 
 /* --------------------------------------------------------------------------
- * 7. CHROME & NAVIGATION SIMPLIFICATION (DESKTOP + MOBILE <= 96px BUDGET)
+ * 7. CINEMATIC GLASS TOP HUD, LIQUID STAT METERS & FLOATING MOBILE DOCK
  * -------------------------------------------------------------------------- */
-html body #dc-root .zone-topbar {
-  background: var(--wakr-chrome) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+
+/* Topbar Glass Shell (matches #dc-root#dc-root specificity in aaa-topbar-sidebar.css!) */
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar {
+  background-color: rgba(10, 12, 19, 0.78) !important;
+  background-image: linear-gradient(180deg, rgba(22, 26, 39, 0.80) 0%, rgba(10, 12, 19, 0.86) 100%) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
   border-radius: 0 !important;
   border-left: 0 !important;
   border-right: 0 !important;
   border-top: 0 !important;
-  border-bottom: 1px solid var(--wakr-border-1) !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32) !important;
+  border-block-end: 1px solid rgba(224, 179, 94, 0.20) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.56), inset 0 -1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 
-html body #dc-root .zone-topbar :is(button, a, .zaaa-hud-pill) {
+html[data-theme="light"] body #dc-root#dc-root .zone-app .zone-topbar {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  background-image: none !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  border-block-end: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+}
+
+/* Sculpted Metallic Brass Brand Emblem */
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar .zone-brand {
+  border: 1px solid rgba(224, 179, 94, 0.44) !important;
+  background: linear-gradient(165deg, rgba(32, 36, 52, 0.86) 0%, rgba(14, 17, 26, 0.94) 100%) !important;
+  border-radius: var(--wakr-radius-md) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 234, 180, 0.28) !important;
+}
+
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar .zone-brand > span:first-of-type {
+  background: linear-gradient(180deg, #fff8e2 0%, #e4b65f 68%, #b68029 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="light"] body #dc-root#dc-root .zone-app .zone-topbar .zone-brand {
+  border: 1px solid rgba(140, 98, 22, 0.36) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f6fa 100%) !important;
+  border-radius: var(--wakr-radius-md) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] body #dc-root#dc-root .zone-app .zone-topbar .zone-brand > span:first-of-type {
+  background: none !important;
+  -webkit-text-fill-color: #111318 !important;
+  color: #111318 !important;
+}
+
+/* Frosted Recessed Telemetry Capsule (#zone-topbar-hud) */
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud {
+  background: linear-gradient(180deg, rgba(16, 19, 30, 0.84) 0%, rgba(9, 11, 18, 0.90) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top-color: rgba(255, 244, 214, 0.18) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.38) !important;
+  padding-inline: 8px !important;
+}
+
+html[data-theme="light"] body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud {
+  background: rgba(244, 246, 251, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  padding-inline: 8px !important;
+}
+
+html body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud .zaaa-hud-pill {
+  border-radius: 999px !important;
+  border-inline-end: 1px solid var(--wakr-divider) !important;
+  transition: background-color 160ms ease, color 160ms ease !important;
+}
+
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud .zaaa-hud-pill.zaaa-hud-cash :is(bdi, span) {
+  color: var(--wakr-gold-hi) !important;
+}
+
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud .zaaa-hud-pill.zaaa-hud-energy :is(bdi, span) {
+  color: var(--wakr-emerald-hi) !important;
+}
+
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud .zaaa-hud-pill.zaaa-hud-nerve :is(bdi, span) {
+  color: var(--wakr-crimson-hi) !important;
+}
+
+html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > :is(button, a) {
   border-width: 1px !important;
   border-color: var(--wakr-border-2) !important;
   border-radius: var(--wakr-radius-md) !important;
-  box-shadow: none !important;
+  box-shadow: var(--wakr-shadow-btn) !important;
   font-family: var(--wakr-font-ui) !important;
 }
 
-html body #dc-root .zone-topbar .zone-brand {
-  border: 1px solid var(--wakr-border-gold) !important;
-  background: var(--wakr-surface-2) !important;
-  color: var(--wakr-gold-hi) !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  border-radius: var(--wakr-radius-md) !important;
+/* Bulletin Strip Glass Polish */
+html:not([data-theme="light"]) body #dc-root#dc-root .zone-app .zone-topbar .zone-bulletin {
+  background: linear-gradient(90deg, rgba(13, 15, 24, 0.86) 0%, rgba(18, 21, 32, 0.84) 50%, rgba(13, 15, 24, 0.86) 100%) !important;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-block-end: 1px solid rgba(224, 179, 94, 0.18) !important;
 }
 
-/* Desktop slim page heading */
-html body #dc-root #zone-main .zone-page-heading {
-  min-height: 54px !important;
-  padding: 10px 16px !important;
-  background: linear-gradient(180deg, rgba(26, 29, 38, 0.96) 0%, rgba(20, 22, 29, 0.96) 100%) !important;
-  background-image: linear-gradient(180deg, rgba(26, 29, 38, 0.96) 0%, rgba(20, 22, 29, 0.96) 100%) !important;
+/* Sidebar Navigation Glass Rail Polish */
+html:not([data-theme="light"]) body #dc-root #zone-area-navigation button {
+  border-radius: 8px !important;
+  margin: 1px 6px !important;
+  width: calc(100% - 12px) !important;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease !important;
+}
+
+html:not([data-theme="light"]) body #dc-root #zone-area-navigation button[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(224, 179, 94, 0.22) 0%, rgba(224, 179, 94, 0.05) 100%) !important;
+  border-inline-start: 3px solid var(--wakr-gold-hi) !important;
+  color: var(--wakr-gold-hi) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 236, 186, 0.16) !important;
+}
+
+/* Panel Section Headings */
+html:not([data-theme="light"]) body #dc-root .zone-panel-heading {
+  background: linear-gradient(180deg, rgba(30, 35, 52, 0.86) 0%, rgba(18, 21, 32, 0.90) 100%) !important;
   border: 1px solid var(--wakr-border-1) !important;
+  border-top-color: var(--wakr-border-top) !important;
+  border-bottom: 1px solid rgba(224, 179, 94, 0.34) !important;
+  border-radius: var(--wakr-radius-md) var(--wakr-radius-md) 0 0 !important;
+  color: var(--wakr-ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+}
+
+html[data-theme="light"] body #dc-root .zone-panel-heading {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 244, 249, 0.92) 100%) !important;
+  border: 1px solid var(--wakr-border-1) !important;
+  border-bottom: 1px solid rgba(140, 98, 22, 0.30) !important;
+  border-radius: var(--wakr-radius-md) var(--wakr-radius-md) 0 0 !important;
+  color: var(--wakr-ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+}
+
+html[dir="rtl"] body #dc-root .zone-panel-heading {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Cinematic Recessed Glass-Tube Resource & Stat Meters */
+html body #dc-root .zone-resource-track,
+html body #dc-root .zone-home-resource-track {
+  position: relative !important;
+  background: rgba(5, 6, 10, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.78), 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  overflow: hidden !important;
+}
+
+html[data-theme="light"] body #dc-root .zone-resource-track,
+html[data-theme="light"] body #dc-root .zone-home-resource-track {
+  background: rgba(15, 23, 42, 0.10) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.16) !important;
+}
+
+html body #dc-root .zone-resource-track > div,
+html body #dc-root .zone-home-resource-track > i {
+  position: relative !important;
+  border-radius: 999px !important;
+  transition: width 540ms var(--ms-ease-out) !important;
+  overflow: hidden !important;
+}
+
+/* Glossy liquid specular highlight along upper edge of every stat bar */
+html body #dc-root .zone-resource-track > div::after,
+html body #dc-root .zone-home-resource-track > i::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 46% 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
+/* Liquid-Gradient Color Grading by Resource ID */
+html:not([data-theme="light"]) body #dc-root .zone-resource[data-zone-resource="energy"] .zone-resource-track > div {
+  background: linear-gradient(90deg, #1b8c59 0%, #2dc27e 58%, #6ef5b4 100%) !important;
+  box-shadow: 0 0 12px rgba(45, 194, 126, 0.55) !important;
+}
+
+html:not([data-theme="light"]) body #dc-root .zone-resource[data-zone-resource="nerve"] .zone-resource-track > div {
+  background: linear-gradient(90deg, #981b25 0%, #d43843 58%, #ff7680 100%) !important;
+  box-shadow: 0 0 12px rgba(212, 56, 67, 0.58) !important;
+}
+
+html:not([data-theme="light"]) body #dc-root .zone-resource[data-zone-resource="happy"] .zone-resource-track > div {
+  background: linear-gradient(90deg, #9f6d1c 0%, #e0b35e 58%, #fce3a2 100%) !important;
+  box-shadow: 0 0 12px rgba(224, 179, 94, 0.52) !important;
+}
+
+html:not([data-theme="light"]) body #dc-root .zone-resource[data-zone-resource="life"] .zone-resource-track > div {
+  background: linear-gradient(90deg, #1f5594 0%, #448ee0 58%, #85c5ff 100%) !important;
+  box-shadow: 0 0 12px rgba(68, 142, 224, 0.52) !important;
+}
+
+/* Editorial Obsidian Dossier Page Heading (with subtle dark-vertical-blinds refraction) */
+html:not([data-theme="light"]) body #dc-root #zone-main .zone-page-heading {
+  min-height: 56px !important;
+  padding: 11px 18px !important;
+  background-color: rgba(16, 19, 29, 0.78) !important;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(120deg, rgba(224, 179, 94, 0.10) 0%, rgba(22, 26, 39, 0.74) 38%, rgba(12, 14, 21, 0.86) 100%) !important;
+  border: 1px solid var(--wakr-border-1) !important;
+  border-top-color: var(--wakr-border-top) !important;
   border-inline-start: 3px solid var(--wakr-gold) !important;
-  box-shadow: var(--wakr-shadow-sub) !important;
+  box-shadow: var(--wakr-shadow-card), -4px 0 18px -6px rgba(224, 179, 94, 0.36) !important;
 }
 
 html[data-theme="light"] body #dc-root #zone-main .zone-page-heading {
-  background: #ffffff !important;
-  background-image: none !important;
+  min-height: 56px !important;
+  padding: 11px 18px !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  background-image: linear-gradient(120deg, rgba(140, 98, 22, 0.06) 0%, rgba(255, 255, 255, 0.94) 45%) !important;
+  border-inline-start: 3px solid var(--wakr-gold) !important;
 }
 
-html body #dc-root #zone-main .zone-page-heading h1 {
+html:not([data-theme="light"]) body #dc-root #zone-main .zone-page-heading h1 {
   font-family: var(--wakr-font-disp) !important;
-  color: var(--wakr-ink-1) !important;
-  text-shadow: none !important;
-  font-size: 20px !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
   line-height: 1.2 !important;
   margin: 0 !important;
+  background: linear-gradient(180deg, #fffdf8 0%, #ead8b4 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="light"] body #dc-root #zone-main .zone-page-heading h1 {
+  font-family: var(--wakr-font-disp) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  background: none !important;
+  -webkit-text-fill-color: #111318 !important;
+  color: #111318 !important;
+  text-shadow: none !important;
+}
+
+/* Arabic RTL: never add letter-spacing to connected Arabic script */
+html[dir="rtl"] body #dc-root #zone-main .zone-page-heading h1 {
+  font-family: var(--wakr-font-ar) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 html body #dc-root #zone-main .zone-page-heading > span {
@@ -668,10 +1308,17 @@ html body #dc-root #zone-main .zone-page-heading #zma-quick-awards-btn {
   display: none !important;
 }
 
-/* Mobile <= 900px Chrome Compression & Sleek 56px Brass Bottom Dock */
+/* Hairline Luminous Brass/Crimson Page Rule */
+html:not([data-theme="light"]) body #dc-root #zone-main .zone-page-rule {
+  height: 1px !important;
+  background: linear-gradient(90deg, var(--wakr-gold-hi) 0%, rgba(212, 56, 67, 0.45) 38%, transparent 86%) !important;
+  opacity: 0.85;
+}
+
+/* Mobile <= 900px Chrome Compression & Sculpted Floating Frosted Glass Bottom Dock */
 @media (max-width: 900px) {
-  html body #dc-root .zone-topbar,
-  html body #dc-root .zone-topbar [data-zheaderbar] {
+  html body #dc-root#dc-root .zone-app .zone-topbar,
+  html body #dc-root#dc-root .zone-app .zone-topbar [data-zheaderbar] {
     min-height: 46px !important;
     max-height: 48px !important;
     height: 48px !important;
@@ -695,43 +1342,71 @@ html body #dc-root #zone-main .zone-page-heading #zma-quick-awards-btn {
     display: none !important;
   }
 
-  /* Sleek 56px 5-tab Brass Bottom Dock with safe-area-inset-bottom */
+  /* Ensure scrolled content never gets covered by the floating glass dock */
+  html body #dc-root #zone-main {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Sculpted Floating Liquid-Glass Obsidian Dock (overflowX === 0 guaranteed) */
   html body #dc-root nav.zone-mobile-tabbar {
+    position: fixed !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
     height: auto !important;
-    min-height: 56px !important;
-    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
-    background: rgba(13, 14, 18, 0.96) !important;
-    border-top: 1px solid rgba(212, 166, 86, 0.24) !important;
-    border-left: 0 !important;
-    border-right: 0 !important;
-    border-bottom: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.42) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+    min-height: 58px !important;
+    padding: 5px 6px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(180deg, rgba(22, 26, 39, 0.84) 0%, rgba(10, 12, 19, 0.93) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-top-color: rgba(240, 200, 120, 0.36) !important;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(255, 244, 214, 0.16) !important;
+    backdrop-filter: blur(22px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+    box-sizing: border-box !important;
   }
 
   html[data-theme="light"] body #dc-root nav.zone-mobile-tabbar {
-    background: rgba(255, 255, 255, 0.96) !important;
-    border-top-color: rgba(15, 23, 42, 0.12) !important;
-    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08) !important;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(244, 246, 251, 0.94) 100%) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    border-top-color: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
   }
 
   html body #dc-root nav.zone-mobile-tabbar > button {
     position: relative !important;
-    min-height: 48px !important;
+    min-height: 46px !important;
     background: transparent !important;
-    border: 0 !important;
+    border: 1px solid transparent !important;
     box-shadow: none !important;
     color: var(--wakr-ink-3) !important;
-    border-radius: 6px !important;
+    border-radius: 14px !important;
+    transition: transform 180ms var(--ms-ease-spring), color 160ms ease, background 180ms ease, border-color 180ms ease !important;
   }
 
-  html body #dc-root nav.zone-mobile-tabbar > button[aria-current="page"],
-  html body #dc-root nav.zone-mobile-tabbar > button[data-active="true"],
-  html body #dc-root nav.zone-mobile-tabbar > button.is-active {
+  html:not([data-theme="light"]) body #dc-root nav.zone-mobile-tabbar > button[aria-current="page"],
+  html:not([data-theme="light"]) body #dc-root nav.zone-mobile-tabbar > button[data-active="true"],
+  html:not([data-theme="light"]) body #dc-root nav.zone-mobile-tabbar > button.is-active {
     color: var(--wakr-gold-hi) !important;
-    background: rgba(212, 166, 86, 0.08) !important;
+    background: linear-gradient(180deg, rgba(224, 179, 94, 0.25) 0%, rgba(224, 179, 94, 0.08) 100%) !important;
+    border-color: rgba(246, 213, 142, 0.38) !important;
+    box-shadow: 0 4px 16px rgba(224, 179, 94, 0.22), inset 0 1px 0 rgba(255, 240, 196, 0.34) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  html[data-theme="light"] body #dc-root nav.zone-mobile-tabbar > button[aria-current="page"],
+  html[data-theme="light"] body #dc-root nav.zone-mobile-tabbar > button[data-active="true"],
+  html[data-theme="light"] body #dc-root nav.zone-mobile-tabbar > button.is-active {
+    color: var(--wakr-gold-hi) !important;
+    background: linear-gradient(180deg, rgba(140, 98, 22, 0.15) 0%, rgba(140, 98, 22, 0.06) 100%) !important;
+    border-color: rgba(140, 98, 22, 0.34) !important;
+    box-shadow: 0 3px 10px rgba(140, 98, 22, 0.14) !important;
+    transform: translateY(-1px) !important;
   }
 
   html body #dc-root nav.zone-mobile-tabbar > button[aria-current="page"]::before,
@@ -739,13 +1414,14 @@ html body #dc-root #zone-main .zone-page-heading #zma-quick-awards-btn {
   html body #dc-root nav.zone-mobile-tabbar > button.is-active::before {
     content: "";
     position: absolute;
-    top: 0;
+    top: 2px;
     left: 50%;
     transform: translateX(-50%);
-    width: 24px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--wakr-gold);
+    width: 22px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--wakr-gold-hi), transparent);
+    box-shadow: 0 0 10px rgba(246, 213, 142, 0.85);
   }
 }
 
@@ -812,13 +1488,14 @@ html body #dc-root #zone-main .zone-page-heading #zma-quick-awards-btn {
 
 /* Narrow Handset <= 479px: 5-Control Topbar (Move Theme Toggle to Drawer/Settings) */
 @media (max-width: 479px) {
-  html body #dc-root .zone-topbar .zone-header-actions button[data-zaaa-theme-btn="1"] {
+  html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button[data-zaaa-theme-btn="1"] {
     display: none !important;
   }
-  html body #dc-root #zone-topbar-hud {
-    gap: 4px !important;
+  html body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud {
+    gap: 2px !important;
+    padding-inline: 4px !important;
   }
-  html body #dc-root #zone-topbar-hud .zaaa-hud-pill {
+  html body #dc-root#dc-root .zone-app .zone-topbar #zone-topbar-hud#zone-topbar-hud .zaaa-hud-pill {
     padding: 3px 6px !important;
     font-size: 11px !important;
   }
@@ -886,7 +1563,7 @@ html body #dc-root #zone-main .zone-playing-card-stage {
   margin-bottom: 14px !important;
   overflow: hidden !important;
   border-radius: var(--wakr-radius-md) !important;
-  background: var(--wakr-surface-2) !important;
+  background: var(--wakr-glass-2) !important;
   border: 1px solid var(--wakr-border-2) !important;
   box-shadow: var(--wakr-shadow-sub) !important;
 }
@@ -899,7 +1576,7 @@ html body #dc-root #zone-main .zone-playing-card {
   transform: scale(1.5) !important;
   transform-origin: center center !important;
   border-radius: 5px !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55) !important;
 }
 
 /* LOCK C: Protect Gym Station Art & SVG Icons from background-image: none */
@@ -1063,24 +1740,83 @@ html body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row {
   padding: 8px 12px !important;
 }
 
-html body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(1) {
-  border-inline-start: 3px solid #d4a656 !important;
-  background: rgba(212, 166, 86, 0.08) !important;
+html:not([data-theme="light"]) body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(1) {
+  border-inline-start: 3px solid #e0b35e !important;
+  background: linear-gradient(90deg, rgba(224, 179, 94, 0.14) 0%, rgba(16, 19, 29, 0.78) 65%) !important;
 }
 
-html body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(2) {
+html:not([data-theme="light"]) body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(2) {
   border-inline-start: 3px solid #cbd5e1 !important;
-  background: rgba(203, 213, 225, 0.06) !important;
+  background: linear-gradient(90deg, rgba(203, 213, 225, 0.10) 0%, rgba(16, 19, 29, 0.78) 65%) !important;
 }
 
-html body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(3) {
+html:not([data-theme="light"]) body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(3) {
   border-inline-start: 3px solid #cd7f32 !important;
-  background: rgba(205, 127, 50, 0.06) !important;
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.10) 0%, rgba(16, 19, 29, 0.78) 65%) !important;
+}
+
+html[data-theme="light"] body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(1) {
+  border-inline-start: 3px solid #8c6216 !important;
+  background: linear-gradient(90deg, rgba(140, 98, 22, 0.12) 0%, rgba(255, 255, 255, 0.92) 65%) !important;
+}
+
+html[data-theme="light"] body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(2) {
+  border-inline-start: 3px solid #64748b !important;
+  background: linear-gradient(90deg, rgba(100, 116, 139, 0.10) 0%, rgba(255, 255, 255, 0.92) 65%) !important;
+}
+
+html[data-theme="light"] body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-type(3) {
+  border-inline-start: 3px solid #b45309 !important;
+  background: linear-gradient(90deg, rgba(180, 83, 9, 0.10) 0%, rgba(255, 255, 255, 0.92) 65%) !important;
 }
 
 /* --------------------------------------------------------------------------
- * 10. 3-TIER GAME-FEEL KEYFRAMES & ZERO-LATENCY BRASS SHIMMER
+ * 10. KINETIC BLUR-TO-SHARP ENTRANCE, PRESS RIPPLES & GAME-FEEL KEYFRAMES
  * -------------------------------------------------------------------------- */
+@keyframes msRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.ms-reveal-in {
+  animation: msRevealUp 420ms var(--ms-ease-out) both;
+  animation-delay: var(--ms-stagger, 0ms);
+}
+
+@keyframes msRippleSpread {
+  0% {
+    transform: translate(-50%, -50%) scale(0.15);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+.ms-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(246, 213, 142, 0.44) 0%,
+    rgba(224, 179, 94, 0.14) 55%,
+    transparent 72%
+  );
+  animation: msRippleSpread 520ms var(--ms-ease-out) forwards;
+}
+
 @keyframes wakrHudPop {
   0%   { transform: scale(1); }
   45%  { transform: scale(1.14); }
@@ -1088,7 +1824,7 @@ html body #dc-root #zone-main[data-zone-screen="hof"] .zone-table-row:nth-of-typ
 }
 
 .wakr-hud-pop {
-  animation: wakrHudPop 240ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  animation: wakrHudPop 240ms var(--ms-ease-spring) !important;
   border-color: var(--wakr-border-gold) !important;
 }
 
@@ -1107,30 +1843,66 @@ html body #dc-root #zone-main button[data-zfx-pending="1"] {
   background-image: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(240, 200, 120, 0.28) 50%,
+    rgba(246, 213, 142, 0.30) 50%,
     transparent 80%
   ) !important;
   background-size: 220% 100% !important;
   animation: wakrShimmer 780ms linear infinite !important;
 }
 
+/* LOCK E: Reduced Motion & Power-Save Protection */
 @media (prefers-reduced-motion: reduce) {
   .wakr-hud-pop,
-  html body #dc-root #zone-main button[data-zfx-pending="1"] {
+  .ms-reveal-in,
+  .ms-ripple-wave,
+  html body #dc-root #zone-main button[data-zfx-pending="1"],
+  html:not([data-theme="light"]) body #dc-root #zone-main :is(
+    .zone-home-brief,
+    #zone-result,
+    .zone-panel[data-omar-profile-modal="1"] .zone-modal-card,
+    .zone-hof-podium
+  ) {
     animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  html body #dc-root #zone-main [data-ms-card="1"][data-ms-tilt="1"]:hover {
     transform: none !important;
   }
 }
 
 html[data-zone-reduced-motion="1"] .wakr-hud-pop,
 html[data-zone-reduced-motion="true"] .wakr-hud-pop,
+html[data-zone-reduced-motion="1"] .ms-reveal-in,
+html[data-zone-reduced-motion="true"] .ms-reveal-in,
+html[data-zone-reduced-motion="1"] .ms-ripple-wave,
+html[data-zone-reduced-motion="true"] .ms-ripple-wave,
 html[data-zone-reduced-motion="1"] body #dc-root #zone-main button[data-zfx-pending="1"],
-html[data-zone-reduced-motion="true"] body #dc-root #zone-main button[data-zfx-pending="1"] {
+html[data-zone-reduced-motion="true"] body #dc-root #zone-main button[data-zfx-pending="1"],
+html[data-zone-reduced-motion="1"] body #dc-root #zone-main :is(
+  .zone-home-brief,
+  #zone-result,
+  .zone-panel[data-omar-profile-modal="1"] .zone-modal-card,
+  .zone-hof-podium
+),
+html[data-zone-reduced-motion="true"] body #dc-root #zone-main :is(
+  .zone-home-brief,
+  #zone-result,
+  .zone-panel[data-omar-profile-modal="1"] .zone-modal-card,
+  .zone-hof-podium
+) {
   animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html[data-zone-reduced-motion="1"] body #dc-root #zone-main [data-ms-card="1"][data-ms-tilt="1"]:hover,
+html[data-zone-reduced-motion="true"] body #dc-root #zone-main [data-ms-card="1"][data-ms-tilt="1"]:hover {
   transform: none !important;
 }
 
-/* v187b: Force cache-busted Yoga art on Gym Dexterity station for returning browsers */
+/* v187b Lock: Force cache-busted Yoga art on Gym Dexterity station for returning browsers */
 html body #dc-root #zone-main [data-station="dex"] .zone-gym-station-art,
 html body #dc-root #zone-main .zone-gym-station-art[style*="dexterity.webp"] {
   background-image: url("../../art/gym116/dexterity.webp?v=187b") !important;

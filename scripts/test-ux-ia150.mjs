@@ -110,6 +110,7 @@ const AUTHORIZED_V150_FILES = new Set([
   'scripts/test-account.mjs',
   'dist/city-map-torn.html',
   'assets/ui/wakr-noir-ux.css',
+  'assets/ui/zone-motionsites-fx.js',
   'assets/ui/zone-gameplay-fixes.js',
   'assets/ui/zone-audio-haptics.js',
   'assets/ui/home-gym.css',
