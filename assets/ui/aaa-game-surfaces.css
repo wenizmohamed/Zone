@@ -2191,10 +2191,10 @@ html body #zone-main .zone-playing-card-stage {
   padding: 20px 24px;
   margin-bottom: 14px;
   overflow: hidden;
-  border-radius: var(--wakr-radius-md, 8px);
-  background: var(--wakr-surface-2, var(--ags-surface-2));
-  border: 1px solid var(--wakr-border-2, var(--zwc-border-strong));
-  box-shadow: var(--wakr-shadow-sub, var(--zwc-shadow-sub));
+  border-radius: var(--zwc-sketch-radius-sm, 10px);
+  background: var(--zwc-surface-alt, var(--ags-surface-2));
+  border: 1.5px solid var(--zwc-border-strong, #23201c);
+  box-shadow: var(--zwc-shadow-sub, 2px 3px 0 rgba(36, 33, 29, 0.16));
 }
 
 html body #zone-main .zone-playing-card {

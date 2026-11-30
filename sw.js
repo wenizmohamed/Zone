@@ -1,5 +1,5 @@
-/* ZONE Syndicate Crime MMO - Production Service Worker (v189) */
-const SHELL_CACHE_NAME = 'zone-shell-v189';
+/* ZONE Syndicate Crime MMO - Production Service Worker (v190) */
+const SHELL_CACHE_NAME = 'zone-shell-v190';
 const SHELL_CACHE_PREFIX = 'zone-shell-';
 const CACHE_NAME = 'zone-app-v146';
 const CACHE_PREFIX = 'zone-app-';
@@ -19,11 +19,11 @@ const PRECACHE_URLS = [
   './assets/ui/react18-umd.min.js?v=187',
   './assets/ui/aaa-topbar-sidebar.css?v=187',
   './assets/ui/aaa-topbar-sidebar.js?v=187',
-  './assets/ui/aaa-game-surfaces.css?v=187',
+  './assets/ui/aaa-game-surfaces.css?v=190',
   './assets/ui/aaa-game-fx.js?v=187',
-  './assets/ui/watercolor-sketchbook.css?v=189',
+  './assets/ui/watercolor-sketchbook.css?v=190',
   './assets/ui/watercolor-sketchbook.js?v=189',
-  './assets/ui/wakr-noir-ux.css?v=189',
+  './assets/ui/wakr-noir-ux.css?v=190',
   './assets/ui/zone-motionsites-fx.js?v=189',
   './assets/ui/zone-app-shell.css?v=187',
   './assets/ui/zone-app-shell.js?v=187',
@@ -43,7 +43,7 @@ const PRECACHE_URLS = [
   './assets/ui/zone-ecs-3d-engine.mjs?v=189',
   './assets/ui/zone-profile-avatar.css?v=187',
   './assets/ui/zone-profile-avatar.js?v=187',
-  './assets/ui/zone-instant-games.js?v=189',
+  './assets/ui/zone-instant-games.js?v=190',
   './assets/ui/zone-audio-haptics.js?v=187',
   './assets/ui/zone-tactical-director.css?v=187',
   './assets/ui/zone-tactical-director.js?v=187',
