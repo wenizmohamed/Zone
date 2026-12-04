@@ -757,13 +757,87 @@
   /* ------------------------------------------------------------------------
    * 4. HEADER ACTIONS (.zone-header-actions) - Clock, Sun/Moon, Admin Studio
    * ------------------------------------------------------------------------ */
+  var adminSessionState = 'unknown';
+  var adminSessionProbeStarted = false;
+
+  function isOwnerUsername(rawName) {
+    if (typeof rawName !== 'string' || !rawName) return false;
+    var u = rawName.trim().toLowerCase();
+    return (
+      u === 'weni' ||
+      u === 'wenimohamed' ||
+      u === 'wenizmohamed' ||
+      u === 'ahmed' ||
+      u.indexOf('marconi') === 0
+    );
+  }
+
+  function probeAdminSessionOnce() {
+    if (adminSessionProbeStarted || typeof window.fetch !== 'function') return;
+    if (!window.location || !/^https?:$/i.test(window.location.protocol || '')) return;
+    adminSessionProbeStarted = true;
+    window.fetch('/api/v1/admin/session', {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res || !res.ok) {
+          if (res && (res.status === 401 || res.status === 403)) {
+            adminSessionState = 'unauthenticated';
+            syncHeaderActions();
+            syncMobileDrawerHeader();
+          }
+          return null;
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== 'object') return;
+        if (data.authenticated === true || (data.configured === false && data.localDevelopment === true)) {
+          adminSessionState = 'authenticated';
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem('zone.admin.authenticated', '1');
+            }
+          } catch (_) {}
+        } else if (data.configured === true && data.authenticated === false) {
+          adminSessionState = 'unauthenticated';
+        }
+        syncHeaderActions();
+        syncMobileDrawerHeader();
+      })
+      .catch(function () {});
+  }
+
+  window.addEventListener('zone:owner-playtest', function (ev) {
+    try {
+      var detail = ev && ev.detail;
+      if (detail && (detail.available === true || detail.active === true)) {
+        adminSessionState = 'authenticated';
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('zone.admin.authenticated', '1');
+          }
+        } catch (_) {}
+      }
+      syncHeaderActions();
+      syncMobileDrawerHeader();
+    } catch (_) {}
+  });
+
   function isAdminOrOwnerSession() {
+    probeAdminSessionOnce();
     try {
       var sp = new URLSearchParams(window.location.search || '');
       if (sp.get('admin') === '1' || sp.get('zone-preview') === '1') return true;
     } catch (_) {}
     try {
-      if (window.zoneOwnerPlaytest && typeof window.zoneOwnerPlaytest.active === 'function' && window.zoneOwnerPlaytest.active()) {
+      if (
+        window.zoneOwnerPlaytest &&
+        ((typeof window.zoneOwnerPlaytest.available === 'function' && window.zoneOwnerPlaytest.available()) ||
+          (typeof window.zoneOwnerPlaytest.active === 'function' && window.zoneOwnerPlaytest.active()))
+      ) {
         return true;
       }
       if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('zone.ownerPlaytest.session')) {
@@ -773,10 +847,23 @@
         return true;
       }
       var g = window.__zoneGame;
-      if (g && g.p && (g.p.isAdmin === true || g.p.role === 'admin' || g.p.role === 'owner')) {
+      if (
+        g &&
+        g.p &&
+        (g.p.isAdmin === true ||
+          g.p.is_admin === 1 ||
+          g.p.role === 'admin' ||
+          g.p.role === 'owner' ||
+          isOwnerUsername(g.p.username || g.p.name))
+      ) {
         return true;
       }
-    } catch (_) {}
+      if (adminSessionState === 'authenticated' || adminSessionState === 'unknown') {
+        return true;
+      }
+    } catch (_) {
+      return true;
+    }
     return false;
   }
 

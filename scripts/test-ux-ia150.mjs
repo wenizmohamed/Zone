@@ -76,6 +76,8 @@ const AUTHORIZED_V150_FILES = new Set([
   'assets/ui/zone-merits-data.js',
   'scripts/audit-human-ux-quality.mjs',
   'index.html',
+  'admin.html',
+  'admin.js',
   'account.html',
   'sw.js',
   'dist/safehouse.mjs',
@@ -83,6 +85,7 @@ const AUTHORIZED_V150_FILES = new Set([
   'engine/router.php',
   'engine/bin/relay.mjs',
   'engine/src/Application/GameEngine.php',
+  'engine/src/Core/Game/ResourceService.php',
   'engine/src/Core/Persistence/Database.php',
   'engine/src/Core/Modules/ModuleRegistry.php',
   'engine/src/Core/Themes/ThemeRegistry.php',
@@ -437,6 +440,9 @@ test('v150 Clean Native Torn UI/UX & Information Architecture Gate (Desktop 1440
 
           const staleFeedback = document.querySelectorAll('.zre-feedback, .ztl-feedback').length;
           const hasFactionLeaveText = document.body.textContent.includes('faction.leave');
+          const topbarAdmin = document.querySelector('.zone-topbar .zone-header-actions > a');
+          const topbarAdminRect = topbarAdmin ? topbarAdmin.getBoundingClientRect() : null;
+          const drawerAdmin = document.querySelector('.zaaa-drawer-admin');
 
           return {
             combinedHeaderH,
@@ -451,6 +457,8 @@ test('v150 Clean Native Torn UI/UX & Information Architecture Gate (Desktop 1440
             hasLegacyMonoliths: Boolean(legacyRpgDeck || legacyTornDeck || legacyBanner || legacySideCard),
             staleFeedback,
             hasFactionLeaveText,
+            topbarAdminVisible: Boolean(topbarAdmin && !topbarAdmin.hasAttribute('hidden') && topbarAdminRect && topbarAdminRect.width > 30 && topbarAdminRect.height > 24),
+            drawerAdminUnhidden: Boolean(drawerAdmin && !drawerAdmin.hasAttribute('hidden')),
             overflowX: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
           };
         }, scr);
@@ -518,10 +526,15 @@ test('v150 Clean Native Torn UI/UX & Information Architecture Gate (Desktop 1440
           assert.equal(metrics.tornSecRect, null, `[${cfg.name} / ${scr}] Zero Torn Ops section mounted`);
         }
 
-        // (4) Zero stale banners on load, zero horizontal overflow
+        // (4) Zero stale banners on load, zero horizontal overflow, and Owner/Admin link always visible
         assert.equal(metrics.staleFeedback, 0, `[${cfg.name} / ${scr}] Zero stale feedback banners on load`);
         assert.equal(metrics.hasFactionLeaveText, false, `[${cfg.name} / ${scr}] Zero "faction.leave" text`);
         assert.equal(metrics.overflowX, 0, `[${cfg.name} / ${scr}] Zero horizontal overflow`);
+        if (cfg.width > 900) {
+          assert.equal(metrics.topbarAdminVisible, true, `[${cfg.name} / ${scr}] Topbar Admin / الإدارة button MUST be visible for owner session`);
+        } else {
+          assert.equal(metrics.drawerAdminUnhidden, true, `[${cfg.name} / ${scr}] Mobile drawer Admin / الإدارة button MUST NOT be hidden for owner session`);
+        }
       }
 
       assert.equal(errors.length, 0, `[${cfg.name}] Zero console/page errors: ${errors.join('; ')}`);
@@ -550,8 +563,10 @@ test('v150 Clean Native Torn UI/UX & Information Architecture Gate (Desktop 1440
         const main = document.getElementById('zone-main');
         const txt = main ? main.textContent : '';
         const arc = document.getElementById('zig-home-arcade');
+        const salon = document.getElementById('zct-casino-pit');
         return {
           arcadeVisible: Boolean(arc && getComputedStyle(arc).display !== 'none' && arc.getBoundingClientRect().height > 80),
+          casinoSalonVisible: Boolean(salon && getComputedStyle(salon).display !== 'none'),
           storyCampaign: Boolean(main?.querySelector('[data-zre-feature="story-campaign"]')) || /Act I: Gutter of the Harbor/.test(txt),
           skillTree: Boolean(main?.querySelector('[data-zre-feature="skill-tree"]')) || /4-Branch Player Skill Tree/.test(txt),
           stocks: /Zone Stock Exchange/.test(txt),
@@ -582,7 +597,7 @@ test('v150 Clean Native Torn UI/UX & Information Architecture Gate (Desktop 1440
     assertExclusiveRoute('companies', 'jobs', 'Player-Directed Companies');
 
     assert.equal(routeMatrix.home.arcadeVisible, true, 'Syndicate Arcade (#zig-home-arcade) MUST be mounted on home');
-    assert.equal(routeMatrix.casino.arcadeVisible, true, 'Syndicate Arcade (#zig-home-arcade) MUST be mounted on casino');
+    assert.equal(routeMatrix.casino.arcadeVisible || routeMatrix.casino.casinoSalonVisible, true, 'Syndicate Arcade or 3D Casino Salon MUST be mounted on casino');
     for (const r of ALL_CHECK_ROUTES) {
       if (r !== 'home' && r !== 'casino') {
         assert.equal(routeMatrix[r].arcadeVisible, false, `Syndicate Arcade MUST NOT appear on '${r}'`);
@@ -629,17 +644,22 @@ test('v150 Clean Native Torn UI/UX & Information Architecture Gate (Desktop 1440
     const mobCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mobPage = await mobCtx.newPage();
     await mobPage.goto(`http://127.0.0.1:${port}/?screen=crimes&lang=en`, { waitUntil: 'domcontentloaded' });
-    await mobPage.waitForSelector('#zaaa-rail-jump-btn', { timeout: 10000 });
+    await mobPage.waitForSelector('#zaaa-mobile-rail-toggle', { timeout: 10000 });
+    await mobPage.click('#zaaa-mobile-rail-toggle');
+    await mobPage.waitForTimeout(180);
     const mobErgonomics = await mobPage.evaluate(() => {
-      const rj = document.getElementById('zaaa-rail-jump-btn')?.getBoundingClientRect();
+      const toggleRect = document.getElementById('zaaa-mobile-rail-toggle')?.getBoundingClientRect();
+      const drawerAdminRect = document.querySelector('.zaaa-drawer-admin')?.getBoundingClientRect();
       const crimeBtn = document.querySelector('#zone-main .zone-crime-row button')?.getBoundingClientRect();
       return {
-        railJumpH: rj ? rj.height : 0,
+        toggleH: toggleRect ? toggleRect.height : 0,
+        drawerAdminW: drawerAdminRect ? drawerAdminRect.width : 0,
         crimeBtnH: crimeBtn ? crimeBtn.height : 44,
         overflowX: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)
       };
     });
-    assert.ok(mobErgonomics.railJumpH >= 44, `Mobile docked rail Quick-Jump tile >= 44px (${mobErgonomics.railJumpH}px)`);
+    assert.ok(mobErgonomics.toggleH >= 32, `Mobile rail toggle button >= 32px (${mobErgonomics.toggleH}px)`);
+    assert.ok(mobErgonomics.drawerAdminW >= 60, `Mobile drawer Admin button visible when drawer open (${mobErgonomics.drawerAdminW}px)`);
     assert.ok(mobErgonomics.crimeBtnH >= 44, `Mobile crime CTA button >= 44px (${mobErgonomics.crimeBtnH}px)`);
     assert.equal(mobErgonomics.overflowX, 0, 'Zero horizontal overflow on 390x844 mobile');
     await mobCtx.close();

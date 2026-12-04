@@ -1,5 +1,5 @@
-/* ZONE Syndicate Crime MMO - Production Service Worker (v190) */
-const SHELL_CACHE_NAME = 'zone-shell-v190';
+/* ZONE Syndicate Crime MMO - Production Service Worker (v191) */
+const SHELL_CACHE_NAME = 'zone-shell-v191';
 const SHELL_CACHE_PREFIX = 'zone-shell-';
 const CACHE_NAME = 'zone-app-v146';
 const CACHE_PREFIX = 'zone-app-';
@@ -17,8 +17,8 @@ const PRECACHE_URLS = [
   './assets/data/zone-300-skills-encyclopedia.json',
   './assets/data/zone-config-skills-468.json',
   './assets/ui/react18-umd.min.js?v=187',
-  './assets/ui/aaa-topbar-sidebar.css?v=187',
-  './assets/ui/aaa-topbar-sidebar.js?v=187',
+  './assets/ui/aaa-topbar-sidebar.css?v=191',
+  './assets/ui/aaa-topbar-sidebar.js?v=191',
   './assets/ui/aaa-game-surfaces.css?v=190',
   './assets/ui/aaa-game-fx.js?v=187',
   './assets/ui/watercolor-sketchbook.css?v=190',

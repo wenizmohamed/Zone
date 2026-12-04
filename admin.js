@@ -219,6 +219,7 @@ async function openAdminSession(event) {
     const credentials = state.credentialMode === 'password' ? { username: $('#adminOwnerUsername').value, password: input.value } : { token: input.value };
     const session = await api('/api/v1/admin/session', { method: 'POST', body: JSON.stringify(credentials) });
     if (session.authenticated !== true) throw new Error('Owner session unavailable.');
+    try { localStorage.setItem('zone.admin.authenticated', '1'); } catch (_) {}
     input.value = ''; state.sessionRequired = false;
     const dialog = $('#adminSessionDialog'); if (dialog.close) dialog.close(); else dialog.hidden = true;
     await load();
@@ -1645,6 +1646,7 @@ async function load() {
   applyLanguage();
   if (session.configured === true && session.authenticated !== true) { showAdminSession(); return; }
   if (session.configured === false && session.localDevelopment !== true) throw new Error(t('ownerConfigurationMissing'));
+  try { localStorage.setItem('zone.admin.authenticated', '1'); } catch (_) {}
   state.sessionRequired = false;
   const [engine, modules, themes, crimes, ledger, events, audit, draft, releases, territories, gameplayCatalog] = await Promise.all([
     api('/api/v1/engine'), api('/api/v1/modules'), api('/api/v1/themes'), api('/api/v1/admin/crimes'), api('/api/v1/ledger'), api('/api/v1/events'), api('/api/v1/admin/audit'), api('/api/v1/admin/draft'), api('/api/v1/admin/releases'),

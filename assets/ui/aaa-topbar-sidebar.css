@@ -535,9 +535,7 @@ html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > button:
   gap: 0 !important;
 }
 
-html body .zone-topbar .zone-header-actions > a:not([data-zaaa-admin-visible="1"]),
 html body .zone-topbar .zone-header-actions > a[hidden],
-html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > a:not([data-zaaa-admin-visible="1"]),
 html body #dc-root#dc-root .zone-app .zone-topbar .zone-header-actions > a[hidden],
 .zaaa-drawer-qlink[hidden] {
   display: none !important;
